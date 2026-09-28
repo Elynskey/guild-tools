@@ -8,6 +8,7 @@ import type { Role } from '../../scoring/types';
 import type { AddonCalendar, CalendarEvent, MplusCharacter, MplusGuild } from '../../electron';
 import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
+import { lastOnText, searchPlayers } from './playerSearch';
 import { buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -342,10 +343,12 @@ interface SourceChar {
   seasonKeys: number | null;
   person?: string;
   typed?: boolean;
+  /** Last login (ms) from Blizzard, for the search index; null when unknown. */
+  lastLogin: number | null;
 }
 
 function fromMplus(c: MplusCharacter): SourceChar {
-  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person };
+  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person, lastLogin: c.lastLogin ?? null };
 }
 
 // Characters an officer added by name stay on this PC between visits -- a convenience, so
@@ -478,39 +481,94 @@ function EventPicker({
   );
 }
 
-function AddCharacter({ onAdd, poolNote }: { onAdd: (input: string) => Promise<string | null>; poolNote: string }) {
+function PlayerSearch({
+  index,
+  picked,
+  onPick,
+  onLookUp,
+  note,
+}: {
+  index: Array<CompMember & { lastLogin: number | null }>;
+  picked: Set<string>;
+  onPick: (name: string) => void;
+  onLookUp: (input: string) => Promise<string | null>;
+  note: string;
+}) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const submit = async () => {
+  const matches = useMemo(() => searchPlayers(index, text, picked), [index, text, picked]);
+  const lookUp = async () => {
     if (!text.trim() || busy) return;
     setBusy(true);
     setMessage(null);
-    const err = await onAdd(text);
+    const err = await onLookUp(text);
     setBusy(false);
     if (err) setMessage(err);
-    else {
-      setMessage(`Added ${text.trim()}.`);
-      setText('');
-    }
+    else setText('');
   };
+  const choose = (name: string) => {
+    onPick(name);
+    setText('');
+    setMessage(null);
+  };
+  const showLookUp = text.trim().length >= 2;
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, fontSize: 'var(--text-body-s)' }}>
-      <input
-        type="text"
-        placeholder="Add someone: Name or Name-Realm"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') void submit();
-        }}
-        style={{ ...selectStyle, minWidth: 260 }}
-      />
-      <button type="button" onClick={() => void submit()} disabled={busy || !text.trim()} className="crd-btn" style={{ ...selectStyle, cursor: busy ? 'wait' : 'pointer', color: 'var(--text-gold)' }}>
-        {busy ? 'Looking up… (a few seconds)' : 'Add'}
-      </button>
-      {message && <span style={{ color: message.startsWith('Added') ? 'var(--status-success)' : 'var(--status-warning)' }}>{message}</span>}
-      <span style={{ marginLeft: 'auto', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{poolNote}</span>
+    <div style={{ position: 'relative', maxWidth: 560 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <input
+          type="text"
+          placeholder="Search players… (Name, or Name-Realm for anyone else)"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setMessage(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              if (matches[0]) choose(matches[0].name);
+              else void lookUp();
+            } else if (e.key === 'Escape') setText('');
+          }}
+          style={{ ...selectStyle, flex: 1 }}
+        />
+      </div>
+      <div style={{ marginTop: 4, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{note}</div>
+      {message && <div style={{ marginTop: 4, fontSize: 'var(--text-body-s)', color: 'var(--status-warning)' }}>{message}</div>}
+      {(matches.length > 0 || showLookUp) && (
+        <div
+          className="crd-card"
+          style={{ position: 'absolute', zIndex: 5, top: 38, left: 0, right: 0, padding: 4, display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-2, 0 8px 24px rgba(0,0,0,.5))' }}
+        >
+          {matches.map((m) => (
+            <button
+              key={m.name}
+              type="button"
+              onClick={() => choose(m.name)}
+              className="raider-row"
+              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', background: 'none', border: 0, cursor: 'pointer', color: 'var(--text-body)', font: 'inherit', fontSize: 'var(--text-body-s)', textAlign: 'left' }}
+            >
+              <img src={specIcon(m.roles[0].spec, m.class)} alt="" style={{ width: 18, height: 18, borderRadius: 2 }} />
+              <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{m.name}</span>
+              <span style={{ color: 'var(--text-muted)' }}>
+                {m.class} · {rolesLabel(m)}
+              </span>
+              <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', color: m.rio ? 'var(--text-gold)' : 'var(--text-faint)' }}>{m.rio ? m.rio : 'no keys'}</span>
+              <span style={{ minWidth: 92, textAlign: 'right', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{lastOnText(m.lastLogin)}</span>
+            </button>
+          ))}
+          {showLookUp && (
+            <button
+              type="button"
+              onClick={() => void lookUp()}
+              disabled={busy}
+              style={{ padding: '6px 8px', background: 'none', border: 0, borderTop: matches.length ? '1px solid var(--border-hairline)' : 0, cursor: busy ? 'wait' : 'pointer', color: 'var(--text-gold)', font: 'inherit', fontSize: 'var(--text-body-s)', textAlign: 'left' }}
+            >
+              {busy ? 'Looking up… (a few seconds)' : `Look up “${text.trim()}” on Raider.IO`}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -558,7 +616,8 @@ function GroupList({ groups, empty }: { groups: GuildGroup[]; empty: string }) {
 
 export function MythicPlusComp() {
   const mp = useMythicPlus();
-  const [away, setAway] = useState<Set<string>>(new Set());
+  // Who's playing: starts empty; filled by picking an event or searching.
+  const [picked, setPicked] = useState<Set<string>>(new Set());
   const [calendar, setCalendar] = useState<AddonCalendar | null>(null);
   const [eventKey, setEventKey] = useState('');
   const [includeMaybe, setIncludeMaybe] = useState(false);
@@ -579,17 +638,15 @@ export function MythicPlusComp() {
   const source: SourceChar[] = useMemo(() => {
     const base: SourceChar[] = guild?.characters.length
       ? guild.characters.map(fromMplus)
-      : mp.rows.map((r) => ({ name: r.name, class: r.class, spec: r.spec, role: r.role, rio: r.rioCurrent, runs: r.seasonRuns, seasonKeys: r.seasonKeys }));
+      : mp.rows.map((r) => ({ name: r.name, class: r.class, spec: r.spec, role: r.role, rio: r.rioCurrent, runs: r.seasonRuns, seasonKeys: r.seasonKeys, lastLogin: null }));
     const names = new Set(base.map((c) => c.name.toLowerCase()));
     return [...base, ...added.filter((a) => !names.has(a.name.toLowerCase())).map((a) => ({ ...fromMplus(a), typed: true }))];
   }, [guild, mp.rows, added]);
 
-  // Only characters who've actually keyed this season -- a 0-score character isn't an M+ pick.
+  // Everyone in the index is searchable, keys or not (someone new to keys can still come along).
   const members: CompMember[] = useMemo(
     () =>
-      source
-        .filter((r) => r.rio > 0 || r.runs.length > 0)
-        .map((r) => ({ name: r.name, class: r.class, roles: keyRoles(r.runs, { role: r.role, spec: r.spec }), rio: Math.round(r.rio), runs: r.runs, person: r.person })),
+      source.map((r) => ({ name: r.name, class: r.class, roles: keyRoles(r.runs, { role: r.role, spec: r.spec }), rio: Math.round(r.rio), runs: r.runs, person: r.person })),
     [source],
   );
   // How much of the season we can actually see -- Raider.IO doesn't list every key (see mplusRunArchive.cjs).
@@ -598,17 +655,26 @@ export function MythicPlusComp() {
     if (!counted.length) return null;
     return { seen: counted.reduce((s, r) => s + Math.min(r.runs.length, r.seasonKeys!), 0), total: counted.reduce((s, r) => s + r.seasonKeys!, 0) };
   }, [source]);
-  const typedNames = useMemo(() => new Set(source.filter((c) => c.typed).map((c) => c.name)), [source]);
   const addCharacter = async (input: string): Promise<string | null> => {
     const { name, realm } = parseCharacter(input);
     if (!name) return 'Type a character name, or Name-Realm.';
     const found = await window.electronAPI?.lookupMplusCharacter?.(name, realm ?? undefined);
     if (!found) return `Raider.IO doesn't know ${input.trim()}${realm ? '' : ' on the guild realm -- try Name-Realm'}.`;
     setAdded((prev) => [...prev.filter((a) => a.key !== found.key), found]);
+    setPicked((prev) => new Set(prev).add(found.name));
     return null;
   };
+  const lastLoginOf = useMemo(() => new Map(source.map((c) => [c.name, c.lastLogin])), [source]);
+  const searchIndex = useMemo(() => members.map((m) => ({ ...m, lastLogin: lastLoginOf.get(m.name) ?? null })), [members, lastLoginOf]);
+  const pick = (name: string) => setPicked((prev) => new Set(prev).add(name));
+  const unpick = (name: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      next.delete(name);
+      return next;
+    });
   const groups = useMemo(() => findGuildGroups(members), [members]);
-  const available = useMemo(() => members.filter((m) => !away.has(m.name)), [members, away]);
+  const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
   const { comps, bench } = useMemo(() => buildComps(available, groups), [available, groups]);
   const risk = useMemo(() => roleRisk(available), [available]);
   const [filters, setFilters] = useState<GroupFilters>(DEFAULT_GROUP_FILTERS);
@@ -620,18 +686,13 @@ export function MythicPlusComp() {
     () => (selectedEvent?.invites ? eventAvailability(members.map((m) => m.name), selectedEvent.invites, includeMaybe) : null),
     [selectedEvent, members, includeMaybe],
   );
-  // Picking an event (or changing whether tentative counts) resets who's available to its sign-ups;
-  // clicking people afterwards still adjusts from there.
+  // Picking an event (or changing whether tentative counts) replaces who's playing with its
+  // sign-ups; searching adds from there. Keyed on the choice only, so a lookup that grows the
+  // index doesn't undo anyone added by hand.
   useEffect(() => {
-    setAway(eventResult ? new Set(eventResult.away) : new Set());
-  }, [eventResult]);
-
-  const toggle = (name: string) => {
-    const next = new Set(away);
-    if (next.has(name)) next.delete(name);
-    else next.add(name);
-    setAway(next);
-  };
+    if (eventResult) setPicked(new Set(members.map((m) => m.name).filter((n) => !eventResult.away.has(n))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eventKey, includeMaybe]);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
@@ -690,60 +751,52 @@ export function MythicPlusComp() {
               }}
             />
 
-            <SectionTitle help="Every guild member with keys this season (plus anyone added by name). Click someone to leave them out, say for tonight. Groups rebuild straight away. The roles shown are every role they've keyed as this season, most-played first. Alts linked in the officers' alt list count as one person.">Who's available</SectionTitle>
-            <AddCharacter onAdd={addCharacter} poolNote={guild?.characters.length ? `${members.length} with keys this season${guild.refreshing ? ' · updating the guild list…' : ''}` : guild?.refreshing ? 'Building the guild list (a few minutes the first time) -- showing the raid roster meanwhile.' : 'Showing the raid roster.'} />
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
-              {members.map((m) => {
-                const out = away.has(m.name);
-                return (
-                  <button
-                    key={m.name}
-                    type="button"
-                    onClick={() => toggle(m.name)}
-                    title={out ? 'Left out -- click to add back' : 'Click to leave out'}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '5px 10px',
-                      border: '1px solid var(--border-hairline)',
-                      borderRadius: 'var(--radius-sm)',
-                      background: out ? 'transparent' : 'var(--surface-raised)',
-                      color: out ? 'var(--text-faint)' : 'var(--text-body)',
-                      textDecoration: out ? 'line-through' : 'none',
-                      cursor: 'pointer',
-                      font: 'inherit',
-                      fontSize: 'var(--text-body-s)',
-                    }}
-                  >
-                    <img src={specIcon(m.roles[0].spec, m.class)} alt="" style={{ width: 16, height: 16, borderRadius: 2, opacity: out ? 0.4 : 1 }} />
-                    {m.name}
-                    <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{rolesLabel(m)}</span>
-                    {typedNames.has(m.name) && (
-                      <span
-                        role="button"
-                        title="Remove -- added by name"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setAdded((prev) => prev.filter((a) => a.name !== m.name));
-                        }}
-                        style={{ marginLeft: 2, color: 'var(--text-gold)' }}
-                      >
-                        ×
-                      </span>
-                    )}
+            <SectionTitle help="Who's in the groups below. Pick an event above to fill it with its sign-ups, or search: type part of a name and pick from the guild characters who logged in within the last 15 days. Anyone else can be looked up on Raider.IO by Name or Name-Realm. Alts linked in the officers' alt list count as one person.">Who's playing</SectionTitle>
+            <PlayerSearch
+              index={searchIndex}
+              picked={picked}
+              onPick={pick}
+              onLookUp={addCharacter}
+              note={
+                guild?.characters.length
+                  ? `Searching ${guild.characters.length} guild characters on in the last ${guild.activeDays ?? 15} days${guild.refreshing ? ' · updating…' : ''}`
+                  : guild?.refreshing
+                    ? 'Building the guild index (a few minutes the first time) -- searching the raid roster meanwhile.'
+                    : 'Searching the raid roster.'
+              }
+            />
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12 }}>
+              {available.map((m) => (
+                <span
+                  key={m.name}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px 5px 10px', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', fontSize: 'var(--text-body-s)' }}
+                >
+                  <img src={specIcon(m.roles[0].spec, m.class)} alt="" style={{ width: 16, height: 16, borderRadius: 2 }} />
+                  {m.name}
+                  <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{rolesLabel(m)}</span>
+                  <button type="button" title={`Take ${m.name} out`} onClick={() => unpick(m.name)} style={{ background: 'none', border: 0, padding: '0 2px', cursor: 'pointer', color: 'var(--text-gold)', font: 'inherit' }}>
+                    ×
                   </button>
-                );
-              })}
+                </span>
+              ))}
+              {available.length > 0 && (
+                <button type="button" onClick={() => setPicked(new Set())} style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', color: 'var(--text-muted)', font: 'inherit', fontSize: 'var(--text-micro)' }}>
+                  Clear all ({available.length})
+                </button>
+              )}
             </div>
 
             <SectionTitle help="From the available raiders: who can fill each role in a key, what stops there being another group, and who you can't do without. Flex means they've played that role in keys this season, just not most often.">Role coverage</SectionTitle>
-            <RoleRiskPanel risk={risk} />
+            {available.length === 0 ? (
+              <div style={{ padding: 24, border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>Pick an event or search for players above -- groups are built from whoever's playing.</div>
+            ) : (
+              <RoleRiskPanel risk={risk} />
+            )}
 
             <SectionTitle help="Built from the available raiders. Under each group: every pair in it who has run keys together this season, and how many of those keys they timed.">Suggested groups</SectionTitle>
             {comps.length === 0 ? (
               <div style={{ padding: 24, border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>
-                Not enough available raiders for a full group -- each one needs a tank, a healer and three DPS.
+                {available.length === 0 ? 'Nobody picked yet.' : 'Not enough players for a full group -- each one needs a tank, a healer and three DPS.'}
               </div>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>

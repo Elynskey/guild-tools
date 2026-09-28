@@ -332,11 +332,15 @@ export interface MplusCharacter {
   mythicPlusSeasonRuns: import('./scoring/types').MythicPlusRun[];
   /** Main's name from the officers' alt list (their own name if not listed). */
   person: string;
+  /** Last login (ms) from Blizzard; null for someone looked up by name. */
+  lastLogin?: number | null;
 }
 
 export interface MplusGuild {
   /** When the list was last rebuilt (ms), null before the first run finishes. */
   at: number | null;
+  /** The index holds guild characters who logged in within this many days. */
+  activeDays?: number;
   refreshing: boolean;
   characters: MplusCharacter[];
 }
