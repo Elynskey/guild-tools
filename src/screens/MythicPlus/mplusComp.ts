@@ -1,5 +1,5 @@
 import type { MythicPlusRun, Role } from '../../scoring/types';
-import { groupUtility, utilityGain, UTILITIES, type UtilityCoverage, type UtilityId } from './mplusUtility';
+import { groupUtility, utilityGain, UTILITIES, GROUP_BUFFS, GROUP_BUFF_WEIGHT, type UtilityCoverage, type UtilityId } from './mplusUtility';
 
 /** A role someone has played in recent keys, the spec they played it as, and how many keys. */
 export interface KeyRole {
@@ -325,7 +325,7 @@ export function buildComps(
   const groupCount =
     leftovers === 'pug' ? Math.max(properCount, Math.ceil(everyone / SLOTS.length)) : leftovers === 'standIn' ? Math.max(properCount, Math.floor(everyone / SLOTS.length)) : properCount;
 
-  const comps: Comp[] = [];
+  const teams: Slots[] = [];
   // With PUGs, keep going until everyone's placed (someone who fits no open spot gets another group).
   for (let g = 0; leftovers === 'pug' ? pool.length > 0 && g < everyone : g < groupCount; g++) {
     groupsLeftAfterThis = Math.max(0, groupCount - g - 1);
@@ -381,39 +381,205 @@ export function buildComps(
       slotFill.push(placed);
     });
 
-    const history: Comp['history'] = [];
-    for (let i = 0; i < team.length; i++) {
-      for (let j = i + 1; j < team.length; j++) {
-        const p = pairs.get(pairKey(team[i].member.name, team[j].member.name));
-        if (p) history.push({ a: team[i].member.name, b: team[j].member.name, ...p });
-      }
-    }
-    history.sort((x, y) => y.timed / y.runs - x.timed / x.runs || y.runs - x.runs);
-
     if (team.length === 0) break;
     if (team.length < SLOTS.length && leftovers !== 'pug') {
       pool.push(...team.map((t) => t.member));
       break;
     }
-    const slotRole = (p: Placed) => SLOTS[slotFill.indexOf(p)];
-    const officers = team.filter((t) => t.member.officer).length;
-    comps.push({
-      tank: slotFill[0],
-      healer: slotFill[1],
-      dps: slotFill.slice(2).filter((p): p is Placed => p !== null),
-      pugs: SLOTS.filter((_, i) => slotFill[i] === null),
-      missingRoles: team.flatMap((t) => (t.noRole ? [slotRole(t)] : [])),
-      officers,
-      officersOver: maxOfficers !== null && officers > maxOfficers,
-      // Scored by what each plays here -- an off-role tank counts at their tank IO (PUG spots aren't counted).
-      avgRio: Math.round(team.reduce((s, t) => s + scoreFor(t.member, slotRole(t)), 0) / team.length),
-      targetLevel: median(team.map((t) => bestTimedLevel(t.member)).filter((l): l is number => l !== null)),
-      history,
-      utility: groupUtility(team.map((t) => ({ name: t.member.name, class: t.member.class }))),
-    });
+    teams.push(slotFill.map((p) => p?.member ?? null));
   }
 
-  return { comps, bench: [...pool, ...sittingOut] };
+  // The fill above builds groups one at a time. Now improve them all together: swap people
+  // between groups, between roles in a group, and with whoever wasn't placed, keeping every
+  // swap that raises the combined score of all the groups (see improveTogether).
+  const ctx: TeamContext = { pairs, maxRio, maxOfficers, leftovers };
+  const best = improveTogether(teams, pool, ctx);
+  const comps = best.teams
+    .map((slots) => toComp(slots, ctx))
+    .sort((a, b) => b.avgRio - a.avgRio); // strongest first, as before
+  return { comps, bench: [...best.bench, ...sittingOut] };
+}
+
+// ---------------------------------------------------------------------------------------
+// Scoring a whole set of groups, and improving all of them together.
+
+type Slots = Array<CompMember | null>;
+
+interface TeamContext {
+  pairs: Map<string, PairRecord>;
+  maxRio: number;
+  maxOfficers: number | null;
+  leftovers: Leftovers;
+}
+
+// Costs for things a group would rather not have, in the same units as a raider's IO share.
+// An open (PUG) tank/healer spot costs more than an open DPS spot; going over the officer cap
+// costs less than a PUG tank/healer (so an officer tanks rather than leave it open) but more
+// than a PUG DPS (so a DPS spot never breaks the cap); a stand-in in a role they can't play
+// costs more than either.
+const PUG_CORE_COST = 1.0;
+const PUG_DPS_COST = 0.6;
+const OVER_CAP_COST = 0.8;
+const NO_ROLE_COST = 1.2;
+
+/** How good one group is: IO in the roles played, pair history, utility, minus the costs above. */
+export function teamScore(slots: Slots, ctx: TeamContext): number {
+  let score = 0;
+  const present: CompMember[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < SLOTS.length; i++) {
+    const m = slots[i];
+    const role = SLOTS[i];
+    if (!m) {
+      score -= role === 'dps' ? PUG_DPS_COST : PUG_CORE_COST;
+      continue;
+    }
+    if (seen.has(personOf(m))) return -Infinity; // one person, two characters in one group
+    seen.add(personOf(m));
+    if (!roleOf(m, role)) {
+      if (ctx.leftovers !== 'standIn') return -Infinity;
+      score -= NO_ROLE_COST;
+    }
+    score += scoreFor(m, role) / ctx.maxRio - (m.roles[0].role === role ? 0 : OFF_ROLE_PENALTY);
+    present.push(m);
+  }
+  for (let i = 0; i < present.length; i++) {
+    for (let j = i + 1; j < present.length; j++) score += SYNERGY_WEIGHT * synergy(ctx.pairs, present[i].name, present[j].name);
+  }
+  const classes = present.map((m) => m.class);
+  for (const u of UTILITIES) if (classes.some((c) => u.classes[c])) score += u.weight;
+  score += GROUP_BUFF_WEIGHT * new Set(classes.map((c) => GROUP_BUFFS[c]).filter(Boolean)).size;
+  if (ctx.maxOfficers !== null) score -= OVER_CAP_COST * Math.max(0, present.filter((m) => m.officer).length - ctx.maxOfficers);
+  return score;
+}
+
+/** Small deterministic random numbers, so the same people always give the same groups. */
+function seededRandom(seed: number): () => number {
+  let x = seed >>> 0 || 1;
+  return () => {
+    x = (x * 1664525 + 1013904223) >>> 0;
+    return x / 4294967296;
+  };
+}
+
+const RESTARTS = 6;
+const MAX_PASSES = 40;
+
+/**
+ * Hill-climbs the whole set of groups at once: every pair of positions (a slot in any group,
+ * or someone not placed) is tried as a swap, and kept when the total of all groups' scores
+ * goes up; repeated until no swap helps. Then a few restarts from shuffled copies (seeded,
+ * so results are repeatable), keeping the best total. Swapping, never adding or removing,
+ * keeps the number of groups and PUG spots the fill decided.
+ */
+export function improveTogether(start: Slots[], bench: CompMember[], ctx: TeamContext): { teams: Slots[]; bench: CompMember[]; total: number } {
+  const total = (ts: Slots[]) => ts.reduce((sum, t) => sum + teamScore(t, ctx), 0);
+
+  const climb = (teams: Slots[], out: Array<CompMember | null>) => {
+    const scores = teams.map((t) => teamScore(t, ctx));
+    // Positions: [group, slot] for every slot, then [-1, i] for everyone not placed.
+    const positions: Array<[number, number]> = [];
+    teams.forEach((_, g) => SLOTS.forEach((__, i) => positions.push([g, i])));
+    out.forEach((_, i) => positions.push([-1, i]));
+    const get = ([g, i]: [number, number]) => (g < 0 ? out[i] : teams[g][i]);
+    const set = ([g, i]: [number, number], v: CompMember | null) => {
+      if (g < 0) out[i] = v;
+      else teams[g][i] = v;
+    };
+    for (let pass = 0; pass < MAX_PASSES; pass++) {
+      let improved = false;
+      for (let a = 0; a < positions.length; a++) {
+        for (let b = a + 1; b < positions.length; b++) {
+          const pa = positions[a];
+          const pb = positions[b];
+          if (pa[0] < 0 && pb[0] < 0) continue; // two unplaced people: nothing changes
+          const va = get(pa);
+          const vb = get(pb);
+          if (va === vb) continue; // e.g. two PUG spots
+          if (pb[0] < 0 && va === null) continue; // someone not placed stays someone: no "unplacing" into nothing
+          if (pa[0] < 0 && vb === null) continue;
+          const touched = [...new Set([pa[0], pb[0]].filter((g) => g >= 0))];
+          const before = touched.reduce((sum, g) => sum + scores[g], 0);
+          set(pa, vb);
+          set(pb, va);
+          const after = touched.map((g) => teamScore(teams[g], ctx));
+          const gain = after.reduce((sum, x) => sum + x, 0) - before;
+          if (gain > 1e-9) {
+            touched.forEach((g, k) => (scores[g] = after[k]));
+            improved = true;
+          } else {
+            set(pa, va);
+            set(pb, vb);
+          }
+        }
+      }
+      if (!improved) break;
+    }
+  };
+
+  const copy = (ts: Slots[]) => ts.map((t) => [...t]);
+  let bestTeams = copy(start);
+  let bestOut: Array<CompMember | null> = [...bench];
+  climb(bestTeams, bestOut);
+  let bestTotal = total(bestTeams);
+
+  if (start.length > 1 && start.length * SLOTS.length + bench.length <= 60) {
+    const rand = seededRandom(start.length * 7919 + bench.length);
+    for (let r = 0; r < RESTARTS; r++) {
+      const teams = copy(bestTeams);
+      const out = [...bestOut];
+      // Shake: a handful of random swaps between groups, then climb again.
+      for (let k = 0; k < start.length * 3; k++) {
+        const g1 = Math.floor(rand() * teams.length);
+        const g2 = Math.floor(rand() * teams.length);
+        const i1 = Math.floor(rand() * SLOTS.length);
+        const i2 = Math.floor(rand() * SLOTS.length);
+        [teams[g1][i1], teams[g2][i2]] = [teams[g2][i2], teams[g1][i1]];
+      }
+      climb(teams, out);
+      const t = total(teams);
+      if (t > bestTotal + 1e-9) {
+        bestTotal = t;
+        bestTeams = teams;
+        bestOut = out;
+      }
+    }
+  }
+  return { teams: bestTeams, bench: bestOut.filter((m): m is CompMember => m !== null), total: bestTotal };
+}
+
+/** The finished group card for one set of slots. */
+function toComp(slots: Slots, ctx: TeamContext): Comp {
+  const placedAt = slots.map((m, i): Placed | null => {
+    if (!m) return null;
+    const played = roleOf(m, SLOTS[i]);
+    return { member: m, spec: played?.spec ?? m.roles[0].spec, offRole: m.roles[0].role !== SLOTS[i], noRole: !played };
+  });
+  const team = placedAt.filter((p): p is Placed => p !== null);
+  const roleAt = (p: Placed) => SLOTS[placedAt.indexOf(p)];
+  const history: Comp['history'] = [];
+  for (let i = 0; i < team.length; i++) {
+    for (let j = i + 1; j < team.length; j++) {
+      const p = ctx.pairs.get(pairKey(team[i].member.name, team[j].member.name));
+      if (p) history.push({ a: team[i].member.name, b: team[j].member.name, ...p });
+    }
+  }
+  history.sort((x, y) => y.timed / y.runs - x.timed / x.runs || y.runs - x.runs);
+  const officers = team.filter((t) => t.member.officer).length;
+  return {
+    tank: placedAt[0],
+    healer: placedAt[1],
+    dps: placedAt.slice(2).filter((p): p is Placed => p !== null),
+    pugs: SLOTS.filter((_, i) => placedAt[i] === null),
+    missingRoles: team.flatMap((t) => (t.noRole ? [roleAt(t)] : [])),
+    officers,
+    officersOver: ctx.maxOfficers !== null && officers > ctx.maxOfficers,
+    // Scored by what each plays here -- an off-role tank counts at their tank IO (PUG spots aren't counted).
+    avgRio: team.length ? Math.round(team.reduce((sum, t) => sum + scoreFor(t.member, roleAt(t)), 0) / team.length) : 0,
+    targetLevel: median(team.map((t) => bestTimedLevel(t.member)).filter((l): l is number => l !== null)),
+    history,
+    utility: groupUtility(team.map((t) => ({ name: t.member.name, class: t.member.class }))),
+  };
 }
 
 /** How many full groups (tank, healer, three DPS) these raiders can make. */

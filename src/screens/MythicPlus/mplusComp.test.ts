@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MythicPlusRun, Role } from '../../scoring/types';
-import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, addScoredRoles, scoreFor, type CompMember } from './mplusComp';
+import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, addScoredRoles, scoreFor, improveTogether, teamScore, type CompMember } from './mplusComp';
 
 function run(id: number, level: number, upgrades: number, day = 1): MythicPlusRun {
   return {
@@ -459,5 +459,57 @@ describe('PUG the open spots', () => {
     expect(bench).toHaveLength(0);
     expect(comps.every((c) => c.officers <= 1)).toBe(true);
     expect(comps[0].pugs).toEqual(['dps']);
+  });
+});
+
+describe('improving all groups together', () => {
+  const ctx = (groups: ReturnType<typeof findGuildGroups> = []) => ({ pairs: pairRecords(groups), maxRio: 3000, maxOfficers: null, leftovers: 'out' as const });
+  const total = (teams: Array<Array<CompMember | null>>, c = ctx()) => teams.reduce((s, t) => s + teamScore(t, c), 0);
+
+  it('spreads two lusts that start in the same group', () => {
+    const t = (n: string) => member(n, 'tank', 2500, [], [], 'Warrior');
+    const h = (n: string) => member(n, 'healer', 2500, [], [], 'Priest');
+    const d = (n: string, cls = 'Rogue') => member(n, 'dps', 2500, [], [], cls);
+    const start = [
+      [t('T1'), h('H1'), d('Mage1', 'Mage'), d('Mage2', 'Mage'), d('R1')],
+      [t('T2'), h('H2'), d('R2'), d('R3'), d('R4')],
+    ];
+    const out = improveTogether(start, [], ctx());
+    const lusts = out.teams.map((team) => team.filter((m) => m?.class === 'Mage').length);
+    expect(lusts).toEqual([1, 1]);
+    expect(out.total).toBeGreaterThan(total(start));
+  });
+
+  it('brings a pair that times keys together into the same group', () => {
+    const together = [1, 2, 3, 4].map((i) => run(i, 12, 1));
+    const roster = [
+      member('T1', 'tank', 2500, together), member('T2', 'tank', 2500),
+      member('H1', 'healer', 2500), member('H2', 'healer', 2500),
+      member('Buddy', 'dps', 2500, together), ...['a', 'b', 'c', 'd', 'e'].map((n) => member(n, 'dps', 2500)),
+    ];
+    const byName = (n: string) => roster.find((m) => m.name === n)!;
+    const start = [
+      ['T1', 'H1', 'a', 'b', 'c'].map(byName),
+      ['T2', 'H2', 'Buddy', 'd', 'e'].map(byName),
+    ];
+    const out = improveTogether(start, [], ctx(findGuildGroups(roster)));
+    const withT1 = out.teams.find((team) => team.some((m) => m?.name === 'T1'))!;
+    expect(withT1.map((m) => m!.name)).toContain('Buddy');
+  });
+
+  it('gives the same groups every time for the same people', () => {
+    const roster = [
+      member('T1', 'tank', 3000), member('T2', 'tank', 2900), member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+      ...['a', 'b', 'c', 'd', 'e', 'f'].map((n, k) => member(n, 'dps', 2500 - k * 10, [], [], k % 2 ? 'Mage' : 'Rogue')),
+    ];
+    const names = () => buildComps(roster, []).comps.map((c) => [c.tank!.member.name, c.healer!.member.name, ...c.dps.map((d) => d.member.name)].join(','));
+    expect(names()).toEqual(names());
+  });
+
+  it('never loses anyone: everyone ends up in a group or not placed', () => {
+    const roster = [member('T1', 'tank', 1), member('H1', 'healer', 1), ...['a', 'b', 'c', 'd', 'e'].map((n) => member(n, 'dps', 1))];
+    const { comps, bench } = buildComps(roster, []);
+    const placed = comps.flatMap((c) => [c.tank, c.healer, ...c.dps]).filter(Boolean).length;
+    expect(placed + bench.length).toBe(roster.length);
   });
 });
