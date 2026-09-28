@@ -305,41 +305,52 @@ describe('alts', () => {
   });
 });
 
-describe('officers per group', () => {
+describe('officers per group (at most)', () => {
   const off = (m: CompMember) => ({ ...m, officer: true });
+  // Two groups' worth; the three officers are the top DPS, so without a cap they'd bunch up.
   const roster = () => [
     member('T1', 'tank', 3000), member('T2', 'tank', 2900),
     member('H1', 'healer', 3000), member('H2', 'healer', 2900),
-    off(member('OffA', 'dps', 1000)), off(member('OffB', 'dps', 900)),
-    ...['a', 'b', 'c', 'd'].map((n) => member(n, 'dps', 2500)),
+    off(member('OffA', 'dps', 2990)), off(member('OffB', 'dps', 2980)), off(member('OffC', 'dps', 2970)),
+    ...['a', 'b', 'c'].map((n) => member(n, 'dps', 2500)),
   ];
 
-  it('puts at least that many officers in every group, even over higher scores', () => {
-    const { comps } = buildComps(roster(), [], { officersPerGroup: 1 });
-    expect(comps).toHaveLength(2);
+  it('no limit: officers go wherever they fit best', () => {
+    const { comps } = buildComps(roster(), []);
+    expect(comps.map((c) => c.officers)).toEqual([3, 0]);
+  });
+
+  it('at most 2: spreads them out', () => {
+    const { comps, bench } = buildComps(roster(), [], { maxOfficers: 2 });
+    expect(comps.map((c) => c.officers).sort()).toEqual([1, 2]);
+    expect(bench).toHaveLength(0);
+    expect(comps.some((c) => c.officersOver)).toBe(false);
+  });
+
+  it("at most 1: an officer who doesn't fit sits out", () => {
+    const { comps, bench } = buildComps([...roster(), member('d', 'dps', 2400)], [], { maxOfficers: 1 });
     expect(comps.map((c) => c.officers)).toEqual([1, 1]);
-    expect(comps.every((c) => !c.officersShort)).toBe(true);
+    expect(bench.map((m) => m.name)).toEqual(['OffC']);
   });
 
-  it('makes only as many groups as there are officers to go round', () => {
-    const { comps, bench } = buildComps(roster(), [], { officersPerGroup: 2 });
+  it("never puts an extra officer in a DPS slot -- fewer groups instead", () => {
+    // Only 3 non-officer DPS for two groups at most 1 officer each: one group can't be made.
+    const { comps } = buildComps(roster(), [], { maxOfficers: 1 });
+    expect(comps.every((c) => c.officers <= 1)).toBe(true);
+  });
+
+  it('none: officers sit out', () => {
+    const { comps, bench } = buildComps(roster(), [], { maxOfficers: 0 });
+    expect(comps.every((c) => c.officers === 0)).toBe(true);
+    expect(bench.filter((m) => m.officer)).toHaveLength(3);
+  });
+
+  it('goes over the cap only for a tank or healer nobody else can be, and flags it', () => {
+    // The only tank and the only healer are both officers.
+    const r = [off(member('OT', 'tank', 3000)), off(member('OH', 'healer', 2900)), ...['a', 'b', 'c'].map((n) => member(n, 'dps', 1))];
+    const { comps } = buildComps(r, [], { maxOfficers: 1 });
     expect(comps).toHaveLength(1);
-    expect(comps[0].officers).toBe(2);
-    expect(bench).toHaveLength(5);
-  });
-
-  it('0 means no requirement: officers are placed on score like anyone else', () => {
-    const { comps } = buildComps(roster(), [], { officersPerGroup: 0 });
-    expect(comps.map((c) => c.officers)).toEqual([0, 2]); // the low-score officers land together in group 2
-    expect(comps.some((c) => c.officersShort)).toBe(false);
-  });
-
-  it('flags a group it could not give enough officers because of roles, instead of failing', () => {
-    // Both officers are tanks; asking for 2 per group can't be met in one group (one tank slot).
-    const r = [off(member('OT1', 'tank', 1)), off(member('OT2', 'tank', 1)), member('H', 'healer', 1), ...['a', 'b', 'c'].map((n) => member(n, 'dps', 1))];
-    const { comps } = buildComps(r, [], { officersPerGroup: 2 });
-    expect(comps).toHaveLength(1);
-    expect(comps[0]).toMatchObject({ officers: 1, officersShort: true });
+    expect(comps[0]).toMatchObject({ officers: 2, officersOver: true });
   });
 });
 

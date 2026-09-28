@@ -124,9 +124,9 @@ function CompCard({ comp, index }: { comp: Comp; index: number }) {
           No {comp.missingRoles.map((r) => ROLE_LABEL[r].toLowerCase()).join(' or ')} for this group -- someone is standing in.
         </div>
       )}
-      {comp.officersShort && (
+      {comp.officersOver && (
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)' }}>
-          Only {comp.officers} officer{comp.officers === 1 ? '' : 's'} here -- no other officer could fill the roles still open.
+          {comp.officers} officers here, over the limit -- no one else could fill the tank or healer spot.
         </div>
       )}
       <UtilityRow utility={comp.utility} />
@@ -764,8 +764,10 @@ export function MythicPlusComp() {
     });
   const groups = useMemo(() => findGuildGroups(members), [members]);
   const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
-  const [officersPerGroup, setOfficersPerGroup] = useState(0);
-  const { comps, bench } = useMemo(() => buildComps(available, groups, { officersPerGroup, everyonePlays }), [available, groups, officersPerGroup, everyonePlays]);
+  // Officers per group is a cap, to spread them out: null = no limit, 0 = officers sit out.
+  const [maxOfficers, setMaxOfficers] = useState<number | null>(null);
+  const { comps, bench } = useMemo(() => buildComps(available, groups, { maxOfficers, everyonePlays }), [available, groups, maxOfficers, everyonePlays]);
+  const officersLeftOut = useMemo(() => bench.filter((m) => m.officer).length, [bench]);
   const officersPlaying = useMemo(() => new Set(available.filter((m) => m.officer).map((m) => m.person ?? m.name)).size, [available]);
   const risk = useMemo(() => roleRisk(available), [available]);
   const [filters, setFilters] = useState<GroupFilters>(DEFAULT_GROUP_FILTERS);
@@ -889,35 +891,44 @@ export function MythicPlusComp() {
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 14, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 Officers per group
-                <select style={selectStyle} value={officersPerGroup} onChange={(e) => setOfficersPerGroup(Number(e.target.value))}>
-                  {[0, 1, 2, 3, 4, 5].map((n) => (
+                <select style={selectStyle} value={maxOfficers === null ? 'any' : String(maxOfficers)} onChange={(e) => setMaxOfficers(e.target.value === 'any' ? null : Number(e.target.value))}>
+                  <option value="any">No limit</option>
+                  <option value="0">None (officers sit out)</option>
+                  {[1, 2, 3, 4].map((n) => (
                     <option key={n} value={n}>
-                      {n === 0 ? '0 (any)' : `at least ${n}`}
+                      At most {n}
                     </option>
                   ))}
                 </select>
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }} title="Groups of 5 until everyone is in one -- complete groups first, then the rest as well as their roles allow (flagged where a group has nobody for a role).">
-                <input type="checkbox" checked={everyonePlays} onChange={(e) => setEveryonePlays(e.target.checked)} />
-                Everyone plays
-              </label>
               <span>
                 {officersPlaying} officer{officersPlaying === 1 ? '' : 's'} playing ({GUILD_RANKS.slice(0, OFFICER_RANK_MAX + 1).join(', ')})
-                {officersPerGroup > 0 && risk.groups > 0 && Math.floor(officersPlaying / officersPerGroup) < risk.groups && (
+                {maxOfficers !== null && officersLeftOut > 0 && (
                   <span style={{ color: 'var(--status-warning)' }}>
                     {' '}
-                    -- enough for {Math.floor(officersPlaying / officersPerGroup)} of the {risk.groups} groups the roles allow
+                    -- {officersLeftOut} left out to keep {maxOfficers === 0 ? 'officers out' : `at most ${maxOfficers} per group`}
                   </span>
                 )}
               </span>
             </div>
+            <label
+              style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 14, cursor: 'pointer', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', maxWidth: 760 }}
+            >
+              <input type="checkbox" checked={everyonePlays} onChange={(e) => setEveryonePlays(e.target.checked)} style={{ marginTop: 3 }} />
+              <span>
+                <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>Put everyone in a group</span>
+                <span style={{ display: 'block', fontSize: 'var(--text-micro)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                  {everyonePlays
+                    ? 'On: groups of 5 until everyone is in one. Complete groups come first; a group with nobody left who can tank or heal gets someone standing in, marked in red.'
+                    : "Off: only complete groups -- a tank, a healer and three DPS. Anyone who doesn't fit one is listed under the groups as not placed."}
+                </span>
+              </span>
+            </label>
             {comps.length === 0 ? (
               <div style={{ padding: 24, border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>
                 {available.length === 0
                   ? 'Nobody picked yet.'
-                  : officersPerGroup > officersPlaying
-                    ? `Not enough officers for even one group with ${officersPerGroup} -- ${officersPlaying} playing.`
-                    : 'Not enough players for a full group -- each one needs a tank, a healer and three DPS.'}
+                  : 'Not enough players for a full group -- each one needs a tank, a healer and three DPS.'}
               </div>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>

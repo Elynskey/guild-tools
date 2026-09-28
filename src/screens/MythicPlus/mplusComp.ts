@@ -99,9 +99,9 @@ export interface Comp {
   targetLevel: number | null;
   /** Every pair in the comp that has keyed together, best record first. */
   history: Array<{ a: string; b: string } & PairRecord>;
-  /** How many officers are in the group, and whether that's fewer than asked for (roles made it impossible). */
+  /** How many officers are in the group, and whether that's over the cap (only an officer could fill a role). */
   officers: number;
-  officersShort: boolean;
+  officersOver: boolean;
   /** Slots filled by someone who doesn't play that role -- only with "everyone plays". */
   missingRoles: Role[];
   /** Lust, battle res, soothe, dispels, purge -- who brings each, empty when missing -- and the group buffs it has. */
@@ -263,15 +263,8 @@ function groupSlots(count: number): Role[] {
   return Array.from({ length: count }, () => SLOTS).flat();
 }
 
-// While a group still needs an officer, one is worth about this much extra -- enough to take
-// an officer a bit early rather than be forced into a poor fit for the last slot.
-const OFFICER_NEEDED_BONUS = 0.15;
 // Spending the last possible tank/healer for a later group on another role costs about half a top score.
 const RESERVE_COST = 0.5;
-
-function officerPeople(pool: CompMember[]): number {
-  return people(pool.filter((m) => m.officer)).length;
-}
 
 /**
  * Greedy, strongest group first, filling tank, then healer, then three DPS. Each slot
@@ -279,17 +272,20 @@ function officerPeople(pool: CompMember[]): number {
  * already in, and a small cost for a role they don't key as most. It first works out how
  * many full groups the available raiders can make, and never makes a pick that would cost
  * one -- so a raider who can tank isn't spent on DPS in group 1 when group 3 needs a tank.
- * With `officersPerGroup`, there are only as many groups as officers allow, and each group
- * gets at least that many; a group roles make that impossible for is built anyway and flagged.
+ * `maxOfficers` caps officers per group so they're spread out: null = no limit, 0 = officers
+ * sit out. Officers who don't fit under the cap are left unplaced; a group only goes over it
+ * when nobody else can fill a role, and is flagged.
  */
 export function buildComps(
   members: CompMember[],
   groups: GuildGroup[],
-  { officersPerGroup = 0, everyonePlays = false }: { officersPerGroup?: number; everyonePlays?: boolean } = {},
+  { maxOfficers = null, everyonePlays = false }: { maxOfficers?: number | null; everyonePlays?: boolean } = {},
 ): { comps: Comp[]; bench: CompMember[] } {
   const pairs = pairRecords(groups);
   const maxRio = Math.max(1, ...members.map((m) => m.rio));
-  let pool = [...members].sort((a, b) => b.rio - a.rio);
+  // "None": officers sit this one out entirely.
+  const sittingOut = maxOfficers === 0 ? members.filter((m) => m.officer) : [];
+  let pool = members.filter((m) => !sittingOut.includes(m)).sort((a, b) => b.rio - a.rio);
 
   let groupsLeftAfterThis = 0;
   // Doubling up on something scarce (a second lust in this group) costs what a later group
@@ -310,11 +306,10 @@ export function buildComps(
     utilityGain(m.class, team.map((t) => t.member.class)) -
     hoardCost(m, team);
 
-  const N = Math.max(0, Math.min(5, officersPerGroup));
-  // Complete groups the roles (and officers) allow; "everyone plays" then adds groups of 5
-  // until everyone is placed, filled as well as the leftovers allow and flagged where not.
+  // Complete groups the roles allow; "everyone plays" then adds groups of 5 until everyone is
+  // placed, filled as well as the leftovers allow and flagged where not.
   let properCount = 0;
-  while (canFill(pool, groupSlots(properCount + 1)) && officerPeople(pool) >= N * (properCount + 1)) properCount++;
+  while (canFill(pool, groupSlots(properCount + 1))) properCount++;
   const groupCount = everyonePlays ? Math.max(properCount, Math.floor(people(pool).length / SLOTS.length)) : properCount;
 
   const comps: Comp[] = [];
@@ -324,13 +319,7 @@ export function buildComps(
     SLOTS.forEach((role, i) => {
       // Only protect groups the roles can actually support; extra "everyone plays" groups take what's left.
       const rest = g < properCount ? [...SLOTS.slice(i + 1), ...groupSlots(properCount - g - 1)] : SLOTS.slice(i + 1);
-      const need = N - team.filter((t) => t.member.officer).length;
-      const slotsLeft = SLOTS.length - i;
-      const officerOk = (c: CompMember) => {
-        const stillNeed = Math.max(0, need - (c.officer ? 1 : 0));
-        if (stillNeed > slotsLeft - 1) return false; // this slot has to be an officer
-        return officerPeople(pool.filter((m) => personOf(m) !== personOf(c))) >= N * (groupCount - g - 1) + stillNeed;
-      };
+      const underCap = (c: CompMember) => maxOfficers === null || !c.officer || team.filter((t) => t.member.officer).length < maxOfficers;
       // "Everyone plays": the look-ahead only protects complete groups, so also keep someone
       // who can tank or heal for a later group that would otherwise have nobody in that role.
       const reserveCost = (c: CompMember) => {
@@ -345,14 +334,19 @@ export function buildComps(
         }
         return cost;
       };
-      const score = (c: CompMember) => fit(c, role, team) + (need > 0 && c.officer ? OFFICER_NEEDED_BONUS : 0) - reserveCost(c);
+      const score = (c: CompMember) => fit(c, role, team) - reserveCost(c);
       const keepsRest = (c: CompMember) => canFill(pool.filter((m) => personOf(m) !== personOf(c)), rest);
-      // Best first: right role, later groups still possible, officers met -> ... -> anyone left.
+      // Best first: right role, officer cap kept, later groups still possible -> ... -> anyone left.
+      // The cap gives way only for a tank or healer nobody else can be (the group is then
+      // flagged); a DPS slot never breaks it -- the officer sits out instead.
+      const hasRole = (c: CompMember) => !!roleOf(c, role);
+      const capBends = role !== 'dps';
       const tiers: Array<(c: CompMember) => boolean> = [
-        (c) => !!roleOf(c, role) && keepsRest(c) && (N === 0 || officerOk(c)),
-        (c) => !!roleOf(c, role) && keepsRest(c),
-        (c) => !!roleOf(c, role),
-        () => everyonePlays,
+        (c) => hasRole(c) && underCap(c) && keepsRest(c),
+        (c) => hasRole(c) && underCap(c),
+        (c) => capBends && hasRole(c) && keepsRest(c),
+        (c) => capBends && hasRole(c),
+        (c) => everyonePlays && underCap(c),
       ];
       let best: CompMember | null = null;
       for (const ok of tiers) {
@@ -385,7 +379,7 @@ export function buildComps(
     comps.push({
       missingRoles: team.flatMap((t, i) => (t.noRole ? [SLOTS[i]] : [])),
       officers,
-      officersShort: officers < N,
+      officersOver: maxOfficers !== null && officers > maxOfficers,
       tank,
       healer,
       dps,
@@ -397,7 +391,7 @@ export function buildComps(
     });
   }
 
-  return { comps, bench: pool };
+  return { comps, bench: [...pool, ...sittingOut] };
 }
 
 /** How many full groups (tank, healer, three DPS) these raiders can make. */
