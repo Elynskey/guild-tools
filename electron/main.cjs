@@ -33,13 +33,14 @@ const { listCraftRequests, addCraftRequest, fulfillCraftRequest, removeCraftRequ
 const { signIn: bnetSignIn } = require('./dataSources/bnetAuth.cjs');
 const { signIn: discordSignIn } = require('./dataSources/discordAuth.cjs');
 const { loadSession, saveSession, clearSession } = require('./dataSources/authSession.cjs');
-const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar, getAddonRaidGroup } = require('./dataSources/lootLog.cjs');
+const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar, getAddonRaidGroup, getAddonRosterExport } = require('./dataSources/lootLog.cjs');
 const { getChatLogStatus } = require('./dataSources/lootChatTail.cjs');
 const { getCombatLogStatus, recentKills } = require('./dataSources/lootCombatLog.cjs');
 const pipelineLog = require('./dataSources/pipelineLog.cjs');
 const { getGuildKeyers, lookupCharacter } = require('./dataSources/mplusGuild.cjs');
 const guildRosterStore = require('./dataSources/guildRosterStore.cjs');
 const { startRosterScan } = require('./dataSources/guildRosterScan.cjs');
+const { normalizeExport, applyImport: applyRosterImport } = require('./dataSources/guildRosterImport.cjs');
 const { recentLootLines, recentEncounters } = require('./dataSources/rawFeeds.cjs');
 const { isLoggingOn } = require('./dataSources/chatLogState.cjs');
 const { fetchLootLog, syncAddonDataIfChanged, addManualLootRecord, updateLootRecord, removeLootRecord, removeLootTrade, deleteLootNight, syncChatTailCapture } = require('./dataSources/fetchLootLog.cjs');
@@ -158,6 +159,17 @@ ipcMain.handle('testTools:setRankName', async (_event, rank, name) => {
   try {
     const rankMap = proxyClient.isAvailable() ? await proxyClient.setGuildRosterRankName(rank, name) : guildRosterStore.setRankName(rank, name);
     return { ok: true, rankMap };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+// Imports the roster the Test addon on this PC last exported (/gtloottest roster, then /reload).
+ipcMain.handle('testTools:importRosterFromAddon', async () => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    const exp = normalizeExport(getAddonRosterExport());
+    const result = proxyClient.isAvailable() ? await proxyClient.importGuildRoster(exp) : applyRosterImport(exp);
+    return { ok: true, result };
   } catch (err) {
     return { ok: false, error: err.message };
   }

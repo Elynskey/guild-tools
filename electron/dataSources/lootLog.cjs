@@ -281,6 +281,11 @@ function getAddonRaidGroup() {
   return normalizeRaidGroup(readAddonDb());
 }
 
+/** The guild roster the test addon on this PC last exported (/gtloottest roster), or null if it never has. Test addon only. */
+function getAddonRosterExport() {
+  return withAddonFlavor('test', () => readAddonDb())?.rosterExport ?? null;
+}
+
 /** The calendar the addon on this PC last saved, or null if it never has. */
 function getAddonCalendar() {
   return normalizeCalendar(readAddonDb());
@@ -393,6 +398,7 @@ function getAddonVersionInfo(bundledTocOverride) {
 module.exports = {
   withAddonFlavor,
   getAddonCalendar,
+  getAddonRosterExport,
   normalizeCalendar,
   getAddonRaidGroup,
   normalizeRaidGroup,

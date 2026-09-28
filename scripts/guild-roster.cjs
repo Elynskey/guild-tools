@@ -6,7 +6,8 @@
 //   node guild-roster.cjs events [N]              the last N join / leave / rank_change events (default 30)
 //   node guild-roster.cjs rank-map                list rank numbers and names
 //   node guild-roster.cjs rank-map set <n> <name> rename a rank
-//   node guild-roster.cjs import-roster <path>    import a CRDRoster addon export (...\SavedVariables\CRDRoster.lua)
+//   node guild-roster.cjs import-roster <path>    import the Test addon's roster export (/gtloottest roster, then /reload):
+//                                                 ...\WTF\Account\<account>\SavedVariables\GuildToolsLootTest.lua
 //   node guild-roster.cjs note-report [--out f]   public-note patterns, before any note parser exists
 //
 // Where the data is: the proxy's store when a proxy is configured (PROXY_BASE_URL/PROXY_API_KEY, or the
@@ -123,7 +124,7 @@ async function main() {
     for (const [n, name] of Object.entries(map)) console.log(`${n}  ${name}`);
   } else if (command === 'import-roster') {
     const file = rest[0];
-    if (!file) throw new Error('Usage: import-roster <path to CRDRoster.lua>');
+    if (!file) throw new Error('Usage: import-roster <path to GuildToolsLootTest.lua>');
     const exp = parseExport(fs.readFileSync(file, 'utf8'));
     printImport(proxy() ? await proxyPost('/guild-roster/import', exp) : applyImport(exp));
   } else if (command === 'note-report') {

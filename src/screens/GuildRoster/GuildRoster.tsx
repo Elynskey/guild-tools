@@ -149,6 +149,21 @@ export function GuildRoster() {
     return () => clearInterval(t);
   }, [scanning, refresh]);
 
+  async function importFromAddon() {
+    setScanMessage('Importing the addon export…');
+    const r = await window.electronAPI!.importRosterFromAddon();
+    if (!r.ok || !r.result) {
+      setScanMessage(r.error ?? 'Could not import.');
+      return;
+    }
+    const x = r.result;
+    setScanMessage(
+      `Imported the export from ${new Date(x.exportedAt).toLocaleString()} by ${x.exportedBy}: the game listed ${x.gameMemberCount} members, ${x.matched} matched the Blizzard roster, ` +
+        `${x.unmatched.length} not in the last scan, ${x.notInExport} in the Blizzard roster but not in the export.`,
+    );
+    refresh();
+  }
+
   async function startScan() {
     setScanMessage(null);
     const r = await window.electronAPI!.startGuildRosterScan();
@@ -187,6 +202,9 @@ export function GuildRoster() {
             </div>
           </Link>
           <div style={{ flex: 1 }} />
+          <Button variant="secondary" iconLeft="download" onClick={importFromAddon} title="Imports what /gtloottest roster saved (after a /reload)">
+            Import from addon
+          </Button>
           <Button variant="secondary" iconLeft="radar" disabled={scanning} onClick={startScan}>
             {scanning ? `Scanning… ${data?.scan ? data.scan.total - data.scan.pending.length - data.scan.cached : 0}/${data?.scan ? data.scan.total - data.scan.cached : 0}` : 'Scan now'}
           </Button>

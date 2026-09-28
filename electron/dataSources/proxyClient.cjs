@@ -64,6 +64,17 @@ async function setGuildRosterRankName(rank, name) {
   return body.rankMap;
 }
 
+async function importGuildRoster(exp) {
+  const res = await fetch(`${getProxyConfig().baseUrl}/guild-roster/import`, {
+    method: 'POST',
+    headers: { 'X-Proxy-Key': getProxyConfig().apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify(exp),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error ?? `Proxy request to /guild-roster/import failed: ${res.status}`);
+  return body;
+}
+
 async function startGuildRosterScan() {
   return proxyFetchJson('/guild-roster/scan', { method: 'POST' });
 }
@@ -305,6 +316,7 @@ module.exports = {
   fetchGuildRosterAdmin,
   setGuildRosterRankName,
   startGuildRosterScan,
+  importGuildRoster,
   getCachedProfessions,
   fetchProfessions,
   getCachedRecipeCatalogue,

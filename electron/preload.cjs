@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getGuildRoster: () => ipcRenderer.invoke('testTools:guildRoster'),
   setRankName: (rank, name) => ipcRenderer.invoke('testTools:setRankName', rank, name),
   startGuildRosterScan: () => ipcRenderer.invoke('testTools:guildRosterScan'),
+  importRosterFromAddon: () => ipcRenderer.invoke('testTools:importRosterFromAddon'),
   injectTestWin: () => ipcRenderer.invoke('testTools:injectWin'),
   clearTestLoot: () => ipcRenderer.invoke('testTools:clearTestLoot'),
   getRoster: () => ipcRenderer.invoke('roster:fetch'),

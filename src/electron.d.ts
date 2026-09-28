@@ -475,6 +475,8 @@ export interface ElectronAPI {
   getGuildRoster: () => Promise<GuildRosterAdmin | null>;
   /** Test builds only: renames a guild rank (0 = Guild Master). */
   setRankName: (rank: number, name: string) => Promise<{ ok: boolean; error?: string; rankMap?: Record<string, string> }>;
+  /** Test builds only: imports the roster the Test addon last exported (/gtloottest roster, then /reload). */
+  importRosterFromAddon: () => Promise<{ ok: boolean; error?: string; result?: NonNullable<GuildRosterAdmin['lastImport']> }>;
   /** Test builds only: starts a roster scan (snapshot, diff, profiles) in the background. */
   startGuildRosterScan: () => Promise<{ ok: boolean; error?: string; alreadyRunning?: boolean }>;
   /** Test builds only: one synthetic win through app -> proxy -> test store -> test Discord channel, reporting each step; removes it after. */

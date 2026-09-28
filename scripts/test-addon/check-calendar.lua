@@ -32,6 +32,7 @@ GetUnitName = function() return "Tester-ArgentDawn" end
 GetRealmName = function() return "Argent Dawn" end
 IsInRaid = function() return false end
 IsInGroup = function() return true end
+IsInGuild = function() return false end -- the roster export button then just says "not in a guild"
 C_Timer = { After = function(_, fn) fn() end }
 C_LootHistory = nil
 C_ToyBox = nil
@@ -236,7 +237,7 @@ local panel = nil
 for i = before + 1, #frames do
   if rawget(frames[i], "testButtons") then panel = frames[i] end
 end
-check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 14, panel and tostring(#panel.testButtons) or "no window")
+check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 15, panel and tostring(#panel.testButtons) or "no window")
 local broken = {}
 for _, b in ipairs((panel and panel.testButtons) or {}) do
   local onClick = b.scripts.OnClick

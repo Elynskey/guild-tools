@@ -14,7 +14,9 @@ const NOW = EXPORTED_AT * 1000 + 60_000;
 const row = (id, name, realm, rank = 6) => ({ id, name, realm, level: 90, classId: 1, class: 'Warrior', raceId: 2, race: 'Orc', rank });
 
 const SAVED_VARIABLES = `
-CRDRosterDB = {
+GuildToolsLootTestDB = {
+	["enabled"] = true,
+	["rosterExport"] = {
 	["numTotal"] = 5,
 	["exportedBy"] = "Seff-TheScryers",
 	["version"] = 1,
@@ -52,6 +54,7 @@ CRDRosterDB = {
 			["online"] = true,
 			["publicNote"] = "",
 		}, -- [4]
+	},
 	},
 }
 `;
@@ -117,8 +120,9 @@ describe('import-roster', () => {
     expect(byId[3].unresolved).toBe(false);
   });
 
-  it('rejects a file that is not a CRDRoster export', () => {
-    expect(() => imp.parseExport('GuildToolsLootDB = {}')).toThrow(/No CRDRosterDB/);
+  it('says so when the test addon has no roster export yet', () => {
+    expect(() => imp.parseExport('GuildToolsLootTestDB = { ["enabled"] = true }')).toThrow(/No guild roster export yet/);
+    expect(() => imp.parseExport('GuildToolsLootDB = {}')).toThrow(/No guild roster export yet/);
   });
 });
 

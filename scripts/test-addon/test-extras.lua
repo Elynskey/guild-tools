@@ -15,6 +15,7 @@
 --   /gtloottest flushtest            try ways to make WoW write WoWChatLog.txt now, without a reload
 --   /gtloottest calendar             read the next 14 days of calendar events and who's coming (saved for Guild Tools)
 --   /gtloottest raid                 capture who's in your raid/party now (also automatic when it changes), for M+ Comp
+--   /gtloottest roster               export the guild roster (ranks, public notes, last online) for Guild Roster
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -1235,6 +1236,98 @@ do
   end)
 end
 
+-- Guild Roster export: every guild member's name-realm, rank, level, class, public note, online flag and
+-- last-online, saved to GuildToolsLootTestDB.rosterExport for the Guild Roster screen's "Import from addon"
+-- (electron/dataSources/guildRosterImport.cjs). Only the latest export is kept.
+--
+-- Officer notes are never read: GetGuildRosterInfo's 8th return is the officer note, so only its first 7
+-- returns are kept (the public note is the 7th) and isOnline / class come from select(9, ...) and
+-- select(11, ...), which start past it. Main/alt information lives in the public note.
+--
+-- API names checked against warcraft.wiki.gg for 12.1.5 (2026-09-28): C_GuildInfo.GuildRoster (replaced
+-- GuildRoster() in 8.2.0; ignores calls within 10 s of the last one), GetNumGuildMembers (2 returns since
+-- 10.2.0), GetGuildRosterInfo, GetGuildRosterLastOnline (nil while online), GUILD_ROSTER_UPDATE, IsInGuild,
+-- UnitFullName. SetGuildRosterShowOffline is deliberately not used: it no longer does anything.
+local rosterExportCommand
+do
+  -- If the 10 s throttle swallows the request, no GUILD_ROSTER_UPDATE comes; the roster the client already
+  -- has is still current, so export that after this long.
+  local ROSTER_FALLBACK_SECONDS = 5
+  local rosterFrame = CreateFrame("Frame")
+  local rosterPending = false
+  local rosterRequest = 0
+
+  local function exporterName()
+    local name, realm = UnitFullName("player")
+    if realm and realm ~= "" then return name .. "-" .. realm end
+    return name
+  end
+
+  local function writeRosterExport()
+    local numTotal, numOnline = GetNumGuildMembers()
+    if not numTotal or numTotal == 0 then return false end
+    rosterPending = false
+    rosterFrame:UnregisterEvent("GUILD_ROSTER_UPDATE")
+    local members = {}
+    for i = 1, numTotal do
+      local name, rankName, rankIndex, level, classDisplayName, _, publicNote = GetGuildRosterInfo(i)
+      if name then
+        local isOnline = select(9, GetGuildRosterInfo(i))
+        local classFile = select(11, GetGuildRosterInfo(i))
+        local entry = {
+          name = name, -- "Name-Realm"
+          rankIndex = rankIndex,
+          rankName = rankName,
+          level = level,
+          class = classFile,
+          classDisplayName = classDisplayName,
+          publicNote = publicNote or "",
+          online = isOnline and true or false,
+        }
+        if not isOnline then
+          local years, months, days, hours = GetGuildRosterLastOnline(i)
+          entry.lastOnline = { years = years or 0, months = months or 0, days = days or 0, hours = hours or 0 }
+        end
+        members[#members + 1] = entry
+      end
+    end
+    GuildToolsLootTestDB.rosterExport = {
+      version = 1,
+      exportedAt = time(),
+      exportedBy = exporterName(),
+      numTotal = numTotal,
+      numOnline = numOnline,
+      members = members,
+    }
+    announce(string.format("exported %d of %d guild members. /reload (or /gtloottest sync) so Guild Tools sees it, then press \"Import from addon\" on Guild Roster.", #members, numTotal))
+    return true
+  end
+
+  rosterFrame:SetScript("OnEvent", function(_, event)
+    if event == "GUILD_ROSTER_UPDATE" and rosterPending then writeRosterExport() end
+  end)
+
+  rosterExportCommand = function()
+    if not IsInGuild() then
+      announce("you're not in a guild -- nothing to export.")
+      return
+    end
+    rosterPending = true
+    rosterRequest = rosterRequest + 1
+    local thisRequest = rosterRequest
+    rosterFrame:RegisterEvent("GUILD_ROSTER_UPDATE")
+    C_GuildInfo.GuildRoster()
+    announce("asking the server for the guild roster...")
+    C_Timer.After(ROSTER_FALLBACK_SECONDS, function()
+      if rosterPending and thisRequest == rosterRequest and not writeRosterExport() then
+        rosterPending = false
+        rosterFrame:UnregisterEvent("GUILD_ROSTER_UPDATE")
+        announce("the guild roster didn't load. Open the guild window once, then try /gtloottest roster again.")
+      end
+    end)
+  end
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1252,6 +1345,7 @@ local function testHelp()
   announce("  /gtloottest flushtest                   -- try ways to make WoW write WoWChatLog.txt without a reload (four steps, ~65 s)")
   announce("  /gtloottest calendar                    -- read the next 14 days of calendar events and who's coming (saved for Guild Tools)")
   announce("  /gtloottest raid                        -- capture who's in your raid/party now (also automatic when it changes), for M+ Comp")
+  announce("  /gtloottest roster                      -- export the guild roster (ranks, public notes, last online) for Guild Roster")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1291,6 +1385,8 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     calendarCommand()
   elseif arg == "raid" then
     captureRaidGroup(true)
+  elseif arg == "roster" then
+    rosterExportCommand()
   elseif arg == "help" then
     testHelp()
   else
@@ -1320,6 +1416,9 @@ do
     { title = "M+ Comp", buttons = {
       { "Capture raid group", function() captureRaidGroup(true) end },
       { "Read calendar", function() calendarCommand() end },
+    } },
+    { title = "Guild Roster", buttons = {
+      { "Export guild roster", function() rosterExportCommand() end },
     } },
     { title = "Sync with Guild Tools", buttons = {
       { "Sync now (/reload)", function() syncNow() end },

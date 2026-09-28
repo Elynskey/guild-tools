@@ -1,7 +1,8 @@
 const { readLuaVariable } = require('./luaTableReader.cjs');
 const store = require('./guildRosterStore.cjs');
 
-// Imports a CRDRoster addon export (WTF\Account\<account>\SavedVariables\CRDRoster.lua) into the
+// Imports the Guild Tools (Test) addon's roster export (/gtloottest roster, saved as
+// GuildToolsLootTestDB.rosterExport in WTF\Account\<account>\SavedVariables\GuildToolsLootTest.lua) into the
 // Guild Roster store. For each exported member matched to the Blizzard roster by name + realm:
 //   * publicNote       the raw public note (officer notes are never exported, so never stored)
 //   * lastOnlineEstimate  export time minus the "offline for Y years, M months, D days, H hours" the game
@@ -13,13 +14,17 @@ const store = require('./guildRosterStore.cjs');
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 
-/** Parses a CRDRoster.lua SavedVariables file into the export table. Throws if it isn't one. */
+/** The export table as the Lua reader hands it over (members may come back as an object keyed 1..n). Throws if it's empty. */
+function normalizeExport(exp) {
+  if (!exp || typeof exp !== 'object') throw new Error('No guild roster export yet. In game: /gtloottest roster (or the "Export guild roster" button), then /reload.');
+  const members = Array.isArray(exp.members) ? exp.members : Object.values(exp.members ?? {});
+  if (!exp.exportedAt || members.length === 0) throw new Error('The roster export has no members. Run /gtloottest roster again.');
+  return { ...exp, members };
+}
+
+/** Parses GuildToolsLootTest.lua (the test addon's SavedVariables) into the export table. */
 function parseExport(source) {
-  const db = readLuaVariable(source, 'CRDRosterDB');
-  if (!db || typeof db !== 'object') throw new Error('No CRDRosterDB in this file. Run /crdroster export in game, then /reload, and import CRDRoster.lua.');
-  const members = Array.isArray(db.members) ? db.members : Object.values(db.members ?? {});
-  if (!db.exportedAt || members.length === 0) throw new Error('CRDRosterDB has no members. Run /crdroster export again.');
-  return { ...db, members };
+  return normalizeExport(readLuaVariable(source, 'GuildToolsLootTestDB')?.rosterExport);
 }
 
 /** Name + realm key that survives the two spellings: the game's "ArgentDawn" / "Kel'Thuzad" and Blizzard's slug "argent-dawn" / "kelthuzad". */
@@ -101,4 +106,4 @@ function applyImport(exp, { now = Date.now() } = {}) {
   return row;
 }
 
-module.exports = { parseExport, applyImport, estimateLastOnline, realmKey, splitFullName };
+module.exports = { parseExport, normalizeExport, applyImport, estimateLastOnline, realmKey, splitFullName };
