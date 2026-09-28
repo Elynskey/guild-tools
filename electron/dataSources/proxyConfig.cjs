@@ -35,6 +35,8 @@ function getProxyConfig() {
     bnetClientId: process.env.BNET_CLIENT_ID || generated.BNET_CLIENT_ID || null,
     discordClientId: process.env.DISCORD_CLIENT_ID || generated.DISCORD_CLIENT_ID || null,
     testMode: isTestMode(),
+    // set only in Test builds (scripts/dist-test.mjs); see testUpdateCheck.cjs
+    buildId: generated.BUILD_ID || null,
   };
 }
 

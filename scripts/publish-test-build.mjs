@@ -18,6 +18,9 @@ const version = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')
 const installer = path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.exe`);
 const addonDir = path.join(ROOT, 'addon-test', 'GuildToolsLootTest');
 if (!existsSync(installer)) throw new Error(`no Test installer for ${version}: run npm run dist:win:test first (${installer})`);
+const buildInfoFile = path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.build.json`);
+if (!existsSync(buildInfoFile)) throw new Error(`no build ID for the ${version} Test installer: rebuild it with npm run dist:win:test (${buildInfoFile})`);
+const { buildId } = JSON.parse(readFileSync(buildInfoFile, 'utf8'));
 if (!existsSync(addonDir)) throw new Error('no generated test addon: run npm run addon:test first');
 
 const addonToc = readFileSync(path.join(addonDir, 'GuildToolsLootTest.toc'), 'utf8');
@@ -42,7 +45,7 @@ copyFileSync(installer, path.join(site, installerName));
 const winTar = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
 execFileSync(existsSync(winTar) ? winTar : 'tar', ['-a', '-c', '-f', path.join(site, addonZipName), '-C', path.dirname(addonDir), 'GuildToolsLootTest'], { stdio: 'inherit' });
 
-const installerInfo = { file: installerName, bytes: statSync(installer).size, sha256: await sha256(installer), builtAt: statSync(installer).mtime.toISOString() };
+const installerInfo = { file: installerName, bytes: statSync(installer).size, sha256: await sha256(installer), builtAt: statSync(installer).mtime.toISOString(), buildId };
 const zipPath = path.join(site, addonZipName);
 const addonInfo = { file: addonZipName, bytes: statSync(zipPath).size, sha256: await sha256(zipPath), version: addonVersion };
 writeFileSync(path.join(site, 'manifest.json'), JSON.stringify({ version, installer: installerInfo, addon: addonInfo }, null, 2));

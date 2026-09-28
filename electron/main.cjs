@@ -28,6 +28,7 @@ const { fetchRecipeCatalogue, getCachedRecipeCatalogue } = require('./dataSource
 const { fetchRaidNightsList, fetchPullFeedback } = require('./dataSources/fetchPullFeedback.cjs');
 const { fetchNightSnapshotForCode } = require('./dataSources/fetchNightSnapshot.cjs');
 const { checkForUpdate } = require('./dataSources/updateCheck.cjs');
+const { checkForTestUpdate, TEST_PAGE_URL } = require('./dataSources/testUpdateCheck.cjs');
 const { listCraftRequests, addCraftRequest, fulfillCraftRequest, removeCraftRequest } = require('./dataSources/fetchCraftRequests.cjs');
 const { signIn: bnetSignIn } = require('./dataSources/bnetAuth.cjs');
 const { signIn: discordSignIn } = require('./dataSources/discordAuth.cjs');
@@ -260,10 +261,14 @@ ipcMain.handle('warcraftlogs:openReport', async (_event, code) => {
   if (typeof code === 'string' && /^[A-Za-z0-9]+$/.test(code)) shell.openExternal(`https://www.warcraftlogs.com/reports/${code}`);
 });
 // The public manifest and /update/download are the REAL app's release -- its installer has the real appId, so running it from the
-// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds update from the tailnet page instead.
-ipcMain.handle('update:check', async () => (getProxyConfig().testMode ? null : checkForUpdate(app.getVersion())));
+// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds check the tailnet Test page instead.
+function checkForAnyUpdate() {
+  const { testMode, buildId } = getProxyConfig();
+  return testMode ? checkForTestUpdate(buildId) : checkForUpdate(app.getVersion());
+}
+ipcMain.handle('update:check', async () => checkForAnyUpdate());
 ipcMain.handle('update:openReleasePage', async (_event, url) => {
-  if (typeof url === 'string' && url.startsWith('https://github.com/')) shell.openExternal(url);
+  if (typeof url === 'string' && (url.startsWith('https://github.com/') || url === TEST_PAGE_URL)) shell.openExternal(url);
 });
 
 // One-click update: the proxy holds the only credential (GITHUB_TOKEN) that can read a
@@ -274,17 +279,19 @@ ipcMain.handle('update:openReleasePage', async (_event, url) => {
 // the same close-then-install sequence used for every manual release this session.
 ipcMain.handle('update:downloadAndInstall', async () => {
   const { baseUrl, apiKey, testMode } = getProxyConfig();
-  if (testMode) throw new Error('The Test build updates from the Test downloads page, not the real release.');
-  if (!baseUrl || !apiKey) throw new Error('Update download requires the API proxy to be configured.');
+  if (!testMode && (!baseUrl || !apiKey)) throw new Error('Update download requires the API proxy to be configured.');
 
   // Re-check the manifest right before downloading (rather than trusting a value the
   // renderer might pass in) to get the expected hash -- the manifest itself comes from
   // gist.githubusercontent.com over HTTPS, so this is a real, independently-sourced
   // integrity check on the installer the proxy hands back, not just a formality.
-  const manifest = await checkForUpdate(app.getVersion());
+  // A Test build re-checks the Test page instead and downloads its own installer straight from there (tailnet only).
+  const manifest = await checkForAnyUpdate();
   if (!manifest?.sha256) throw new Error('Could not verify this update -- no checksum is published for it yet. Try again shortly, or download it manually from the release page.');
 
-  const res = await fetch(`${baseUrl}/update/download`, { headers: { 'X-Proxy-Key': apiKey } });
+  const res = testMode
+    ? await fetch(manifest.installerUrl)
+    : await fetch(`${baseUrl}/update/download`, { headers: { 'X-Proxy-Key': apiKey } });
   if (!res.ok) throw new Error(`Update download failed: ${res.status} ${res.statusText}`);
 
   const buffer = Buffer.from(await res.arrayBuffer());
@@ -298,7 +305,7 @@ ipcMain.handle('update:downloadAndInstall', async () => {
   // time to actually complete rather than racing app.quit().
   track('update_downloaded', null);
 
-  const dest = path.join(app.getPath('temp'), 'Guild-Tools-Setup-latest.exe');
+  const dest = path.join(app.getPath('temp'), testMode ? 'Guild-Tools-TEST-Setup-latest.exe' : 'Guild-Tools-Setup-latest.exe');
   fs.writeFileSync(dest, buffer);
 
   const openErr = await shell.openPath(dest);
