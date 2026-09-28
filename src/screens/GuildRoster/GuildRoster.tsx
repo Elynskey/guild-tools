@@ -60,6 +60,14 @@ function RankMapEditor({ rankMap, counts, onSaved }: { rankMap: Record<string, s
   const [error, setError] = useState<string | null>(null);
   useEffect(() => setDrafts(rankMap), [rankMap]);
 
+  // WoW guilds have at most 10 ranks, numbered 0-9.
+  const freeRanks = Array.from({ length: 10 }, (_, i) => i).filter((i) => rankMap[i] === undefined);
+  const [newRank, setNewRank] = useState<number>(freeRanks[0] ?? 0);
+  const [newName, setNewName] = useState('');
+  useEffect(() => {
+    if (!freeRanks.includes(newRank) && freeRanks.length) setNewRank(freeRanks[0]);
+  }, [freeRanks, newRank]);
+
   async function save(rank: string) {
     setError(null);
     const r = await window.electronAPI!.setRankName(Number(rank), drafts[rank] ?? '');
@@ -67,11 +75,20 @@ function RankMapEditor({ rankMap, counts, onSaved }: { rankMap: Record<string, s
     else setError(r.error ?? 'Could not save.');
   }
 
+  async function addRank() {
+    setError(null);
+    const r = await window.electronAPI!.setRankName(newRank, newName);
+    if (r.ok && r.rankMap) {
+      setNewName('');
+      onSaved(r.rankMap);
+    } else setError(r.error ?? 'Could not add the rank.');
+  }
+
   return (
     <div className="crd-card" style={{ padding: '18px 24px' }}>
       <div className="crd-eyebrow" style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
         Rank names
-        <HelpTooltip text="Blizzard only gives each member's rank number. Name them here (or from an addon export later). 0 is always the Guild Master rank." />
+        <HelpTooltip text="Blizzard only gives each member's rank number. Name them here (or from an addon export later). Rank 0 is the guild leader's rank. A guild can have up to 10 ranks (0-9); add one below if the guild creates a new rank." />
       </div>
       {Object.keys(drafts)
         .sort((a, b) => Number(a) - Number(b))
@@ -85,6 +102,15 @@ function RankMapEditor({ rankMap, counts, onSaved }: { rankMap: Record<string, s
             </Button>
           </div>
         ))}
+      {freeRanks.length > 0 && (
+        <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr auto', gap: 10, alignItems: 'center', paddingTop: 12, marginTop: 8, borderTop: '1px solid var(--border-hairline)' }}>
+          <Select value={String(newRank)} onChange={(e) => setNewRank(Number(e.target.value))} options={freeRanks.map((r) => ({ value: String(r), label: String(r) }))} />
+          <Input placeholder="New rank name" value={newName} maxLength={40} onChange={(e) => setNewName(e.target.value)} />
+          <Button size="sm" variant="secondary" disabled={!newName.trim()} onClick={addRank}>
+            Add
+          </Button>
+        </div>
+      )}
       {error && <div style={{ color: 'var(--status-danger)', fontSize: 'var(--text-body-s)', marginTop: 8 }}>{error}</div>}
     </div>
   );
@@ -193,7 +219,7 @@ export function GuildRoster() {
               <Stat label="Left" value={data.counts.left} help="Seen in an earlier scan, not in the latest. Kept, never deleted." />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: 20, marginBottom: 20, alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '420px 1fr', gap: 20, marginBottom: 20, alignItems: 'start' }}>
               <RankMapEditor rankMap={data.rankMap} counts={rankCounts} onSaved={(rankMap) => setData({ ...data, rankMap, members: data.members.map((m) => ({ ...m, rankName: m.rank === null ? null : (rankMap[m.rank] ?? m.rankName) })) })} />
               <div className="crd-card" style={{ padding: '18px 24px' }}>
                 <div className="crd-eyebrow" style={{ marginBottom: 14 }}>Roster changes</div>
