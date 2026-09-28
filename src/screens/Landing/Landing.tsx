@@ -77,6 +77,13 @@ const CARDS: NavCardDef[] = [
     testOnly: true,
   },
   {
+    to: '/test-tools/guild-roster',
+    icon: 'users',
+    title: 'Guild Roster',
+    description: 'Everyone in the guild from Blizzard, with joins, leaves and rank changes. Mains are never hidden; only inactive alts are.',
+    testOnly: true,
+  },
+  {
     to: '/test-tools/loot-monitor',
     icon: 'radar',
     title: 'Loot Logger Monitor',

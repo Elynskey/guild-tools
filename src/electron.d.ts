@@ -343,6 +343,60 @@ export interface MplusCharacter {
   specScores?: Array<{ spec: string; score: number }>;
 }
 
+/** One guild character in the Guild Roster store (electron/dataSources/guildRosterStore.cjs). */
+export interface GuildRosterMember {
+  id: number;
+  name: string;
+  /** realm slug */
+  realm: string;
+  level: number | null;
+  class: string | null;
+  race: string | null;
+  rank: number | null;
+  rankName: string | null;
+  inGuild: boolean;
+  firstSeenAt: number;
+  /** 'baseline' = on or before firstSeenAt; 'observed' = joined between two scans */
+  firstSeenBasis: 'baseline' | 'observed';
+  leftAt: number | null;
+  lastLoginTimestamp: number | null;
+  itemLevel: number | null;
+  activeSpec: string | null;
+  lastScannedAt: number | null;
+  statusFlag: 'unresolved' | null;
+  isAlt: boolean;
+  linkedMain: number | null;
+  status: 'active' | 'retained';
+  parseSource: 'note' | 'manual' | null;
+  publicNote: string | null;
+  lastOnlineEstimate: number | null;
+  lastActivity: { at: number; source: 'api' | 'addon'; approximate: boolean } | null;
+  hidden: boolean;
+  inactive: boolean;
+  unresolved: boolean;
+}
+
+export interface GuildRosterEvent {
+  at: number;
+  type: 'join' | 'leave' | 'rank_change';
+  memberId: number;
+  name: string;
+  realm: string;
+  rank?: number | null;
+  fromRank?: number | null;
+  toRank?: number | null;
+}
+
+export interface GuildRosterAdmin {
+  activeWindowDays: number;
+  counts: { total: number; visible: number; hiddenAlts: number; retained: number; unresolved: number; left: number };
+  rankMap: Record<string, string>;
+  members: GuildRosterMember[];
+  snapshots: { id: number; takenAt: number; label: string | null; memberCount: number }[];
+  events: GuildRosterEvent[];
+  scan: { startedAt: number; finishedAt: number | null; total: number; pending: string[]; cached: number; scanned: number; unresolved: number; errors: { name: string; realm: string; error: string }[] } | null;
+}
+
 export interface MplusGuild {
   /** When the list was last rebuilt (ms), null before the first run finishes. */
   at: number | null;
@@ -415,6 +469,12 @@ export interface ElectronAPI {
   getMplusGuild: () => Promise<MplusGuild | null>;
   /** One character by name (realm optional, defaults to the guild's) -- test builds only; null if Raider.IO doesn't know them. */
   lookupMplusCharacter: (name: string, realm?: string) => Promise<MplusCharacter | null>;
+  /** Test builds only: the whole guild roster including hidden alts, with counts and rank names; null in a normal install. */
+  getGuildRoster: () => Promise<GuildRosterAdmin | null>;
+  /** Test builds only: renames a guild rank (0 = Guild Master). */
+  setRankName: (rank: number, name: string) => Promise<{ ok: boolean; error?: string; rankMap?: Record<string, string> }>;
+  /** Test builds only: starts a roster scan (snapshot, diff, profiles) in the background. */
+  startGuildRosterScan: () => Promise<{ ok: boolean; error?: string; alreadyRunning?: boolean }>;
   /** Test builds only: one synthetic win through app -> proxy -> test store -> test Discord channel, reporting each step; removes it after. */
   injectTestWin: () => Promise<{ ok: boolean; error?: string; winner?: string; stored?: boolean; posted?: boolean; steps?: string[] }>;
   /** Test builds only: empties the TEST loot store (never the real one). */

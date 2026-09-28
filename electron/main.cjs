@@ -38,6 +38,8 @@ const { getChatLogStatus } = require('./dataSources/lootChatTail.cjs');
 const { getCombatLogStatus, recentKills } = require('./dataSources/lootCombatLog.cjs');
 const pipelineLog = require('./dataSources/pipelineLog.cjs');
 const { getGuildKeyers, lookupCharacter } = require('./dataSources/mplusGuild.cjs');
+const guildRosterStore = require('./dataSources/guildRosterStore.cjs');
+const { startRosterScan } = require('./dataSources/guildRosterScan.cjs');
 const { recentLootLines, recentEncounters } = require('./dataSources/rawFeeds.cjs');
 const { isLoggingOn } = require('./dataSources/chatLogState.cjs');
 const { fetchLootLog, syncAddonDataIfChanged, addManualLootRecord, updateLootRecord, removeLootRecord, removeLootTrade, deleteLootNight, syncChatTailCapture } = require('./dataSources/fetchLootLog.cjs');
@@ -142,6 +144,34 @@ ipcMain.handle('testTools:mplusCharacter', async (_event, name, realm) => {
   const r = typeof realm === 'string' && realm.trim() ? realm.trim() : guild.realm;
   if (proxyClient.isAvailable()) return proxyClient.lookupMplusCharacter(name.trim(), r);
   return lookupCharacter(guild.region, r, name.trim());
+});
+
+// Guild Roster (test builds): the full roster with every hidden alt, the counts, and the rank
+// names. Through the proxy (which holds the store and runs the daily scan) when there is one.
+ipcMain.handle('testTools:guildRoster', async () => {
+  if (!isTestModeBuild) return null;
+  if (proxyClient.isAvailable()) return proxyClient.fetchGuildRosterAdmin();
+  return guildRosterStore.adminRoster();
+});
+ipcMain.handle('testTools:setRankName', async (_event, rank, name) => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    const rankMap = proxyClient.isAvailable() ? await proxyClient.setGuildRosterRankName(rank, name) : guildRosterStore.setRankName(rank, name);
+    return { ok: true, rankMap };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+ipcMain.handle('testTools:guildRosterScan', async () => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    if (proxyClient.isAvailable()) return await proxyClient.startGuildRosterScan();
+    // Local dev only: runs in the background; the screen polls the scan state.
+    startRosterScan(mplusGuildConfig()).catch((err) => console.error('[guildRoster] scan failed:', err));
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
 });
 
 // The raid/party group the test addon last captured (/gtloottest raid, or automatically when the
