@@ -1310,3 +1310,76 @@ do
     if not GuildToolsLootTestDB.checklistHidden then showChecklist() end
   end)
 end
+
+-- The /gtloottest window: the real addon's window (copied above), plus a button for every test
+-- command below its own three, so nothing here needs typing. Wraps the copied buildPanel -- this
+-- file is appended to the same chunk, so reassigning that local is what togglePanel calls.
+do
+  local TEST_BUTTON_W, TEST_BUTTON_H, TEST_ROW = 152, 24, 28
+  local testSections = {
+    { title = "M+ Comp", buttons = {
+      { "Capture raid group", function() captureRaidGroup(true) end },
+      { "Read calendar", function() calendarCommand() end },
+    } },
+    { title = "Sync with Guild Tools", buttons = {
+      { "Sync now (/reload)", function() syncNow() end },
+      { "Sync test", function() syncPeerTest() end },
+    } },
+    { title = "Loot capture", buttons = {
+      { "Self-test", function() selfTest() end },
+      { "Last wins", function() showLast("") end },
+      { "Loot lines", function() showLootLines("") end },
+      { "Drops (loot history)", function() showDrops() end },
+    } },
+    { title = "Diagnostics", buttons = {
+      { "Checklist", function() checklistCommand("") end },
+      { "Debug info", function() showDebug() end },
+      { "tracking", nil }, -- filled in below: its label shows the current setting
+      { "Log mark", function() logMark() end },
+      { "Flush test", function() flushTest() end },
+      { "All commands", function() testHelp() end },
+    } },
+  }
+
+  local function trackingLabel()
+    return testTrackAll() and "Tracking: ALL content" or "Tracking: STRICT"
+  end
+
+  local copiedBuildPanel = buildPanel
+  buildPanel = function()
+    local f = copiedBuildPanel()
+    local y = -256
+    local heading = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    heading:SetPoint("TOP", f, "TOP", 0, y)
+    heading:SetText("|cff4cc9f0Test tools|r")
+    y = y - 20
+    f.testButtons = {}
+    for _, section in ipairs(testSections) do
+      local label = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+      label:SetPoint("TOPLEFT", f, "TOPLEFT", 20, y)
+      label:SetText(section.title)
+      y = y - 16
+      for i, def in ipairs(section.buttons) do
+        local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+        b:SetSize(TEST_BUTTON_W, TEST_BUTTON_H)
+        local col = (i - 1) % 2
+        b:SetPoint("TOPLEFT", f, "TOPLEFT", 16 + col * (TEST_BUTTON_W + 4), y)
+        if def[1] == "tracking" then
+          b:SetText(trackingLabel())
+          b:SetScript("OnClick", function(self)
+            setTracking(testTrackAll() and "strict" or "all")
+            self:SetText(trackingLabel())
+          end)
+        else
+          b:SetText(def[1])
+          b:SetScript("OnClick", def[2])
+        end
+        f.testButtons[#f.testButtons + 1] = b
+        if col == 1 or i == #section.buttons then y = y - TEST_ROW end
+      end
+      y = y - 4
+    end
+    f:SetSize(340, -y + 40)
+    return f
+  end
+end

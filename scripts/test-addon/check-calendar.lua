@@ -227,5 +227,24 @@ check("a burst of roster changes schedules one capture", #timers == 1, tostring(
 runTimers()
 check("...which saves the raid", GuildToolsLootTestDB.raidGroup and #GuildToolsLootTestDB.raidGroup.members == 3)
 
+
+-- ======= The /gtloottest window has a button for every test command =======
+ReloadUI = function() end
+local before = #frames
+SlashCmdList["GUILDTOOLSLOOTTEST"]("")
+local panel = nil
+for i = before + 1, #frames do
+  if rawget(frames[i], "testButtons") then panel = frames[i] end
+end
+check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 14, panel and tostring(#panel.testButtons) or "no window")
+local broken = {}
+for _, b in ipairs((panel and panel.testButtons) or {}) do
+  local onClick = b.scripts.OnClick
+  local ok, err = pcall(onClick, b)
+  if not ok then broken[#broken + 1] = tostring(err) end
+  runTimers()
+end
+check("every test button runs without an error", #broken == 0, table.concat(broken, " | "):sub(1, 300))
+
 print(string.format("%d/%d checks passed", checks - failed, checks))
 os.exit(failed == 0 and 0 or 1)
