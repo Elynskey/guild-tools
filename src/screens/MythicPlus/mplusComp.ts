@@ -91,9 +91,13 @@ export interface PairRecord {
 }
 
 export interface Comp {
-  tank: Placed;
-  healer: Placed;
+  /** Null when the tank/healer spot is left open for a PUG. */
+  tank: Placed | null;
+  healer: Placed | null;
+  /** The DPS placed (fewer than 3 when some are PUG spots). */
   dps: Placed[];
+  /** Spots left open for pick-up players, by role -- only with leftovers: 'pug'. */
+  pugs: Role[];
   avgRio: number;
   /** Median of the members' best timed key in their recent runs -- a level this group can realistically aim for. Null when nobody has timed anything recently. */
   targetLevel: number | null;
@@ -276,10 +280,16 @@ const RESERVE_COST = 0.5;
  * sit out. Officers who don't fit under the cap are left unplaced; a group only goes over it
  * when nobody else can fill a role, and is flagged.
  */
+/**
+ * What happens to people who don't make a complete group: left out, placed with someone
+ * standing in for a role they don't play, or placed with the missing spots left open for PUGs.
+ */
+export type Leftovers = 'out' | 'standIn' | 'pug';
+
 export function buildComps(
   members: CompMember[],
   groups: GuildGroup[],
-  { maxOfficers = null, everyonePlays = false }: { maxOfficers?: number | null; everyonePlays?: boolean } = {},
+  { maxOfficers = null, leftovers = 'out' }: { maxOfficers?: number | null; leftovers?: Leftovers } = {},
 ): { comps: Comp[]; bench: CompMember[] } {
   const pairs = pairRecords(groups);
   const maxRio = Math.max(1, ...members.map((m) => m.rio));
@@ -306,16 +316,21 @@ export function buildComps(
     utilityGain(m.class, team.map((t) => t.member.class)) -
     hoardCost(m, team);
 
-  // Complete groups the roles allow; "everyone plays" then adds groups of 5 until everyone is
-  // placed, filled as well as the leftovers allow and flagged where not.
+  // Complete groups the roles allow first. With stand-ins, more groups of 5 until everyone's
+  // in one; with PUGs, groups until everyone's placed, the gaps left open for pick-ups.
+  const everyonePlays = leftovers !== 'out';
   let properCount = 0;
   while (canFill(pool, groupSlots(properCount + 1))) properCount++;
-  const groupCount = everyonePlays ? Math.max(properCount, Math.floor(people(pool).length / SLOTS.length)) : properCount;
+  const everyone = people(pool).length;
+  const groupCount =
+    leftovers === 'pug' ? Math.max(properCount, Math.ceil(everyone / SLOTS.length)) : leftovers === 'standIn' ? Math.max(properCount, Math.floor(everyone / SLOTS.length)) : properCount;
 
   const comps: Comp[] = [];
-  for (let g = 0; g < groupCount; g++) {
-    groupsLeftAfterThis = groupCount - g - 1;
+  // With PUGs, keep going until everyone's placed (someone who fits no open spot gets another group).
+  for (let g = 0; leftovers === 'pug' ? pool.length > 0 && g < everyone : g < groupCount; g++) {
+    groupsLeftAfterThis = Math.max(0, groupCount - g - 1);
     const team: Placed[] = [];
+    const slotFill: Array<Placed | null> = [];
     SLOTS.forEach((role, i) => {
       // Only protect groups the roles can actually support; extra "everyone plays" groups take what's left.
       const rest = g < properCount ? [...SLOTS.slice(i + 1), ...groupSlots(properCount - g - 1)] : SLOTS.slice(i + 1);
@@ -329,7 +344,7 @@ export function buildComps(
           if (r === role || !roleOf(c, r)) continue;
           const others = people(pool.filter((m) => personOf(m) !== personOf(c) && roleOf(m, r))).length;
           // Later groups, plus this group's own slot for that role if it's still to fill.
-          const stillNeeded = groupCount - g - 1 + (SLOTS.slice(i + 1).includes(r) ? 1 : 0);
+          const stillNeeded = Math.max(0, groupCount - g - 1) + (SLOTS.slice(i + 1).includes(r) ? 1 : 0);
           if (others < stillNeeded) cost += RESERVE_COST;
         }
         return cost;
@@ -346,19 +361,24 @@ export function buildComps(
         (c) => hasRole(c) && underCap(c),
         (c) => capBends && hasRole(c) && keepsRest(c),
         (c) => capBends && hasRole(c),
-        (c) => everyonePlays && underCap(c),
+        (c) => leftovers === 'standIn' && underCap(c),
       ];
       let best: CompMember | null = null;
       for (const ok of tiers) {
         for (const c of pool) if (ok(c) && (!best || score(c) > score(best))) best = c;
         if (best) break;
       }
-      if (!best) return; // nobody left at all (fewer than 5 for the last "everyone plays" group)
+      if (!best) {
+        slotFill.push(null); // nobody for this spot: a PUG spot (or, without PUGs, an incomplete group)
+        return;
+      }
       // Placing a character takes the person: their alts leave the pool too.
       const chosen: CompMember = best;
       pool = pool.filter((m) => personOf(m) !== personOf(chosen));
       const played = roleOf(chosen, role);
-      team.push({ member: chosen, spec: played?.spec ?? chosen.roles[0].spec, offRole: chosen.roles[0].role !== role, noRole: !played });
+      const placed = { member: chosen, spec: played?.spec ?? chosen.roles[0].spec, offRole: chosen.roles[0].role !== role, noRole: !played };
+      team.push(placed);
+      slotFill.push(placed);
     });
 
     const history: Comp['history'] = [];
@@ -370,21 +390,23 @@ export function buildComps(
     }
     history.sort((x, y) => y.timed / y.runs - x.timed / x.runs || y.runs - x.runs);
 
-    if (team.length < SLOTS.length) {
+    if (team.length === 0) break;
+    if (team.length < SLOTS.length && leftovers !== 'pug') {
       pool.push(...team.map((t) => t.member));
       break;
     }
-    const [tank, healer, ...dps] = team;
+    const slotRole = (p: Placed) => SLOTS[slotFill.indexOf(p)];
     const officers = team.filter((t) => t.member.officer).length;
     comps.push({
-      missingRoles: team.flatMap((t, i) => (t.noRole ? [SLOTS[i]] : [])),
+      tank: slotFill[0],
+      healer: slotFill[1],
+      dps: slotFill.slice(2).filter((p): p is Placed => p !== null),
+      pugs: SLOTS.filter((_, i) => slotFill[i] === null),
+      missingRoles: team.flatMap((t) => (t.noRole ? [slotRole(t)] : [])),
       officers,
       officersOver: maxOfficers !== null && officers > maxOfficers,
-      tank,
-      healer,
-      dps,
-      // Scored by what each plays here -- an off-role tank counts at their tank IO.
-      avgRio: Math.round(team.reduce((s, t, i) => s + scoreFor(t.member, SLOTS[i]), 0) / team.length),
+      // Scored by what each plays here -- an off-role tank counts at their tank IO (PUG spots aren't counted).
+      avgRio: Math.round(team.reduce((s, t) => s + scoreFor(t.member, slotRole(t)), 0) / team.length),
       targetLevel: median(team.map((t) => bestTimedLevel(t.member)).filter((l): l is number => l !== null)),
       history,
       utility: groupUtility(team.map((t) => ({ name: t.member.name, class: t.member.class }))),

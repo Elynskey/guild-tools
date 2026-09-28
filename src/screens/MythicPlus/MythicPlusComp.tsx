@@ -11,7 +11,7 @@ import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
 import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
-import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
+import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type Leftovers, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
 
@@ -69,6 +69,18 @@ function Collapsible({ title, help, children }: { title: string; help: string; c
   );
 }
 
+function PugLine({ slot }: { slot: Role }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
+      <div style={{ width: 22, height: 22, borderRadius: 2, border: '1px dashed var(--border-hairline)' }} />
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{ color: 'var(--text-muted)', fontWeight: 600 }}>PUG</div>
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{ROLE_LABEL[slot]} · open spot for a pick-up player</div>
+      </div>
+    </div>
+  );
+}
+
 function MemberLine({ p, slot }: { p: Placed; slot: Role }) {
   const m = p.member;
   return (
@@ -113,12 +125,22 @@ function CompCard({ comp, index }: { comp: Comp; index: number }) {
         </div>
       </div>
       <div>
-        <MemberLine p={comp.tank} slot="tank" />
-        <MemberLine p={comp.healer} slot="healer" />
+        {comp.tank ? <MemberLine p={comp.tank} slot="tank" /> : <PugLine slot="tank" />}
+        {comp.healer ? <MemberLine p={comp.healer} slot="healer" /> : <PugLine slot="healer" />}
         {comp.dps.map((d) => (
           <MemberLine key={d.member.name} p={d} slot="dps" />
         ))}
+        {comp.pugs
+          .filter((r) => r === 'dps')
+          .map((_, i) => (
+            <PugLine key={`pug-dps-${i}`} slot="dps" />
+          ))}
       </div>
+      {comp.pugs.length > 0 && (
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)' }}>
+          PUG {comp.pugs.length} spot{comp.pugs.length === 1 ? '' : 's'}: {comp.pugs.map((r) => ROLE_LABEL[r]).join(', ')}
+        </div>
+      )}
       {comp.missingRoles.length > 0 && (
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-danger)' }}>
           No {comp.missingRoles.map((r) => ROLE_LABEL[r].toLowerCase()).join(' or ')} for this group -- someone is standing in.
@@ -428,6 +450,12 @@ export function parseCharacter(input: string): { name: string; realm: string | n
 
 const RAID_GROUP_KEY = 'raid-group';
 
+const LEFTOVER_CHOICES: Array<{ value: Leftovers; label: string; explain: string }> = [
+  { value: 'out', label: 'Leave them out', explain: "Only complete groups -- a tank, a healer and three DPS. Anyone who doesn't fit one is listed under the groups as not placed." },
+  { value: 'pug', label: 'PUG the open spots', explain: 'Everyone gets a group. Complete groups come first; a group short of a tank, a healer or a fifth player shows those spots as PUG, to fill with pick-up players.' },
+  { value: 'standIn', label: 'Stand-ins (no PUGs)', explain: 'Groups of 5 from your own people only. A group with nobody left who can tank or heal gets someone playing a role they don\'t usually play, marked in red. A remainder under 5 is listed as not placed.' },
+];
+
 function eventKeyOf(e: CalendarEvent): string {
   return `${e.start}|${e.title}`;
 }
@@ -699,9 +727,10 @@ export function MythicPlusComp() {
   );
   const selectedEvent = eventKey === RAID_GROUP_KEY ? raidEvent : (calendar?.events.find((e) => eventKeyOf(e) === eventKey) ?? null);
   // Splitting a whole group up means everyone gets a group, so switch that on with it.
-  const [everyonePlays, setEveryonePlays] = useState(false);
+  // What to do with people who don't make a complete group -- see LEFTOVER_CHOICES.
+  const [leftovers, setLeftovers] = useState<Leftovers>('out');
   useEffect(() => {
-    if (eventKey === RAID_GROUP_KEY) setEveryonePlays(true);
+    if (eventKey === RAID_GROUP_KEY) setLeftovers('pug');
   }, [eventKey]);
 
   // Who's in the pool: every guild member with keys this season (the proxy rebuilds that
@@ -766,7 +795,7 @@ export function MythicPlusComp() {
   const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
   // Officers per group is a cap, to spread them out: null = no limit, 0 = officers sit out.
   const [maxOfficers, setMaxOfficers] = useState<number | null>(null);
-  const { comps, bench } = useMemo(() => buildComps(available, groups, { maxOfficers, everyonePlays }), [available, groups, maxOfficers, everyonePlays]);
+  const { comps, bench } = useMemo(() => buildComps(available, groups, { maxOfficers, leftovers }), [available, groups, maxOfficers, leftovers]);
   const officersLeftOut = useMemo(() => bench.filter((m) => m.officer).length, [bench]);
   const officersPlaying = useMemo(() => new Set(available.filter((m) => m.officer).map((m) => m.person ?? m.name)).size, [available]);
   const risk = useMemo(() => roleRisk(available), [available]);
@@ -911,19 +940,19 @@ export function MythicPlusComp() {
                 )}
               </span>
             </div>
-            <label
-              style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 14, cursor: 'pointer', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', maxWidth: 760 }}
-            >
-              <input type="checkbox" checked={everyonePlays} onChange={(e) => setEveryonePlays(e.target.checked)} style={{ marginTop: 3 }} />
-              <span>
-                <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>Put everyone in a group</span>
-                <span style={{ display: 'block', fontSize: 'var(--text-micro)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                  {everyonePlays
-                    ? 'On: groups of 5 until everyone is in one. Complete groups come first; a group with nobody left who can tank or heal gets someone standing in, marked in red.'
-                    : "Off: only complete groups -- a tank, a healer and three DPS. Anyone who doesn't fit one is listed under the groups as not placed."}
-                </span>
-              </span>
-            </label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 14, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                If a group isn't full
+                <select style={selectStyle} value={leftovers} onChange={(e) => setLeftovers(e.target.value as Leftovers)}>
+                  {LEFTOVER_CHOICES.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <span style={{ flexBasis: '100%', fontSize: 'var(--text-micro)', lineHeight: 1.5 }}>{LEFTOVER_CHOICES.find((c) => c.value === leftovers)!.explain}</span>
+            </div>
             {comps.length === 0 ? (
               <div style={{ padding: 24, border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>
                 {available.length === 0
@@ -933,7 +962,7 @@ export function MythicPlusComp() {
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
                 {comps.map((c, i) => (
-                  <CompCard key={c.tank.member.name} comp={c} index={i} />
+                  <CompCard key={i} comp={c} index={i} />
                 ))}
               </div>
             )}
