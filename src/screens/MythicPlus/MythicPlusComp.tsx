@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Crest } from '../../design-system/Crest';
 import { RefreshButton } from '../shared/RefreshButton';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
+import { Icon } from '../../design-system/Icon';
 import { specIcon } from '../../scoring/specIcons';
 import type { Role } from '../../scoring/types';
 import type { AddonCalendar, CalendarEvent, MplusCharacter, MplusGuild } from '../../electron';
@@ -10,12 +11,17 @@ import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
 import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
-import { buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
+import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
 
 function rolesLabel(m: CompMember): string {
-  return m.roles.map((r) => ROLE_LABEL[r.role]).join(' / ');
+  return m.roles.map((r) => (m.roleScores?.[r.role] ? `${ROLE_LABEL[r.role]} ${Math.round(m.roleScores[r.role])}` : ROLE_LABEL[r.role])).join(' / ');
+}
+
+/** Every spec they have a score in this season, for a hover. */
+function specsTitle(m: CompMember): string {
+  return m.specScores?.length ? `IO by spec: ${m.specScores.map((x) => `${x.spec} ${Math.round(x.score)}`).join(', ')}` : '';
 }
 
 function rateColor(timed: number, runs: number): string {
@@ -42,24 +48,50 @@ function SectionTitle({ children, help }: { children: ReactNode; help: string })
   );
 }
 
+function Collapsible({ title, help, children }: { title: string; help: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '32px 0 12px' }}>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}
+        >
+          <Icon name={open ? 'chevron-down' : 'chevron-right'} size={16} color="var(--text-gold)" />
+          {title}
+        </button>
+        <HelpTooltip text={help} />
+      </div>
+      {open && children}
+    </>
+  );
+}
+
 function MemberLine({ p, slot }: { p: Placed; slot: Role }) {
   const m = p.member;
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
       <img src={specIcon(p.spec, m.class)} alt="" style={{ width: 22, height: 22, borderRadius: 2, border: '1px solid var(--border-hairline)' }} />
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{m.name}</div>
+        <div style={{ color: 'var(--text-strong)', fontWeight: 600 }} title={specsTitle(m)}>
+          {m.name}
+        </div>
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
           {ROLE_LABEL[slot]} · {p.spec} {m.class}
           {m.officer && <span style={{ color: 'var(--text-gold)' }}> · Officer</span>}
           {p.offRole && (
             <span style={{ color: 'var(--status-warning)' }} title={`Has played ${ROLE_LABEL[slot]} in ${m.roles.find((r) => r.role === slot)?.keys ?? 0} of their keys this season`}>
               {' '}· usually {ROLE_LABEL[m.roles[0].role]}
+              {m.roleScores?.[m.roles[0].role] ? ` (${Math.round(m.roleScores[m.roles[0].role])})` : ''}
             </span>
           )}
         </div>
       </div>
-      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-gold)' }}>{m.rio}</span>
+      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-gold)' }} title={`IO as ${ROLE_LABEL[slot]}`}>
+        {Math.round(scoreFor(m, slot))}
+      </span>
     </div>
   );
 }
@@ -354,10 +386,12 @@ interface SourceChar {
   lastLogin: number | null;
   /** Guild rank number (0 = Guild Officer); null outside the guild index. */
   rank?: number | null;
+  roleScores?: Record<Role, number> | null;
+  specScores?: Array<{ spec: string; score: number }>;
 }
 
 function fromMplus(c: MplusCharacter): SourceChar {
-  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person, lastLogin: c.lastLogin ?? null, rank: c.rank ?? null };
+  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person, lastLogin: c.lastLogin ?? null, rank: c.rank ?? null, roleScores: c.roleScores ?? null, specScores: c.specScores ?? [] };
 }
 
 // Characters an officer added by name stay on this PC between visits -- a convenience, so
@@ -648,7 +682,7 @@ export function MythicPlusComp() {
   const source: SourceChar[] = useMemo(() => {
     const base: SourceChar[] = guild?.characters.length
       ? guild.characters.map(fromMplus)
-      : mp.rows.map((r) => ({ name: r.name, class: r.class, spec: r.spec, role: r.role, rio: r.rioCurrent, runs: r.seasonRuns, seasonKeys: r.seasonKeys, lastLogin: null }));
+      : mp.rows.map((r) => ({ name: r.name, class: r.class, spec: r.spec, role: r.role, rio: r.rioCurrent, runs: r.seasonRuns, seasonKeys: r.seasonKeys, lastLogin: null, roleScores: r.roleScores, specScores: r.specScores }));
     const names = new Set(base.map((c) => c.name.toLowerCase()));
     return [...base, ...added.filter((a) => !names.has(a.name.toLowerCase())).map((a) => ({ ...fromMplus(a), typed: true }))];
   }, [guild, mp.rows, added]);
@@ -656,7 +690,17 @@ export function MythicPlusComp() {
   // Everyone in the index is searchable, keys or not (someone new to keys can still come along).
   const members: CompMember[] = useMemo(
     () =>
-      source.map((r) => ({ name: r.name, class: r.class, roles: keyRoles(r.runs, { role: r.role, spec: r.spec }), rio: Math.round(r.rio), runs: r.runs, person: r.person, officer: isOfficerRank(r.rank) })),
+      source.map((r) => ({
+        name: r.name,
+        class: r.class,
+        roles: addScoredRoles(keyRoles(r.runs, { role: r.role, spec: r.spec }), r.roleScores, r.specScores),
+        rio: Math.round(r.rio),
+        runs: r.runs,
+        person: r.person,
+        officer: isOfficerRank(r.rank),
+        roleScores: r.roleScores ?? null,
+        specScores: r.specScores ?? [],
+      })),
     [source],
   );
   // How much of the season we can actually see -- Raider.IO doesn't list every key (see mplusRunArchive.cjs).
@@ -852,11 +896,13 @@ export function MythicPlusComp() {
             <SectionTitle help="Narrows the two lists below. Period, key level and dungeon change which keys count, so each group's timed record is for the matching keys only. The suggested groups above always use the whole season.">Guild groups</SectionTitle>
             <GroupFilterBar members={members} filters={filters} onChange={setFilters} shown={shownGroups.length} />
 
-            <SectionTitle help="Two or more raiders who were in the same key, grouped by exactly who was there. At least half their keys timed. Click a row for the keys.">Timing keys ({timing.length})</SectionTitle>
-            <GroupList groups={timing} empty="No guild group matching these filters has timed at least half its keys." />
+            <Collapsible title={`Timing keys (${timing.length})`} help="Two or more raiders who were in the same key, grouped by exactly who was there. At least half their keys timed. Click a row for the keys.">
+              <GroupList groups={timing} empty="No guild group matching these filters has timed at least half its keys." />
+            </Collapsible>
 
-            <SectionTitle help="Same as above, but fewer than half of these groups' keys were timed. Click a row for the keys.">Not timing keys ({notTiming.length})</SectionTitle>
-            <GroupList groups={notTiming} empty="Every guild group matching these filters is timing at least half its keys." />
+            <Collapsible title={`Not timing keys (${notTiming.length})`} help="Same as above, but fewer than half of these groups' keys were timed. Click a row for the keys.">
+              <GroupList groups={notTiming} empty="Every guild group matching these filters is timing at least half its keys." />
+            </Collapsible>
           </>
         )}
       </div>

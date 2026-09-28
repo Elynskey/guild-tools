@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MythicPlusRun, Role } from '../../scoring/types';
-import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, type CompMember } from './mplusComp';
+import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, addScoredRoles, scoreFor, type CompMember } from './mplusComp';
 
 function run(id: number, level: number, upgrades: number, day = 1): MythicPlusRun {
   return {
@@ -340,5 +340,41 @@ describe('officers per group', () => {
     const { comps } = buildComps(r, [], { officersPerGroup: 2 });
     expect(comps).toHaveLength(1);
     expect(comps[0]).toMatchObject({ officers: 1, officersShort: true });
+  });
+});
+
+describe('scores in other roles', () => {
+  it('adds a role they have a real score in, with their best spec there', () => {
+    // Silverhorn: DPS 2916, tank 1571 (54%) -- can tank.
+    const roles = addScoredRoles([{ role: 'dps', spec: 'Retribution', keys: 12 }], { tank: 1571, healer: 0, dps: 2916 }, [{ spec: 'Retribution', score: 2916 }, { spec: 'Protection', score: 1571 }]);
+    expect(roles).toEqual([{ role: 'dps', spec: 'Retribution', keys: 12 }, { role: 'tank', spec: 'Protection', keys: 0 }]);
+  });
+
+  it("doesn't count a role they barely tried", () => {
+    // Elishaunt: DPS 2663, tank 156.
+    expect(addScoredRoles([{ role: 'dps', spec: 'Havoc', keys: 10 }], { tank: 156, healer: 0, dps: 2663 }).map((r) => r.role)).toEqual(['dps']);
+  });
+
+  it('leads with their best-scored role when no key says what they play', () => {
+    const roles = addScoredRoles([{ role: 'dps', spec: 'Elemental', keys: 0 }], { tank: 0, healer: 2698, dps: 2308 }, [{ spec: 'Restoration', score: 2698 }, { spec: 'Elemental', score: 2002 }]);
+    expect(roles.map((r) => r.role)).toEqual(['healer', 'dps']);
+  });
+
+  it('scores someone by their IO in the role they would play', () => {
+    const m = { ...member('Silverhorn', 'dps', 2916), roleScores: { tank: 1571, healer: 0, dps: 2916 } };
+    expect(scoreFor(m, 'tank')).toBe(1571);
+    expect(scoreFor(m, 'healer')).toBe(2916); // no score there: overall
+  });
+
+  it('prefers a real tank over a DPS whose tank IO is much lower', () => {
+    const roster = [
+      { ...member('RealTank', 'tank', 2400), roleScores: { tank: 2400, healer: 0, dps: 0 } },
+      { ...member('FlexTank', 'dps', 2900, [], ['tank']), roleScores: { tank: 1500, healer: 0, dps: 2900 } },
+      member('H', 'healer', 2500),
+      ...['a', 'b'].map((n) => member(n, 'dps', 2000)),
+    ];
+    const { comps } = buildComps(roster, []);
+    expect(comps[0].tank.member.name).toBe('RealTank');
+    expect(comps[0].dps.map((d) => d.member.name)).toContain('FlexTank');
   });
 });

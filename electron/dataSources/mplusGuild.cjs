@@ -84,6 +84,8 @@ function entryFor(c, rio) {
     spec: rio?.spec ?? c.spec,
     role: rio?.role ?? roleForSpec(c.spec),
     rioCurrent: rio?.rioCurrent ?? 0,
+    roleScores: rio?.roleScores ?? null,
+    specScores: rio?.specScores ?? [],
     mythicPlusSeasonKeys: rio?.mythicPlusSeasonKeys ?? 0,
     lastLogin: c.lastLogin ?? null,
     // Guild rank number, 0 = the Guild Master rank (confirmed against the live roster 2026-09-27:
@@ -138,7 +140,7 @@ function startRefresh(guild) {
  */
 function getGuildKeyers(guild, { now = Date.now } = {}) {
   const cache = loadCache();
-  const missingRanks = cache?.characters?.length && cache.characters.every((c) => c.rank === undefined);
+  const missingRanks = cache?.characters?.length && cache.characters.every((c) => c.rank === undefined || c.roleScores === undefined);
   if (!cache || !cache.activeDays || missingRanks || now() - cache.at > REFRESH_MS) startRefresh(guild);
   // An older list (keyers only, no last-login times) is still better than nothing while the new one builds.
   return { at: cache?.at ?? null, activeDays: ACTIVE_DAYS, refreshing: !!refreshing, characters: (cache?.characters ?? []).map(withRuns) };

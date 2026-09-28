@@ -338,7 +338,9 @@ export interface MplusCharacter {
   /** Last login (ms) from Blizzard; null for someone looked up by name. */
   lastLogin?: number | null;
   /** Guild rank number, 0 = Guild Officer (src/screens/MythicPlus/guildRanks.ts); null outside the guild. */
-  rank?: number | null;
+  rank?: number | null;  /** This season's Raider.IO score per role and per spec (electron/dataSources/raiderio.cjs). */
+  roleScores?: Record<'tank' | 'healer' | 'dps', number> | null;
+  specScores?: Array<{ spec: string; score: number }>;
 }
 
 export interface MplusGuild {

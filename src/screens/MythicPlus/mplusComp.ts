@@ -19,6 +19,44 @@ export interface CompMember {
   person?: string;
   /** Officer rank (see guildRanks.ts) -- for "officers per group". */
   officer?: boolean;
+  /** This season's Raider.IO score in each role / spec, when known -- someone can switch to a role they have a real score in. */
+  roleScores?: Record<Role, number> | null;
+  specScores?: Array<{ spec: string; score: number }>;
+}
+
+// A role counts as one they can play if their score in it is at least this share of their
+// best role's -- Silverhorn's 1571 tank next to 2916 DPS counts, a 156 tank from one try doesn't.
+const REAL_ROLE_SHARE = 0.5;
+const TANK_SPECS = new Set(['Blood', 'Vengeance', 'Guardian', 'Brewmaster', 'Protection']);
+const HEALER_SPECS = new Set(['Restoration', 'Holy', 'Discipline', 'Mistweaver', 'Preservation']);
+
+export function roleOfSpec(spec: string): Role {
+  return TANK_SPECS.has(spec) ? 'tank' : HEALER_SPECS.has(spec) ? 'healer' : 'dps';
+}
+
+/**
+ * Adds the roles someone has a real Raider.IO score in but no saved key shows them playing
+ * (backfilled keys don't say who played what), each with their best spec in it. Roles their
+ * keys already show stay first, in the same order.
+ */
+export function addScoredRoles(roles: KeyRole[], roleScores: Record<Role, number> | null | undefined, specScores: Array<{ spec: string; score: number }> = []): KeyRole[] {
+  if (!roleScores) return roles;
+  const best = Math.max(roleScores.tank, roleScores.healer, roleScores.dps);
+  if (best <= 0) return roles;
+  const extra = (['tank', 'healer', 'dps'] as Role[])
+    .filter((r) => roleScores[r] >= best * REAL_ROLE_SHARE && !roles.some((k) => k.role === r))
+    .sort((a, b) => roleScores[b] - roleScores[a])
+    .map((r) => ({ role: r, spec: specScores.find((s) => roleOfSpec(s.spec) === r)?.spec ?? '', keys: 0 }));
+  // With no key telling us their role at all, their best-scored role leads.
+  const onlyFallback = roles.length === 1 && roles[0].keys === 0;
+  if (onlyFallback && extra.length) return [...extra, ...roles.filter((k) => !extra.some((e) => e.role === k.role))];
+  return [...roles, ...extra];
+}
+
+/** Their IO in the role they'd play, falling back to their overall score. */
+export function scoreFor(m: CompMember, role: Role): number {
+  const s = m.roleScores?.[role];
+  return s && s > 0 ? s : m.rio;
 }
 
 /** A member in a comp slot, and whether that slot isn't the role they key as most. */
@@ -256,7 +294,7 @@ export function buildComps(members: CompMember[], groups: GuildGroup[], { office
     return cost;
   };
   const fit = (m: CompMember, role: Role, team: Placed[]) =>
-    m.rio / maxRio -
+    scoreFor(m, role) / maxRio -
     (m.roles[0].role === role ? 0 : OFF_ROLE_PENALTY) +
     SYNERGY_WEIGHT * team.reduce((sum, t) => sum + synergy(pairs, m.name, t.member.name), 0) +
     utilityGain(m.class, team.map((t) => t.member.class)) -
@@ -312,7 +350,8 @@ export function buildComps(members: CompMember[], groups: GuildGroup[], { office
       tank,
       healer,
       dps,
-      avgRio: Math.round(team.reduce((s, t) => s + t.member.rio, 0) / team.length),
+      // Scored by what each plays here -- an off-role tank counts at their tank IO.
+      avgRio: Math.round(team.reduce((s, t, i) => s + scoreFor(t.member, SLOTS[i]), 0) / team.length),
       targetLevel: median(team.map((t) => bestTimedLevel(t.member)).filter((l): l is number => l !== null)),
       history,
       utility: groupUtility(team.map((t) => ({ name: t.member.name, class: t.member.class }))),
