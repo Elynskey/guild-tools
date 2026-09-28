@@ -286,10 +286,17 @@ const RESERVE_COST = 0.5;
  */
 export type Leftovers = 'out' | 'standIn' | 'pug';
 
+/**
+ * How groups are balanced against each other: the best combined total; groups as even in
+ * strength as possible (an event to help people get IO); or the strongest group first, then
+ * the next strongest from who's left (a competitive push).
+ */
+export type GroupStyle = 'best' | 'even' | 'push';
+
 export function buildComps(
   members: CompMember[],
   groups: GuildGroup[],
-  { maxOfficers = null, leftovers = 'out' }: { maxOfficers?: number | null; leftovers?: Leftovers } = {},
+  { maxOfficers = null, leftovers = 'out', style = 'best' }: { maxOfficers?: number | null; leftovers?: Leftovers; style?: GroupStyle } = {},
 ): { comps: Comp[]; bench: CompMember[] } {
   const pairs = pairRecords(groups);
   const maxRio = Math.max(1, ...members.map((m) => m.rio));
@@ -392,7 +399,7 @@ export function buildComps(
   // The fill above builds groups one at a time. Now improve them all together: swap people
   // between groups, between roles in a group, and with whoever wasn't placed, keeping every
   // swap that raises the combined score of all the groups (see improveTogether).
-  const ctx: TeamContext = { pairs, maxRio, maxOfficers, leftovers };
+  const ctx: TeamContext = { pairs, maxRio, maxOfficers, leftovers, style };
   const best = improveTogether(teams, pool, ctx);
   const comps = best.teams
     .map((slots) => toComp(slots, ctx))
@@ -410,6 +417,38 @@ interface TeamContext {
   maxRio: number;
   maxOfficers: number | null;
   leftovers: Leftovers;
+  style?: GroupStyle;
+}
+
+/** A group's strength: its players' average IO in the roles they play, as a share of the top score. */
+export function teamStrength(slots: Slots, ctx: TeamContext): number {
+  let sum = 0;
+  let n = 0;
+  slots.forEach((m, i) => {
+    if (!m) return;
+    sum += scoreFor(m, SLOTS[i]);
+    n++;
+  });
+  return n ? sum / n / ctx.maxRio : 0;
+}
+
+// Even: each 0.01 of strength between the strongest and weakest group (30 IO when the top
+// score is 3000) costs as much as a small utility -- enough to trade a little total for balance.
+const EVEN_WEIGHT = 5;
+// Push: group 1's strength counts this much, group 2 half that, and so on. At 30, about 150 IO
+// on one player in group 1 outweighs a lust -- so the best players end up together, and a
+// lust/bres still wins over a small IO difference.
+const PUSH_WEIGHT = 30;
+
+/** The whole set of groups' score, by style: each group's own score plus how they compare. */
+export function setScore(scores: number[], strengths: number[], style: GroupStyle = 'best'): number {
+  const total = scores.reduce((a, b) => a + b, 0);
+  if (style === 'even' && strengths.length > 1) return total - EVEN_WEIGHT * (Math.max(...strengths) - Math.min(...strengths));
+  if (style === 'push') {
+    const ranked = [...strengths].sort((a, b) => b - a);
+    return total + PUSH_WEIGHT * ranked.reduce((sum, x, k) => sum + x * 0.5 ** k, 0);
+  }
+  return total;
 }
 
 // Costs for things a group would rather not have, in the same units as a raider's IO share.
@@ -473,10 +512,12 @@ const MAX_PASSES = 40;
  * keeps the number of groups and PUG spots the fill decided.
  */
 export function improveTogether(start: Slots[], bench: CompMember[], ctx: TeamContext): { teams: Slots[]; bench: CompMember[]; total: number } {
-  const total = (ts: Slots[]) => ts.reduce((sum, t) => sum + teamScore(t, ctx), 0);
+  const total = (ts: Slots[]) => setScore(ts.map((t) => teamScore(t, ctx)), ts.map((t) => teamStrength(t, ctx)), ctx.style);
 
   const climb = (teams: Slots[], out: Array<CompMember | null>) => {
     const scores = teams.map((t) => teamScore(t, ctx));
+    const strengths = teams.map((t) => teamStrength(t, ctx));
+    let current = setScore(scores, strengths, ctx.style);
     // Positions: [group, slot] for every slot, then [-1, i] for everyone not placed.
     const positions: Array<[number, number]> = [];
     teams.forEach((_, g) => SLOTS.forEach((__, i) => positions.push([g, i])));
@@ -499,15 +540,24 @@ export function improveTogether(start: Slots[], bench: CompMember[], ctx: TeamCo
           if (pb[0] < 0 && va === null) continue; // someone not placed stays someone: no "unplacing" into nothing
           if (pa[0] < 0 && vb === null) continue;
           const touched = [...new Set([pa[0], pb[0]].filter((g) => g >= 0))];
-          const before = touched.reduce((sum, g) => sum + scores[g], 0);
+
           set(pa, vb);
           set(pb, va);
-          const after = touched.map((g) => teamScore(teams[g], ctx));
-          const gain = after.reduce((sum, x) => sum + x, 0) - before;
-          if (gain > 1e-9) {
-            touched.forEach((g, k) => (scores[g] = after[k]));
+          const oldScores = touched.map((g) => scores[g]);
+          const oldStrengths = touched.map((g) => strengths[g]);
+          touched.forEach((g) => {
+            scores[g] = teamScore(teams[g], ctx);
+            strengths[g] = teamStrength(teams[g], ctx);
+          });
+          const next = setScore(scores, strengths, ctx.style);
+          if (next > current + 1e-9) {
+            current = next;
             improved = true;
           } else {
+            touched.forEach((g, k) => {
+              scores[g] = oldScores[k];
+              strengths[g] = oldStrengths[k];
+            });
             set(pa, va);
             set(pb, vb);
           }

@@ -513,3 +513,38 @@ describe('improving all groups together', () => {
     expect(placed + bench.length).toBe(roster.length);
   });
 });
+
+describe('group style', () => {
+  // Three groups' worth with a wide spread of scores.
+  const roster = () => [
+    member('T1', 'tank', 3200), member('T2', 'tank', 2600), member('T3', 'tank', 2000),
+    member('H1', 'healer', 3200), member('H2', 'healer', 2600), member('H3', 'healer', 2000),
+    ...[3300, 3200, 3100, 2700, 2600, 2500, 2100, 2000, 1900].map((rio, k) => member(`d${k}`, 'dps', rio)),
+  ];
+  const spread = (comps: ReturnType<typeof buildComps>['comps']) => Math.max(...comps.map((c) => c.avgRio)) - Math.min(...comps.map((c) => c.avgRio));
+
+  it('even: groups much closer in strength than best overall or push', () => {
+    const even = buildComps(roster(), [], { style: 'even' }).comps;
+    const push = buildComps(roster(), [], { style: 'push' }).comps;
+    expect(even).toHaveLength(3);
+    expect(spread(even)).toBeLessThan(150);
+    expect(spread(even)).toBeLessThan(spread(push));
+  });
+
+  it('push: the strongest players end up together in group 1', () => {
+    const push = buildComps(roster(), [], { style: 'push' }).comps;
+    const g1 = [push[0].tank!, push[0].healer!, ...push[0].dps].map((p) => p.member.name).sort();
+    expect(g1).toEqual(['H1', 'T1', 'd0', 'd1', 'd2']);
+    expect(push[0].avgRio).toBeGreaterThan(push[1].avgRio);
+    expect(push[1].avgRio).toBeGreaterThan(push[2].avgRio);
+  });
+
+  it('every style still places the same people and keeps roles right', () => {
+    for (const style of ['best', 'even', 'push'] as const) {
+      const { comps, bench } = buildComps(roster(), [], { style });
+      expect(comps).toHaveLength(3);
+      expect(bench).toHaveLength(0);
+      expect(comps.every((c) => c.tank!.member.name.startsWith('T') && c.healer!.member.name.startsWith('H'))).toBe(true);
+    }
+  });
+});

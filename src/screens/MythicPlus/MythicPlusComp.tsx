@@ -11,7 +11,7 @@ import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
 import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
-import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type Leftovers, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
+import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type GroupStyle, type Leftovers, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
 
@@ -450,6 +450,12 @@ export function parseCharacter(input: string): { name: string; realm: string | n
 
 const RAID_GROUP_KEY = 'raid-group';
 
+const STYLE_CHOICES: Array<{ value: GroupStyle; label: string; explain: string }> = [
+  { value: 'best', label: 'Best overall', explain: 'The best set of groups taken together: IO in their roles, who has timed keys together, lust, battle res and the rest.' },
+  { value: 'even', label: 'Even groups (helping people get IO)', explain: 'Groups as close in strength as possible, so every group can time its keys -- for events that help people get IO.' },
+  { value: 'push', label: 'Push (strongest first)', explain: 'The strongest group you can make first, then the next strongest from who is left -- for competitive pushes. Every group still gets lust and a battle res where possible.' },
+];
+
 const LEFTOVER_CHOICES: Array<{ value: Leftovers; label: string; explain: string }> = [
   { value: 'out', label: 'Leave them out', explain: "Only complete groups -- a tank, a healer and three DPS. Anyone who doesn't fit one is listed under the groups as not placed." },
   { value: 'pug', label: 'PUG the open spots', explain: 'Everyone gets a group. Complete groups come first; a group short of a tank, a healer or a fifth player shows those spots as PUG, to fill with pick-up players.' },
@@ -729,6 +735,7 @@ export function MythicPlusComp() {
   // Splitting a whole group up means everyone gets a group, so switch that on with it.
   // What to do with people who don't make a complete group -- see LEFTOVER_CHOICES.
   const [leftovers, setLeftovers] = useState<Leftovers>('out');
+  const [groupStyle, setGroupStyle] = useState<GroupStyle>('best');
   useEffect(() => {
     if (eventKey === RAID_GROUP_KEY) setLeftovers('pug');
   }, [eventKey]);
@@ -795,7 +802,7 @@ export function MythicPlusComp() {
   const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
   // Officers per group is a cap, to spread them out: null = no limit, 0 = officers sit out.
   const [maxOfficers, setMaxOfficers] = useState<number | null>(null);
-  const { comps, bench } = useMemo(() => buildComps(available, groups, { maxOfficers, leftovers }), [available, groups, maxOfficers, leftovers]);
+  const { comps, bench } = useMemo(() => buildComps(available, groups, { maxOfficers, leftovers, style: groupStyle }), [available, groups, maxOfficers, leftovers, groupStyle]);
   const officersLeftOut = useMemo(() => bench.filter((m) => m.officer).length, [bench]);
   const officersPlaying = useMemo(() => new Set(available.filter((m) => m.officer).map((m) => m.person ?? m.name)).size, [available]);
   const risk = useMemo(() => roleRisk(available), [available]);
@@ -941,6 +948,17 @@ export function MythicPlusComp() {
               </span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 14, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                Group style
+                <select style={selectStyle} value={groupStyle} onChange={(e) => setGroupStyle(e.target.value as GroupStyle)}>
+                  {STYLE_CHOICES.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <span style={{ flexBasis: '100%', fontSize: 'var(--text-micro)', lineHeight: 1.5, marginBottom: 6 }}>{STYLE_CHOICES.find((c) => c.value === groupStyle)!.explain}</span>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 If a group isn't full
                 <select style={selectStyle} value={leftovers} onChange={(e) => setLeftovers(e.target.value as Leftovers)}>
