@@ -17,6 +17,8 @@ export interface CompMember {
   runs: MythicPlusRun[];
   /** The real person behind this character (their main's name, from the officers' alt list), when they have alts in the pool -- one person fills one slot, whichever character they bring. */
   person?: string;
+  /** Officer rank (see guildRanks.ts) -- for "officers per group". */
+  officer?: boolean;
 }
 
 /** A member in a comp slot, and whether that slot isn't the role they key as most. */
@@ -57,6 +59,9 @@ export interface Comp {
   targetLevel: number | null;
   /** Every pair in the comp that has keyed together, best record first. */
   history: Array<{ a: string; b: string } & PairRecord>;
+  /** How many officers are in the group, and whether that's fewer than asked for (roles made it impossible). */
+  officers: number;
+  officersShort: boolean;
   /** Lust, battle res, soothe, dispels, purge -- who brings each, empty when missing -- and the group buffs it has. */
   utility: { utilities: UtilityCoverage[]; buffs: string[] };
 }
@@ -216,14 +221,24 @@ function groupSlots(count: number): Role[] {
   return Array.from({ length: count }, () => SLOTS).flat();
 }
 
+// While a group still needs an officer, one is worth about this much extra -- enough to take
+// an officer a bit early rather than be forced into a poor fit for the last slot.
+const OFFICER_NEEDED_BONUS = 0.15;
+
+function officerPeople(pool: CompMember[]): number {
+  return people(pool.filter((m) => m.officer)).length;
+}
+
 /**
  * Greedy, strongest group first, filling tank, then healer, then three DPS. Each slot
  * goes to whoever fits it best: their score, how keys went when they ran with the people
  * already in, and a small cost for a role they don't key as most. It first works out how
  * many full groups the available raiders can make, and never makes a pick that would cost
  * one -- so a raider who can tank isn't spent on DPS in group 1 when group 3 needs a tank.
+ * With `officersPerGroup`, there are only as many groups as officers allow, and each group
+ * gets at least that many; a group roles make that impossible for is built anyway and flagged.
  */
-export function buildComps(members: CompMember[], groups: GuildGroup[]): { comps: Comp[]; bench: CompMember[] } {
+export function buildComps(members: CompMember[], groups: GuildGroup[], { officersPerGroup = 0 }: { officersPerGroup?: number } = {}): { comps: Comp[]; bench: CompMember[] } {
   const pairs = pairRecords(groups);
   const maxRio = Math.max(1, ...members.map((m) => m.rio));
   let pool = [...members].sort((a, b) => b.rio - a.rio);
@@ -247,8 +262,9 @@ export function buildComps(members: CompMember[], groups: GuildGroup[]): { comps
     utilityGain(m.class, team.map((t) => t.member.class)) -
     hoardCost(m, team);
 
+  const N = Math.max(0, Math.min(5, officersPerGroup));
   let groupCount = 0;
-  while (canFill(pool, groupSlots(groupCount + 1))) groupCount++;
+  while (canFill(pool, groupSlots(groupCount + 1)) && officerPeople(pool) >= N * (groupCount + 1)) groupCount++;
 
   const comps: Comp[] = [];
   for (let g = 0; g < groupCount; g++) {
@@ -256,10 +272,22 @@ export function buildComps(members: CompMember[], groups: GuildGroup[]): { comps
     const team: Placed[] = [];
     SLOTS.forEach((role, i) => {
       const rest = [...SLOTS.slice(i + 1), ...groupSlots(groupCount - g - 1)];
+      const need = N - team.filter((t) => t.member.officer).length;
+      const slotsLeft = SLOTS.length - i;
+      const officerOk = (c: CompMember) => {
+        const stillNeed = Math.max(0, need - (c.officer ? 1 : 0));
+        if (stillNeed > slotsLeft - 1) return false; // this slot has to be an officer
+        return officerPeople(pool.filter((m) => personOf(m) !== personOf(c))) >= N * (groupCount - g - 1) + stillNeed;
+      };
+      const score = (c: CompMember) => fit(c, role, team) + (need > 0 && c.officer ? OFFICER_NEEDED_BONUS : 0);
       let best: CompMember | null = null;
-      for (const c of pool) {
-        if (!roleOf(c, role) || !canFill(pool.filter((m) => personOf(m) !== personOf(c)), rest)) continue;
-        if (!best || fit(c, role, team) > fit(best, role, team)) best = c;
+      for (const strict of [true, false]) {
+        for (const c of pool) {
+          if (!roleOf(c, role) || !canFill(pool.filter((m) => personOf(m) !== personOf(c)), rest)) continue;
+          if (strict && N > 0 && !officerOk(c)) continue;
+          if (!best || score(c) > score(best)) best = c;
+        }
+        if (best) break; // no officer fits this slot's role: take the best anyone, and flag the group
       }
       // The remaining slots were fillable before this pick, so some candidate keeps them so.
       // Placing a character takes the person: their alts leave the pool too.
@@ -277,7 +305,10 @@ export function buildComps(members: CompMember[], groups: GuildGroup[]): { comps
     history.sort((x, y) => y.timed / y.runs - x.timed / x.runs || y.runs - x.runs);
 
     const [tank, healer, ...dps] = team;
+    const officers = team.filter((t) => t.member.officer).length;
     comps.push({
+      officers,
+      officersShort: officers < N,
       tank,
       healer,
       dps,

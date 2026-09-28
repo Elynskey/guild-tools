@@ -9,6 +9,7 @@ import type { AddonCalendar, CalendarEvent, MplusCharacter, MplusGuild } from '.
 import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
+import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
 import { buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -50,6 +51,7 @@ function MemberLine({ p, slot }: { p: Placed; slot: Role }) {
         <div style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{m.name}</div>
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
           {ROLE_LABEL[slot]} · {p.spec} {m.class}
+          {m.officer && <span style={{ color: 'var(--text-gold)' }}> · Officer</span>}
           {p.offRole && (
             <span style={{ color: 'var(--status-warning)' }} title={`Has played ${ROLE_LABEL[slot]} in ${m.roles.find((r) => r.role === slot)?.keys ?? 0} of their keys this season`}>
               {' '}· usually {ROLE_LABEL[m.roles[0].role]}
@@ -84,6 +86,11 @@ function CompCard({ comp, index }: { comp: Comp; index: number }) {
           <MemberLine key={d.member.name} p={d} slot="dps" />
         ))}
       </div>
+      {comp.officersShort && (
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)' }}>
+          Only {comp.officers} officer{comp.officers === 1 ? '' : 's'} here -- no other officer could fill the roles still open.
+        </div>
+      )}
       <UtilityRow utility={comp.utility} />
       <div style={{ borderTop: '1px solid var(--border-hairline)', paddingTop: 10, fontSize: 'var(--text-body-s)', display: 'flex', flexDirection: 'column', gap: 4 }}>
         {comp.history.length === 0 ? (
@@ -345,10 +352,12 @@ interface SourceChar {
   typed?: boolean;
   /** Last login (ms) from Blizzard, for the search index; null when unknown. */
   lastLogin: number | null;
+  /** Guild rank number (0 = Guild Officer); null outside the guild index. */
+  rank?: number | null;
 }
 
 function fromMplus(c: MplusCharacter): SourceChar {
-  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person, lastLogin: c.lastLogin ?? null };
+  return { name: c.name, class: c.class, spec: c.spec, role: c.role, rio: c.rioCurrent, runs: c.mythicPlusSeasonRuns, seasonKeys: c.mythicPlusSeasonKeys, person: c.person, lastLogin: c.lastLogin ?? null, rank: c.rank ?? null };
 }
 
 // Characters an officer added by name stay on this PC between visits -- a convenience, so
@@ -488,7 +497,7 @@ function PlayerSearch({
   onLookUp,
   note,
 }: {
-  index: Array<CompMember & { lastLogin: number | null }>;
+  index: Array<CompMember & { lastLogin: number | null; rank: number | null }>;
   picked: Set<string>;
   onPick: (name: string) => void;
   onLookUp: (input: string) => Promise<string | null>;
@@ -553,6 +562,7 @@ function PlayerSearch({
               <span style={{ color: 'var(--text-muted)' }}>
                 {m.class} · {rolesLabel(m)}
               </span>
+              {rankName(m.rank) && <span style={{ fontSize: 'var(--text-micro)', color: m.officer ? 'var(--text-gold)' : 'var(--text-faint)' }}>{rankName(m.rank)}</span>}
               <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', color: m.rio ? 'var(--text-gold)' : 'var(--text-faint)' }}>{m.rio ? m.rio : 'no keys'}</span>
               <span style={{ minWidth: 92, textAlign: 'right', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{lastOnText(m.lastLogin)}</span>
             </button>
@@ -646,7 +656,7 @@ export function MythicPlusComp() {
   // Everyone in the index is searchable, keys or not (someone new to keys can still come along).
   const members: CompMember[] = useMemo(
     () =>
-      source.map((r) => ({ name: r.name, class: r.class, roles: keyRoles(r.runs, { role: r.role, spec: r.spec }), rio: Math.round(r.rio), runs: r.runs, person: r.person })),
+      source.map((r) => ({ name: r.name, class: r.class, roles: keyRoles(r.runs, { role: r.role, spec: r.spec }), rio: Math.round(r.rio), runs: r.runs, person: r.person, officer: isOfficerRank(r.rank) })),
     [source],
   );
   // How much of the season we can actually see -- Raider.IO doesn't list every key (see mplusRunArchive.cjs).
@@ -665,7 +675,8 @@ export function MythicPlusComp() {
     return null;
   };
   const lastLoginOf = useMemo(() => new Map(source.map((c) => [c.name, c.lastLogin])), [source]);
-  const searchIndex = useMemo(() => members.map((m) => ({ ...m, lastLogin: lastLoginOf.get(m.name) ?? null })), [members, lastLoginOf]);
+  const rankOf = useMemo(() => new Map(source.map((c) => [c.name, c.rank ?? null])), [source]);
+  const searchIndex = useMemo(() => members.map((m) => ({ ...m, lastLogin: lastLoginOf.get(m.name) ?? null, rank: rankOf.get(m.name) ?? null })), [members, lastLoginOf, rankOf]);
   const pick = (name: string) => setPicked((prev) => new Set(prev).add(name));
   const unpick = (name: string) =>
     setPicked((prev) => {
@@ -675,7 +686,9 @@ export function MythicPlusComp() {
     });
   const groups = useMemo(() => findGuildGroups(members), [members]);
   const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
-  const { comps, bench } = useMemo(() => buildComps(available, groups), [available, groups]);
+  const [officersPerGroup, setOfficersPerGroup] = useState(0);
+  const { comps, bench } = useMemo(() => buildComps(available, groups, { officersPerGroup }), [available, groups, officersPerGroup]);
+  const officersPlaying = useMemo(() => new Set(available.filter((m) => m.officer).map((m) => m.person ?? m.name)).size, [available]);
   const risk = useMemo(() => roleRisk(available), [available]);
   const [filters, setFilters] = useState<GroupFilters>(DEFAULT_GROUP_FILTERS);
   const shownGroups = useMemo(() => filterGuildGroups(members, filters), [members, filters]);
@@ -794,9 +807,34 @@ export function MythicPlusComp() {
             )}
 
             <SectionTitle help="Built from the available raiders. Under each group: every pair in it who has run keys together this season, and how many of those keys they timed.">Suggested groups</SectionTitle>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 14, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                Officers per group
+                <select style={selectStyle} value={officersPerGroup} onChange={(e) => setOfficersPerGroup(Number(e.target.value))}>
+                  {[0, 1, 2, 3, 4, 5].map((n) => (
+                    <option key={n} value={n}>
+                      {n === 0 ? '0 (any)' : `at least ${n}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <span>
+                {officersPlaying} officer{officersPlaying === 1 ? '' : 's'} playing ({GUILD_RANKS.slice(0, OFFICER_RANK_MAX + 1).join(', ')})
+                {officersPerGroup > 0 && risk.groups > 0 && Math.floor(officersPlaying / officersPerGroup) < risk.groups && (
+                  <span style={{ color: 'var(--status-warning)' }}>
+                    {' '}
+                    -- enough for {Math.floor(officersPlaying / officersPerGroup)} of the {risk.groups} groups the roles allow
+                  </span>
+                )}
+              </span>
+            </div>
             {comps.length === 0 ? (
               <div style={{ padding: 24, border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>
-                {available.length === 0 ? 'Nobody picked yet.' : 'Not enough players for a full group -- each one needs a tank, a healer and three DPS.'}
+                {available.length === 0
+                  ? 'Nobody picked yet.'
+                  : officersPerGroup > officersPlaying
+                    ? `Not enough officers for even one group with ${officersPerGroup} -- ${officersPlaying} playing.`
+                    : 'Not enough players for a full group -- each one needs a tank, a healer and three DPS.'}
               </div>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>

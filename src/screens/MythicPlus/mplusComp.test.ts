@@ -304,3 +304,41 @@ describe('alts', () => {
     expect(roleRisk(roster).short).toEqual([{ role: 'tank', need: 1 }]);
   });
 });
+
+describe('officers per group', () => {
+  const off = (m: CompMember) => ({ ...m, officer: true });
+  const roster = () => [
+    member('T1', 'tank', 3000), member('T2', 'tank', 2900),
+    member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+    off(member('OffA', 'dps', 1000)), off(member('OffB', 'dps', 900)),
+    ...['a', 'b', 'c', 'd'].map((n) => member(n, 'dps', 2500)),
+  ];
+
+  it('puts at least that many officers in every group, even over higher scores', () => {
+    const { comps } = buildComps(roster(), [], { officersPerGroup: 1 });
+    expect(comps).toHaveLength(2);
+    expect(comps.map((c) => c.officers)).toEqual([1, 1]);
+    expect(comps.every((c) => !c.officersShort)).toBe(true);
+  });
+
+  it('makes only as many groups as there are officers to go round', () => {
+    const { comps, bench } = buildComps(roster(), [], { officersPerGroup: 2 });
+    expect(comps).toHaveLength(1);
+    expect(comps[0].officers).toBe(2);
+    expect(bench).toHaveLength(5);
+  });
+
+  it('0 means no requirement: officers are placed on score like anyone else', () => {
+    const { comps } = buildComps(roster(), [], { officersPerGroup: 0 });
+    expect(comps.map((c) => c.officers)).toEqual([0, 2]); // the low-score officers land together in group 2
+    expect(comps.some((c) => c.officersShort)).toBe(false);
+  });
+
+  it('flags a group it could not give enough officers because of roles, instead of failing', () => {
+    // Both officers are tanks; asking for 2 per group can't be met in one group (one tank slot).
+    const r = [off(member('OT1', 'tank', 1)), off(member('OT2', 'tank', 1)), member('H', 'healer', 1), ...['a', 'b', 'c'].map((n) => member(n, 'dps', 1))];
+    const { comps } = buildComps(r, [], { officersPerGroup: 2 });
+    expect(comps).toHaveLength(1);
+    expect(comps[0]).toMatchObject({ officers: 1, officersShort: true });
+  });
+});

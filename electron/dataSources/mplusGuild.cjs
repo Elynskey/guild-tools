@@ -66,7 +66,7 @@ async function activeGuildCharacters(guild, days, { now = Date.now, logger = con
     try {
       const p = await blizzard(token, `${host}/profile/wow/character/${m.character.realm.slug}/${encodeURIComponent(m.character.name.toLowerCase())}?${ns}`);
       if (p.last_login_timestamp >= cutoff) {
-        active.push({ name: p.name, realm: p.realm?.name ?? m.character.realm.slug, class: p.character_class?.name ?? '', spec: p.active_spec?.name ?? '', lastLogin: p.last_login_timestamp });
+        active.push({ name: p.name, realm: p.realm?.name ?? m.character.realm.slug, class: p.character_class?.name ?? '', spec: p.active_spec?.name ?? '', lastLogin: p.last_login_timestamp, rank: m.rank });
       }
     } catch (err) {
       logger.warn(`[mplusGuild] ${m.character.name}: ${err.message}`);
@@ -86,6 +86,9 @@ function entryFor(c, rio) {
     rioCurrent: rio?.rioCurrent ?? 0,
     mythicPlusSeasonKeys: rio?.mythicPlusSeasonKeys ?? 0,
     lastLogin: c.lastLogin ?? null,
+    // Guild rank number, 0 = the Guild Master rank (confirmed against the live roster 2026-09-27:
+    // one character at 0, 8 ranks 0-7). Names live in the app (src/screens/MythicPlus/guildRanks.ts).
+    rank: c.rank ?? null,
     person: resolveMainName(c.name),
   };
 }
@@ -135,7 +138,8 @@ function startRefresh(guild) {
  */
 function getGuildKeyers(guild, { now = Date.now } = {}) {
   const cache = loadCache();
-  if (!cache || !cache.activeDays || now() - cache.at > REFRESH_MS) startRefresh(guild);
+  const missingRanks = cache?.characters?.length && cache.characters.every((c) => c.rank === undefined);
+  if (!cache || !cache.activeDays || missingRanks || now() - cache.at > REFRESH_MS) startRefresh(guild);
   // An older list (keyers only, no last-login times) is still better than nothing while the new one builds.
   return { at: cache?.at ?? null, activeDays: ACTIVE_DAYS, refreshing: !!refreshing, characters: (cache?.characters ?? []).map(withRuns) };
 }
@@ -153,7 +157,7 @@ async function lookupCharacter(region, realm, name) {
   }
   recordSeasonRuns([{ key: p.key, runs: p.mythicPlusSeasonRuns }]);
   await backfillSeason(region, [p]);
-  return withRuns(entryFor({ name: p.name, realm: p.realm, class: p.class, spec: p.spec, lastLogin: null }, p));
+  return withRuns(entryFor({ name: p.name, realm: p.realm, class: p.class, spec: p.spec, lastLogin: null, rank: null }, p));
 }
 
 module.exports = { getGuildKeyers, refreshGuildKeyers, lookupCharacter, roleForSpec };
