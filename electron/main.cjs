@@ -259,7 +259,9 @@ ipcMain.handle('nightSnapshot:fetch', async (_event, code) => fetchNightSnapshot
 ipcMain.handle('warcraftlogs:openReport', async (_event, code) => {
   if (typeof code === 'string' && /^[A-Za-z0-9]+$/.test(code)) shell.openExternal(`https://www.warcraftlogs.com/reports/${code}`);
 });
-ipcMain.handle('update:check', async () => checkForUpdate(app.getVersion()));
+// The public manifest and /update/download are the REAL app's release -- its installer has the real appId, so running it from the
+// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds update from the tailnet page instead.
+ipcMain.handle('update:check', async () => (getProxyConfig().testMode ? null : checkForUpdate(app.getVersion())));
 ipcMain.handle('update:openReleasePage', async (_event, url) => {
   if (typeof url === 'string' && url.startsWith('https://github.com/')) shell.openExternal(url);
 });
@@ -271,7 +273,8 @@ ipcMain.handle('update:openReleasePage', async (_event, url) => {
 // installer's overwrite of this app's own files doesn't conflict with it still running --
 // the same close-then-install sequence used for every manual release this session.
 ipcMain.handle('update:downloadAndInstall', async () => {
-  const { baseUrl, apiKey } = getProxyConfig();
+  const { baseUrl, apiKey, testMode } = getProxyConfig();
+  if (testMode) throw new Error('The Test build updates from the Test downloads page, not the real release.');
   if (!baseUrl || !apiKey) throw new Error('Update download requires the API proxy to be configured.');
 
   // Re-check the manifest right before downloading (rather than trusting a value the
