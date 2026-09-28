@@ -352,6 +352,14 @@ export interface MplusGuild {
   characters: MplusCharacter[];
 }
 
+/** electron/dataSources/lootLog.cjs's normalizeRaidGroup. */
+export interface AddonRaidGroup {
+  /** ms since the epoch. */
+  capturedAt: number;
+  inRaid: boolean;
+  members: Array<{ name: string; fullName: string; className: string | null; role: 'tank' | 'healer' | 'dps' | null; online: boolean; subgroup: number | null }>;
+}
+
 /** electron/dataSources/lootLog.cjs's normalizeCalendar. */
 export interface AddonCalendar {
   /** ms since the epoch. */
@@ -401,6 +409,8 @@ export interface ElectronAPI {
   getLootRawFeeds: () => Promise<LootRawFeeds | null>;
   /** The in-game calendar the test addon saved -- test builds only; null otherwise or before the addon has saved one. */
   getAddonCalendar: () => Promise<AddonCalendar | null>;
+  /** The raid/party group the test addon last captured -- test builds only. */
+  getAddonRaidGroup: () => Promise<AddonRaidGroup | null>;
   /** Guild members with keys this season -- test builds only. */
   getMplusGuild: () => Promise<MplusGuild | null>;
   /** One character by name (realm optional, defaults to the guild's) -- test builds only; null if Raider.IO doesn't know them. */

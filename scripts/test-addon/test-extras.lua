@@ -14,6 +14,7 @@
 --   /gtloottest synctest             pretend another officer already synced (your sync button closes)
 --   /gtloottest flushtest            try ways to make WoW write WoWChatLog.txt now, without a reload
 --   /gtloottest calendar             read the next 14 days of calendar events and who's coming (saved for Guild Tools)
+--   /gtloottest raid                 capture who's in your raid/party now (also automatic when it changes), for M+ Comp
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -1180,6 +1181,60 @@ local function calendarCommand()
   C_Timer.After(1, function() startCalendarScan(true) end)
 end
 
+-- Raid group: who's in the group you're in right now, so Guild Tools can sort them into M+ groups.
+-- Captured whenever the group changes (a few seconds after the last change) and on
+-- /gtloottest raid; saved to GuildToolsLootTestDB.raidGroup and read by the app after a /reload.
+local RAID_ROLES = { TANK = "tank", HEALER = "healer", DAMAGER = "dps" }
+local raidCapturePending = false
+
+local function captureRaidGroup(verbose)
+  local members = {}
+  if IsInRaid and IsInRaid() then
+    for i = 1, GetNumGroupMembers() do
+      local name, _, subgroup, level, className, _, _, online, _, _, _, combatRole = GetRaidRosterInfo(i)
+      if name then
+        members[#members + 1] = { name = name, className = className, level = level, subgroup = subgroup, online = online and true or false, role = RAID_ROLES[combatRole] }
+      end
+    end
+  elseif IsInGroup and IsInGroup() then
+    local units = { "player" }
+    for i = 1, GetNumGroupMembers() - 1 do units[#units + 1] = "party" .. i end
+    for _, unit in ipairs(units) do
+      local name = GetUnitName and GetUnitName(unit, true) or UnitName(unit)
+      if name then
+        local className = UnitClass(unit)
+        members[#members + 1] = { name = name, className = className, level = UnitLevel and UnitLevel(unit) or nil, subgroup = 1, online = UnitIsConnected == nil or UnitIsConnected(unit) and true or false, role = RAID_ROLES[UnitGroupRolesAssigned and UnitGroupRolesAssigned(unit) or "NONE"] }
+      end
+    end
+  end
+  if #members == 0 then
+    if verbose then announce("you're not in a group -- nothing to capture. (The last capture is kept.)") end
+    return
+  end
+  GuildToolsLootTestDB.raidGroup = { capturedAt = time(), inRaid = (IsInRaid and IsInRaid()) and true or false, members = members }
+  if verbose then
+    local offline = 0
+    for _, m in ipairs(members) do
+      if not m.online then offline = offline + 1 end
+    end
+    announce("captured your " .. ((IsInRaid and IsInRaid()) and "raid" or "party") .. ": " .. #members .. " players" .. (offline > 0 and (" (" .. offline .. " offline)") or "") .. ". /reload (or /gtloottest sync) so Guild Tools sees it, then pick \"Your raid group\" in M+ Comp.")
+  end
+end
+
+do
+  local raidFrame = CreateFrame("Frame")
+  raidFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
+  raidFrame:SetScript("OnEvent", function()
+    -- Joins and leaves come in bursts; capture once, a few seconds after the last one.
+    if raidCapturePending then return end
+    raidCapturePending = true
+    C_Timer.After(3, function()
+      raidCapturePending = false
+      captureRaidGroup(false)
+    end)
+  end)
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1196,6 +1251,7 @@ local function testHelp()
   announce("  /gtloottest synctest                    -- pretend another officer synced: your sync button should close")
   announce("  /gtloottest flushtest                   -- try ways to make WoW write WoWChatLog.txt without a reload (four steps, ~65 s)")
   announce("  /gtloottest calendar                    -- read the next 14 days of calendar events and who's coming (saved for Guild Tools)")
+  announce("  /gtloottest raid                        -- capture who's in your raid/party now (also automatic when it changes), for M+ Comp")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1233,6 +1289,8 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     showDrops()
   elseif arg == "calendar" then
     calendarCommand()
+  elseif arg == "raid" then
+    captureRaidGroup(true)
   elseif arg == "help" then
     testHelp()
   else

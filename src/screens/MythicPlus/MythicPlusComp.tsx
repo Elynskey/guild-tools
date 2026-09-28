@@ -6,7 +6,7 @@ import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { Icon } from '../../design-system/Icon';
 import { specIcon } from '../../scoring/specIcons';
 import type { Role } from '../../scoring/types';
-import type { AddonCalendar, CalendarEvent, MplusCharacter, MplusGuild } from '../../electron';
+import type { AddonCalendar, AddonRaidGroup, CalendarEvent, MplusCharacter, MplusGuild } from '../../electron';
 import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
@@ -81,7 +81,8 @@ function MemberLine({ p, slot }: { p: Placed; slot: Role }) {
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
           {ROLE_LABEL[slot]} · {p.spec} {m.class}
           {m.officer && <span style={{ color: 'var(--text-gold)' }}> · Officer</span>}
-          {p.offRole && (
+          {p.noRole && <span style={{ color: 'var(--status-danger)' }}> · standing in, not their role</span>}
+          {p.offRole && !p.noRole && (
             <span style={{ color: 'var(--status-warning)' }} title={`Has played ${ROLE_LABEL[slot]} in ${m.roles.find((r) => r.role === slot)?.keys ?? 0} of their keys this season`}>
               {' '}· usually {ROLE_LABEL[m.roles[0].role]}
               {m.roleScores?.[m.roles[0].role] ? ` (${Math.round(m.roleScores[m.roles[0].role])})` : ''}
@@ -118,6 +119,11 @@ function CompCard({ comp, index }: { comp: Comp; index: number }) {
           <MemberLine key={d.member.name} p={d} slot="dps" />
         ))}
       </div>
+      {comp.missingRoles.length > 0 && (
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-danger)' }}>
+          No {comp.missingRoles.map((r) => ROLE_LABEL[r].toLowerCase()).join(' or ')} for this group -- someone is standing in.
+        </div>
+      )}
       {comp.officersShort && (
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)' }}>
           Only {comp.officers} officer{comp.officers === 1 ? '' : 's'} here -- no other officer could fill the roles still open.
@@ -420,6 +426,8 @@ export function parseCharacter(input: string): { name: string; realm: string | n
   return { name: name.trim(), realm: realm ? realm.replace(/([a-z])([A-Z])/g, '$1 $2') : null };
 }
 
+const RAID_GROUP_KEY = 'raid-group';
+
 function eventKeyOf(e: CalendarEvent): string {
   return `${e.start}|${e.title}`;
 }
@@ -439,6 +447,7 @@ function ageText(ms: number): string {
 }
 
 function EventPicker({
+  raidGroup,
   calendar,
   eventKey,
   onPick,
@@ -448,6 +457,7 @@ function EventPicker({
   result,
   onLookUp,
 }: {
+  raidGroup: AddonRaidGroup | null;
   calendar: AddonCalendar | null;
   eventKey: string;
   onPick: (key: string) => void;
@@ -458,19 +468,24 @@ function EventPicker({
   onLookUp: (names: string[]) => Promise<void>;
 }) {
   const [lookingUp, setLookingUp] = useState(false);
-  if (!calendar) {
+  if (!calendar && !raidGroup) {
     return (
       <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', lineHeight: 1.6, maxWidth: 720 }}>
-        No calendar yet. In game, with the Guild Tools Loot TEST addon on, type <code>/gtloottest calendar</code>, then <code>/reload</code>. Until then, pick who's available by hand below.
+        Nothing from the game yet. In game, with the Guild Tools Loot TEST addon on: <code>/gtloottest raid</code> in your group, or <code>/gtloottest calendar</code>, then <code>/reload</code>. Until then, search for players below.
       </div>
     );
   }
-  const upcoming = calendar.events.filter((e) => e.start >= new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 16));
+  const upcoming = (calendar?.events ?? []).filter((e) => e.start >= new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 16));
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>
         <select style={{ ...selectStyle, minWidth: 320 }} value={eventKey} onChange={(e) => onPick(e.target.value)}>
-          <option value="">No event -- everyone</option>
+          <option value="">No event -- search for players</option>
+          {raidGroup && (
+            <option value={RAID_GROUP_KEY}>
+              {raidGroup.inRaid ? 'Your raid group' : 'Your party'} -- {raidGroup.members.length} players (captured {ageText(raidGroup.capturedAt)})
+            </option>
+          )}
           {upcoming.map((e) => (
             <option key={eventKeyOf(e)} value={eventKeyOf(e)}>
               {eventLabel(e)}
@@ -482,7 +497,7 @@ function EventPicker({
           Count tentative as coming
         </label>
         <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-          Calendar read {ageText(calendar.scannedAt)} · {upcoming.length} upcoming event{upcoming.length === 1 ? '' : 's'}
+          {calendar ? `Calendar read ${ageText(calendar.scannedAt)} · ${upcoming.length} upcoming event${upcoming.length === 1 ? '' : 's'}` : 'No calendar saved yet (/gtloottest calendar)'}
         </span>
       </div>
       {selected && !selected.invites && (
@@ -665,10 +680,29 @@ export function MythicPlusComp() {
   const [calendar, setCalendar] = useState<AddonCalendar | null>(null);
   const [eventKey, setEventKey] = useState('');
   const [includeMaybe, setIncludeMaybe] = useState(false);
+  const [raidGroup, setRaidGroup] = useState<AddonRaidGroup | null>(null);
   useEffect(() => {
     void window.electronAPI?.getAddonCalendar?.().then(setCalendar);
+    void window.electronAPI?.getAddonRaidGroup?.().then(setRaidGroup);
   }, []);
-  const selectedEvent = calendar?.events.find((e) => eventKeyOf(e) === eventKey) ?? null;
+  // The captured group reads like an event everyone in it has accepted.
+  const raidEvent: CalendarEvent | null = useMemo(
+    () =>
+      raidGroup && {
+        title: raidGroup.inRaid ? 'Your raid group' : 'Your party',
+        start: new Date(raidGroup.capturedAt).toISOString().slice(0, 16),
+        calendarType: 'RAID_GROUP',
+        note: null,
+        invites: raidGroup.members.map((m) => ({ name: m.name, fullName: m.fullName, className: m.className, status: m.online ? 'in group' : 'offline', answer: 'coming' as const })),
+      },
+    [raidGroup],
+  );
+  const selectedEvent = eventKey === RAID_GROUP_KEY ? raidEvent : (calendar?.events.find((e) => eventKeyOf(e) === eventKey) ?? null);
+  // Splitting a whole group up means everyone gets a group, so switch that on with it.
+  const [everyonePlays, setEveryonePlays] = useState(false);
+  useEffect(() => {
+    if (eventKey === RAID_GROUP_KEY) setEveryonePlays(true);
+  }, [eventKey]);
 
   // Who's in the pool: every guild member with keys this season (the proxy rebuilds that
   // list in the background, see mplusGuild.cjs), falling back to the raid roster until the
@@ -731,7 +765,7 @@ export function MythicPlusComp() {
   const groups = useMemo(() => findGuildGroups(members), [members]);
   const available = useMemo(() => members.filter((m) => picked.has(m.name)), [members, picked]);
   const [officersPerGroup, setOfficersPerGroup] = useState(0);
-  const { comps, bench } = useMemo(() => buildComps(available, groups, { officersPerGroup }), [available, groups, officersPerGroup]);
+  const { comps, bench } = useMemo(() => buildComps(available, groups, { officersPerGroup, everyonePlays }), [available, groups, officersPerGroup, everyonePlays]);
   const officersPlaying = useMemo(() => new Set(available.filter((m) => m.officer).map((m) => m.person ?? m.name)).size, [available]);
   const risk = useMemo(() => roleRisk(available), [available]);
   const [filters, setFilters] = useState<GroupFilters>(DEFAULT_GROUP_FILTERS);
@@ -796,6 +830,7 @@ export function MythicPlusComp() {
           <>
             <SectionTitle help="Upcoming events from the in-game calendar, read by the Guild Tools Loot TEST addon (it reads the calendar when you log in, or when you type /gtloottest calendar, and Guild Tools sees it after a /reload or logout). Picking one marks everyone who hasn't accepted or signed up as unavailable.">Event</SectionTitle>
             <EventPicker
+              raidGroup={raidGroup}
               calendar={calendar}
               eventKey={eventKey}
               onPick={setEventKey}
@@ -861,6 +896,10 @@ export function MythicPlusComp() {
                     </option>
                   ))}
                 </select>
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }} title="Groups of 5 until everyone is in one -- complete groups first, then the rest as well as their roles allow (flagged where a group has nobody for a role).">
+                <input type="checkbox" checked={everyonePlays} onChange={(e) => setEveryonePlays(e.target.checked)} />
+                Everyone plays
               </label>
               <span>
                 {officersPlaying} officer{officersPlaying === 1 ? '' : 's'} playing ({GUILD_RANKS.slice(0, OFFICER_RANK_MAX + 1).join(', ')})

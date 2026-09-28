@@ -182,5 +182,50 @@ check("an event that only answers on the retry gets its list", retry and retry.i
 check("two events with the same title keep their own sign-ups", later and later.invites and later.invites[1].name == "Nightestrike")
 check("the retry opened the missed event a second time", calendar[0][30][1].opens == 2, tostring(calendar[0][30][1].opens))
 
+
+-- ======= Raid group capture =======
+local raid = {
+  { "Narima", 2, 1, 90, "Death Knight", "DEATHKNIGHT", "Zone", true, false, nil, false, "TANK" },
+  { "Vadailla", 1, 1, 90, "Shaman", "SHAMAN", "Zone", true, false, nil, false, "HEALER" },
+  { "Odasa-ArgentDawn", 5, 2, 90, "Shaman", "SHAMAN", "Zone", false, false, nil, false, "DAMAGER" },
+}
+local inRaid, inGroup = true, true
+IsInRaid = function() return inRaid end
+IsInGroup = function() return inGroup end
+GetNumGroupMembers = function() return inRaid and #raid or 2 end
+GetRaidRosterInfo = function(i) local r = raid[i]; if r then return table.unpack(r) end end
+UnitClass = function(unit) return unit == "player" and "Priest" or "Rogue" end
+UnitGroupRolesAssigned = function(unit) return unit == "player" and "HEALER" or "DAMAGER" end
+UnitIsConnected = function() return true end
+UnitLevel = function() return 90 end
+GetUnitName = function(unit) return unit == "player" and "Tester-ArgentDawn" or "Buddy" end
+
+printed = {}
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+local rg = GuildToolsLootTestDB.raidGroup
+check("captures everyone in the raid", rg and #rg.members == 3 and rg.inRaid == true)
+check("with class, subgroup, online and the role they're assigned", rg and rg.members[1].className == "Death Knight" and rg.members[1].role == "tank" and rg.members[2].role == "healer" and rg.members[3].role == "dps" and rg.members[3].online == false and rg.members[3].subgroup == 2)
+check("keeps the realm on a cross-realm name", rg and rg.members[3].name == "Odasa-ArgentDawn")
+check("says what it captured", table.concat(printed, " "):find("3 players (1 offline)", 1, true) ~= nil, table.concat(printed, " "):sub(1, 200))
+
+inRaid = false
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+rg = GuildToolsLootTestDB.raidGroup
+check("a 5-man party works too (player + party members)", rg and #rg.members == 2 and rg.members[1].name == "Tester-ArgentDawn" and rg.members[1].role == "healer" and rg.inRaid == false)
+
+inGroup = false
+printed = {}
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+check("out of a group it keeps the last capture and says so", GuildToolsLootTestDB.raidGroup == rg and table.concat(printed, " "):find("not in a group", 1, true) ~= nil)
+
+-- The roster-change event captures by itself, once, after the burst settles.
+inGroup, inRaid = true, true
+GuildToolsLootTestDB.raidGroup = nil
+timers = {}
+fire("GROUP_ROSTER_UPDATE"); fire("GROUP_ROSTER_UPDATE"); fire("GROUP_ROSTER_UPDATE")
+check("a burst of roster changes schedules one capture", #timers == 1, tostring(#timers))
+runTimers()
+check("...which saves the raid", GuildToolsLootTestDB.raidGroup and #GuildToolsLootTestDB.raidGroup.members == 3)
+
 print(string.format("%d/%d checks passed", checks - failed, checks))
 os.exit(failed == 0 and 0 or 1)

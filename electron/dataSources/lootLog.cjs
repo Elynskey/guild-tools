@@ -252,6 +252,35 @@ function normalizeCalendar(db) {
   };
 }
 
+/**
+ * The raid/party group the test addon last captured (scripts/test-addon/test-extras.lua,
+ * /gtloottest raid or automatically on roster changes): names without a realm suffix.
+ * @returns {{ capturedAt: number, inRaid: boolean, members: Array<{ name: string, fullName: string, className: string | null, role: 'tank' | 'healer' | 'dps' | null, online: boolean, subgroup: number | null }> } | null}
+ */
+function normalizeRaidGroup(db) {
+  const g = db?.raidGroup;
+  if (!g || !Array.isArray(g.members) || g.members.length === 0) return null;
+  return {
+    capturedAt: Number(g.capturedAt) > 0 ? Number(g.capturedAt) * 1000 : 0,
+    inRaid: g.inRaid === true,
+    members: g.members
+      .filter((m) => m && typeof m.name === 'string')
+      .map((m) => ({
+        name: m.name.split('-')[0],
+        fullName: m.name,
+        className: m.className ?? null,
+        role: ['tank', 'healer', 'dps'].includes(m.role) ? m.role : null,
+        online: m.online !== false,
+        subgroup: Number(m.subgroup) || null,
+      })),
+  };
+}
+
+/** The group the addon on this PC last captured, or null if it never has. */
+function getAddonRaidGroup() {
+  return normalizeRaidGroup(readAddonDb());
+}
+
 /** The calendar the addon on this PC last saved, or null if it never has. */
 function getAddonCalendar() {
   return normalizeCalendar(readAddonDb());
@@ -365,6 +394,8 @@ module.exports = {
   withAddonFlavor,
   getAddonCalendar,
   normalizeCalendar,
+  getAddonRaidGroup,
+  normalizeRaidGroup,
   getLootRecords,
   getAddonDataStamp,
   getAddonChatLogging,

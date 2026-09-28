@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getLiveLootStore: () => ipcRenderer.invoke('testTools:liveLootStore'),
   getLootRawFeeds: () => ipcRenderer.invoke('testTools:rawFeeds'),
   getAddonCalendar: () => ipcRenderer.invoke('testTools:calendar'),
+  getAddonRaidGroup: () => ipcRenderer.invoke('testTools:raidGroup'),
   getMplusGuild: () => ipcRenderer.invoke('testTools:mplusGuild'),
   lookupMplusCharacter: (name, realm) => ipcRenderer.invoke('testTools:mplusCharacter', name, realm),
   injectTestWin: () => ipcRenderer.invoke('testTools:injectWin'),

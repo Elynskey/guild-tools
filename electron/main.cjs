@@ -33,7 +33,7 @@ const { listCraftRequests, addCraftRequest, fulfillCraftRequest, removeCraftRequ
 const { signIn: bnetSignIn } = require('./dataSources/bnetAuth.cjs');
 const { signIn: discordSignIn } = require('./dataSources/discordAuth.cjs');
 const { loadSession, saveSession, clearSession } = require('./dataSources/authSession.cjs');
-const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar } = require('./dataSources/lootLog.cjs');
+const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar, getAddonRaidGroup } = require('./dataSources/lootLog.cjs');
 const { getChatLogStatus } = require('./dataSources/lootChatTail.cjs');
 const { getCombatLogStatus, recentKills } = require('./dataSources/lootCombatLog.cjs');
 const pipelineLog = require('./dataSources/pipelineLog.cjs');
@@ -142,6 +142,13 @@ ipcMain.handle('testTools:mplusCharacter', async (_event, name, realm) => {
   const r = typeof realm === 'string' && realm.trim() ? realm.trim() : guild.realm;
   if (proxyClient.isAvailable()) return proxyClient.lookupMplusCharacter(name.trim(), r);
   return lookupCharacter(guild.region, r, name.trim());
+});
+
+// The raid/party group the test addon last captured (/gtloottest raid, or automatically when the
+// group changes): M+ Comp's "Your raid group" splits it into groups. Test addon only, so test builds only.
+ipcMain.handle('testTools:raidGroup', async () => {
+  if (!isTestModeBuild) return null;
+  return getAddonRaidGroup();
 });
 
 // The in-game calendar the test addon saved (/gtloottest calendar, or automatically at login):

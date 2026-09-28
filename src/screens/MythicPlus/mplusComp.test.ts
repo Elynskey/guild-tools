@@ -378,3 +378,39 @@ describe('scores in other roles', () => {
     expect(comps[0].dps.map((d) => d.member.name)).toContain('FlexTank');
   });
 });
+
+describe('everyone plays', () => {
+  // 15 in the group, only 2 tanks and 2 healers -- still 3 groups of 5.
+  const group15 = () => [
+    member('T1', 'tank', 3000), member('T2', 'tank', 2900),
+    member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+    { ...member('Flex', 'dps', 2800), roleScores: { tank: 0, healer: 2000, dps: 2800 } },
+    ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((n, k) => member(n, 'dps', 2500 - k)),
+  ].map((m) => ({ ...m, roles: m.roleScores ? [{ role: 'dps' as const, spec: 'x', keys: 5 }, { role: 'healer' as const, spec: 'y', keys: 0 }] : m.roles }));
+
+  it('without it, only as many complete groups as the roles allow', () => {
+    const { comps, bench } = buildComps(group15(), []);
+    expect(comps).toHaveLength(2); // two tanks, so two complete groups
+    expect(bench).toHaveLength(5);
+    const all = buildComps(group15(), [], { everyonePlays: true }).comps;
+    expect(all).toHaveLength(3);
+    expect(all[2].missingRoles).toEqual(['tank']); // Flex heals the third; nobody can tank it
+  });
+
+  it('puts everyone in a group of 5, and says which slot has nobody for its role', () => {
+    const r = group15().filter((m) => m.name !== 'Flex').concat([member('k', 'dps', 1)]);
+    expect(buildComps(r, []).comps).toHaveLength(2);
+    const { comps, bench } = buildComps(r, [], { everyonePlays: true });
+    expect(comps).toHaveLength(3);
+    expect(bench).toHaveLength(0);
+    expect(comps.slice(0, 2).every((c) => c.missingRoles.length === 0)).toBe(true);
+    expect(comps[2].missingRoles).toEqual(['tank', 'healer']);
+  });
+
+  it('leaves a remainder under 5 unplaced', () => {
+    const r = group15().slice(0, 12);
+    const { comps, bench } = buildComps(r, [], { everyonePlays: true });
+    expect(comps).toHaveLength(2);
+    expect(bench).toHaveLength(2);
+  });
+});
