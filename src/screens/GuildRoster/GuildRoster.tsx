@@ -208,6 +208,14 @@ export function GuildRoster() {
               Snapshot #{snap?.id} taken {snap ? new Date(snap.takenAt).toLocaleString() : ''}
               {data.snapshots[0]?.label === 'baseline' && <> · baseline {new Date(data.snapshots[0].takenAt).toLocaleDateString()} (first-seen dates from it mean “on or before”)</>}
               {data.scan && <> · last scan: {data.scan.scanned} profiles read, {data.scan.cached} cached, {data.scan.errors.length} errors</>}
+              {' · '}
+              {data.lastImport ? (
+                <>
+                  addon export from {new Date(data.lastImport.exportedAt).toLocaleString()} by {data.lastImport.exportedBy} ({ago(data.lastImport.exportedAt)}, {data.lastImport.matched} matched)
+                </>
+              ) : (
+                'no addon export imported yet'
+              )}
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 12, marginBottom: 20 }}>
@@ -250,18 +258,19 @@ export function GuildRoster() {
                 <Input placeholder="Search name or realm" value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: 220 }} />
                 <Select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} options={FILTERS} style={{ minWidth: 220 }} />
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1.1fr 50px 1.3fr 60px 110px 1.2fr', gap: 10, padding: '6px 0', fontSize: 'var(--text-micro)', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 44px 1.2fr 50px 100px 1.2fr 1fr', gap: 10, padding: '6px 0', fontSize: 'var(--text-micro)', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
                 <span>Character</span>
                 <span>Rank</span>
                 <span>Lvl</span>
                 <span>Class · spec</span>
                 <span>iLvl</span>
                 <span>Last active</span>
+                <span>Public note</span>
                 <span>Flags</span>
               </div>
               <div style={{ maxHeight: 640, overflowY: 'auto' }}>
                 {rows.slice(0, 1200).map((m) => (
-                  <div key={m.id} style={{ display: 'grid', gridTemplateColumns: '1.6fr 1.1fr 50px 1.3fr 60px 110px 1.2fr', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--border-hairline)', fontSize: 'var(--text-body-s)', opacity: m.hidden || !m.inGuild ? 0.55 : 1 }}>
+                  <div key={m.id} style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 44px 1.2fr 50px 100px 1.2fr 1fr', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--border-hairline)', fontSize: 'var(--text-body-s)', opacity: m.hidden || !m.inGuild ? 0.55 : 1 }}>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`${m.name}-${m.realm}`}>
                       <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{m.name}</span>
                       <span style={{ color: 'var(--text-faint)' }}> {m.realm}</span>
@@ -273,6 +282,9 @@ export function GuildRoster() {
                     <span style={{ color: m.inactive ? 'var(--text-faint)' : 'var(--text-body)' }} title={m.lastActivity ? `${new Date(m.lastActivity.at).toLocaleString()}${m.lastActivity.approximate ? ' (approximate, from the addon)' : ''}` : 'No activity known'}>
                       {m.lastActivity?.approximate ? '~' : ''}
                       {ago(m.lastActivity?.at)}
+                    </span>
+                    <span style={{ color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={m.publicNote ?? ''}>
+                      {m.publicNote || '—'}
                     </span>
                     <span style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                       {m.isAlt && <Badge tone="info">alt</Badge>}

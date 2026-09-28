@@ -25,6 +25,7 @@ const { resolveDataDir } = require('./dataDir.cjs');
 //   snapshots/<id>.json   { id, takenAt, label, members: SnapshotMember[] }
 //   scan-state.json       the in-progress scan, so an interrupted scan resumes
 //   static.json           Blizzard's class/race names (static data, fetched once)
+//   imports.json          one row per addon-export import (when the export was taken, by whom, matches)
 
 /** How recent a character's last activity must be to count as active. The one place this lives. */
 const ACTIVE_WINDOW_DAYS = 90;
@@ -105,6 +106,8 @@ const saveEvents = (events) => writeJson('events.json', events);
 const loadScanState = () => readJson('scan-state.json', null);
 const saveScanState = (state) => writeJson('scan-state.json', state);
 const loadStatic = () => readJson('static.json', null);
+const loadImports = () => readJson('imports.json', []);
+const saveImports = (rows) => writeJson('imports.json', rows);
 const saveStatic = (value) => writeJson('static.json', value);
 
 // ---- Rank map ------------------------------------------------------------------------------------
@@ -135,6 +138,18 @@ function setRankName(rank, name) {
   if (!trimmed) throw new Error('Rank name cannot be empty.');
   const map = loadRankMap();
   map[n] = trimmed.slice(0, 40);
+  writeJson('rank-map.json', map);
+  return map;
+}
+
+/** Sets several rank names at once (from an addon export, which has the in-game names). */
+function setRankNames(names) {
+  const map = loadRankMap();
+  for (const [rank, name] of Object.entries(names)) {
+    const n = Number(rank);
+    const trimmed = String(name ?? '').trim();
+    if (Number.isInteger(n) && n >= 0 && n <= 9 && trimmed) map[n] = trimmed.slice(0, 40);
+  }
   writeJson('rank-map.json', map);
   return map;
 }
@@ -290,6 +305,7 @@ function adminRoster({ now = Date.now() } = {}) {
     snapshots,
     events: loadEvents().slice(-200),
     scan: loadScanState(),
+    lastImport: loadImports().at(-1) ?? null,
   };
 }
 
@@ -310,11 +326,14 @@ module.exports = {
   saveMembers,
   loadScanState,
   saveScanState,
+  loadImports,
+  saveImports,
   loadStatic,
   saveStatic,
   loadRankMap,
   ensureRankPlaceholders,
   setRankName,
+  setRankNames,
   listSnapshots,
   loadSnapshot,
   addSnapshot,

@@ -394,6 +394,8 @@ export interface GuildRosterAdmin {
   members: GuildRosterMember[];
   snapshots: { id: number; takenAt: number; label: string | null; memberCount: number }[];
   events: GuildRosterEvent[];
+  /** The most recent addon-export import: how stale the notes and last-online estimates are. */
+  lastImport: { importedAt: number; exportedAt: number; exportedBy: string | null; gameMemberCount: number | null; exported: number; matched: number; unmatched: string[]; notInExport: number } | null;
   scan: { startedAt: number; finishedAt: number | null; total: number; pending: string[]; cached: number; scanned: number; unresolved: number; errors: { name: string; realm: string; error: string }[] } | null;
 }
 

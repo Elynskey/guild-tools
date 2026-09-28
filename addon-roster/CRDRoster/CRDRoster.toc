@@ -1,0 +1,8 @@
+## Interface: 120100
+## Title: CRD Roster
+## Notes: /crdroster export saves the guild roster (names, ranks, public notes, last online) for Guild Tools' Guild Roster import. Never reads officer notes.
+## Author: Casual Raid Days
+## Version: 1.0
+## SavedVariables: CRDRosterDB
+
+CRDRoster.lua
