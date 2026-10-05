@@ -28,7 +28,7 @@ const { fetchRecipeCatalogue, getCachedRecipeCatalogue } = require('./dataSource
 const { fetchRaidNightsList, fetchPullFeedback } = require('./dataSources/fetchPullFeedback.cjs');
 const { fetchNightSnapshotForCode } = require('./dataSources/fetchNightSnapshot.cjs');
 const { checkForUpdate } = require('./dataSources/updateCheck.cjs');
-const { checkForTestUpdate, TEST_PAGE_URL } = require('./dataSources/testUpdateCheck.cjs');
+const { checkForTestUpdate, getTestPage } = require('./dataSources/testUpdateCheck.cjs');
 const { listCraftRequests, addCraftRequest, fulfillCraftRequest, removeCraftRequest } = require('./dataSources/fetchCraftRequests.cjs');
 const { signIn: bnetSignIn } = require('./dataSources/bnetAuth.cjs');
 const { signIn: discordSignIn } = require('./dataSources/discordAuth.cjs');
@@ -310,14 +310,14 @@ ipcMain.handle('warcraftlogs:openReport', async (_event, code) => {
   if (typeof code === 'string' && /^[A-Za-z0-9]+$/.test(code)) shell.openExternal(`https://www.warcraftlogs.com/reports/${code}`);
 });
 // The public manifest and /update/download are the REAL app's release -- its installer has the real appId, so running it from the
-// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds check the tailnet Test page instead.
+// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds check the Test downloads page instead.
 function checkForAnyUpdate() {
   const { testMode, buildId } = getProxyConfig();
   return testMode ? checkForTestUpdate(buildId) : checkForUpdate(app.getVersion());
 }
 ipcMain.handle('update:check', async () => checkForAnyUpdate());
 ipcMain.handle('update:openReleasePage', async (_event, url) => {
-  if (typeof url === 'string' && (url.startsWith('https://github.com/') || url === TEST_PAGE_URL)) shell.openExternal(url);
+  if (typeof url === 'string' && (url.startsWith('https://github.com/') || url === getTestPage().url)) shell.openExternal(url);
 });
 
 // One-click update: the proxy holds the only credential (GITHUB_TOKEN) that can read a
@@ -334,12 +334,12 @@ ipcMain.handle('update:downloadAndInstall', async () => {
   // renderer might pass in) to get the expected hash -- the manifest itself comes from
   // gist.githubusercontent.com over HTTPS, so this is a real, independently-sourced
   // integrity check on the installer the proxy hands back, not just a formality.
-  // A Test build re-checks the Test page instead and downloads its own installer straight from there (tailnet only).
+  // A Test build re-checks the Test page instead and downloads its own installer straight from there, with the page's service token.
   const manifest = await checkForAnyUpdate();
   if (!manifest?.sha256) throw new Error('Could not verify this update -- no checksum is published for it yet. Try again shortly, or download it manually from the release page.');
 
   const res = testMode
-    ? await fetch(manifest.installerUrl)
+    ? await fetch(manifest.installerUrl, { headers: getTestPage().headers, redirect: 'error' })
     : await fetch(`${baseUrl}/update/download`, { headers: { 'X-Proxy-Key': apiKey } });
   if (!res.ok) throw new Error(`Update download failed: ${res.status} ${res.statusText}`);
 

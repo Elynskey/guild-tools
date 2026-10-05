@@ -64,7 +64,7 @@ export interface ProfessionsProgress {
 export interface UpdateInfo {
   version: string;
   releaseUrl: string;
-  /** Set only in the Test build, whose updates come from the tailnet Test page (electron/dataSources/testUpdateCheck.cjs). */
+  /** Set only in the Test build, whose updates come from the Test downloads page (electron/dataSources/testUpdateCheck.cjs). */
   isTestBuild?: boolean;
   builtAt?: string | null;
 }

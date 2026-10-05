@@ -12,3 +12,4 @@ electron/dataSources/proxyConfig.generated.cjs
 addon-test/
 
 web-dist/
+.wrangler/

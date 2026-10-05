@@ -1,8 +1,13 @@
-// Publishes the latest Guild Tools TEST installer and the test addon to the VPS, on a page only the tailnet can open:
-//   https://mct-vps.__TAILNET__.ts.net/guild/test/
-// Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, copies it to the server and runs
-// web/deploy/test-downloads.sh there (backup first, nginx -t, automatic rollback, reload not restart).
+// Publishes the latest Guild Tools TEST installer and the test addon to the Test downloads page:
+//   Cloudflare: <the guild-tools-web Worker>/test/, behind the officer sign-in (files in the R2 bucket guild-tools-test, see
+//               web/cloudflare). The Test app's update check reads it with a service token.
+//   VPS:        https://mct-vps.__TAILNET__.ts.net/guild/test/ (tailnet only), still published so Test builds from before the move
+//               find their next update there. Skip it with --no-vps once every Test app has updated past the move.
+// Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, uploads it to R2 (manifest.json last,
+// so it never names a file that isn't there yet), then copies it to the server and runs web/deploy/test-downloads.sh there (backup
+// first, nginx -t, automatic rollback, reload not restart).
 //   node scripts/publish-test-build.mjs             build the site, upload it, publish it
+//   node scripts/publish-test-build.mjs --no-vps    Cloudflare only
 //   node scripts/publish-test-build.mjs --dry-run   build the site in a temp folder and stop
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, copyFileSync, writeFileSync } from 'node:fs';
@@ -13,6 +18,8 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HOST = 'mct-vps';
 const dryRun = process.argv.includes('--dry-run');
+const skipVps = process.argv.includes('--no-vps');
+const R2_BUCKET = 'guild-tools-test';
 
 const version = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const installer = path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.exe`);
@@ -82,7 +89,7 @@ li { margin: 4px 0; }
 <body>
 <main>
 <h1>Guild Tools TEST downloads</h1>
-<p class="muted">Version ${esc(version)}, built ${esc(built)}. For Windows PCs on the tailnet.</p>
+<p class="muted">Version ${esc(version)}, built ${esc(built)}. For Windows PCs.</p>
 
 <div class="card warn"><b>Close the real Guild Tools app before a test raid.</b> Both apps read the same WoW chat log, and the real one can copy test wins into the live loot store. The Test app itself only writes to the test data.</div>
 
@@ -117,6 +124,23 @@ li { margin: 4px 0; }
 console.log(`staged ${site}\n  installer ${installerName} ${mb(installerInfo.bytes)}\n  addon ${addonZipName} ${mb(addonInfo.bytes)}`);
 if (dryRun) {
   console.log('dry run: stopped before uploading');
+  process.exit(0);
+}
+
+// Cloudflare R2. wrangler's own login is used (npx wrangler login once).
+const r2Put = (file, contentType) =>
+  execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `${R2_BUCKET}/${path.basename(file)}`, '--file', file, '--content-type', contentType, '--remote'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  });
+r2Put(path.join(site, installerName), 'application/vnd.microsoft.portable-executable');
+r2Put(path.join(site, addonZipName), 'application/zip');
+r2Put(path.join(site, 'index.html'), 'text/html; charset=utf-8');
+r2Put(path.join(site, 'manifest.json'), 'application/json');
+console.log('\npublished to Cloudflare: /test/ on the guild-tools-web Worker');
+if (skipVps) {
+  rmSync(stage, { recursive: true, force: true });
   process.exit(0);
 }
 

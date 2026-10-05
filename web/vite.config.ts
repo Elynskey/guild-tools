@@ -55,11 +55,12 @@ function devGateway(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   root: __dirname,
-  base: '/guild/',
+  // /guild/ on the VPS (nginx); the site root on Cloudflare (npm run web:build:cf builds with --mode cloudflare).
+  base: mode === 'cloudflare' ? '/' : '/guild/',
   plugins: [react(), csp(), devGateway()],
   resolve: { dedupe: ['react', 'react-dom'] },
   server: { port: 5180, strictPort: true, fs: { allow: [repo] } },
   build: { outDir: path.join(repo, 'web-dist'), emptyOutDir: true, sourcemap: false, target: 'es2020' },
-});
+}));
