@@ -127,12 +127,13 @@ if (dryRun) {
   process.exit(0);
 }
 
-// Cloudflare R2. wrangler's own login is used (npx wrangler login once).
+// Cloudflare R2. wrangler's own login is used (npx wrangler login once). Run straight through node, never a shell: Windows' shell
+// split "text/html; charset=utf-8" at the semicolon (found on the first publish, 2026-10-05).
+const WRANGLER = path.join(ROOT, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
 const r2Put = (file, contentType) =>
-  execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `${R2_BUCKET}/${path.basename(file)}`, '--file', file, '--content-type', contentType, '--remote'], {
+  execFileSync(process.execPath, [WRANGLER, 'r2', 'object', 'put', `${R2_BUCKET}/${path.basename(file)}`, '--file', file, '--content-type', contentType, '--remote'], {
     cwd: ROOT,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
   });
 r2Put(path.join(site, installerName), 'application/vnd.microsoft.portable-executable');
 r2Put(path.join(site, addonZipName), 'application/zip');
