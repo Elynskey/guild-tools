@@ -1,3 +1,4 @@
+import { Icon } from '../../design-system/Icon';
 import { Tooltip } from '../../design-system/Tooltip';
 
 interface RefreshButtonProps {
@@ -6,10 +7,9 @@ interface RefreshButtonProps {
 }
 
 /**
- * The header's refresh control, styled with the guild crest instead of a generic
- * icon (per guild request) — reuses the design system's .crd-iconbtn classes for
- * consistent sizing/hover/disabled behavior, just with an <img> child instead of
- * the lucide Icon component.
+ * The header's refresh control: the standard circular-arrows icon, 44px tap target,
+ * spinning while a refresh is running (see .refresh-spinning in RaiderStatus.css).
+ * Earlier versions showed the guild crest here; it read as a logo, not a button.
  */
 export function RefreshButton({ onRefresh, refreshing }: RefreshButtonProps) {
   return (
@@ -17,12 +17,11 @@ export function RefreshButton({ onRefresh, refreshing }: RefreshButtonProps) {
       <button
         type="button"
         aria-label="Refresh live data"
-        title="Refresh live data"
         disabled={refreshing}
         onClick={onRefresh}
-        className={`crd-iconbtn crd-iconbtn--sm${refreshing ? ' refresh-spinning' : ''}`}
+        className={`crd-iconbtn crd-iconbtn--tap crd-iconbtn--framed${refreshing ? ' refresh-spinning' : ''}`}
       >
-        <img src="./assets/guild-emblem.png" alt="" style={{ width: 16, height: 16, objectFit: 'contain' }} />
+        <Icon name="refresh-cw" size={18} />
       </button>
     </Tooltip>
   );

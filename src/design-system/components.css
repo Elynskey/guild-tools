@@ -24,6 +24,7 @@
 .crd-iconbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--text-muted);cursor:pointer;transition:var(--transition-control)}
 .crd-iconbtn--sm{width:var(--control-h-sm);height:var(--control-h-sm)}
 .crd-iconbtn--md{width:var(--control-h-md);height:var(--control-h-md)}
+.crd-iconbtn--tap{width:var(--tap-min);height:var(--tap-min)}
 .crd-iconbtn:hover{color:var(--text-gold);background:var(--action-secondary)}
 .crd-iconbtn--framed{border-color:var(--border-soft);background:var(--surface-raised)}
 .crd-iconbtn--framed:hover{border-color:var(--border-strong)}
