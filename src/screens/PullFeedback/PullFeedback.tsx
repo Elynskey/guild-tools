@@ -4,6 +4,8 @@ import { MechanicsSummary } from './MechanicsSummary';
 import { DeathMechanicsReport } from './DeathMechanicsReport';
 import { PullLog } from './PullLog';
 import { Tabs } from '../../design-system/Tabs';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
 import { usePullFeedback } from './usePullFeedback';
 
 type ViewTab = 'night' | 'tier';
@@ -12,8 +14,12 @@ export function PullFeedback() {
   const pf = usePullFeedback();
   const [tab, setTab] = useState<ViewTab>('night');
 
-  if (pf.error) {
-    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--status-danger)' }}>{pf.error}</div>;
+  if (pf.error && pf.nights.length === 0) {
+    return (
+      <div className="crd-page">
+        <Notice kind="error" title="Couldn't load Pull feedback.">{pf.error} Reopen this page to try again.</Notice>
+      </div>
+    );
   }
 
   if (pf.loading) {
@@ -24,6 +30,8 @@ export function PullFeedback() {
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <div className="crd-page">
       <PullFeedbackHeader nights={pf.nights} selectedCode={pf.selectedCode} onSelect={pf.selectNight} />
+        {pf.sample && <SampleDataNotice />}
+        {pf.error && <Notice kind="error" title="Something didn't load.">{pf.error}</Notice>}
         {pf.nights.length === 0 ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No raid nights logged for this tier yet.

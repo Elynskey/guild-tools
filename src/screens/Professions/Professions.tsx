@@ -6,6 +6,7 @@ import { CoverageTab } from './coverage/CoverageTab';
 import { RequestsTab } from './requests/RequestsTab';
 import { useProfessions } from './useProfessions';
 import { computeExpansionOptions } from '../../professions/expansions';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
 import type { CraftRequest } from '../../professions/types';
 
 export type ProfessionsTab = 'directory' | 'coverage' | 'requests';
@@ -60,6 +61,7 @@ export function Professions() {
         onTabChange={setTab}
         openRequestCount={openRequestCount}
       />
+        {p.sample && <SampleDataNotice />}
         {tab === 'directory' && <DirectoryTab members={p.members} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} />}
         {tab === 'coverage' && (
           <CoverageTab members={p.members} catalogue={p.catalogue} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} requests={requests} />

@@ -12,6 +12,7 @@ import { channelIdError } from './channelId';
 import { specIcon, specIconFallback } from '../../scoring/specIcons';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { PageIntro } from '../../shared/PageIntro';
+import { Notice } from '../../design-system/Notice';
 import type { AssignmentTier, RaidRole, TeamType } from '../../electron';
 
 const ROLE_LABEL: Record<RaidRole, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -131,6 +132,9 @@ export function RaidSignups() {
             </>
           }
         />
+        {rs.loadError && (
+          <Notice kind="error" title="Couldn't load the signup posts.">The list below may be out of date. Reopen this page to try again.</Notice>
+        )}
         {!rs.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Raid signups require the desktop app.

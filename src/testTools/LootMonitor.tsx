@@ -75,6 +75,7 @@ function loadView(): MonitorView {
 
 export function LootMonitor() {
   const [view, setViewState] = useState<MonitorView>(loadView);
+  const [confirmingClear, setConfirmingClear] = useState(false);
   const setView = (v: MonitorView) => {
     setViewState(v);
     try {
@@ -179,16 +180,29 @@ export function LootMonitor() {
               </div>
               {!live && (
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-                <Button
-                  variant="danger"
-                  size="sm"
-                  disabled={m.clearState.running}
-                  onClick={() => {
-                    if (window.confirm('Empty the TEST loot log? (The real loot log is not touched.)')) void m.clearTestLoot();
-                  }}
-                >
-                  Clear the test loot log
-                </Button>
+                {confirmingClear ? (
+                  <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span>Empty the TEST loot log? The real loot log is not touched.</span>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      disabled={m.clearState.running}
+                      onClick={() => {
+                        setConfirmingClear(false);
+                        void m.clearTestLoot();
+                      }}
+                    >
+                      Yes, empty it
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={() => setConfirmingClear(false)}>
+                      Keep it
+                    </Button>
+                  </span>
+                ) : (
+                  <Button variant="danger" size="sm" disabled={m.clearState.running} onClick={() => setConfirmingClear(true)}>
+                    Clear the test loot log
+                  </Button>
+                )}
                 <div style={{ flex: 1, minWidth: 260 }}>
                   <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', marginBottom: 4 }}>Start a run from a clean slate.</div>
                   <ActionResult state={m.clearState} />

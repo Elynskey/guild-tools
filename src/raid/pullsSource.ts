@@ -6,18 +6,27 @@ import type { PullFeedbackResult, RaidNight } from '../electron';
  * fabricated sample data outside Electron or when the live pipeline isn't configured,
  * so the page always renders something instead of a broken empty state.
  */
-export async function listRaidNights(): Promise<RaidNight[]> {
+/** `sample` is true when what came back is fabricated, so the screen can say so instead of passing it off as real. */
+export async function loadRaidNights(): Promise<{ nights: RaidNight[]; sample: boolean }> {
   if (window.electronAPI) {
     const live = await window.electronAPI.listRaidNights();
-    if (live) return live;
+    if (live) return { nights: live, sample: false };
   }
-  return SAMPLE_RAID_NIGHTS;
+  return { nights: SAMPLE_RAID_NIGHTS, sample: true };
+}
+
+export async function loadPullFeedback(code: string): Promise<{ result: PullFeedbackResult; sample: boolean }> {
+  if (window.electronAPI) {
+    const live = await window.electronAPI.getPullFeedback(code);
+    if (live) return { result: live, sample: false };
+  }
+  return { result: getSamplePullFeedback(code), sample: true };
+}
+
+export async function listRaidNights(): Promise<RaidNight[]> {
+  return (await loadRaidNights()).nights;
 }
 
 export async function getPullFeedback(code: string): Promise<PullFeedbackResult> {
-  if (window.electronAPI) {
-    const live = await window.electronAPI.getPullFeedback(code);
-    if (live) return live;
-  }
-  return getSamplePullFeedback(code);
+  return (await loadPullFeedback(code)).result;
 }

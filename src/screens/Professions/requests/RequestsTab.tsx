@@ -8,6 +8,7 @@ import { Dialog } from '../../../design-system/Dialog';
 import { professionIconUrl } from '../../../professions/professionCatalog';
 import { useCraftRequests } from '../../../professions/useCraftRequests';
 import { buildCraftLeaderboard } from '../../../professions/craftLeaderboard';
+import { Notice } from '../../../design-system/Notice';
 import type { CraftRequest } from '../../../professions/types';
 
 function ageLabel(createdAt: string): string {
@@ -22,7 +23,7 @@ interface RequestsTabProps {
 }
 
 export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
-  const { requests, fulfillRequest } = useCraftRequests();
+  const { requests, error, fulfillRequest } = useCraftRequests();
   const [hideFulfilled, setHideFulfilled] = useState(false);
   const [fulfillTarget, setFulfillTarget] = useState<CraftRequest | null>(null);
   const [fulfillerName, setFulfillerName] = useState('');
@@ -43,6 +44,11 @@ export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 18, alignItems: 'start' }}>
+      {error && (
+        <div style={{ gridColumn: '1 / -1' }}>
+          <Notice kind="error" title="Crafting requests problem.">{error}</Notice>
+        </div>
+      )}
       {leaderboard.length > 0 ? (
         <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
           <div style={{ padding: '11px 18px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-gold)' }}>

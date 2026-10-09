@@ -8,10 +8,11 @@ import { Switch } from '../../design-system/Switch';
 import { BossIcon } from '../../raid/BossIcon';
 import { TIER_BOSS_NAMES } from '../../raid/bossIcons';
 import { PageIntro } from '../../shared/PageIntro';
+import { Notice } from '../../design-system/Notice';
 import { useSettings } from './useSettings';
 
 export function Settings() {
-  const { settings, loading, saving, savedAt, saveError, save, available } = useSettings();
+  const { settings, loading, loadError, saving, savedAt, saveError, save, available } = useSettings();
   const [draft, setDraft] = useState(settings);
   const [dirty, setDirty] = useState(false);
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
@@ -79,6 +80,10 @@ export function Settings() {
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Settings require the desktop app -- nothing to configure in a browser preview.
           </div>
+        ) : loadError ? (
+          <Notice kind="error" title="Couldn't load the settings.">
+            {loadError} Nothing here can be changed until they load, so reopen this page to try again.
+          </Notice>
         ) : loading ? null : (
           <div className="crd-card" style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div>

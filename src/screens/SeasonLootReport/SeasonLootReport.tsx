@@ -8,6 +8,9 @@ import { BossIcon } from '../../raid/BossIcon';
 import { itemLabel } from '../../raid/lootLogic';
 import { PageIntro } from '../../shared/PageIntro';
 import { rowButton } from '../../design-system/rowButton';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
+import { FilterField } from '../../shared/FilterField';
 import { useSeasonLootReport, type SortKey } from './useSeasonLootReport';
 
 const GRID_TEMPLATE = '1fr 130px 130px 130px 160px 24px';
@@ -61,31 +64,16 @@ export function SeasonLootReport() {
             </>
           }
         />
-        <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-          <input
-            type="text"
-            placeholder="Filter by raider…"
-            value={lr.query}
-            onChange={(e) => lr.setQuery(e.target.value)}
-            style={{
-              padding: '8px 14px',
-              minHeight: 44,
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--surface-raised)',
-              color: 'var(--text-body)',
-              fontFamily: 'var(--font-ui)',
-              fontSize: 'var(--text-body-s)',
-              minWidth: 220,
-            }}
-          />
+        {lr.sample && <SampleDataNotice />}
+        {lr.error && <Notice kind="error" title="Couldn't load the loot report.">{lr.error}</Notice>}
+        <FilterField label="Filter by raider" value={lr.query} onChange={lr.setQuery} shown={lr.rows.length} total={lr.totalCount}>
           {lr.guestCount > 0 && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <Switch label={`Show ${lr.guestCount} one-night guest${lr.guestCount === 1 ? '' : 's'}`} checked={lr.showGuests} onChange={lr.setShowGuests} />
               <HelpTooltip text="People who were in a raid group but aren't on the roster or in the guild, and were only seen on one raid night -- pugs and visitors. Hidden by default so this report is your raiders." />
             </span>
           )}
-        </div>
+        </FilterField>
 
         {lr.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>

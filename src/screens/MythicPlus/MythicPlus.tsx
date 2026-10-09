@@ -5,6 +5,9 @@ import { specIcon } from '../../scoring/specIcons';
 import type { MythicPlusRun } from '../../scoring/types';
 import { PageIntro } from '../../shared/PageIntro';
 import { rowButton } from '../../design-system/rowButton';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
+import { FilterField } from '../../shared/FilterField';
 import { useMythicPlus, type MythicPlusRow } from './useMythicPlus';
 
 const GRID_TEMPLATE = '1fr 110px 1fr 24px';
@@ -112,25 +115,9 @@ export function MythicPlus() {
             </>
           }
         />
-        <div style={{ marginBottom: 16 }}>
-          <input
-            type="text"
-            placeholder="Filter by raider…"
-            value={mp.query}
-            onChange={(e) => mp.setQuery(e.target.value)}
-            style={{
-              padding: '8px 14px',
-              minHeight: 44,
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--surface-raised)',
-              color: 'var(--text-body)',
-              fontFamily: 'var(--font-ui)',
-              fontSize: 'var(--text-body-s)',
-              minWidth: 220,
-            }}
-          />
-        </div>
+        {mp.sample && <SampleDataNotice />}
+        {mp.error && <Notice kind="error" title="Couldn't load M+ keys.">{mp.error} Press refresh to try again.</Notice>}
+        <FilterField label="Filter by raider" value={mp.query} onChange={mp.setQuery} shown={mp.rows.length} total={mp.totalCount} />
 
         {mp.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
