@@ -22,7 +22,7 @@ function StatCell({ value, label, gold = false, last = false }: { value: number;
   return (
     <div style={{ padding: '8px 16px', display: 'flex', flexDirection: 'column', gap: 1, borderRight: last ? 'none' : '1px solid var(--border-hairline)' }}>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 19, color: gold ? 'var(--text-gold)' : 'var(--text-strong)', lineHeight: 1 }}>{value}</div>
-      <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{label}</div>
+      <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{label}</div>
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function ProfessionsHeader({ members, freshness, freshnessJustSynced, ref
           <Crest size={42} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div className="crd-eyebrow">Casual Raid Days · The Scryers · Officer Tools</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.06em', fontSize: 26, color: 'var(--text-gold)', lineHeight: 1.1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 26, color: 'var(--text-gold)', lineHeight: 1.1 }}>
               Professions
               <HelpTooltip text="Who can craft what, skill and recipe knowledge across the guild, and open crafting requests." />
             </div>
@@ -63,7 +63,7 @@ export function ProfessionsHeader({ members, freshness, freshnessJustSynced, ref
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-end' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>
-            <span style={{ width: 7, height: 7, borderRadius: 99, background: 'var(--accent-verdant)', boxShadow: '0 0 6px rgba(95,158,74,.7)' }} />
+            <span style={{ width: 7, height: 7, borderRadius: 99, background: 'var(--accent-verdant)' }} />
             <span>{freshnessJustSynced ? 'Synced just now · Blizzard API' : freshness}</span>
           </div>
           <RefreshButton onRefresh={onRefresh} refreshing={refreshing} />

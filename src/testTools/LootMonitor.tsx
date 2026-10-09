@@ -97,7 +97,7 @@ export function LootMonitor() {
             <Crest size={42} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Guild Tools (Test) · test-only tool</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
                 Loot Logger Monitor
                 <HelpTooltip text="Watches every hand-off in the loot pipeline on this PC while you play: the boss kill in the combat log, Need wins in the chat log, the test addon's saved data, the shared test store, the test Discord channel. It only reads; it never changes anything (except that reading the store also offers your addon's wins to the TEST store)." />
               </div>

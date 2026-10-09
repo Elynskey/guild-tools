@@ -37,7 +37,6 @@ export function Crest({ size = 64, wordmark = false, assetBase = './assets', cla
           fontFamily: 'var(--font-display)',
           fontWeight: 900,
           fontSize: Math.round(size * 0.46),
-          letterSpacing: '0.1em',
           color: 'var(--text-gold)',
           lineHeight: 1,
         }}

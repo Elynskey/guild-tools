@@ -57,8 +57,6 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
             onClick={() => c.key && onSort(c.key)}
             style={{
               fontSize: 'var(--text-micro)',
-              letterSpacing: 'var(--tracking-eyebrow)',
-              textTransform: 'uppercase',
               color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-faint)',
               cursor: c.key ? 'pointer' : 'default',
               userSelect: 'none',
@@ -86,9 +84,8 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                   <span style={{ width: 6, height: 6, borderRadius: 99, flex: 'none', background: dotColor(c.days) }} />
                   <span
                     style={{
-                      fontFamily: 'var(--font-display)',
+                      fontFamily: 'var(--font-ui)',
                       fontWeight: 600,
-                      letterSpacing: '.03em',
                       fontSize: 'var(--text-title-s)',
                       color: c.isMain ? 'var(--text-strong)' : 'var(--text-body)',
                       whiteSpace: 'nowrap',
@@ -99,7 +96,7 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                     {c.characterName}
                   </span>
                 </div>
-                <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em', paddingLeft: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', paddingLeft: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {c.isMain ? `${c.siblingCount} character${c.siblingCount === 1 ? '' : 's'}` : `alt of ${c.mainName}`}
                 </div>
               </div>
@@ -140,9 +137,9 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                     <div key={p.profession} style={{ padding: '12px 0 4px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
                         <img src={professionIconUrl(p.profession)} alt="" style={{ width: 20, height: 20, borderRadius: 3, border: '1px solid var(--border-soft)', flex: 'none', objectFit: 'cover' }} />
-                        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.04em', fontSize: 'var(--text-title-s)', color: 'var(--text-gold)' }}>{p.profession}</span>
+                        <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-gold)' }}>{p.profession}</span>
                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>{p.skill}/100</span>
-                        <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
+                        <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
                           {p.gather ? 'gathering' : `${scopedRecipes.length} recipes`}
                         </span>
                       </div>
@@ -152,8 +149,6 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                           <div
                             style={{
                               fontSize: 'var(--text-micro)',
-                              letterSpacing: 'var(--tracking-label)',
-                              textTransform: 'uppercase',
                               color: g.expansion === expansion ? 'var(--text-gold)' : 'var(--text-faint)',
                               paddingTop: 4,
                             }}
@@ -166,7 +161,7 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                               return (
                                 <span
                                   key={r.name}
-                                  style={{ padding: '2px 9px', borderRadius: 99, border: `1px solid ${style.border}`, background: style.background, color: style.color, fontSize: 'var(--text-micro)', letterSpacing: '.02em' }}
+                                  style={{ padding: '2px 9px', borderRadius: 99, border: `1px solid ${style.border}`, background: style.background, color: style.color, fontSize: 'var(--text-micro)' }}
                                 >
                                   {r.name}
                                 </span>
@@ -186,7 +181,7 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
 
       {rows.length === 0 && (
         <div style={{ padding: '56px 20px', textAlign: 'center', color: 'var(--text-faint)' }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', letterSpacing: '.05em', color: 'var(--text-muted)', marginBottom: 6 }}>Nothing matches</div>
+          <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', color: 'var(--text-muted)', marginBottom: 6 }}>Nothing matches</div>
           <div style={{ fontSize: 'var(--text-body-s)' }}>Widen the expansion scope or clear a filter.</div>
         </div>
       )}

@@ -47,8 +47,6 @@ export function RaiderDetailPanel({ raider: r, rioGateText, ilvlGateText }: Raid
               cursor: 'pointer',
               fontFamily: 'var(--font-ui)',
               fontSize: 'var(--text-micro)',
-              letterSpacing: '.09em',
-              textTransform: 'uppercase',
               color: 'var(--text-gold)',
             }}
           >

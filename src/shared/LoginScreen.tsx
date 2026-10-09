@@ -27,7 +27,7 @@ export function LoginScreen({ signIn, signingIn, error }: LoginScreenProps) {
         <Crest size={64} />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
           <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-display-m)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-display-m)', fontWeight: 600, color: 'var(--text-strong)' }}>
             Guild Tools
           </div>
         </div>

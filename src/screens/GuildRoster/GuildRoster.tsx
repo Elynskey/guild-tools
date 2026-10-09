@@ -50,7 +50,7 @@ function Stat({ label, value, help }: { label: string; value: number; help: stri
         {label}
         <HelpTooltip text={help} />
       </div>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', color: 'var(--text-strong)', marginTop: 6 }}>{value}</div>
+      <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', color: 'var(--text-strong)', marginTop: 6 }}>{value}</div>
     </div>
   );
 }
@@ -195,7 +195,7 @@ export function GuildRoster() {
             <Crest size={42} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
                 Guild Roster
                 <HelpTooltip text="Everyone Blizzard lists in the guild, including alts that are hidden everywhere else. Mains are never hidden, however long since they logged in. Only alts inactive past the window (or with no known activity) are hidden." />
               </div>
@@ -276,7 +276,7 @@ export function GuildRoster() {
                 <Input placeholder="Search name or realm" value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: 220 }} />
                 <Select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} options={FILTERS} style={{ minWidth: 220 }} />
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 44px 1.2fr 50px 100px 1.2fr 1fr', gap: 10, padding: '6px 0', fontSize: 'var(--text-micro)', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 44px 1.2fr 50px 100px 1.2fr 1fr', gap: 10, padding: '6px 0', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
                 <span>Character</span>
                 <span>Rank</span>
                 <span>Lvl</span>

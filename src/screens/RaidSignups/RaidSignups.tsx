@@ -43,7 +43,7 @@ function CompStat({ label, value }: { label: string; value: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 64 }}>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{value}</div>
-      <div style={{ fontSize: 'var(--text-micro)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{label}</div>
+      <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{label}</div>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export function RaidSignups() {
             <Crest size={42} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
                 Raid Signups
                 <HelpTooltip text="Post Heroic Progression and Alt Raid signups to Discord for the season, assign primaries and put the backups in call-up order by hand, then post the final roster." />
               </div>
@@ -152,7 +152,7 @@ export function RaidSignups() {
               <div className="crd-eyebrow" style={{ color: 'var(--text-gold)', marginBottom: 4 }}>
                 {TEAM_LABEL[rs.selected.teamType]}
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 6 }}>{rs.selected.raidName}</div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 6 }}>{rs.selected.raidName}</div>
               {rs.selected.signupText && <p style={{ margin: '0 0 8px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', lineHeight: 1.6 }}>{rs.selected.signupText}</p>}
               {!rs.selected.discordMessageId && (
                 <p style={{ margin: 0, fontSize: 'var(--text-micro)', color: 'var(--status-danger)' }}>

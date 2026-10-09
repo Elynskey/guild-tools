@@ -62,7 +62,7 @@ function PullDetail({ pull }: { pull: Pull }) {
         <div style={{ marginBottom: pull.mechanicMisses.length ? 8 : 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
             <Icon name="skull" size={12} color="var(--accent-crimson)" />
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--accent-crimson)' }}>Deaths</span>
+            <span style={{ fontSize: 'var(--text-micro)', color: 'var(--accent-crimson)' }}>Deaths</span>
           </div>
           {pull.deaths.map((d, i) => (
             <div key={i} style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
@@ -76,7 +76,7 @@ function PullDetail({ pull }: { pull: Pull }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
             <Icon name="alert-triangle" size={12} color="var(--accent-ember)" />
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--accent-ember)' }}>
+            <span style={{ fontSize: 'var(--text-micro)', color: 'var(--accent-ember)' }}>
               Mechanics missed
             </span>
           </div>
@@ -137,7 +137,7 @@ export function PullLog({ groups }: PullLogProps) {
           <div key={group.boss} style={{ marginBottom: 32 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
               <BossIcon boss={group.boss} size={26} />
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'var(--text-title-m)', letterSpacing: '.05em', color: 'var(--text-strong)' }}>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>
                 {group.boss}
               </span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
@@ -150,10 +150,7 @@ export function PullLog({ groups }: PullLogProps) {
               {group.pulls.map((pull) => {
                 const isOpen = open === pull.fightId;
                 return (
-                  <div
-                    key={pull.fightId}
-                    style={{ borderLeft: `3px solid ${pull.kill ? 'var(--status-success)' : 'var(--status-danger)'}`, background: pull.kill ? 'rgba(95,158,74,.05)' : 'rgba(168,50,50,.05)' }}
-                  >
+                  <div key={pull.fightId}>
                     <div
                       onClick={() => setOpen(isOpen ? null : pull.fightId)}
                       style={{

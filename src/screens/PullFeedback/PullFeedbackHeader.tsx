@@ -40,7 +40,6 @@ export function PullFeedbackHeader({ nights, selectedCode, onSelect }: PullFeedb
                 fontFamily: 'var(--font-display)',
                 fontSize: 'var(--text-title-l)',
                 fontWeight: 600,
-                letterSpacing: '.06em',
                 color: 'var(--text-strong)',
                 lineHeight: 1.1,
               }}

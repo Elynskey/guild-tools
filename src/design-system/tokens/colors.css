@@ -6,69 +6,72 @@
 --stone-700:#211d18;--stone-800:#181510;--stone-900:#12100c;--stone-950:#0a0907;
 --parchment-100:#f6efdd;--parchment-200:#e8ddc4;--parchment-300:#d3c4a2;
 
-/* --- Accents (guild role / rank / progression cues) --- */
---accent-verdant:#5f9e4a;   /* ready, cleared, online */
---accent-azure:#3f7fb5;     /* info, scheduled */
---accent-arcane:#8a5fb0;    /* mythic, prestige */
---accent-ember:#c25b28;     /* warning, tentative */
---accent-crimson:#a83232;   /* danger, absent, wipe */
+/* --- Accents. Mostly used as text, so each passes 4.5:1 on every surface (lowest is
+   the card hover, #241f18). The -fill variants are the deep originals, only for solid
+   backgrounds that carry parchment text (the danger button). --- */
+--accent-verdant:#7cbf63;   /* ready, cleared, online */
+--accent-azure:#6fa4d6;     /* info, scheduled */
+--accent-arcane:#b49ad0;    /* mythic, prestige */
+--accent-ember:#e0884a;     /* warning, tentative */
+--accent-crimson:#e07a5f;   /* danger, absent, wipe */
+--accent-crimson-fill:#a83232;
 
-/* --- Semantic surfaces --- */
---surface-page:var(--stone-900);
+/* =====================================================================
+   Standard roles (Tool Design Standard §2). New code uses only these;
+   the older names further down are aliases kept so existing screens
+   keep working while they're moved over.
+   ===================================================================== */
+--bg:var(--stone-900);              /* page background: one colour, no texture */
+--surface:#1c1813;                  /* panels, tables, cards */
+--surface-sunken:var(--stone-950);  /* inputs, inset areas */
+--border:rgba(212,179,88,.16);      /* 1px hairlines */
+--text:var(--parchment-100);        /* 15.4:1 on --surface */
+--text-secondary:#a59e8e;           /* 6.6:1 on --surface */
+--accent:var(--gold-400);           /* primary action, current page */
+--accent-text:var(--gold-300);      /* accent used as text, 8.7:1 */
+--value:var(--accent-arcane);       /* worth, prestige, waiting for review; never decoration */
+--ok:var(--accent-verdant);
+--warn:var(--accent-ember);
+--bad:var(--accent-crimson);
+--info:var(--accent-azure);
+--focus:var(--gold-200);
+
+/* --- Semantic surfaces (aliases) --- */
+--surface-page:var(--bg);
 --surface-raised:var(--stone-800);
---surface-card:#1c1813;
+--surface-card:var(--surface);
 --surface-card-hover:#241f18;
---surface-sunken:var(--stone-950);
---surface-inverse:var(--parchment-200);
 --surface-overlay:rgba(10,9,7,.78);
---surface-parchment:var(--parchment-200);
 
-/* --- Semantic text --- */
---text-body:#cfc9bb;
---text-strong:var(--parchment-100);
---text-muted:#948d7d;
---text-faint:#6a6459;
---text-gold:var(--gold-300);
+/* --- Semantic text (aliases) --- */
+--text-body:#cfc9bb;                /* 10.7:1 on --surface */
+--text-strong:var(--text);
+--text-muted:var(--text-secondary);
+--text-faint:var(--text-secondary); /* was #6a6459 (3.0:1): failed contrast, so it now matches muted */
+--text-gold:var(--accent-text);
 --text-on-gold:#1a1409;
---text-on-parchment:#2c2418;
---text-link:var(--gold-300);
+--text-link:var(--accent-text);
 --text-link-hover:var(--gold-200);
 
 /* --- Borders & rules --- */
---border-hairline:rgba(212,179,88,.16);
+--border-hairline:var(--border);
 --border-soft:rgba(212,179,88,.28);
 --border-strong:rgba(212,179,88,.5);
 --border-gold:var(--gold-400);
 --border-iron:#3a362e;
 
 /* --- Interactive --- */
---action-primary:var(--gold-400);
+--action-primary:var(--accent);
 --action-primary-hover:var(--gold-300);
 --action-primary-active:var(--gold-500);
 --action-secondary:rgba(212,179,88,.1);
 --action-secondary-hover:rgba(212,179,88,.18);
---focus-ring:var(--gold-200);
+--focus-ring:var(--focus);
 
-/* --- Status --- */
---status-success:var(--accent-verdant);
---status-info:var(--accent-azure);
---status-warning:var(--accent-ember);
---status-danger:var(--accent-crimson);
---status-prestige:var(--accent-arcane);
-}
-
-/* Parchment scope: inverted panels (event notes, lore posts, print) */
-.crd-parchment{
---surface-page:var(--parchment-200);
---surface-card:var(--parchment-100);
---surface-card-hover:#fffaef;
---text-body:#3a3024;
---text-strong:#221b12;
---text-muted:#6f6250;
---text-gold:var(--gold-700);
---border-hairline:rgba(93,62,26,.18);
---border-soft:rgba(93,62,26,.32);
---border-strong:rgba(93,62,26,.55);
---text-link:var(--bronze-500);
---text-link-hover:var(--gold-700);
+/* --- Status (aliases). Always paired with words, never colour alone. --- */
+--status-success:var(--ok);
+--status-info:var(--info);
+--status-warning:var(--warn);
+--status-danger:var(--bad);
+--status-prestige:var(--value);
 }

@@ -68,7 +68,7 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
             }}
           />
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', fontWeight: 600, color: 'var(--text-strong)' }}>
               {raider.name}
             </div>
             <div style={{ marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
@@ -108,7 +108,7 @@ export function MythicPlus() {
             <Crest size={42} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
                 M+ Keys
                 <HelpTooltip text="Raider.IO score and recent Mythic+ runs, per raider." />
               </div>

@@ -48,7 +48,6 @@ export function SiteHeader({ windowTabs, windowValue, setWindow, progressionFrac
                 fontFamily: 'var(--font-display)',
                 fontSize: 'var(--text-title-l)',
                 fontWeight: 600,
-                letterSpacing: '.06em',
                 color: 'var(--text-strong)',
                 lineHeight: 1.1,
               }}

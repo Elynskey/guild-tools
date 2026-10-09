@@ -41,7 +41,7 @@ function Record({ timed, runs }: { timed: number; runs: number }) {
 
 function SectionTitle({ children, help }: { children: ReactNode; help: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '32px 0 12px', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '32px 0 12px', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}>
       {children}
       <HelpTooltip text={help} />
     </div>
@@ -57,7 +57,7 @@ function Collapsible({ title, help, children }: { title: string; help: string; c
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 0, padding: 0, cursor: 'pointer', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}
         >
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={16} color="var(--text-gold)" />
           {title}
@@ -113,7 +113,7 @@ function CompCard({ comp, index }: { comp: Comp; index: number }) {
   return (
     <div className="crd-card" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}>Group {index + 1}</div>
+        <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}>Group {index + 1}</div>
         <div style={{ marginLeft: 'auto', fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
           avg <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-gold)' }}>{comp.avgRio}</span>
           {comp.targetLevel !== null && (
@@ -213,7 +213,7 @@ function RoleRiskPanel({ risk }: { risk: RoleRisk }) {
           return (
             <div key={c.role} className="crd-card" style={{ padding: 16, border: isShort ? '1px solid var(--status-danger)' : undefined }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}>{ROLE_LABEL[c.role]}</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)' }}>{ROLE_LABEL[c.role]}</div>
                 <div style={{ marginLeft: 'auto', fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
                   <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-strong)' }}>{c.main.length}</span> main
                   {c.flex.length > 0 && (
@@ -630,7 +630,7 @@ function PlayerSearch({
       {(matches.length > 0 || showLookUp) && (
         <div
           className="crd-card"
-          style={{ position: 'absolute', zIndex: 5, top: 38, left: 0, right: 0, padding: 4, display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-2, 0 8px 24px rgba(0,0,0,.5))' }}
+          style={{ position: 'absolute', zIndex: 5, top: 38, left: 0, right: 0, padding: 4, display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-3)' }}
         >
           {matches.map((m) => (
             <button
@@ -831,7 +831,7 @@ export function MythicPlusComp() {
             <Crest size={42} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
                 M+ Comp
                 <HelpTooltip text="Suggested Mythic+ groups built from Raider.IO score and how keys went when these raiders ran together." />
               </div>

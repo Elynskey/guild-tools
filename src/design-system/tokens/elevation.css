@@ -1,21 +1,25 @@
 :root{
-/* Outer shadows: deep, low-spread, near-black — lamplight in a stone hall */
---shadow-1:0 1px 2px rgba(0,0,0,.5);
---shadow-2:0 2px 8px rgba(0,0,0,.55);
+/* Surfaces are flat panels with a 1px border. Shadows only on things that float over the
+   page: dialogs, tooltips, toasts, dropdowns (--shadow-3 and --shadow-4). */
 --shadow-3:0 8px 24px rgba(0,0,0,.6);
 --shadow-4:0 18px 48px rgba(0,0,0,.68);
-/* Inner bevels: the engraved-metal look on cards, inputs, wells */
---inset-bevel:inset 0 1px 0 rgba(244,227,176,.07);
---inset-well:inset 0 2px 6px rgba(0,0,0,.5);
---glow-gold:0 0 0 1px rgba(192,144,47,.5),0 0 18px rgba(192,144,47,.22);
---glow-focus:0 0 0 2px rgba(230,205,133,.75);
+--glow-focus:0 0 0 2px var(--focus);
 
-/* Texture / atmosphere */
---grad-header:linear-gradient(180deg,#241f18 0%,#15120e 100%); /* @kind other */
---grad-gold:linear-gradient(180deg,var(--gold-300) 0%,var(--gold-500) 100%); /* @kind other */
+/* Retired decoration. Kept as no-op values so existing call sites resolve to "nothing"
+   rather than breaking; new code shouldn't use them. A transparent zero shadow (not
+   `none`) because some call sites list them inside a comma-separated box-shadow. */
+--shadow-1:0 0 0 transparent;
+--shadow-2:0 0 0 transparent;
+--inset-bevel:0 0 0 transparent;
+--inset-well:0 0 0 transparent;
+--glow-gold:0 0 0 transparent;
+--grad-header:transparent; /* @kind other */
+--grad-gold:var(--accent); /* @kind other */
+--grad-vignette:none; /* @kind other */
+--rule-gold:var(--border); /* @kind other */
+
+/* Functional overlays, not decoration: keep text readable over images. */
 --grad-protect-bottom:linear-gradient(180deg,rgba(10,9,7,0) 0%,rgba(10,9,7,.75) 55%,rgba(10,9,7,.96) 100%); /* @kind other */
 --grad-protect-top:linear-gradient(180deg,rgba(10,9,7,.9) 0%,rgba(10,9,7,0) 100%); /* @kind other */
---grad-vignette:radial-gradient(120% 90% at 50% 0%,rgba(192,144,47,.12) 0%,rgba(10,9,7,0) 60%); /* @kind other */
---rule-gold:linear-gradient(90deg,rgba(212,179,88,0),rgba(212,179,88,.65),rgba(212,179,88,0)); /* @kind other */
 --blur-panel:blur(10px); /* @kind other */
 }

@@ -143,7 +143,6 @@ export function Landing({ displayName, signOut }: LandingProps) {
               fontFamily: 'var(--font-display)',
               fontSize: 'var(--text-display-m)',
               fontWeight: 600,
-              letterSpacing: '.06em',
               color: 'var(--text-strong)',
             }}
           >
@@ -164,10 +163,9 @@ export function Landing({ displayName, signOut }: LandingProps) {
             <div
               style={{
                 marginTop: 14,
-                fontFamily: 'var(--font-display)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 'var(--text-title-l)',
                 fontWeight: 600,
-                letterSpacing: '.04em',
                 color: 'var(--text-strong)',
               }}
             >
@@ -191,7 +189,7 @@ export function Landing({ displayName, signOut }: LandingProps) {
                   <Icon name={card.icon} size={28} style={{ color: 'var(--gold-300)' }} />
                   <DeveloperTag />
                 </div>
-                <div style={{ marginTop: 14, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>{card.title}</div>
+                <div style={{ marginTop: 14, fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)' }}>{card.title}</div>
                 <div style={{ marginTop: 6, fontSize: 'var(--text-body-s)', lineHeight: 1.5, color: 'var(--text-muted)' }}>{card.description}</div>
               </Link>
             ))}

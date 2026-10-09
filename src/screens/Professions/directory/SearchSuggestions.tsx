@@ -40,8 +40,6 @@ export function SearchSuggestions({ groups, visible, onPickCharacter, onPickProf
             style={{
               padding: '8px 14px 5px',
               fontSize: 'var(--text-micro)',
-              letterSpacing: 'var(--tracking-eyebrow)',
-              textTransform: 'uppercase',
               color: 'var(--text-faint)',
               background: 'var(--surface-raised)',
               borderBottom: '1px solid var(--border-hairline)',

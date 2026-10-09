@@ -45,7 +45,7 @@ export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
     <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 18, alignItems: 'start' }}>
       {leaderboard.length > 0 ? (
         <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
-          <div style={{ padding: '11px 18px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)', fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.05em', fontSize: 'var(--text-title-m)', color: 'var(--text-gold)' }}>
+          <div style={{ padding: '11px 18px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-gold)' }}>
             Top contributors
           </div>
           <div style={{ padding: '10px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -65,7 +65,7 @@ export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
 
       <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
         <div style={{ padding: '11px 18px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.05em', fontSize: 'var(--text-title-m)', color: 'var(--text-gold)', flex: 1 }}>Crafting requests</span>
+          <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-gold)', flex: 1 }}>Crafting requests</span>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>
             {open.length} open · {requests.length} total
           </span>
@@ -77,12 +77,12 @@ export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
             <Checkbox checked={r.fulfilled} onChange={() => (r.fulfilled ? fulfillRequest(r.id, '') : setFulfillTarget(r))} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
               <span style={{ fontSize: 'var(--text-body-m)', color: 'var(--text-strong)', textDecoration: r.fulfilled ? 'line-through' : 'none' }}>{r.description}</span>
-              <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em' }}>
+              <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
                 Posted {ageLabel(r.createdAt)}
                 {r.fulfilled && r.fulfilledBy ? ` · fulfilled by ${r.fulfilledBy}` : ''}
               </span>
             </div>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{r.requester}</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{r.requester}</span>
             <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <img src={professionIconUrl(r.profession)} alt="" style={{ width: 18, height: 18, borderRadius: 3, border: '1px solid var(--border-iron)', flex: 'none', objectFit: 'cover' }} />
               {r.profession}

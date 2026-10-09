@@ -1,7 +1,6 @@
 import { Badge } from '../../../design-system/Badge';
 import { professionIconUrl } from '../../../professions/professionCatalog';
 import { ALL_EXPANSIONS_FILTER, recipeTone, type FlatCharacter, type MainListEntry } from '../../../professions/directoryLogic';
-import { GRAD_CREST } from '../theme';
 
 function barColor(skill: number): string {
   return skill >= 100 ? 'var(--grad-gold)' : skill >= 90 ? 'var(--gold-500)' : skill >= 60 ? 'var(--bronze-400)' : 'var(--iron-400)';
@@ -55,8 +54,6 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
             background: 'var(--grad-header)',
             borderBottom: '1px solid var(--border-soft)',
             fontSize: 'var(--text-micro)',
-            letterSpacing: 'var(--tracking-eyebrow)',
-            textTransform: 'uppercase',
             color: 'var(--text-muted)',
           }}
         >
@@ -84,9 +81,8 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
               <span
                 style={{
                   flex: 1,
-                  fontFamily: 'var(--font-display)',
+                  fontFamily: 'var(--font-ui)',
                   fontWeight: 600,
-                  letterSpacing: '.03em',
                   fontSize: 'var(--text-title-s)',
                   color: selected ? 'var(--text-gold)' : 'var(--text-strong)',
                   whiteSpace: 'nowrap',
@@ -103,10 +99,9 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
       </div>
 
       <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
-        <div style={{ height: 2, background: GRAD_CREST }} />
         <div style={{ padding: '18px 22px', borderBottom: '1px solid var(--border-hairline)', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginRight: 'auto' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: 'var(--tracking-display)', fontSize: 'var(--text-display-s)', color: 'var(--text-gold)' }}>{selectedMain}</div>
+            <div style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-display-s)', color: 'var(--text-gold)' }}>{selectedMain}</div>
             <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
               {detailCharacters.length} characters · {professionCount} professions · {recipeCount} recipes in {expansion}
             </div>
@@ -120,8 +115,8 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
         {detailCharacters.map((c) => (
           <div key={c.id} style={{ padding: '16px 22px', borderBottom: '1px solid var(--border-hairline)' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.04em', fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{c.characterName}</span>
-              <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{c.isMain ? 'Main' : 'Alt'}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{c.characterName}</span>
+              <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{c.isMain ? 'Main' : 'Alt'}</span>
             </div>
             {c.profs.length === 0 && <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-faint)', fontStyle: 'italic' }}>No professions on this character.</div>}
             {c.profs.map((p) => {
