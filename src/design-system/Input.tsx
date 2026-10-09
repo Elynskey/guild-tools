@@ -8,6 +8,8 @@ interface SharedProps {
   hint?: string;
   error?: string;
   icon?: string;
+  /** Monospace, for anything a person reads or types exactly (IDs, keys, codes). */
+  mono?: boolean;
   id?: string;
   className?: string;
 }
@@ -22,14 +24,17 @@ export interface TextareaProps extends SharedProps, Omit<TextareaHTMLAttributes<
 }
 
 export function Input(props: InputProps | TextareaProps) {
-  const { label, hint, error, icon, id, multiline = false, className = '', ...rest } = props;
+  const { label, hint, error, icon, mono = false, id, multiline = false, className = '', ...rest } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
+  // Never leave a field without a name: with no visible label, the placeholder names it for screen readers.
+  const accessibleName = rest['aria-label'] ?? (!label ? rest.placeholder : undefined);
+  const cls = (base: string) => `${base}${error ? ' crd-input--invalid' : ''}${mono ? ' crd-input--mono' : ''}`;
 
   const control = multiline ? (
-    <textarea id={fieldId} rows={(rest as TextareaProps).rows ?? 3} className={`crd-textarea${error ? ' crd-input--invalid' : ''}`} {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)} />
+    <textarea id={fieldId} rows={(rest as TextareaProps).rows ?? 3} className={cls('crd-textarea')} {...(rest as TextareaHTMLAttributes<HTMLTextAreaElement>)} aria-label={accessibleName} />
   ) : (
-    <input id={fieldId} className={`crd-input${error ? ' crd-input--invalid' : ''}`} {...(rest as InputHTMLAttributes<HTMLInputElement>)} />
+    <input id={fieldId} className={cls('crd-input')} {...(rest as InputHTMLAttributes<HTMLInputElement>)} aria-label={accessibleName} />
   );
 
   return (

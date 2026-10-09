@@ -3,6 +3,7 @@ import { Icon } from '../../design-system/Icon';
 import { Badge } from '../../design-system/Badge';
 import { BossIcon } from '../../raid/BossIcon';
 import { formatPullDuration, type BossGroup } from '../../raid/pullLogic';
+import { rowButton } from '../../design-system/rowButton';
 import type { Pull, PullRaider } from '../../electron';
 
 interface PullLogProps {
@@ -152,7 +153,7 @@ export function PullLog({ groups }: PullLogProps) {
                 return (
                   <div key={pull.fightId}>
                     <div
-                      onClick={() => setOpen(isOpen ? null : pull.fightId)}
+                      {...rowButton(() => setOpen(isOpen ? null : pull.fightId), isOpen)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',

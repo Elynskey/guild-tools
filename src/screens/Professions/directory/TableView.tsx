@@ -1,4 +1,5 @@
 import { professionIconUrl } from '../../../professions/professionCatalog';
+import { rowButton } from '../../../design-system/rowButton';
 import { ALL_EXPANSIONS_FILTER, expRecipes, groupRecipesByExpansion, recipeTone, type FlatCharacter, type SortDir, type SortKey } from '../../../professions/directoryLogic';
 
 const GRID = 'minmax(190px,1fr) minmax(330px,1.7fr) 104px 118px 30px';
@@ -47,25 +48,26 @@ interface TableViewProps {
   onToggleRow: (id: string) => void;
 }
 
+/** A column header: a real button when the column sorts, plain text when it doesn't. */
+function HeaderCell({ sortable, active, align, onClick, label, children }: { sortable: boolean; active: boolean; align?: 'left' | 'right' | 'center'; onClick: () => void; label: string; children: React.ReactNode }) {
+  const style: React.CSSProperties = { fontSize: 'var(--text-label)', color: active ? 'var(--text-gold)' : 'var(--text-secondary)', textAlign: align, userSelect: 'none' };
+  if (!sortable) return <div style={style}>{children}</div>;
+  return (
+    <button type="button" aria-label={`Sort by ${label}`} onClick={onClick} style={{ ...style, background: 'none', border: 0, padding: 0, minHeight: 44, font: 'inherit', fontSize: 'var(--text-label)', cursor: 'pointer' }}>
+      {children}
+    </button>
+  );
+}
+
 export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, openRows, onToggleRow }: TableViewProps) {
   return (
     <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
       <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 14, padding: '9px 16px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)' }}>
         {COLUMNS.map((c) => (
-          <div
-            key={c.label || 'caret'}
-            onClick={() => c.key && onSort(c.key)}
-            style={{
-              fontSize: 'var(--text-micro)',
-              color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-faint)',
-              cursor: c.key ? 'pointer' : 'default',
-              userSelect: 'none',
-              textAlign: c.align,
-            }}
-          >
+          <HeaderCell key={c.label || 'caret'} sortable={!!c.key} active={!!c.key && sortKey === c.key} align={c.align} onClick={() => c.key && onSort(c.key)} label={c.label}>
             {c.label}
             {c.key && sortKey === c.key ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}
-          </div>
+          </HeaderCell>
         ))}
       </div>
 
@@ -75,7 +77,7 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
         return (
           <div key={c.id} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
             <div
-              onClick={() => onToggleRow(c.id)}
+              {...rowButton(() => onToggleRow(c.id))}
               className="crd-table-row"
               style={{ display: 'grid', gridTemplateColumns: GRID, gap: 14, padding: '8px 16px', alignItems: 'center', cursor: 'pointer' }}
             >

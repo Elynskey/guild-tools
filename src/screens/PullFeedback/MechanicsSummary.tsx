@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../../design-system/Icon';
 import { BossIcon } from '../../raid/BossIcon';
 import type { BossMechanics } from '../../raid/pullLogic';
+import { rowButton } from '../../design-system/rowButton';
 import { groupOccurrencesByRaider } from '../../raid/pullLogic';
 
 interface MechanicsSummaryProps {
@@ -92,7 +93,7 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
               return (
                 <div
                   key={m.ability}
-                  onClick={() => setExpandedKey(expanded ? null : key)}
+                  {...rowButton(() => setExpandedKey(expanded ? null : key), expanded)}
                   style={{ padding: '16px 24px', borderBottom: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>

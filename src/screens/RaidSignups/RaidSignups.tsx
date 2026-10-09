@@ -89,6 +89,7 @@ function CreateDialog({
         <Input
           label="Discord channel (optional)"
           placeholder="Channel ID -- blank uses the raid signups channel from Settings"
+          mono
           value={channelId}
           onChange={(e) => setChannelId(e.target.value)}
           error={channelProblem ?? undefined}

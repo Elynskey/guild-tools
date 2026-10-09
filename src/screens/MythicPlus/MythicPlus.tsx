@@ -4,6 +4,7 @@ import { RefreshButton } from '../shared/RefreshButton';
 import { specIcon } from '../../scoring/specIcons';
 import type { MythicPlusRun } from '../../scoring/types';
 import { PageIntro } from '../../shared/PageIntro';
+import { rowButton } from '../../design-system/rowButton';
 import { useMythicPlus, type MythicPlusRow } from './useMythicPlus';
 
 const GRID_TEMPLATE = '1fr 110px 1fr 24px';
@@ -45,7 +46,7 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
   return (
     <div>
       <div
-        onClick={onToggle}
+        {...rowButton(onToggle)}
         className="raider-row"
         style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
       >
@@ -119,6 +120,7 @@ export function MythicPlus() {
             onChange={(e) => mp.setQuery(e.target.value)}
             style={{
               padding: '8px 14px',
+              minHeight: 44,
               border: '1px solid var(--border-hairline)',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--surface-raised)',

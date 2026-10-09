@@ -48,16 +48,17 @@ export function SearchSuggestions({ groups, visible, onPickCharacter, onPickProf
             {g.label}
           </div>
           {g.items.map((it) => (
-            <div
+            <button
+              type="button"
               key={`${it.kind}-${it.value}`}
               onMouseDown={(e) => e.preventDefault()} // suppress the search field's blur so this click reaches onClick, not a vanished dropdown
               onClick={() => pick(it.kind, it.value)}
               className="crd-suggest-row"
-              style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', borderBottom: '1px solid rgba(212,179,88,.07)' }}
+              style={{ background: 'none', border: 0, width: '100%', textAlign: 'left', font: 'inherit', minHeight: 44, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', borderBottom: '1px solid var(--border)' }}
             >
               <span style={{ flex: 1, color: 'var(--text-body)', fontSize: 'var(--text-body-s)' }}>{it.label}</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{it.meta}</span>
-            </div>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--text-secondary)' }}>{it.meta}</span>
+            </button>
           ))}
         </div>
       ))}

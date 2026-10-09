@@ -10,6 +10,7 @@ import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
 import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
 import { PageIntro } from '../../shared/PageIntro';
+import { rowButton } from '../../design-system/rowButton';
 import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type GroupStyle, type Leftovers, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -258,7 +259,7 @@ function GroupRow({ g }: { g: GuildGroup }) {
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
       <div
         className="raider-row"
-        onClick={() => setOpen(!open)}
+        {...rowButton(() => setOpen(!open), open)}
         style={{ display: 'grid', gridTemplateColumns: '1fr 100px 110px 90px', gap: 12, alignItems: 'center', padding: '9px 18px', cursor: 'pointer', fontSize: 'var(--text-body-s)' }}
       >
         <div style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{g.members.join(', ')}</div>

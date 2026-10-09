@@ -1,6 +1,10 @@
 /* Hover states the prototype expressed via its proprietary style-hover attribute;
    plain inline styles in React can't express :hover, so these live here instead. */
 
+.raider-row {
+  min-height: 44px;
+}
+
 .raider-row:hover {
   background: var(--surface-card-hover);
 }

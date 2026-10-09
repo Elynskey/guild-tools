@@ -1,6 +1,7 @@
 import { Icon } from '../../design-system/Icon';
 import { specIconFallback } from '../../scoring/specIcons';
 import type { DisplayRaider } from './useRaiderStatus';
+import { rowButton } from '../../design-system/rowButton';
 import { ROSTER_GRID_TEMPLATE } from './RosterTable';
 
 interface RosterRowProps {
@@ -21,7 +22,7 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
   return (
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
       <div
-        onClick={onToggleGear}
+        {...rowButton(onToggleGear)}
         className="raider-row"
         style={{ display: 'grid', gridTemplateColumns: ROSTER_GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', cursor: 'pointer' }}
       >

@@ -1,4 +1,5 @@
 import { professionIconUrl } from '../../../professions/professionCatalog';
+import { rowButton } from '../../../design-system/rowButton';
 import type { ProfessionGroup } from '../../../professions/directoryLogic';
 
 const SHOW_CAP = 10;
@@ -36,7 +37,7 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
             {shown.map(({ character: c, skill }) => (
               <div
                 key={c.id}
-                onClick={() => onOpenMember(c.mainName)}
+                {...rowButton(() => onOpenMember(c.mainName))}
                 className="crd-profgroup-row"
                 style={{ display: 'grid', gridTemplateColumns: '1fr 92px 1fr 56px', gap: 12, alignItems: 'center', padding: '7px 16px', borderBottom: '1px solid var(--border-hairline)', cursor: 'pointer' }}
               >
@@ -64,13 +65,14 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
             ))}
 
             {capped && g.members.length > SHOW_CAP && (
-              <div
+              <button
+                type="button"
                 onClick={() => onShowAll(g.profession)}
                 className="crd-showall-row"
-                style={{ padding: '9px 16px', textAlign: 'center', fontSize: 'var(--text-label)', color: 'var(--text-gold)', cursor: 'pointer' }}
+                style={{ display: 'block', width: '100%', minHeight: 44, padding: '9px 16px', textAlign: 'center', fontSize: 'var(--text-label)', fontFamily: 'inherit', color: 'var(--text-gold)', cursor: 'pointer', background: 'none', border: 0 }}
               >
                 Show all {g.members.length}
-              </div>
+              </button>
             )}
 
             {g.members.length === 0 && (

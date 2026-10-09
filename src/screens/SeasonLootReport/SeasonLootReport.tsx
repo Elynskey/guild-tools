@@ -7,6 +7,7 @@ import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { BossIcon } from '../../raid/BossIcon';
 import { itemLabel } from '../../raid/lootLogic';
 import { PageIntro } from '../../shared/PageIntro';
+import { rowButton } from '../../design-system/rowButton';
 import { useSeasonLootReport, type SortKey } from './useSeasonLootReport';
 
 const GRID_TEMPLATE = '1fr 130px 130px 130px 160px 24px';
@@ -29,6 +30,7 @@ function SortHeader({ label, sortKey, active, dir, onClick, align }: { label: st
         background: 'none',
         border: 0,
         padding: 0,
+        minHeight: 44,
         cursor: 'pointer',
         color: active ? 'var(--text-gold)' : 'var(--text-faint)',
         font: 'inherit',
@@ -67,6 +69,7 @@ export function SeasonLootReport() {
             onChange={(e) => lr.setQuery(e.target.value)}
             style={{
               padding: '8px 14px',
+              minHeight: 44,
               border: '1px solid var(--border-hairline)',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--surface-raised)',
@@ -106,7 +109,7 @@ export function SeasonLootReport() {
               return (
                 <div key={r.name}>
                   <div
-                    onClick={() => setExpanded(isOpen ? null : r.name)}
+                    {...rowButton(() => setExpanded(isOpen ? null : r.name), isOpen)}
                     className="raider-row"
                     style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                   >

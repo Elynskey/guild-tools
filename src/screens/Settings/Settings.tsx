@@ -94,18 +94,21 @@ export function Settings() {
             <Input
               label="Default raid signups channel"
               placeholder="Channel ID"
+              mono
               value={draft.raidSignupsChannelId}
               onChange={(e) => field('raidSignupsChannelId', e.target.value)}
             />
             <Input
               label="Loot log channel"
               placeholder="Channel ID"
+              mono
               value={draft.lootLogChannelId}
               onChange={(e) => field('lootLogChannelId', e.target.value)}
             />
             <Input
               label="Guildie of the Month channel"
               placeholder="Channel ID"
+              mono
               value={draft.gotmChannelId}
               onChange={(e) => field('gotmChannelId', e.target.value)}
             />
@@ -148,18 +151,21 @@ export function Settings() {
             <Input
               label="Test raid signups channel"
               placeholder="Channel ID"
+              mono
               value={draft.testRaidSignupsChannelId}
               onChange={(e) => field('testRaidSignupsChannelId', e.target.value)}
             />
             <Input
               label="Test Guildie of the Month channel"
               placeholder="Channel ID"
+              mono
               value={draft.testGotmChannelId}
               onChange={(e) => field('testGotmChannelId', e.target.value)}
             />
             <Input
               label="Test loot log channel"
               placeholder="Channel ID"
+              mono
               hint="Where a test build's loot posts go. A test build's loot log is also completely separate from the real one."
               value={draft.testLootLogChannelId}
               onChange={(e) => field('testLootLogChannelId', e.target.value)}

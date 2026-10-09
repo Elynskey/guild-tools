@@ -45,9 +45,10 @@
 .crd-badge__dot{width:6px;height:6px;border-radius:var(--radius-pill);background:currentColor}
 .crd-tag{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-ui);font-size:var(--text-label);color:var(--text-body);background:var(--surface-raised);border:1px solid var(--border-iron);border-radius:var(--radius-pill);padding:3px 10px}
 .crd-tag--selected{border-color:var(--border-strong);color:var(--text-gold);background:var(--action-secondary)}
-.crd-tag--button{cursor:pointer;transition:var(--transition-control)}
+.crd-tag--button{cursor:pointer;font:inherit;font-size:var(--text-label);min-height:var(--tap-min);transition:var(--transition-control)}
+.crd-tag__label{display:inline-flex;align-items:center;gap:var(--space-2);background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .crd-tag--button:hover{border-color:var(--border-soft);color:var(--text-strong)}
-.crd-tag__remove{display:inline-flex;color:var(--text-faint);cursor:pointer}
+.crd-tag__remove{display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--text-secondary);cursor:pointer}
 .crd-tag__remove:hover{color:var(--status-danger)}
 
 /* ---------- Form controls ---------- */
@@ -57,7 +58,9 @@
 .crd-hint--error{color:var(--status-danger)}
 .crd-input,.crd-select,.crd-textarea{width:100%;font-family:var(--font-body);font-size:var(--text-body-m);color:var(--text-strong);background:var(--surface-sunken);border:1px solid var(--border-iron);border-radius:var(--radius-sm);padding:0 var(--space-3);height:var(--control-h-md);transition:var(--transition-control)}
 .crd-textarea{height:auto;padding:var(--space-3);line-height:var(--leading-normal);resize:vertical}
-.crd-input::placeholder,.crd-textarea::placeholder{color:var(--text-faint)}
+.crd-input::placeholder,.crd-textarea::placeholder{color:var(--text-secondary);opacity:.8}
+/* Anything a person reads or types exactly: IDs, keys, codes. */
+.crd-input--mono{font-family:var(--font-mono)}
 .crd-input:hover,.crd-select:hover,.crd-textarea:hover{border-color:var(--border-soft)}
 .crd-input:focus,.crd-select:focus,.crd-textarea:focus{border-color:var(--border-gold)}
 .crd-input--invalid{border-color:var(--status-danger)}
@@ -87,9 +90,18 @@
 .crd-switch__label{font-size:var(--text-body-m);color:var(--text-body)}
 .crd-switch[data-disabled="true"]{opacity:.45;cursor:not-allowed}
 
+/* ---------- Segmented control ---------- */
+.crd-seg{display:inline-flex;border:1px solid var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface)}
+.crd-seg__opt{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap-min);padding:0 var(--space-4);font-family:var(--font-ui);font-size:var(--text-label);font-weight:var(--weight-medium);color:var(--text-secondary);cursor:pointer;transition:var(--transition-control)}
+.crd-seg__opt+.crd-seg__opt{border-left:1px solid var(--border)}
+.crd-seg__opt:hover{color:var(--text)}
+.crd-seg__opt[data-selected="true"]{background:var(--action-secondary-hover);color:var(--accent-text);box-shadow:inset 0 -2px 0 var(--accent)}
+.crd-seg__opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.crd-seg__opt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+
 /* ---------- Tabs ---------- */
 .crd-tabs{display:flex;gap:var(--space-6);border-bottom:1px solid var(--border-hairline)}
-.crd-tab{position:relative;background:none;border:0;padding:var(--space-3) 0;font-family:var(--font-ui);font-size:var(--text-label);font-weight:var(--weight-bold);color:var(--text-faint);cursor:pointer;transition:var(--transition-control)}
+.crd-tab{position:relative;background:none;border:0;min-height:var(--tap-min);padding:var(--space-3) 0;font-family:var(--font-ui);font-size:var(--text-label);font-weight:var(--weight-bold);color:var(--text-faint);cursor:pointer;transition:var(--transition-control)}
 .crd-tab:hover{color:var(--text-body)}
 .crd-tab[aria-selected="true"]{color:var(--text-gold)}
 .crd-tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold-400)}

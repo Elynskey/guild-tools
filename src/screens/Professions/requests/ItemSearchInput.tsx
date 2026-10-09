@@ -62,7 +62,8 @@ export function ItemSearchInput({ value, onChange, profession, catalogue }: Item
           }}
         >
           {suggestions.map((name) => (
-            <div
+            <button
+              type="button"
               key={name}
               onMouseDown={(e) => e.preventDefault()} // suppress the textarea's blur so this click reaches onClick below, not a vanished dropdown
               onClick={() => {
@@ -70,10 +71,10 @@ export function ItemSearchInput({ value, onChange, profession, catalogue }: Item
                 setFocused(false);
               }}
               className="crd-suggest-row"
-              style={{ padding: '8px 14px', cursor: 'pointer', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', borderBottom: '1px solid rgba(212,179,88,.07)' }}
+              style={{ background: 'none', border: 0, width: '100%', textAlign: 'left', font: 'inherit', minHeight: 44, padding: '8px 14px', cursor: 'pointer', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', borderBottom: '1px solid var(--border)' }}
             >
               {name}
-            </div>
+            </button>
           ))}
         </div>
       )}

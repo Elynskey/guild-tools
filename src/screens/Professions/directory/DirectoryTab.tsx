@@ -24,6 +24,7 @@ import { TableView } from './TableView';
 import { ByProfessionView } from './ByProfessionView';
 import { RosterDetailView } from './RosterDetailView';
 import { Pager } from './Pager';
+import { Segmented } from '../../../design-system/Segmented';
 import type { MemberProfessions } from '../../../professions/types';
 
 const PAGE_SIZE = 50;
@@ -243,23 +244,8 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
             </span>
           )}
         </div>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 2, padding: 3, border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)' }}>
-          {VIEW_OPTIONS.map((v) => (
-            <div
-              key={v.key}
-              onClick={() => setView(v.key)}
-              style={{
-                padding: '6px 13px',
-                borderRadius: 3,
-                cursor: 'pointer',
-                fontSize: 'var(--text-label)',
-                background: view === v.key ? 'var(--action-secondary-hover)' : 'transparent',
-                color: view === v.key ? 'var(--text-gold)' : 'var(--text-muted)',
-              }}
-            >
-              {v.label}
-            </div>
-          ))}
+        <div style={{ marginLeft: 'auto' }}>
+          <Segmented label="View" options={VIEW_OPTIONS.map((v) => ({ value: v.key, label: v.label }))} value={view} onChange={(v) => setView(v as typeof view)} />
         </div>
       </div>
 

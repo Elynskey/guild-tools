@@ -4,6 +4,7 @@ import { ordinal, DEATH_RATE_RED_SIGMA, DEATH_RATE_YELLOW_SIGMA } from '../../sc
 import type { DisplayRaider } from './useRaiderStatus';
 import { BADGE_TONE, ROW_COLOR } from './bandVisuals';
 import { LEDGER_GRID_TEMPLATE, LEDGER_MIN_WIDTH } from './LedgerTable';
+import { rowButton } from '../../design-system/rowButton';
 import { RaiderDetailPanel } from './RaiderDetailPanel';
 
 interface RaiderRowProps {
@@ -48,7 +49,7 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
   return (
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
       <div
-        onClick={onToggle}
+        {...rowButton(onToggle)}
         className="raider-row"
         style={{
           display: 'grid',

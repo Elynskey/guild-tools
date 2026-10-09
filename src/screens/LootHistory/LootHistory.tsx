@@ -111,6 +111,7 @@ function CharacterRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
               onKeyDown={(e) => { if (e.key === 'Enter' && draft.trim()) save(); }}
               style={{
                 padding: '6px 10px',
+                minHeight: 44,
                 border: '1px solid var(--border-hairline)',
                 borderRadius: 'var(--radius-sm)',
                 background: 'var(--surface-raised)',
@@ -469,6 +470,7 @@ export function LootHistory() {
                 onChange={(e) => lh.setQuery(e.target.value)}
                 style={{
                   padding: '8px 14px',
+                  minHeight: 44,
                   border: '1px solid var(--border-hairline)',
                   borderRadius: 'var(--radius-sm)',
                   background: 'var(--surface-raised)',

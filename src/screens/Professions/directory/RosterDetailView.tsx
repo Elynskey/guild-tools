@@ -1,5 +1,6 @@
 import { Badge } from '../../../design-system/Badge';
 import { professionIconUrl } from '../../../professions/professionCatalog';
+import { rowButton } from '../../../design-system/rowButton';
 import { ALL_EXPANSIONS_FILTER, recipeTone, type FlatCharacter, type MainListEntry } from '../../../professions/directoryLogic';
 
 function barColor(skill: number): string {
@@ -64,7 +65,7 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
           return (
             <div
               key={m.mainName}
-              onClick={() => onSelectMain(m.mainName)}
+              {...rowButton(() => onSelectMain(m.mainName), undefined)}
               className="crd-rail-row"
               style={{
                 padding: '8px 14px',
