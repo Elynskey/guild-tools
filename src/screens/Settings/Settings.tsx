@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Input } from '../../design-system/Input';
 import { Button } from '../../design-system/Button';
 import { Toast } from '../../design-system/Toast';
@@ -9,6 +7,7 @@ import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { Switch } from '../../design-system/Switch';
 import { BossIcon } from '../../raid/BossIcon';
 import { TIER_BOSS_NAMES } from '../../raid/bossIcons';
+import { PageIntro } from '../../shared/PageIntro';
 import { useSettings } from './useSettings';
 
 export function Settings() {
@@ -70,22 +69,12 @@ export function Settings() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24 }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Settings
-                <HelpTooltip text="Discord channel IDs, this tier's gates and DPS bar, and the Discord bot invite -- everything an officer configures without needing a code change and a new release." />
-              </div>
-            </div>
-          </Link>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page" style={{ maxWidth: 560 }}>
+        <PageIntro
+          title="Settings"
+          description="Discord channel IDs, this tier's gates and DPS bar, and the Discord bot invite -- everything an officer configures without needing a code change and a new release."
+        />
         {!available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Settings require the desktop app -- nothing to configure in a browser preview.

@@ -368,6 +368,7 @@ export function LootHistory() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <LootHistoryHeader
         nights={lh.nights}
         selectedNightKey={lh.selectedNightKey}
@@ -376,8 +377,6 @@ export function LootHistory() {
         refreshing={lh.refreshing}
         onDeleteNight={lh.available && selectedNight ? () => setDeletingNightOpen(true) : undefined}
       />
-
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
         {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
         {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
         {lh.status === 'ok' && <AutoPostRow lh={lh} />}

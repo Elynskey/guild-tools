@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { RefreshButton } from '../shared/RefreshButton';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { Icon } from '../../design-system/Icon';
@@ -11,6 +9,7 @@ import type { MythicPlusRun } from '../../scoring/types';
 import { useMythicPlus } from './useMythicPlus';
 import { lastOnText, searchPlayers } from './playerSearch';
 import { isOfficerRank, OFFICER_RANK_MAX, GUILD_RANKS, rankName } from './guildRanks';
+import { PageIntro } from '../../shared/PageIntro';
 import { addScoredRoles, scoreFor, buildComps, DEFAULT_GROUP_FILTERS, eventAvailability, filterGuildGroups, findGuildGroups, isTimingGroup, keyRoles, roleRisk, type Comp, type GroupFilters, type GroupStyle, type Leftovers, type CompMember, type GuildGroup, type Placed, type RoleRisk } from './mplusComp';
 
 const ROLE_LABEL: Record<Role, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -825,24 +824,17 @@ export function MythicPlusComp() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                M+ Comp
-                <HelpTooltip text="Suggested Mythic+ groups built from Raider.IO score and how keys went when these raiders ran together." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page">
+        <PageIntro
+          title="M+ comp"
+          description="Suggested Mythic+ groups built from Raider.IO score and how keys went when these raiders ran together."
+          actions={
+            <>
+              <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
+            </>
+          }
+        />
         <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 720, lineHeight: 1.6 }}>
           Groups are one tank, one healer and three DPS, strongest first. Each pick weighs the raider's Raider.IO score against how keys went when they ran with the others. Raiders can fill any role they've played in keys this season (which may not be their raid role), with their most-played role preferred.
         </p>

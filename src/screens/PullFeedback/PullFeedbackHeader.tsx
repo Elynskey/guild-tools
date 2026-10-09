@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
+import { PageIntro } from '../../shared/PageIntro';
 import { Select } from '../../design-system/Select';
 import { IconButton } from '../../design-system/IconButton';
-import { HelpTooltip } from '../../design-system/HelpTooltip';
 import type { RaidNight } from '../../electron';
 
 interface PullFeedbackHeaderProps {
@@ -17,39 +15,11 @@ function formatNightLabel(date: string): string {
 
 export function PullFeedbackHeader({ nights, selectedCode, onSelect }: PullFeedbackHeaderProps) {
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 6,
-        backgroundColor: 'rgba(18,16,12,.92)',
-        backdropFilter: 'var(--blur-panel)',
-        borderBottom: '1px solid var(--border-soft)',
-      }}
-    >
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-          <Crest size={42} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-title-l)',
-                fontWeight: 600,
-                color: 'var(--text-strong)',
-                lineHeight: 1.1,
-              }}
-            >
-              Pull Feedback
-              <HelpTooltip text="Any past raid night, pull by pull -- wipe or kill, deaths, and the mechanics that need the most work. Open a pull to see each raider's DPS/HPS: the big number is per second of fight time they were alive; 'active' is per second of time they were actually dealing it." />
-            </div>
-          </div>
-        </Link>
-        <div style={{ flex: 1 }} />
+    <PageIntro
+      title="Pull feedback"
+      description="Any past raid night, pull by pull: wipe or kill, deaths, and the mechanics that need the most work. Open a pull to see each raider's DPS/HPS; the big number is per second of fight time they were alive, 'active' is per second of time they were actually dealing it."
+      actions={
+        <>
         <Select
           label="Raid night"
           value={selectedCode ?? ''}
@@ -63,7 +33,8 @@ export function PullFeedbackHeader({ nights, selectedCode, onSelect }: PullFeedb
           disabled={!selectedCode}
           onClick={() => selectedCode && window.electronAPI?.openWarcraftLogsReport(selectedCode)}
         />
-      </div>
-    </header>
+        </>
+      }
+    />
   );
 }

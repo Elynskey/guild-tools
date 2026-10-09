@@ -49,6 +49,7 @@ export function Professions() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <ProfessionsHeader
         members={p.members}
         freshness={p.freshness}
@@ -59,8 +60,6 @@ export function Professions() {
         onTabChange={setTab}
         openRequestCount={openRequestCount}
       />
-
-      <div style={{ maxWidth: 1560, margin: '0 auto', padding: '24px 32px' }}>
         {tab === 'directory' && <DirectoryTab members={p.members} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} />}
         {tab === 'coverage' && (
           <CoverageTab members={p.members} catalogue={p.catalogue} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} requests={requests} />

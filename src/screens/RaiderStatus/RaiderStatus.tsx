@@ -31,6 +31,7 @@ export function RaiderStatus() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <SiteHeader
         windowTabs={rs.windowTabs}
         windowValue={rs.window}
@@ -40,8 +41,6 @@ export function RaiderStatus() {
         selectedNightCode={rs.selectedNightCode}
         setSelectedNightCode={rs.setSelectedNightCode}
       />
-
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
         <RealmMismatchBanner mismatches={rs.realmMismatches} />
 
         <StatusRibbon

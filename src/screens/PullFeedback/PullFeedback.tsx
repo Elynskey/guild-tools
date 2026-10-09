@@ -22,9 +22,8 @@ export function PullFeedback() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <PullFeedbackHeader nights={pf.nights} selectedCode={pf.selectedCode} onSelect={pf.selectNight} />
-
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
         {pf.nights.length === 0 ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No raid nights logged for this tier yet.

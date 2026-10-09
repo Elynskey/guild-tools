@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Select } from '../../design-system/Select';
 import { Input } from '../../design-system/Input';
 import { Badge } from '../../design-system/Badge';
 import { Button } from '../../design-system/Button';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { RefreshButton } from '../shared/RefreshButton';
+import { PageIntro } from '../../shared/PageIntro';
 import type { GuildRosterAdmin, GuildRosterMember } from '../../electron';
 
 type Filter = 'current' | 'visible' | 'hidden' | 'unresolved' | 'retained' | 'left' | 'all';
@@ -189,30 +188,23 @@ export function GuildRoster() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Guild Roster
-                <HelpTooltip text="Everyone Blizzard lists in the guild, including alts that are hidden everywhere else. Mains are never hidden, however long since they logged in. Only alts inactive past the window (or with no known activity) are hidden." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <Button variant="secondary" iconLeft="download" onClick={importFromAddon} title="Imports what /gtloottest roster saved (after a /reload)">
-            Import from addon
-          </Button>
-          <Button variant="secondary" iconLeft="radar" disabled={scanning} onClick={startScan}>
-            {scanning ? `Scanning… ${data?.scan ? data.scan.total - data.scan.pending.length - data.scan.cached : 0}/${data?.scan ? data.scan.total - data.scan.cached : 0}` : 'Scan now'}
-          </Button>
-          <RefreshButton onRefresh={refresh} refreshing={loading} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page">
+        <PageIntro
+          title="Guild roster"
+          description="Everyone Blizzard lists in the guild, including alts that are hidden everywhere else. Mains are never hidden, however long since they logged in. Only alts inactive past the window (or with no known activity) are hidden."
+          actions={
+            <>
+              <Button variant="secondary" iconLeft="download" onClick={importFromAddon} title="Imports what /gtloottest roster saved (after a /reload)">
+                          Import from addon
+                        </Button>
+                        <Button variant="secondary" iconLeft="radar" disabled={scanning} onClick={startScan}>
+                          {scanning ? `Scanning… ${data?.scan ? data.scan.total - data.scan.pending.length - data.scan.cached : 0}/${data?.scan ? data.scan.total - data.scan.cached : 0}` : 'Scan now'}
+                        </Button>
+                        <RefreshButton onRefresh={refresh} refreshing={loading} />
+            </>
+          }
+        />
         {!window.electronAPI ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>The guild roster requires the desktop app.</div>
         ) : error ? (
