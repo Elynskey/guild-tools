@@ -209,6 +209,34 @@ function TimingCard({ t, schedule }: { t: GearTimingStats; schedule: Available['
   );
 }
 
+function HowItWorks() {
+  return (
+    <details className="crd-card" style={{ padding: '12px 20px', margin: '16px 0 0' }}>
+      <summary style={{ cursor: 'pointer', color: 'var(--text-strong)' }}>How this works</summary>
+      <div style={{ marginTop: 10, fontSize: 'var(--text-body-s)', lineHeight: 1.65 }}>
+        <p style={{ margin: '0 0 8px' }}>
+          The numbers come from SimulationCraft, a free open-source program that plays out a fight thousands of times on this PC. Raidbots runs the same engine. It is the same game version as the live client, and nothing is paid for or sent to a website.
+        </p>
+        <ol style={{ margin: '0 0 8px', paddingLeft: 20 }}>
+          <li><strong>Read the character.</strong> Each raider&apos;s equipped items (exact item level, upgrade track, gems, enchants), race, spec and talent loadout come from the Blizzard Armory.</li>
+          <li><strong>Simulate the baseline.</strong> A 5-minute single-target fight is simulated many times to get that raider&apos;s average DPS.</li>
+          <li><strong>Swap in one drop.</strong> The Heroic item replaces the matching slot, keeping the raider&apos;s current enchant and gems, and the fight is simulated again. The difference is the modeled gain.</li>
+          <li><strong>Judge it.</strong> It counts as an upgrade only if the gain is positive and more than twice the simulation&apos;s own margin of error. Anything smaller is noise.</li>
+        </ol>
+        <p style={{ margin: '0 0 4px' }}><strong>Read the numbers with care:</strong></p>
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>Each gain is for that one item alone. Gains from different items cannot be added up, and one drop only goes to one person.</li>
+          <li>It models single-target DPS, not the full fight, so it ranks gear value rather than predicting meter numbers.</li>
+          <li>Heroic drop item levels per boss are an assumption that still needs checking in the in-game Encounter Journal.</li>
+          <li>Only equipped gear is compared. Bags and owned items that are not worn are unknown.</li>
+          <li>Healers and tanks are not simulated: SimulationCraft measures damage, and it has no reliable model of healing value or tank survival.</li>
+          <li>Bosses we have not killed show potential only. They need a first kill before any of their loot is possible.</li>
+        </ul>
+      </div>
+    </details>
+  );
+}
+
 export function GearUpgrades() {
   const [snap, setSnap] = useState<GearUpgradesSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -288,6 +316,7 @@ export function GearUpgrades() {
             <Notice kind="warn" title="Draft for validation">
               Modeled DPS only (SimulationCraft, single target, one item swapped at a time). Gains are alternatives, never added up. Healers and tanks are not evaluated, and an unknown is never shown as zero.
             </Notice>
+            <HowItWorks />
             {running && status && (
               <Notice kind="info" title={`Refreshing: step ${stageIndex} of 3`}>
                 {status.stages.find((s) => s.key === status.stage)?.label}. {status.lastLine}

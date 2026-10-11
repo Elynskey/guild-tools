@@ -18,9 +18,20 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'reports', 'gear-upgrades');
 const CACHE = path.join(ROOT, '.cache', 'gear-analysis', 'chars');
 
-/** WCL server name ("TheScryers", "ArgentDawn", "Area52") -> Blizzard realm slug. */
-function realmSlug(server) {
-  return String(server).replace(/'/g, '').replace(/([a-z])([A-Z])/g, '$1-$2').replace(/([A-Za-z])(\d)/g, '$1-$2').toLowerCase();
+/** Normalised key shared by WCL server names ("SistersofElune") and Blizzard realm names ("Sisters of Elune"). */
+const realmKey = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * WCL server name -> Blizzard realm slug, resolved against Blizzard's own realm list (so multi-word realms such
+ * as "Sisters of Elune" or "Area 52" cannot be mangled by guessing word breaks). Unknown realm => null (unknown).
+ */
+async function loadRealmSlugs() {
+  const { getClientCredentialsToken } = require('../electron/dataSources/oauth.cjs');
+  const t = await getClientCredentialsToken('https://oauth.battle.net/token', process.env.BNET_CLIENT_ID, process.env.BNET_CLIENT_SECRET);
+  const res = await fetch('https://us.api.blizzard.com/data/wow/realm/index?namespace=dynamic-us&locale=en_US', { headers: { Authorization: `Bearer ${t}` } });
+  if (!res.ok) throw new Error(`Blizzard realm index ${res.status}`);
+  const body = await res.json();
+  return new Map(body.realms.map((r) => [realmKey(r.name), r.slug]));
 }
 
 async function main() {
@@ -42,12 +53,14 @@ async function main() {
   const itemMeta = new Map(equippable.map((i) => [i.id, i]));
   const observedWeapons = observedWeaponUse(dataset.snapshots, itemMeta);
 
+  const realmSlugs = await loadRealmSlugs();
   const summary = [];
   for (const r of roster) {
     const cur = dataset.profiles[r.key];
     const base = { name: r.name, key: r.key, rosterStatus: r.final, logProfile: cur?.profile ? { spec: cur.profile.spec, role: cur.profile.role, class: cur.profile.class, capturedAt: cur.profile.source.capturedAt, status: cur.status } : null };
     if (!cur?.profile) { summary.push({ ...base, status: 'unknown', reason: `log profile ${cur?.status ?? 'missing'}` }); continue; }
-    const slug = realmSlug(cur.profile.character.server);
+    const slug = realmSlugs.get(realmKey(cur.profile.character.server));
+    if (!slug) { summary.push({ ...base, status: 'unknown', reason: `realm ${cur.profile.character.server} not found in Blizzard realm list` }); continue; }
     try {
       const armory = await fetchArmory(slug, r.name);
       const built = buildSimcProfile({ ...armory, realmSlug: slug });
