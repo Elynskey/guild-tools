@@ -29,7 +29,7 @@ module.exports = {
   },
   assumptions: [
     'Heroic drop item level per boss = Hero-track rank by Raidbots itemSequenceLevel: 305 (seq 1), 308 (seq 2), 311 (seq 3), 315 (seq 4). Triangulated from Raidbots data, a third-party loot guide, and the lowest Heroic-tagged item levels in this guild logs. NOT confirmed from Blizzard or in game. Please verify with the in-game Encounter Journal.',
-    'Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time; the log snapshot is used to confirm the same spec. Bags and unequipped owned items are unknown.',
+    'Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time. If the Armory active spec differs from the spec raided in, the baseline is instead the gear, enchants, gems and talents from that raid snapshot in the logs (same event, talents rebuilt into a loadout string and checked byte-for-byte against real Armory strings), with race from the Armory; those raiders are labeled "from logs" with the snapshot date. Bags and unequipped owned items are unknown.',
     'Candidate items inherit the current slot enchant and, up to their own socket count, the current gems. Random bonus sockets are not modeled.',
     'DPS metric: single-target Patchwerk, 300s with 20% length variance, optimal raid buffs, target error 0.05%. It is not encounter-specific.',
     'A gain counts as an upgrade only if positive and larger than twice the combined simulation error.',

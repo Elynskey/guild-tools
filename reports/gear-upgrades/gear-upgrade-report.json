@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-11T18:04:53.701Z",
+ "generatedAt": "2026-10-11T18:39:00.996Z",
  "status": "DRAFT for Ethan validation, then Atlas review. Not deployed. Does not change in-game lockouts.",
  "season": {
   "raids": [
@@ -282,6 +282,9 @@
      "lastLogin": 1791688073000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "ok",
      "baselineDps": 191702,
@@ -316,6 +319,9 @@
      "lastLogin": 1791687994000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "ok",
      "baselineDps": 188543,
@@ -347,9 +353,33 @@
      "lastLogin": 1791733760000,
      "specMatchesLogs": false
     },
+    "profileSource": {
+     "kind": "logs",
+     "reportCode": "KQagBdfqyMt9A1CW",
+     "boss": "The Twin Fangs",
+     "capturedAt": 1791687596423,
+     "ageDays": 0,
+     "armorySpecNow": "Protection",
+     "note": "Gear and talents are from the Arms raid snapshot, not the current Armory (Protection); they may be out of date."
+    },
     "evaluation": {
-     "status": "unknown",
-     "reason": "Armory active spec Protection differs from logged Arms; needs officer review"
+     "status": "ok",
+     "baselineDps": 165592,
+     "runtimeSeconds": 151,
+     "candidateCount": 46,
+     "skippedAlreadyEquipped": [
+      "Forgotten Grotto Girdle",
+      "Entombed Cultist's Sabatons",
+      "Jeweled Gauntlets of the Jade Warlord",
+      "Caustic Keeper-Crusher",
+      "Raging Pauldrons of the Jade Warlord",
+      "Gebbo's Bottomless Bag",
+      "Shellbound Bracers",
+      "Cuirass of the Jade Warlord",
+      "Apex Brute's Claw Ring",
+      "Tempered Horns of the Jade Warlord"
+     ],
+     "profileSha": "1ec80ffc52082e41"
     }
    },
    {
@@ -366,6 +396,9 @@
      "spec": "Blood",
      "lastLogin": 1791695511000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -387,9 +420,30 @@
      "lastLogin": 1791741186000,
      "specMatchesLogs": false
     },
+    "profileSource": {
+     "kind": "logs",
+     "reportCode": "KQagBdfqyMt9A1CW",
+     "boss": "The Twin Fangs",
+     "capturedAt": 1791687596423,
+     "ageDays": 0,
+     "armorySpecNow": "Demonology",
+     "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+    },
     "evaluation": {
-     "status": "unknown",
-     "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+     "status": "ok",
+     "baselineDps": 190536,
+     "runtimeSeconds": 182,
+     "candidateCount": 51,
+     "skippedAlreadyEquipped": [
+      "Wavecaller's Seastone",
+      "Damned Necrolyte's Charred Grasps",
+      "Sentinel's Vitriolic Chain",
+      "Spires of the Damned Necrolyte",
+      "Errant Scrollsage's Hood",
+      "Damned Necrolyte's Rattling Robes",
+      "Damned Necrolyte's Leg Bindings"
+     ],
+     "profileSha": "bd7505c21ebb783d"
     }
    },
    {
@@ -406,6 +460,9 @@
      "spec": "Shadow",
      "lastLogin": 1791688097000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -440,9 +497,28 @@
      "lastLogin": 1791695703000,
      "specMatchesLogs": false
     },
+    "profileSource": {
+     "kind": "logs",
+     "reportCode": "KQagBdfqyMt9A1CW",
+     "boss": "The Twin Fangs",
+     "capturedAt": 1791687596423,
+     "ageDays": 0,
+     "armorySpecNow": "Arcane",
+     "note": "Gear and talents are from the Frost raid snapshot, not the current Armory (Arcane); they may be out of date."
+    },
     "evaluation": {
-     "status": "unknown",
-     "reason": "Armory active spec Arcane differs from logged Frost; needs officer review"
+     "status": "ok",
+     "baselineDps": 165945,
+     "runtimeSeconds": 142,
+     "candidateCount": 53,
+     "skippedAlreadyEquipped": [
+      "Wavecaller's Seastone",
+      "Primal Leywarden's Manashapers",
+      "Crest of the Primal Leywarden",
+      "Primal Leywarden's Tailored Legwraps",
+      "Crown of the Primal Leywarden"
+     ],
+     "profileSha": "b5378938641a0599"
     }
    },
    {
@@ -459,6 +535,9 @@
      "spec": "Holy",
      "lastLogin": 1791688085000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -479,6 +558,9 @@
      "spec": "Elemental",
      "lastLogin": 1791695484000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -512,6 +594,9 @@
      "lastLogin": 1791691746000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "not-evaluated",
      "reason": "healer model not integrated (see findings)"
@@ -531,6 +616,9 @@
      "spec": "Havoc",
      "lastLogin": 1791688050000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -564,6 +652,9 @@
      "lastLogin": 1791688195000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "not-evaluated",
      "reason": "healer model not integrated (see findings)"
@@ -584,9 +675,29 @@
      "lastLogin": 1791721098000,
      "specMatchesLogs": false
     },
+    "profileSource": {
+     "kind": "logs",
+     "reportCode": "KQagBdfqyMt9A1CW",
+     "boss": "The Twin Fangs",
+     "capturedAt": 1791687596423,
+     "ageDays": 0,
+     "armorySpecNow": "Demonology",
+     "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+    },
     "evaluation": {
-     "status": "unknown",
-     "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+     "status": "ok",
+     "baselineDps": 185269,
+     "runtimeSeconds": 179,
+     "candidateCount": 52,
+     "skippedAlreadyEquipped": [
+      "Wavecaller's Seastone",
+      "Damned Necrolyte's Charred Grasps",
+      "Spires of the Damned Necrolyte",
+      "Damned Necrolyte's Rattling Robes",
+      "Damned Necrolyte's Leg Bindings",
+      "Skull of the Damned Necrolyte"
+     ],
+     "profileSha": "70779ce06de527e7"
     }
    },
    {
@@ -604,9 +715,30 @@
      "lastLogin": 1791732839000,
      "specMatchesLogs": false
     },
+    "profileSource": {
+     "kind": "logs",
+     "reportCode": "y8fK4v1xnNH7Xw6L",
+     "boss": "Sszorak",
+     "capturedAt": 1791082996628,
+     "ageDays": 7,
+     "armorySpecNow": "Holy",
+     "note": "Gear and talents are from the Shadow raid snapshot, not the current Armory (Holy); they may be out of date."
+    },
     "evaluation": {
-     "status": "unknown",
-     "reason": "Armory active spec Holy differs from logged Shadow; needs officer review"
+     "status": "ok",
+     "baselineDps": 185579,
+     "runtimeSeconds": 104,
+     "candidateCount": 55,
+     "skippedAlreadyEquipped": [
+      "Wavecaller's Seastone",
+      "Cosmic Penitent's Celestial Grips",
+      "Spine of the Hissing Abyss",
+      "Cosmic Penitent's Echoing Screams",
+      "Cosmic Penitent's Eclipsing Robes",
+      "Enveloping Legwraps of the Cosmic Penitent",
+      "Venomkeeper's Horrific Cowl"
+     ],
+     "profileSha": "c856d63a837e51ef"
     }
    },
    {
@@ -623,6 +755,9 @@
      "spec": "Havoc",
      "lastLogin": 1791688009000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -657,6 +792,9 @@
      "lastLogin": 1791692702000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "ok",
      "baselineDps": 178470,
@@ -690,6 +828,9 @@
      "lastLogin": 1791688123000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "not-evaluated",
      "reason": "healer model not integrated (see findings)"
@@ -709,6 +850,9 @@
      "spec": "Enhancement",
      "lastLogin": 1791603545000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -742,6 +886,9 @@
      "lastLogin": 1791687983000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "not-evaluated",
      "reason": "no reliable tank survivability model (see findings)"
@@ -761,6 +908,9 @@
      "spec": "Retribution",
      "lastLogin": 1791688065000,
      "specMatchesLogs": true
+    },
+    "profileSource": {
+     "kind": "armory"
     },
     "evaluation": {
      "status": "ok",
@@ -798,6 +948,9 @@
      "lastLogin": 1791723945000,
      "specMatchesLogs": true
     },
+    "profileSource": {
+     "kind": "armory"
+    },
     "evaluation": {
      "status": "not-evaluated",
      "reason": "healer model not integrated (see findings)"
@@ -813,34 +966,8 @@
  "evaluationStatus": {
   "dps": {
    "raiders": 14,
-   "completed": 9,
-   "notCompleted": [
-    {
-     "name": "Arcticsnow",
-     "status": "unknown",
-     "reason": "Armory active spec Protection differs from logged Arms; needs officer review"
-    },
-    {
-     "name": "Deyndine",
-     "status": "unknown",
-     "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
-    },
-    {
-     "name": "Eilerra",
-     "status": "unknown",
-     "reason": "Armory active spec Arcane differs from logged Frost; needs officer review"
-    },
-    {
-     "name": "Dunbarke",
-     "status": "unknown",
-     "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
-    },
-    {
-     "name": "Bubblé",
-     "status": "unknown",
-     "reason": "Armory active spec Holy differs from logged Shadow; needs officer review"
-    }
-   ]
+   "completed": 14,
+   "notCompleted": []
   },
   "healer": {
    "raiders": 5,
@@ -891,7 +1018,7 @@
  },
  "assumptions": [
   "Heroic drop item level per boss = Hero-track rank by Raidbots itemSequenceLevel: 305 (seq 1), 308 (seq 2), 311 (seq 3), 315 (seq 4). Triangulated from Raidbots data, a third-party loot guide, and the lowest Heroic-tagged item levels in this guild logs. NOT confirmed from Blizzard or in game. Please verify with the in-game Encounter Journal.",
-  "Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time; the log snapshot is used to confirm the same spec. Bags and unequipped owned items are unknown.",
+  "Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time. If the Armory active spec differs from the spec raided in, the baseline is instead the gear, enchants, gems and talents from that raid snapshot in the logs (same event, talents rebuilt into a loadout string and checked byte-for-byte against real Armory strings), with race from the Armory; those raiders are labeled \"from logs\" with the snapshot date. Bags and unequipped owned items are unknown.",
   "Candidate items inherit the current slot enchant and, up to their own socket count, the current gems. Random bonus sockets are not modeled.",
   "DPS metric: single-target Patchwerk, 300s with 20% length variance, optimal raid buffs, target error 0.05%. It is not encounter-specific.",
   "A gain counts as an upgrade only if positive and larger than twice the combined simulation error.",
@@ -1301,9 +1428,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -7016,
+       "gainPct": -4.237,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -1324,8 +1454,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -1349,8 +1478,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -1421,8 +1549,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -1432,8 +1559,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -1542,10 +1668,10 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
+      "modeledCount": 10,
+      "unknownCount": 4,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Dharma",
@@ -1598,8 +1724,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -1620,8 +1745,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -1641,8 +1765,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -1705,8 +1828,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -1716,8 +1838,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -1813,8 +1934,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -1843,9 +1963,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10622,
+       "gainPct": -5.575,
+       "gainError": 90,
+       "slot": "chest",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -1868,9 +1991,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -7047,
+       "gainPct": -4.247,
+       "gainError": 79,
+       "slot": "chest",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -1890,9 +2016,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1441,
+       "gainPct": -0.778,
+       "gainError": 92,
+       "slot": "chest",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -1901,9 +2030,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -12742,
+       "gainPct": -6.866,
+       "gainError": 86,
+       "slot": "chest",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -1914,14 +2046,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -9701
+       "raider": "Dunbarke",
+       "gain": -1441
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -2075,9 +2205,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -8259,
+       "gainPct": -4.988,
+       "gainError": 78,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -2133,11 +2266,9 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Silverhorn",
        "gain": -1049
@@ -2189,8 +2320,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -2211,8 +2341,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -2232,8 +2361,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -2296,8 +2424,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -2306,9 +2433,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -4458,
+       "gainPct": -2.402,
+       "gainError": 90,
+       "slot": "off_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -2401,13 +2531,15 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 0,
-      "unknownCount": 14,
+      "modeledCount": 1,
+      "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Bubblé",
+       "gain": -4458
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -2455,8 +2587,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -2477,8 +2608,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -2498,8 +2628,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -2562,8 +2691,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -2573,8 +2701,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -2670,8 +2797,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -2700,9 +2826,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -4388,
+       "gainPct": -2.303,
+       "gainError": 93,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -2725,9 +2854,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1567,
+       "gainPct": -0.944,
+       "gainError": 82,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -2747,9 +2879,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1982,
+       "gainPct": -1.07,
+       "gainError": 91,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -2758,9 +2893,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -1658,
+       "gainPct": -0.893,
+       "gainError": 92,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -2771,11 +2909,9 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Dharma",
        "gain": -1463
@@ -2996,8 +3132,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -3056,7 +3191,7 @@
       "modeledCount": 2,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Silverhorn",
@@ -3113,9 +3248,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -1170,
+       "gainPct": -0.706,
+       "gainError": 82,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -3135,9 +3273,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2063,
+       "gainPct": -1.083,
+       "gainError": 94,
+       "slot": "finger2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -3160,9 +3301,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -2316,
+       "gainPct": -1.396,
+       "gainError": 82,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -3232,9 +3376,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -414,
+       "gainPct": -0.223,
+       "gainError": 92,
+       "slot": "finger2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -3243,9 +3390,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -705,
+       "gainPct": -0.38,
+       "gainError": 92,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -3354,15 +3504,14 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 8,
-      "unknownCount": 6,
+      "modeledCount": 13,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Queldraayan",
-       "gain": -459
+       "raider": "Dunbarke",
+       "gain": -414
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -3374,7 +3523,7 @@
     "itemsCount": 12,
     "itemsWithMeaningfulDpsUpgrade": 0,
     "raidersWithAnyMeaningfulDpsUpgrade": [],
-    "unknownDpsEvaluations": 66
+    "unknownDpsEvaluations": 50
    }
   },
   {
@@ -3551,9 +3700,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -15093,
+       "gainPct": -9.114,
+       "gainError": 75,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -3573,9 +3725,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -9408,
+       "gainPct": -4.938,
+       "gainError": 90,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -3598,9 +3753,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8702,
+       "gainPct": -5.244,
+       "gainError": 78,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -3670,9 +3828,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -7920,
+       "gainPct": -4.275,
+       "gainError": 89,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -3681,9 +3842,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -9013,
+       "gainPct": -4.857,
+       "gainError": 87,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -3792,11 +3956,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Dharma",
        "gain": -7760
@@ -3848,8 +4010,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -3870,8 +4031,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -3891,8 +4051,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -3955,8 +4114,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -3965,9 +4123,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -6208,
+       "gainPct": -3.345,
+       "gainError": 89,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -4060,13 +4221,15 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 0,
-      "unknownCount": 14,
+      "modeledCount": 1,
+      "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Bubblé",
+       "gain": -6208
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -4093,9 +4256,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10765,
+       "gainPct": -5.65,
+       "gainError": 90,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -4118,9 +4284,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8083,
+       "gainPct": -4.871,
+       "gainError": 79,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -4140,9 +4309,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2054,
+       "gainPct": -1.108,
+       "gainError": 91,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -4151,9 +4323,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -11137,
+       "gainPct": -6.001,
+       "gainError": 87,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -4164,14 +4339,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -7406
+       "raider": "Dunbarke",
+       "gain": -2054
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -4284,9 +4457,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -8690,
+       "gainPct": -5.248,
+       "gainError": 78,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -4342,11 +4518,9 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Silverhorn",
        "gain": -1411
@@ -4392,8 +4566,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -4448,7 +4621,6 @@
       "modeledCount": 1,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
@@ -4506,8 +4678,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -4528,8 +4699,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -4549,8 +4719,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -4613,8 +4782,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -4624,8 +4792,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -4721,8 +4888,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Abractus",
@@ -4775,8 +4941,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -4797,8 +4962,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -4818,8 +4982,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -4886,8 +5049,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -4897,8 +5059,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -5002,8 +5163,7 @@
       "modeledCount": 3,
       "unknownCount": 11,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Zakainu",
@@ -5035,9 +5195,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1216,
+       "gainPct": -0.638,
+       "gainError": 94,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -5060,9 +5223,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -3643,
+       "gainPct": -2.195,
+       "gainError": 81,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -5082,9 +5248,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -701,
+       "gainPct": -0.379,
+       "gainError": 92,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -5093,9 +5262,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -681,
+       "gainPct": -0.367,
+       "gainError": 92,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -5106,14 +5278,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -1033
+       "raider": "Bubblé",
+       "gain": -681
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -5141,9 +5311,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2258,
+       "gainPct": -1.185,
+       "gainError": 94,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -5162,9 +5335,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -667,
+       "gainPct": -0.402,
+       "gainError": 83,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -5184,9 +5360,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1292,
+       "gainPct": -0.697,
+       "gainError": 92,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -5195,9 +5374,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -5987,
+       "gainPct": -3.226,
+       "gainError": 89,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -5208,13 +5390,15 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 0,
-      "unknownCount": 5,
+      "modeledCount": 4,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Eilerra",
+       "gain": -667
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -5406,7 +5590,7 @@
     "itemsCount": 13,
     "itemsWithMeaningfulDpsUpgrade": 0,
     "raidersWithAnyMeaningfulDpsUpgrade": [],
-    "unknownDpsEvaluations": 60
+    "unknownDpsEvaluations": 41
    }
   },
   {
@@ -5446,8 +5630,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -5457,7 +5640,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -5933,8 +6116,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -5945,7 +6127,7 @@
       "modeledCount": 1,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Dharma",
@@ -5980,8 +6162,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -5991,7 +6172,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -6023,8 +6204,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dunbarke",
@@ -6034,8 +6214,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -6046,7 +6225,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -6104,9 +6283,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -958,
+       "gainPct": -0.579,
+       "gainError": 82,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -6127,8 +6309,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -6151,9 +6332,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1183,
+       "gainPct": -0.713,
+       "gainError": 82,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -6223,9 +6407,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1845,
+       "gainPct": -0.996,
+       "gainError": 91,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -6234,9 +6421,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -141,
+       "gainPct": -0.076,
+       "gainError": 92,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -6345,10 +6535,10 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
+      "modeledCount": 13,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Tarsi",
@@ -6406,9 +6596,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 922,
+       "gainPct": 0.557,
+       "gainError": 83,
+       "slot": "trinket2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -6428,9 +6621,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10177,
+       "gainPct": -5.341,
+       "gainError": 90,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -6453,9 +6649,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8502,
+       "gainPct": -5.123,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -6521,9 +6720,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -8456,
+       "gainPct": -4.564,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -6532,9 +6734,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -8121,
+       "gainPct": -4.376,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -6635,11 +6840,10 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 5,
-      "unknownCount": 9,
+      "modeledCount": 10,
+      "unknownCount": 4,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Queldraayan",
@@ -6647,6 +6851,7 @@
       }
      },
      "meaningfulDpsUpgradeFor": [
+      "Arcticsnow",
       "Queldraayan"
      ],
      "healerStatus": "not-evaluated",
@@ -6694,8 +6899,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -6716,8 +6920,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -6737,8 +6940,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -6801,8 +7003,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -6812,8 +7013,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -6909,8 +7109,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -6960,8 +7159,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -6982,8 +7180,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -7003,8 +7200,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -7067,8 +7263,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -7078,8 +7273,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -7179,8 +7373,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Silverhorn",
@@ -7226,9 +7419,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -255,
+       "gainPct": -0.154,
+       "gainError": 82,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -7284,14 +7480,12 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Silverhorn",
-       "gain": -2716
+       "raider": "Arcticsnow",
+       "gain": -255
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -7319,9 +7513,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2570,
+       "gainPct": -1.349,
+       "gainError": 94,
+       "slot": "wrist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -7344,9 +7541,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -3135,
+       "gainPct": -1.889,
+       "gainError": 81,
+       "slot": "wrist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -7366,9 +7566,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3729,
+       "gainPct": -2.013,
+       "gainError": 90,
+       "slot": "wrist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -7377,9 +7580,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -4391,
+       "gainPct": -2.366,
+       "gainError": 91,
+       "slot": "wrist",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -7390,14 +7596,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -3245
+       "raider": "Deyndine",
+       "gain": -2570
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -7517,8 +7721,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -7539,8 +7742,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -7560,8 +7762,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -7624,8 +7825,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -7635,8 +7835,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -7732,8 +7931,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -7746,10 +7944,11 @@
     "itemsCount": 21,
     "itemsWithMeaningfulDpsUpgrade": 2,
     "raidersWithAnyMeaningfulDpsUpgrade": [
+     "Arcticsnow",
      "Queldraayan",
      "Tarsi"
     ],
-    "unknownDpsEvaluations": 73
+    "unknownDpsEvaluations": 59
    }
   },
   {
@@ -7789,8 +7988,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -7800,7 +7998,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -8286,8 +8484,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -8298,8 +8495,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -8330,21 +8526,25 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1791,
+       "gainPct": -1.079,
+       "gainError": 82,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
       "contenders": [
        "Eilerra"
       ],
-      "modeledCount": 0,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
-      "bestModeled": null
+      "modeledCount": 1,
+      "unknownCount": 0,
+      "unknownReasons": [],
+      "bestModeled": {
+       "raider": "Eilerra",
+       "gain": -1791
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "n/a",
@@ -8374,8 +8574,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dunbarke",
@@ -8385,8 +8584,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -8397,7 +8595,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -8455,8 +8653,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -8476,9 +8673,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2700,
+       "gainPct": -1.417,
+       "gainError": 94,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -8497,9 +8697,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1225,
+       "gainPct": -0.738,
+       "gainError": 82,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -8565,9 +8768,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1041,
+       "gainPct": -0.562,
+       "gainError": 92,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -8576,9 +8782,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -667,
+       "gainPct": -0.359,
+       "gainError": 92,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -8683,10 +8892,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 6,
-      "unknownCount": 8,
+      "modeledCount": 10,
+      "unknownCount": 4,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
@@ -8749,9 +8957,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -4777,
+       "gainPct": -2.885,
+       "gainError": 80,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -8771,9 +8982,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -15099,
+       "gainPct": -7.925,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -8796,9 +9010,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -12418,
+       "gainPct": -7.483,
+       "gainError": 77,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -8868,9 +9085,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -13441,
+       "gainPct": -7.255,
+       "gainError": 86,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -8879,9 +9099,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -13295,
+       "gainPct": -7.164,
+       "gainError": 86,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -8990,11 +9213,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Queldraayan",
        "gain": -4072
@@ -9046,8 +9267,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -9068,8 +9288,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -9089,8 +9308,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -9153,8 +9371,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -9164,8 +9381,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -9261,8 +9477,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -9312,8 +9527,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -9334,8 +9548,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -9355,8 +9568,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -9419,8 +9631,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -9430,8 +9641,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -9531,8 +9741,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Queldraayan",
@@ -9634,8 +9843,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -9658,9 +9866,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -7942,
+       "gainPct": -4.786,
+       "gainError": 79,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -9680,9 +9891,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1491,
+       "gainPct": -0.805,
+       "gainError": 92,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -9691,9 +9905,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -6620,
+       "gainPct": -3.567,
+       "gainError": 89,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -9704,14 +9921,14 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
+      "modeledCount": 4,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -9155
+       "raider": "Dunbarke",
+       "gain": -1491
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -9864,8 +10081,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -9924,7 +10140,7 @@
       "modeledCount": 2,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Abractus",
@@ -9977,8 +10193,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -9999,8 +10214,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -10020,8 +10234,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -10084,8 +10297,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -10095,8 +10307,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -10192,8 +10403,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -10208,7 +10418,7 @@
     "raidersWithAnyMeaningfulDpsUpgrade": [
      "Queldraayan"
     ],
-    "unknownDpsEvaluations": 73
+    "unknownDpsEvaluations": 60
    }
   },
   {
@@ -10248,8 +10458,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -10259,7 +10468,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -10731,8 +10940,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -10743,8 +10951,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -10776,8 +10983,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -10787,7 +10993,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -10819,8 +11025,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dunbarke",
@@ -10830,8 +11035,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -10842,7 +11046,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -10896,9 +11100,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -1063,
+       "gainPct": -0.642,
+       "gainError": 82,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -10918,9 +11125,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2202,
+       "gainPct": -1.156,
+       "gainError": 94,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -10939,9 +11149,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": 1588,
+       "gainPct": 0.957,
+       "gainError": 83,
+       "slot": "finger1",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -11007,9 +11220,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1341,
+       "gainPct": -0.724,
+       "gainError": 92,
+       "slot": "finger2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -11018,9 +11234,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": 1571,
+       "gainPct": 0.847,
+       "gainError": 93,
+       "slot": "finger2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -11117,19 +11336,20 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 3,
-      "unknownCount": 11,
+      "modeledCount": 8,
+      "unknownCount": 6,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Tarsi",
-       "gain": 1424
+       "raider": "Eilerra",
+       "gain": 1588
       }
      },
      "meaningfulDpsUpgradeFor": [
-      "Tarsi"
+      "Eilerra",
+      "Tarsi",
+      "Bubblé"
      ],
      "healerStatus": "not-evaluated",
      "tankStatus": "not-evaluated"
@@ -11350,9 +11570,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -549,
+       "gainPct": -0.331,
+       "gainError": 82,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -11408,14 +11631,12 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Abractus",
-       "gain": -679
+       "raider": "Arcticsnow",
+       "gain": -549
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -11464,8 +11685,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -11486,8 +11706,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -11507,8 +11726,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -11571,8 +11789,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -11582,8 +11799,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -11683,8 +11899,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Silverhorn",
@@ -11744,9 +11959,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -7844,
+       "gainPct": -4.737,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -11766,9 +11984,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10452,
+       "gainPct": -5.486,
+       "gainError": 90,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -11791,9 +12012,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -9109,
+       "gainPct": -5.489,
+       "gainError": 78,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -11863,9 +12087,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -8795,
+       "gainPct": -4.747,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -11874,9 +12101,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -10059,
+       "gainPct": -5.42,
+       "gainError": 87,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -11985,11 +12215,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Tarsi",
        "gain": -21
@@ -12048,9 +12276,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -8617,
+       "gainPct": -5.204,
+       "gainError": 78,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -12070,9 +12301,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3464,
+       "gainPct": -1.818,
+       "gainError": 93,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -12095,9 +12329,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -2879,
+       "gainPct": -1.735,
+       "gainError": 81,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -12167,9 +12404,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2112,
+       "gainPct": -1.14,
+       "gainError": 91,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -12178,9 +12418,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -2821,
+       "gainPct": -1.52,
+       "gainError": 91,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -12289,14 +12532,12 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -2378
+       "raider": "Dunbarke",
+       "gain": -2112
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -12345,8 +12586,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -12366,9 +12606,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10766,
+       "gainPct": -5.65,
+       "gainError": 90,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -12391,9 +12634,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -9001,
+       "gainPct": -5.424,
+       "gainError": 78,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -12459,9 +12705,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -11383,
+       "gainPct": -6.144,
+       "gainError": 87,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -12470,9 +12719,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -8207,
+       "gainPct": -4.423,
+       "gainError": 88,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -12565,11 +12817,10 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 12,
+      "modeledCount": 6,
+      "unknownCount": 8,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Dharma",
@@ -12587,11 +12838,13 @@
     "itemsCount": 21,
     "itemsWithMeaningfulDpsUpgrade": 3,
     "raidersWithAnyMeaningfulDpsUpgrade": [
+     "Bubblé",
      "Dharma",
+     "Eilerra",
      "Queldraayan",
      "Tarsi"
     ],
-    "unknownDpsEvaluations": 63
+    "unknownDpsEvaluations": 43
    }
   },
   {
@@ -12630,21 +12883,25 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -665,
+       "gainPct": -0.402,
+       "gainError": 82,
+       "slot": "legs",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
       "contenders": [
        "Arcticsnow"
       ],
-      "modeledCount": 0,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
-      "bestModeled": null
+      "modeledCount": 1,
+      "unknownCount": 0,
+      "unknownReasons": [],
+      "bestModeled": {
+       "raider": "Arcticsnow",
+       "gain": -665
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "n/a",
@@ -13121,8 +13378,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -13133,8 +13389,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -13166,8 +13421,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -13177,7 +13431,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -13209,8 +13463,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dunbarke",
@@ -13220,8 +13473,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -13232,7 +13484,7 @@
       "modeledCount": 0,
       "unknownCount": 2,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -13289,9 +13541,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -888,
+       "gainPct": -0.536,
+       "gainError": 82,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -13311,9 +13566,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -14884,
+       "gainPct": -7.812,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -13336,9 +13594,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -12499,
+       "gainPct": -7.532,
+       "gainError": 77,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -13408,9 +13669,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -13186,
+       "gainPct": -7.117,
+       "gainError": 86,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -13419,9 +13683,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -10030,
+       "gainPct": -5.405,
+       "gainError": 87,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -13530,14 +13797,12 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Silverhorn",
-       "gain": -1124
+       "raider": "Arcticsnow",
+       "gain": -888
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -13593,9 +13858,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -3914,
+       "gainPct": -2.364,
+       "gainError": 81,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -13615,9 +13883,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -11697,
+       "gainPct": -6.139,
+       "gainError": 89,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -13640,9 +13911,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8001,
+       "gainPct": -4.822,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -13712,9 +13986,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10053,
+       "gainPct": -5.426,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -13723,9 +14000,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -8183,
+       "gainPct": -4.409,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -13834,14 +14114,12 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Queldraayan",
-       "gain": -4200
+       "raider": "Arcticsnow",
+       "gain": -3914
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -13890,8 +14168,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -13912,8 +14189,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -13933,8 +14209,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -13997,8 +14272,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -14008,8 +14282,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -14109,8 +14382,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Zakainu",
@@ -14163,8 +14435,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -14185,8 +14456,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -14206,8 +14476,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -14274,8 +14543,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -14285,8 +14553,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -14386,8 +14653,7 @@
       "modeledCount": 2,
       "unknownCount": 12,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Elishaunt",
@@ -14419,9 +14685,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3993,
+       "gainPct": -2.096,
+       "gainError": 93,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -14440,9 +14709,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1420,
+       "gainPct": -0.855,
+       "gainError": 82,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -14462,9 +14734,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2250,
+       "gainPct": -1.214,
+       "gainError": 91,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -14473,9 +14748,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -604,
+       "gainPct": -0.325,
+       "gainError": 92,
+       "slot": "waist",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -14486,13 +14764,15 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 0,
-      "unknownCount": 5,
+      "modeledCount": 4,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Bubblé",
+       "gain": -604
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -14726,8 +15006,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -14747,9 +15026,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1008,
+       "gainPct": -0.529,
+       "gainError": 95,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -14772,9 +15054,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -943,
+       "gainPct": -0.568,
+       "gainError": 82,
+       "slot": "finger1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -14844,9 +15129,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": 683,
+       "gainPct": 0.369,
+       "gainError": 93,
+       "slot": "finger2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -14855,9 +15143,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -561,
+       "gainPct": -0.302,
+       "gainError": 92,
+       "slot": "finger2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -14966,11 +15257,10 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 8,
-      "unknownCount": 6,
+      "modeledCount": 12,
+      "unknownCount": 2,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Tarsi",
@@ -14979,6 +15269,7 @@
      },
      "meaningfulDpsUpgradeFor": [
       "Tarsi",
+      "Dunbarke",
       "Queldraayan",
       "Zakainu"
      ],
@@ -14990,11 +15281,12 @@
     "itemsCount": 21,
     "itemsWithMeaningfulDpsUpgrade": 1,
     "raidersWithAnyMeaningfulDpsUpgrade": [
+     "Dunbarke",
      "Queldraayan",
      "Tarsi",
      "Zakainu"
     ],
-    "unknownDpsEvaluations": 60
+    "unknownDpsEvaluations": 41
    }
   },
   {
@@ -15034,8 +15326,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -15045,7 +15336,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -15534,9 +15825,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -6031,
+       "gainPct": -3.25,
+       "gainError": 90,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -15544,13 +15838,15 @@
        "Dharma",
        "Bubblé"
       ],
-      "modeledCount": 0,
-      "unknownCount": 2,
+      "modeledCount": 1,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Bubblé",
+       "gain": -6031
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -15580,8 +15876,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -15591,7 +15886,7 @@
       "modeledCount": 0,
       "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -15622,9 +15917,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1817,
+       "gainPct": -0.954,
+       "gainError": 94,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dunbarke",
@@ -15634,8 +15932,7 @@
        "profileAgeDays": 0,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -15643,12 +15940,15 @@
        "Deyndine",
        "Dunbarke"
       ],
-      "modeledCount": 0,
-      "unknownCount": 2,
+      "modeledCount": 1,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Deyndine",
+       "gain": -1817
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "n/a",
@@ -15703,9 +16003,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -7202,
+       "gainPct": -4.349,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -15725,9 +16028,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -11270,
+       "gainPct": -5.915,
+       "gainError": 89,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -15750,9 +16056,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8691,
+       "gainPct": -5.238,
+       "gainError": 78,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -15822,9 +16131,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -9114,
+       "gainPct": -4.919,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -15833,9 +16145,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -9423,
+       "gainPct": -5.078,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -15944,11 +16259,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Tarsi",
        "gain": -2768
@@ -16007,9 +16320,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -7501,
+       "gainPct": -4.53,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -16029,9 +16345,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2097,
+       "gainPct": -1.101,
+       "gainError": 94,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -16054,9 +16373,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -1584,
+       "gainPct": -0.954,
+       "gainError": 82,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -16126,9 +16448,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -741,
+       "gainPct": -0.4,
+       "gainError": 92,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -16137,9 +16462,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -2785,
+       "gainPct": -1.501,
+       "gainError": 91,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -16248,14 +16576,12 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -2888
+       "raider": "Dunbarke",
+       "gain": -741
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -16312,9 +16638,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -1757,
+       "gainPct": -1.061,
+       "gainError": 82,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -16334,9 +16663,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -2585,
+       "gainPct": -1.357,
+       "gainError": 94,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -16359,9 +16691,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": 1674,
+       "gainPct": 1.009,
+       "gainError": 84,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -16431,9 +16766,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3176,
+       "gainPct": -1.714,
+       "gainError": 91,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -16442,9 +16780,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": 2136,
+       "gainPct": 1.151,
+       "gainError": 94,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -16549,18 +16890,20 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 8,
-      "unknownCount": 6,
+      "modeledCount": 13,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -38
+       "raider": "Bubblé",
+       "gain": 2136
       }
      },
-     "meaningfulDpsUpgradeFor": [],
+     "meaningfulDpsUpgradeFor": [
+      "Eilerra",
+      "Bubblé"
+     ],
      "healerStatus": "not-evaluated",
      "tankStatus": "not-evaluated"
     },
@@ -16606,8 +16949,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -16628,8 +16970,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -16649,8 +16990,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -16713,8 +17053,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -16724,8 +17063,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -16821,8 +17159,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -16851,9 +17188,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -10871,
+       "gainPct": -5.705,
+       "gainError": 90,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -16876,9 +17216,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -2484,
+       "gainPct": -1.497,
+       "gainError": 81,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -16898,9 +17241,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -720,
+       "gainPct": -0.389,
+       "gainError": 92,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -16909,9 +17255,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -9576,
+       "gainPct": -5.16,
+       "gainError": 87,
+       "slot": "shoulder",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -16922,14 +17271,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -6843
+       "raider": "Dunbarke",
+       "gain": -720
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -17154,9 +17501,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -7789,
+       "gainPct": -4.704,
+       "gainError": 79,
+       "slot": "hands",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -17212,11 +17562,9 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Silverhorn",
        "gain": -1438
@@ -17229,11 +17577,13 @@
    ],
    "potential": {
     "itemsCount": 21,
-    "itemsWithMeaningfulDpsUpgrade": 1,
+    "itemsWithMeaningfulDpsUpgrade": 2,
     "raidersWithAnyMeaningfulDpsUpgrade": [
+     "Bubblé",
+     "Eilerra",
      "Queldraayan"
     ],
-    "unknownDpsEvaluations": 46
+    "unknownDpsEvaluations": 24
    }
   },
   {
@@ -17476,8 +17826,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -17498,8 +17847,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -17519,8 +17867,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -17587,8 +17934,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -17598,8 +17944,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -17703,8 +18048,7 @@
       "modeledCount": 4,
       "unknownCount": 10,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Tarsi",
@@ -17764,9 +18108,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 1443,
+       "gainPct": 0.871,
+       "gainError": 83,
+       "slot": "trinket2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -17786,9 +18133,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -14834,
+       "gainPct": -7.785,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -17811,9 +18161,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -12412,
+       "gainPct": -7.48,
+       "gainError": 76,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -17883,9 +18236,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -13178,
+       "gainPct": -7.113,
+       "gainError": 86,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -17894,9 +18250,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -8279,
+       "gainPct": -4.461,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -18001,10 +18360,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 8,
-      "unknownCount": 6,
+      "modeledCount": 13,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
@@ -18013,6 +18371,7 @@
       }
      },
      "meaningfulDpsUpgradeFor": [
+      "Arcticsnow",
       "Tarsi",
       "Queldraayan",
       "Silverhorn"
@@ -18041,9 +18400,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -9360,
+       "gainPct": -4.912,
+       "gainError": 90,
+       "slot": "hands",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -18066,9 +18428,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8053,
+       "gainPct": -4.853,
+       "gainError": 79,
+       "slot": "hands",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -18088,9 +18453,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -459,
+       "gainPct": -0.248,
+       "gainError": 92,
+       "slot": "hands",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -18099,9 +18467,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -9797,
+       "gainPct": -5.279,
+       "gainError": 87,
+       "slot": "hands",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -18112,11 +18483,9 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Dharma",
        "gain": 83
@@ -18175,9 +18544,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -6753,
+       "gainPct": -4.078,
+       "gainError": 79,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -18197,9 +18569,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3706,
+       "gainPct": -1.945,
+       "gainError": 93,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -18222,9 +18597,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -4109,
+       "gainPct": -2.476,
+       "gainError": 81,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -18294,9 +18672,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -3385,
+       "gainPct": -1.827,
+       "gainError": 90,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -18305,9 +18686,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -1544,
+       "gainPct": -0.832,
+       "gainError": 92,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -18416,14 +18800,12 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -2560
+       "raider": "Bubblé",
+       "gain": -1544
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -18577,9 +18959,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -6622,
+       "gainPct": -3.999,
+       "gainError": 79,
+       "slot": "chest",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -18635,11 +19020,9 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Silverhorn",
        "gain": -473
@@ -18694,9 +19077,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": -1367,
+       "gainPct": -0.826,
+       "gainError": 82,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -18717,8 +19103,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -18738,8 +19123,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -18802,8 +19186,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -18813,8 +19196,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -18911,15 +19293,14 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 12,
+      "modeledCount": 3,
+      "unknownCount": 11,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Silverhorn",
-       "gain": -1412
+       "raider": "Arcticsnow",
+       "gain": -1367
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -18947,9 +19328,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -690,
+       "gainPct": -0.362,
+       "gainError": 95,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -18972,9 +19356,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -2850,
+       "gainPct": -1.717,
+       "gainError": 81,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -18994,9 +19381,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -740,
+       "gainPct": -0.399,
+       "gainError": 92,
+       "slot": "back",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -19005,9 +19395,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": 593,
+       "gainPct": 0.319,
+       "gainError": 93,
+       "slot": "back",
+       "upgrade": true,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -19018,17 +19411,17 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -215
+       "raider": "Bubblé",
+       "gain": 593
       }
      },
-     "meaningfulDpsUpgradeFor": [],
+     "meaningfulDpsUpgradeFor": [
+      "Bubblé"
+     ],
      "healerStatus": "not-evaluated",
      "tankStatus": "n/a"
     },
@@ -19053,9 +19446,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -1797,
+       "gainPct": -0.943,
+       "gainError": 94,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -19078,9 +19474,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -693,
+       "gainPct": -0.418,
+       "gainError": 82,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -19100,9 +19499,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -773,
+       "gainPct": -0.417,
+       "gainError": 92,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -19111,9 +19513,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -5067,
+       "gainPct": -2.73,
+       "gainError": 90,
+       "slot": "feet",
+       "upgrade": false,
+       "status": "ok"
       }
      ],
      "dps": {
@@ -19124,11 +19529,9 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Dharma",
        "gain": -666
@@ -19244,9 +19647,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 404,
+       "gainPct": 0.244,
+       "gainError": 83,
+       "slot": "waist",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -19298,18 +19704,19 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 1,
-      "unknownCount": 2,
+      "modeledCount": 2,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Abractus",
-       "gain": -219
+       "raider": "Arcticsnow",
+       "gain": 404
       }
      },
-     "meaningfulDpsUpgradeFor": [],
+     "meaningfulDpsUpgradeFor": [
+      "Arcticsnow"
+     ],
      "healerStatus": "not-evaluated",
      "tankStatus": "not-evaluated"
     },
@@ -19355,8 +19762,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -19377,8 +19783,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -19398,8 +19803,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -19462,8 +19866,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -19473,8 +19876,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -19570,8 +19972,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -19582,13 +19983,15 @@
    ],
    "potential": {
     "itemsCount": 14,
-    "itemsWithMeaningfulDpsUpgrade": 1,
+    "itemsWithMeaningfulDpsUpgrade": 3,
     "raidersWithAnyMeaningfulDpsUpgrade": [
+     "Arcticsnow",
+     "Bubblé",
      "Queldraayan",
      "Silverhorn",
      "Tarsi"
     ],
-    "unknownDpsEvaluations": 62
+    "unknownDpsEvaluations": 37
    }
   },
   {
@@ -19649,8 +20052,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -19671,8 +20073,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -19692,8 +20093,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -19756,8 +20156,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -19767,8 +20166,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -19864,8 +20262,7 @@
       "modeledCount": 1,
       "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Abractus",
@@ -19919,8 +20316,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -19941,8 +20337,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -19962,8 +20357,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -20026,8 +20420,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -20037,8 +20430,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -20134,8 +20526,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -20192,9 +20583,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 361,
+       "gainPct": 0.218,
+       "gainError": 83,
+       "slot": "trinket2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -20214,9 +20608,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -580,
+       "gainPct": -0.304,
+       "gainError": 95,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -20239,9 +20636,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": 1145,
+       "gainPct": 0.69,
+       "gainError": 83,
+       "slot": "trinket1",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -20307,9 +20707,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": 475,
+       "gainPct": 0.256,
+       "gainError": 93,
+       "slot": "trinket2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -20318,9 +20721,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -741,
+       "gainPct": -0.399,
+       "gainError": 92,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -20429,10 +20835,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 8,
-      "unknownCount": 6,
+      "modeledCount": 13,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown",
        "unknown:not-simulated"
       ],
       "bestModeled": {
@@ -20441,6 +20846,9 @@
       }
      },
      "meaningfulDpsUpgradeFor": [
+      "Arcticsnow",
+      "Eilerra",
+      "Dunbarke",
       "Elishaunt"
      ],
      "healerStatus": "not-evaluated",
@@ -20495,9 +20903,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 1014,
+       "gainPct": 0.612,
+       "gainError": 83,
+       "slot": "trinket2",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -20517,9 +20928,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -11414,
+       "gainPct": -5.991,
+       "gainError": 89,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -20542,9 +20956,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -8430,
+       "gainPct": -5.08,
+       "gainError": 78,
+       "slot": "trinket1",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -20614,9 +21031,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -9225,
+       "gainPct": -4.979,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -20625,9 +21045,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -9264,
+       "gainPct": -4.992,
+       "gainError": 88,
+       "slot": "trinket2",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -20736,11 +21159,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Tarsi",
        "gain": 6237
@@ -20749,6 +21170,7 @@
      "meaningfulDpsUpgradeFor": [
       "Penderrin",
       "Abractus",
+      "Arcticsnow",
       "Tarsi",
       "Elishaunt",
       "Silverhorn"
@@ -20803,8 +21225,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -20825,8 +21246,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -20846,8 +21266,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -20910,8 +21329,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -20921,8 +21339,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -21022,8 +21439,7 @@
       "modeledCount": 2,
       "unknownCount": 12,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
        "raider": "Queldraayan",
@@ -21085,9 +21501,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 1026,
+       "gainPct": 0.619,
+       "gainError": 83,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -21107,9 +21526,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": 793,
+       "gainPct": 0.416,
+       "gainError": 96,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -21132,9 +21554,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": 2643,
+       "gainPct": 1.593,
+       "gainError": 84,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -21204,9 +21629,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": 650,
+       "gainPct": 0.351,
+       "gainError": 93,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -21215,9 +21643,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": 3186,
+       "gainPct": 1.717,
+       "gainError": 94,
+       "slot": "neck",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -21326,11 +21757,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 9,
-      "unknownCount": 5,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Tarsi",
        "gain": 4364
@@ -21338,9 +21767,14 @@
      },
      "meaningfulDpsUpgradeFor": [
       "Penderrin",
+      "Arcticsnow",
+      "Deyndine",
       "Dharma",
+      "Eilerra",
       "Odasa",
       "Tarsi",
+      "Dunbarke",
+      "Bubblé",
       "Elishaunt",
       "Queldraayan",
       "Silverhorn"
@@ -21370,9 +21804,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -395,
+       "gainPct": -0.207,
+       "gainError": 95,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -21395,9 +21832,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "gain": -2771,
+       "gainPct": -1.67,
+       "gainError": 81,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Jesmarie",
@@ -21417,9 +21857,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "gain": -62,
+       "gainPct": -0.033,
+       "gainError": 93,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Bubblé",
@@ -21429,8 +21872,7 @@
        "profileAgeDays": 7,
        "eligibility": "eligible",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       }
      ],
      "dps": {
@@ -21441,14 +21883,14 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 1,
-      "unknownCount": 4,
+      "modeledCount": 4,
+      "unknownCount": 1,
       "unknownReasons": [
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -6361
+       "raider": "Dunbarke",
+       "gain": -62
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -21676,9 +22118,12 @@
        "metric": "dps",
        "profileAgeDays": 0,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "gain": 2172,
+       "gainPct": 1.312,
+       "gainError": 84,
+       "slot": "legs",
+       "upgrade": true,
+       "status": "ok"
       },
       {
        "raider": "Devkra",
@@ -21734,18 +22179,17 @@
        "Arcticsnow",
        "Silverhorn"
       ],
-      "modeledCount": 2,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:unknown"
-      ],
+      "modeledCount": 3,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
-       "raider": "Abractus",
-       "gain": 2065
+       "raider": "Arcticsnow",
+       "gain": 2172
       }
      },
      "meaningfulDpsUpgradeFor": [
-      "Abractus"
+      "Abractus",
+      "Arcticsnow"
      ],
      "healerStatus": "not-evaluated",
      "tankStatus": "not-evaluated"
@@ -21792,8 +22236,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -21814,8 +22257,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -21835,8 +22277,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -21899,8 +22340,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -21910,8 +22350,7 @@
        "profileAgeDays": 7,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Elishaunt",
@@ -22007,8 +22446,7 @@
       "modeledCount": 0,
       "unknownCount": 14,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
       "bestModeled": null
      },
@@ -22058,8 +22496,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Protection differs from logged Arms; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Devkra",
@@ -22080,8 +22517,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dharma",
@@ -22101,8 +22537,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Arcane differs from logged Frost; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Jesmarie",
@@ -22165,8 +22600,7 @@
        "profileAgeDays": 0,
        "eligibility": "unverified",
        "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Bubblé",
@@ -22175,9 +22609,12 @@
        "metric": "dps",
        "profileAgeDays": 7,
        "eligibility": "unverified",
-       "gain": null,
-       "status": "unknown:unknown",
-       "note": "Armory active spec Holy differs from logged Shadow; needs officer review"
+       "gain": -2222,
+       "gainPct": -1.198,
+       "gainError": 91,
+       "slot": "main_hand",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Elishaunt",
@@ -22270,13 +22707,15 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 0,
-      "unknownCount": 14,
+      "modeledCount": 1,
+      "unknownCount": 13,
       "unknownReasons": [
-       "unknown:not-simulated",
-       "unknown:unknown"
+       "unknown:not-simulated"
       ],
-      "bestModeled": null
+      "bestModeled": {
+       "raider": "Bubblé",
+       "gain": -2222
+      }
      },
      "meaningfulDpsUpgradeFor": [],
      "healerStatus": "not-evaluated",
@@ -22288,7 +22727,12 @@
     "itemsWithMeaningfulDpsUpgrade": 4,
     "raidersWithAnyMeaningfulDpsUpgrade": [
      "Abractus",
+     "Arcticsnow",
+     "Bubblé",
+     "Deyndine",
      "Dharma",
+     "Dunbarke",
+     "Eilerra",
      "Elishaunt",
      "Odasa",
      "Penderrin",
@@ -22296,7 +22740,7 @@
      "Silverhorn",
      "Tarsi"
     ],
-    "unknownDpsEvaluations": 88
+    "unknownDpsEvaluations": 68
    }
   }
  ],
@@ -22308,14 +22752,8 @@
     ],
     "itemsWithMeaningfulDpsUpgrade": 0,
     "dpsRaidersWithAnyUpgrade": 0,
-    "dpsRaidersEvaluated": 9,
-    "dpsRaidersUnknown": [
-     "Arcticsnow",
-     "Deyndine",
-     "Eilerra",
-     "Dunbarke",
-     "Bubblé"
-    ],
+    "dpsRaidersEvaluated": 14,
+    "dpsRaidersUnknown": [],
     "bestSingleUpgradePerRaider": {
      "Penderrin": null,
      "Abractus": null,
@@ -22339,14 +22777,8 @@
     "bosses": [],
     "itemsWithMeaningfulDpsUpgrade": 0,
     "dpsRaidersWithAnyUpgrade": 0,
-    "dpsRaidersEvaluated": 9,
-    "dpsRaidersUnknown": [
-     "Arcticsnow",
-     "Deyndine",
-     "Eilerra",
-     "Dunbarke",
-     "Bubblé"
-    ],
+    "dpsRaidersEvaluated": 14,
+    "dpsRaidersUnknown": [],
     "bestSingleUpgradePerRaider": {
      "Penderrin": null,
      "Abractus": null,
@@ -22377,19 +22809,21 @@
      "Sszorak"
     ],
     "itemsWithMeaningfulDpsUpgrade": 7,
-    "dpsRaidersWithAnyUpgrade": 4,
-    "dpsRaidersEvaluated": 9,
-    "dpsRaidersUnknown": [
-     "Arcticsnow",
-     "Deyndine",
-     "Eilerra",
-     "Dunbarke",
-     "Bubblé"
-    ],
+    "dpsRaidersWithAnyUpgrade": 8,
+    "dpsRaidersEvaluated": 14,
+    "dpsRaidersUnknown": [],
     "bestSingleUpgradePerRaider": {
      "Penderrin": null,
      "Abractus": null,
-     "Arcticsnow": null,
+     "Arcticsnow": {
+      "boss": "Entombed Sentinels",
+      "item": "Keeper's Seething Core",
+      "slot": "trinket2",
+      "itemLevel": 308,
+      "gain": 922,
+      "gainPct": 0.557,
+      "gainError": 83
+     },
      "Deyndine": null,
      "Dharma": {
       "boss": "Vashnik the Malignant",
@@ -22400,7 +22834,15 @@
       "gainPct": 24.865,
       "gainError": 88
      },
-     "Eilerra": null,
+     "Eilerra": {
+      "boss": "Vashnik the Malignant",
+      "item": "Vile Alchemist's Band",
+      "slot": "finger1",
+      "itemLevel": 311,
+      "gain": 1588,
+      "gainPct": 0.957,
+      "gainError": 83
+     },
      "Odasa": null,
      "Tarsi": {
       "boss": "Sszorak",
@@ -22411,8 +22853,24 @@
       "gainPct": 3.912,
       "gainError": 75
      },
-     "Dunbarke": null,
-     "Bubblé": null,
+     "Dunbarke": {
+      "boss": "Sszorak",
+      "item": "Apex Brute's Claw Ring",
+      "slot": "finger2",
+      "itemLevel": 311,
+      "gain": 683,
+      "gainPct": 0.369,
+      "gainError": 93
+     },
+     "Bubblé": {
+      "boss": "Vashnik the Malignant",
+      "item": "Vile Alchemist's Band",
+      "slot": "finger2",
+      "itemLevel": 311,
+      "gain": 1571,
+      "gainPct": 0.847,
+      "gainError": 93
+     },
      "Elishaunt": null,
      "Queldraayan": {
       "boss": "Entombed Sentinels",
@@ -22443,16 +22901,10 @@
      "The Coiled Altar",
      "Ula'tek"
     ],
-    "itemsWithMeaningfulDpsUpgrade": 6,
-    "dpsRaidersWithAnyUpgrade": 8,
-    "dpsRaidersEvaluated": 9,
-    "dpsRaidersUnknown": [
-     "Arcticsnow",
-     "Deyndine",
-     "Eilerra",
-     "Dunbarke",
-     "Bubblé"
-    ],
+    "itemsWithMeaningfulDpsUpgrade": 9,
+    "dpsRaidersWithAnyUpgrade": 13,
+    "dpsRaidersEvaluated": 14,
+    "dpsRaidersUnknown": [],
     "bestSingleUpgradePerRaider": {
      "Penderrin": {
       "boss": "Ula'tek",
@@ -22472,8 +22924,24 @@
       "gainPct": 2.734,
       "gainError": 97
      },
-     "Arcticsnow": null,
-     "Deyndine": null,
+     "Arcticsnow": {
+      "boss": "Ula'tek",
+      "item": "Chausses of Unbound Rancor",
+      "slot": "legs",
+      "itemLevel": 315,
+      "gain": 2172,
+      "gainPct": 1.312,
+      "gainError": 84
+     },
+     "Deyndine": {
+      "boss": "Ula'tek",
+      "item": "Aqirbane Reliquary",
+      "slot": "neck",
+      "itemLevel": 315,
+      "gain": 793,
+      "gainPct": 0.416,
+      "gainError": 96
+     },
      "Dharma": {
       "boss": "Ula'tek",
       "item": "Aqirbane Reliquary",
@@ -22483,7 +22951,15 @@
       "gainPct": 1.058,
       "gainError": 72
      },
-     "Eilerra": null,
+     "Eilerra": {
+      "boss": "Ula'tek",
+      "item": "Aqirbane Reliquary",
+      "slot": "neck",
+      "itemLevel": 315,
+      "gain": 2643,
+      "gainPct": 1.593,
+      "gainError": 84
+     },
      "Odasa": {
       "boss": "Ula'tek",
       "item": "Aqirbane Reliquary",
@@ -22502,8 +22978,24 @@
       "gainPct": 4.339,
       "gainError": 75
      },
-     "Dunbarke": null,
-     "Bubblé": null,
+     "Dunbarke": {
+      "boss": "Ula'tek",
+      "item": "Aqirbane Reliquary",
+      "slot": "neck",
+      "itemLevel": 315,
+      "gain": 650,
+      "gainPct": 0.351,
+      "gainError": 93
+     },
+     "Bubblé": {
+      "boss": "Ula'tek",
+      "item": "Aqirbane Reliquary",
+      "slot": "neck",
+      "itemLevel": 315,
+      "gain": 3186,
+      "gainPct": 1.717,
+      "gainError": 94
+     },
      "Elishaunt": {
       "boss": "Ula'tek",
       "item": "Voracious Heart of Ula'tek",

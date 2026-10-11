@@ -67,7 +67,7 @@ for (const r of dataset.roster.filter((x) => x.final === 'core')) {
   raiders.push({
     name: r.name, key: r.key, class: cur?.profile?.class, spec: cur?.profile?.spec, role: cur?.profile?.role ?? 'unknown',
     rosterStatus: r.final, recentShare: r.recentShare, profileAgeDays: cur?.ageDays ?? null, profileStatus: cur?.status ?? 'missing',
-    armory: ev?.armory ?? null, evaluation,
+    armory: ev?.armory ?? null, profileSource: ev?.profileSource ?? null, evaluation,
   });
 }
 

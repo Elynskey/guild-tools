@@ -470,7 +470,7 @@ export interface GearReport {
   status: string;
   season: { startIso: string; raids: { name: string; slug: string }[]; note: string };
   coverage: { reportsListed: number; reportsIngested: number; reportsFailed: { code: string; error: string }[]; duplicatePullsRemoved: number; caveat: string };
-  roster: { proposedBy: string; counts: { core: number; occasional: number; former: number }; core: { name: string; class: string; spec: string; role: string; recentShare: number; profileAgeDays: number | null; profileStatus: string; armory: { specMatchesLogs: boolean } | null; evaluation: { status: string; reason?: string; baselineDps?: number; runtimeSeconds?: number } }[] };
+  roster: { proposedBy: string; counts: { core: number; occasional: number; former: number }; core: { name: string; class: string; spec: string; role: string; recentShare: number; profileAgeDays: number | null; profileStatus: string; armory: { specMatchesLogs: boolean; spec?: string | null } | null; profileSource?: { kind: 'armory' | 'logs'; capturedAt?: number; ageDays?: number | null; armorySpecNow?: string | null; note?: string } | null; evaluation: { status: string; reason?: string; baselineDps?: number; runtimeSeconds?: number } }[] };
   evaluationStatus: Record<'dps' | 'healer' | 'tank', { raiders: number; completed: number; status?: string; reason?: string; notCompleted?: { name: string; status: string; reason?: string }[] }>;
   healerFeasibility: { summary: string; path: string; evidence: string[]; asks: string[] };
   tankSurvivabilityFeasibility: { conclusion: string; tested: { what: string; result: string }; scenarioType: string; whatLogsCanSay: string };

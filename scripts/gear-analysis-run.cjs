@@ -8,7 +8,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { fetchArmory } = require('./gear-analysis-armory.cjs');
-const { buildSimcProfile } = require('../electron/dataSources/gearAnalysis/simcProfile.cjs');
+const { buildSimcProfile, buildSimcProfileFromLog } = require('../electron/dataSources/gearAnalysis/simcProfile.cjs');
+const { encodeLoadout } = require('../electron/dataSources/gearAnalysis/talentCodec.cjs');
+const { CLASS_ID } = require('../electron/dataSources/gearAnalysis/seasonLogic.cjs');
 const { runCharacter, rbFile, RUNNER_VERSION } = require('../electron/dataSources/gearAnalysis/simRunner.cjs');
 const { fetchBossLootTable } = require('../electron/dataSources/bossLootTable.cjs');
 const { buildDropTable } = require('../electron/dataSources/gearAnalysis/dropTable.cjs');
@@ -50,6 +52,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT, 'drop-table.json'), JSON.stringify(drop, null, 1));
   const dropSha = crypto.createHash('sha256').update(JSON.stringify(drop)).digest('hex').slice(0, 8);
   const equippable = await rbFile('equippable-items.json');
+  const traits = await rbFile('class-traits.json');
   const itemMeta = new Map(equippable.map((i) => [i.id, i]));
   const observedWeapons = observedWeaponUse(dataset.snapshots, itemMeta);
 
@@ -63,11 +66,22 @@ async function main() {
     if (!slug) { summary.push({ ...base, status: 'unknown', reason: `realm ${cur.profile.character.server} not found in Blizzard realm list` }); continue; }
     try {
       const armory = await fetchArmory(slug, r.name);
-      const built = buildSimcProfile({ ...armory, realmSlug: slug });
-      if (!built.ok) { summary.push({ ...base, status: 'unknown', reason: `armory profile not buildable: ${built.reason}` }); continue; }
-      const specMatch = built.header.spec === cur.profile.spec;
-      const item = { ...base, armory: { spec: built.header.spec, lastLogin: built.header.lastLogin, specMatchesLogs: specMatch } };
-      if (!specMatch) { summary.push({ ...item, status: 'unknown', reason: `Armory active spec ${built.header.spec} differs from logged ${cur.profile.spec}; needs officer review` }); continue; }
+      let built = buildSimcProfile({ ...armory, realmSlug: slug });
+      if (!built.ok && !/no-active-talent-loadout|incomplete-gear/.test(built.reason)) { summary.push({ ...base, status: 'unknown', reason: `armory profile not buildable: ${built.reason}` }); continue; }
+      const armorySpec = armory.specializations.active_specialization?.name ?? null;
+      const specMatch = built.ok && built.header.spec === cur.profile.spec;
+      const item = { ...base, armory: { spec: armorySpec, lastLogin: armory.summary.last_login_timestamp ?? null, specMatchesLogs: specMatch } };
+      item.profileSource = { kind: 'armory' };
+      if (!specMatch) {
+        // The Armory shows a different active spec than the one raided in. Use what they wore, and had talented, in that raid
+        // snapshot (gear + talents from the SAME event), with race from the Armory (race does not change with spec).
+        const classTree = traits.find((t) => t.classId === CLASS_ID[cur.profile.class]);
+        const enc = classTree ? encodeLoadout(cur.profile, classTree) : { ok: false, reason: 'no-class-tree-data' };
+        if (!enc.ok) { summary.push({ ...item, status: 'unknown', reason: `Armory spec ${armorySpec} differs from logged ${cur.profile.spec}, and the logged talents could not be converted: ${enc.reason}` }); continue; }
+        built = buildSimcProfileFromLog({ snapshot: cur.profile, summary: armory.summary, realmSlug: slug, talentCode: enc.code });
+        if (!built.ok) { summary.push({ ...item, status: 'unknown', reason: `Armory spec ${armorySpec} differs from logged ${cur.profile.spec}, and the log profile is not buildable: ${built.reason}` }); continue; }
+        item.profileSource = { kind: 'logs', reportCode: cur.profile.source.reportCode, boss: cur.profile.source.boss, capturedAt: cur.profile.source.capturedAt, ageDays: cur.ageDays, armorySpecNow: armorySpec, note: `Gear and talents are from the ${cur.profile.spec} raid snapshot, not the current Armory (${armorySpec}); they may be out of date.` };
+      }
       // Armory-sourced SimC-format profile for every non-DPS raider, for manual import into the healer tool (QE Live accepts a SimC string).
       if (cur.profile.role !== 'dps') {
         fs.mkdirSync(path.join(OUT, 'profiles'), { recursive: true });

@@ -164,7 +164,7 @@ function BossCard({ boss, onlyUpgrades }: { boss: GearBoss; onlyUpgrades: boolea
         </span>
         <span style={{ marginLeft: 'auto', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
           {boss.potential.itemsWithMeaningfulDpsUpgrade} of {boss.potential.itemsCount} items upgrade a raider
-          {boss.potential.unknownDpsEvaluations > 0 && <> · {boss.potential.unknownDpsEvaluations} unknown</>}
+          {boss.potential.unknownDpsEvaluations > 0 && <> · {boss.potential.unknownDpsEvaluations} not modeled</>}
         </span>
       </summary>
       <div style={{ marginTop: 10 }}>
@@ -353,7 +353,7 @@ export function GearUpgrades() {
                       <span style={{ color: 'var(--text-muted)' }}>{r.spec} {r.class}</span>
                       <Badge tone={r.evaluation.status === 'ok' ? 'success' : r.evaluation.status === 'not-evaluated' ? 'neutral' : 'warning'}>{r.evaluation.status === 'ok' ? 'Evaluated' : r.evaluation.status === 'not-evaluated' ? 'Not evaluated' : 'Unknown'}</Badge>
                       <span style={{ color: 'var(--text-muted)' }}>
-                        {r.evaluation.baselineDps ? `${r.evaluation.baselineDps.toLocaleString('en-US')} DPS baseline · ` : ''}attends {Math.round(r.recentShare * 100)}% of recent pulls{r.evaluation.reason ? ` · ${r.evaluation.reason}` : ''}
+                        {r.evaluation.baselineDps ? `${r.evaluation.baselineDps.toLocaleString('en-US')} DPS baseline · ` : ''}attends {Math.round(r.recentShare * 100)}% of recent pulls{r.evaluation.reason ? ` · ${r.evaluation.reason}` : ''}{r.profileSource?.kind === 'logs' ? ` · gear and talents from the ${r.spec} raid snapshot (${r.profileSource.ageDays ?? '?'}d old); Armory now shows ${r.profileSource.armorySpecNow}` : ''}
                       </span>
                     </div>
                   ))}

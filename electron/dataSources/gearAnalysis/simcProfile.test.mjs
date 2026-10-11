@@ -45,6 +45,28 @@ describe('buildSimcProfile', () => {
   });
 });
 
+describe('buildSimcProfileFromLog', () => {
+  const gear = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2', 'main_hand'].map((slot, i) => ({ slot, itemId: 500 + i, itemLevel: 320, bonusIds: [12846, 13334], gemIds: [], enchantId: null }));
+  gear[0] = { ...gear[0], bonusIds: [1, 2], gemIds: [240916], enchantId: 8017 };
+  const snapshot = { class: 'Warlock', spec: 'Affliction', character: { name: 'Deyndine' }, gear };
+  it('builds from the logged gear and the logged talents, taking only race and level from the Armory', () => {
+    const p = P.buildSimcProfileFromLog({ snapshot, summary: { race: { name: 'Blood Elf' }, level: 90 }, realmSlug: 'argent-dawn', talentCode: 'LOGCODE' });
+    expect(p.ok).toBe(true);
+    expect(p.text).toContain('warlock="Deyndine"');
+    expect(p.text).toContain('spec=affliction');
+    expect(p.text).toContain('talents=LOGCODE');
+    expect(p.text).toContain('race=blood_elf');
+    expect(p.text).toContain('head=,id=500,bonus_id=1/2,gem_id=240916,enchant_id=8017');
+    expect(p.header.source).toBe('logs');
+  });
+  it('refuses rather than guessing when the talent code, race or gear is missing', () => {
+    const base = { snapshot, summary: { race: { name: 'Orc' }, level: 90 }, realmSlug: 'x', talentCode: 'C' };
+    expect(P.buildSimcProfileFromLog({ ...base, talentCode: null })).toMatchObject({ ok: false, reason: 'no-talent-code' });
+    expect(P.buildSimcProfileFromLog({ ...base, summary: { level: 90 } })).toMatchObject({ ok: false, reason: 'no-race' });
+    expect(P.buildSimcProfileFromLog({ ...base, snapshot: { ...snapshot, gear: gear.slice(0, 5) } }).reason).toMatch(/incomplete-gear/);
+  });
+});
+
 describe('candidateLine', () => {
   it('writes an exact-variant candidate line for a slot', () => {
     expect(P.candidateLine({ slot: 'finger2', id: 55, bonusIds: [12843, 13334] })).toBe('finger2=,id=55,bonus_id=12843/13334');
