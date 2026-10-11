@@ -13,6 +13,7 @@ import { Settings } from './screens/Settings/Settings';
 import { RaidSignups } from './screens/RaidSignups/RaidSignups';
 import { GuildieOfTheMonth } from './screens/GuildieOfTheMonth/GuildieOfTheMonth';
 import { Analytics } from './screens/Analytics/Analytics';
+import { GearUpgrades } from './screens/GearUpgrades/GearUpgrades';
 import { LootMonitor } from './testTools/LootMonitor';
 import { TestOnly } from './testTools/TestOnly';
 import { UpdateBanner } from './shared/UpdateBanner';
@@ -69,6 +70,7 @@ export function App() {
         <Route path="/analytics" element={<TestOnly><Analytics /></TestOnly>} />
         <Route path="/test-tools/mplus-comp" element={<TestOnly><MythicPlusComp /></TestOnly>} />
         <Route path="/test-tools/guild-roster" element={<TestOnly><GuildRoster /></TestOnly>} />
+        <Route path="/test-tools/gear-upgrades" element={<TestOnly><GearUpgrades /></TestOnly>} />
         <Route path="/test-tools/loot-monitor" element={<TestOnly><LootMonitor /></TestOnly>} />
       </Routes>
     </HashRouter>

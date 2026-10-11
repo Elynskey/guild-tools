@@ -194,6 +194,44 @@ ipcMain.handle('testTools:raidGroup', async () => {
   return getAddonRaidGroup();
 });
 
+// Gear Upgrades (test builds): the raid gear upgrade analysis. The pipeline (Warcraft Logs ingest, Armory,
+// SimulationCraft) runs from a repo checkout that has the .env credentials and SimC -- a packaged install has
+// neither, so there it just reports "not available on this PC". The Refresh button starts the same script the
+// 5 AM scheduled task runs, as a detached child process (never in-process: sims take minutes to hours).
+// Read-only against external services; writes only under the checkout's reports/gear-upgrades and .cache.
+function gearAnalysisRoot() {
+  if (process.env.GEAR_ANALYSIS_ROOT) return process.env.GEAR_ANALYSIS_ROOT;
+  return app.isPackaged ? null : path.join(__dirname, '..');
+}
+ipcMain.handle('testTools:gearUpgrades', async (_event, action) => {
+  if (!isTestModeBuild) return null;
+  const root = gearAnalysisRoot();
+  const refresh = require('./dataSources/gearAnalysis/refreshRunner.cjs');
+  if (!root || !fs.existsSync(path.join(root, 'scripts', 'gear-analysis-refresh.cjs'))) {
+    return { available: false, reason: 'The gear analysis runs from the repository checkout on the maintainer PC. This install has no pipeline, credentials or SimulationCraft.' };
+  }
+  const p = refresh.paths(root);
+  if (action === 'start') {
+    if (refresh.lockState(root).held) return { available: true, started: false, reason: 'A refresh is already running.' };
+    const child = require('node:child_process').spawn(process.execPath, ['scripts/gear-analysis-refresh.cjs', '--trigger=button'], {
+      cwd: root, detached: true, stdio: 'ignore', windowsHide: true, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+    });
+    child.unref();
+    return { available: true, started: true };
+  }
+  const reportFile = path.join(p.out, 'gear-upgrade-report.json');
+  const history = refresh.readJson(p.history, []);
+  return {
+    available: true,
+    report: action === 'status' ? undefined : refresh.readJson(reportFile, null),
+    reportUpdatedAt: fs.existsSync(reportFile) ? fs.statSync(reportFile).mtimeMs : null,
+    status: refresh.readJson(p.status, null),
+    running: refresh.lockState(root).held,
+    timing: refresh.summarizeHistory(history),
+    schedule: { daily: '05:00', note: 'Windows scheduled task on the maintainer PC; the PC must be on, or it runs at the next start.' },
+  };
+});
+
 // The in-game calendar the test addon saved (/gtloottest calendar, or automatically at login):
 // who's coming to which event, for M+ Comp's event picker. Test addon only, so test builds only.
 ipcMain.handle('testTools:calendar', async () => {

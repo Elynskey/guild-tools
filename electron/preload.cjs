@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getLootMonitorSnapshot: (which) => ipcRenderer.invoke('testTools:lootMonitor', which === 'live' ? 'live' : 'test'),
   getLiveLootStore: () => ipcRenderer.invoke('testTools:liveLootStore'),
   getLootRawFeeds: () => ipcRenderer.invoke('testTools:rawFeeds'),
+  getGearUpgrades: (action) => ipcRenderer.invoke('testTools:gearUpgrades', action),
   getAddonCalendar: () => ipcRenderer.invoke('testTools:calendar'),
   getAddonRaidGroup: () => ipcRenderer.invoke('testTools:raidGroup'),
   getMplusGuild: () => ipcRenderer.invoke('testTools:mplusGuild'),

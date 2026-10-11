@@ -423,6 +423,89 @@ export interface AddonCalendar {
   events: CalendarEvent[];
 }
 
+/** One raider's row for one item in the gear upgrade report. gain is null (unknown) unless status is 'ok' -- never a zero stand-in. */
+export interface GearRaiderRow {
+  raider: string;
+  role: 'dps' | 'healer' | 'tank';
+  spec: string;
+  metric: 'dps' | 'healer' | 'tank';
+  status: string;
+  gain: number | null;
+  gainPct?: number;
+  gainError?: number;
+  upgrade?: boolean;
+  slot?: string;
+  profileAgeDays: number | null;
+  note?: string;
+}
+export interface GearItem {
+  itemId: number;
+  name: string;
+  slot: string;
+  kind: 'armor' | 'weapon' | 'tier';
+  variant: { itemLevel: number | null; bonusIds: number[]; difficulty: string };
+  raiders: GearRaiderRow[];
+  dps: { modeledCount: number; unknownCount: number; bestModeled: { raider: string; gain: number } | null };
+  meaningfulDpsUpgradeFor: string[];
+}
+export interface GearBoss {
+  raid: string;
+  boss: string;
+  killedByGuild: boolean;
+  progression: { pulls: number; kills: number; firstKillAt?: string | null; bestWipePercent?: number | null; note?: string };
+  items: GearItem[];
+  potential: { itemsCount: number; itemsWithMeaningfulDpsUpgrade: number; raidersWithAnyMeaningfulDpsUpgrade: string[]; unknownDpsEvaluations: number };
+}
+export interface GearScenario {
+  bosses: string[];
+  basis: string;
+  itemsWithMeaningfulDpsUpgrade: number;
+  dpsRaidersWithAnyUpgrade: number;
+  dpsRaidersEvaluated: number;
+  dpsRaidersUnknown: string[];
+  bestSingleUpgradePerRaider: Record<string, { boss: string; item: string; slot: string; itemLevel: number | null; gain: number; gainPct: number; gainError: number } | null>;
+}
+export interface GearReport {
+  generatedAt: string;
+  status: string;
+  season: { startIso: string; raids: { name: string; slug: string }[]; note: string };
+  coverage: { reportsListed: number; reportsIngested: number; reportsFailed: { code: string; error: string }[]; duplicatePullsRemoved: number; caveat: string };
+  roster: { proposedBy: string; counts: { core: number; occasional: number; former: number }; core: { name: string; class: string; spec: string; role: string; recentShare: number; profileAgeDays: number | null; profileStatus: string; armory: { specMatchesLogs: boolean } | null; evaluation: { status: string; reason?: string; baselineDps?: number; runtimeSeconds?: number } }[] };
+  evaluationStatus: Record<'dps' | 'healer' | 'tank', { raiders: number; completed: number; status?: string; reason?: string; notCompleted?: { name: string; status: string; reason?: string }[] }>;
+  healerFeasibility: { summary: string; path: string; evidence: string[]; asks: string[] };
+  tankSurvivabilityFeasibility: { conclusion: string; tested: { what: string; result: string }; scenarioType: string; whatLogsCanSay: string };
+  assumptions: string[];
+  limitations: string[];
+  bosses: GearBoss[];
+  comparison: Record<string, { freshClear: GearScenario; holdLockout: GearScenario }>;
+}
+export interface GearRefreshStatus {
+  state: 'running' | 'idle' | 'failed';
+  trigger: string;
+  startedAt: number;
+  endedAt?: number;
+  stage: string | null;
+  stages: { key: string; label: string; ms: number | null; ok: boolean | null }[];
+  lastLine?: string;
+  error?: { stage: string; detail: string } | null;
+}
+export interface GearTimingStats {
+  runs: number;
+  successful: number;
+  failed: number;
+  incremental: { runs: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null };
+  resim: { runs: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null; avgCharactersSimulated: number | null };
+  allRuns: { avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null };
+  avgStageSeconds: { ingest: number | null; sims: number | null; report: number | null };
+  perCharacterSim: { samples: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null; maxSeconds: number | null };
+  cadence: { ready: boolean; text: string };
+  lastRun: { startedAt: number; endedAt: number; trigger: string; totalMs: number; outcome: string } | null;
+}
+/** Test builds only (main.cjs testTools:gearUpgrades). available=false on any install without the repo pipeline. */
+export type GearUpgradesSnapshot =
+  | { available: false; reason: string }
+  | { available: true; report?: GearReport | null; reportUpdatedAt: number | null; status: GearRefreshStatus | null; running: boolean; timing: GearTimingStats; schedule: { daily: string; note: string } };
+
 /** Everything the test-only Loot Logger Monitor reads from this PC in one go (main.cjs's testTools:lootMonitor). Null outside a test build. */
 export interface LootMonitorSnapshot {
   now: number;
@@ -463,6 +546,8 @@ export interface ElectronAPI {
   getLiveLootStore: () => Promise<{ records: { time: number; source?: 'chat-tail' | 'live'; boss?: string | null; difficulty?: string | null; discordPostedAt?: string }[] } | null>;
   /** Test builds only: the loot lines WoW actually wrote to the chat log and the boss pulls (kills and wipes) in the combat log. */
   getLootRawFeeds: () => Promise<LootRawFeeds | null>;
+  /** Test builds only: the gear upgrade analysis. 'get' returns report + status + timing, 'status' skips the (large) report, 'start' begins a refresh. */
+  getGearUpgrades: (action?: 'get' | 'status' | 'start') => Promise<(GearUpgradesSnapshot & { started?: boolean; reason?: string }) | null>;
   /** The in-game calendar the test addon saved -- test builds only; null otherwise or before the addon has saved one. */
   getAddonCalendar: () => Promise<AddonCalendar | null>;
   /** The raid/party group the test addon last captured -- test builds only. */

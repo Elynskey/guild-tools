@@ -19,6 +19,7 @@ export const SCREEN_LABELS: Record<string, string> = {
   '/analytics': 'Analytics',
   '/test-tools/guild-roster': 'Guild Roster',
   '/test-tools/mplus-comp': 'M+ Comp',
+  '/test-tools/gear-upgrades': 'Gear Upgrades',
 };
 
 export function screenLabelFor(pathname: string): string {

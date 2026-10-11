@@ -27,5 +27,6 @@ export const DEVELOPER_NAV: NavItem[] = [
   { to: '/analytics', label: 'Analytics' },
   { to: '/test-tools/mplus-comp', label: 'M+ comp' },
   { to: '/test-tools/guild-roster', label: 'Guild roster' },
+  { to: '/test-tools/gear-upgrades', label: 'Gear upgrades' },
   { to: '/test-tools/loot-monitor', label: 'Loot logger monitor' },
 ];
