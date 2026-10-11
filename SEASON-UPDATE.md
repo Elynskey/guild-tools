@@ -32,3 +32,20 @@ All assets are now local — nothing on this page hot-links to Wix or the icon C
 
 - Roster, scores, deaths, trends — all come from the pipeline data.
 - The scoring rules themselves (gates → weighted score → death cap) are structural.
+
+## New raid: The Unbinding of Kithix (opens 2026-10-13 15:00 UTC)
+
+Findings 2026-10-11 (AI source findings from Raider.IO static data and the Blizzard Journal API; not yet confirmed in game):
+Raider.IO lists it as a one-boss raid (`kithix`) starting 2026-10-13, same shape as The Tidebound Grotto. Blizzard's Journal index does **not** list it yet (only Abyss 1320 and Grotto 1317), so item/boss data cannot be pulled until it appears. Do not guess ids.
+
+Checklist once it is live (each item is a change, none done yet; anything touching the proxy/prod needs explicit approval):
+
+| What | Where | Note |
+| --- | --- | --- |
+| Tracked raid name(s) | `addon/GuildToolsLoot/GuildToolsLoot.lua` (`TRACKED_RAID_NAME`, `TRACKED_LAIR_ZONE_NAME`) plus the Test addon and `scripts/test-addon/*.lua` | `TRACKED_LAIR_ZONE_NAME` is a single string; Kithix needs a second name. Confirm the real `GetInstanceInfo()` name live -- the Grotto reported a different name/type than expected. Players must update the addon. |
+| Journal instance id | `electron/dataSources/bossLootTable.cjs` `INSTANCE_IDS` | Add the Blizzard id when published; refresh the weekly boss-loot cache. |
+| Boss portrait + mechanics | `src/raid/bossIcons.ts`, `electron/dataSources/mechanicReference.cjs` | Key by the exact WCL fight name from a real log. |
+| WCL zone filter | `TIER_ZONE_NAME` env (single value) used by `fetchRoster.cjs` / `fetchPullFeedback.cjs` | Single zone today; check how Kithix fights are filed in WCL before changing. Prod env change = approval needed. |
+| Tier name / boss counts | `src/config.ts` `tier` | Decide whether Kithix is part of the Season 2 tier line or shown separately. |
+| Raid signup placeholder text | `src/screens/RaidSignups/RaidSignups.tsx` | Cosmetic. |
+| Gear analyzer | `scripts/gear-analysis-ingest.cjs` (`TIER_ZONES`, raid slugs), `simRunner.cjs` / `gear-analysis-run.cjs` (`[1317, 1320]`) | Then re-run per `GEAR-ANALYSIS.md`; verify the Heroic drop item level for the new boss in game. |

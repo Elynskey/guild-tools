@@ -1,0 +1,47 @@
+// Recorded findings that go into the report verbatim. Each is dated and says how it was verified,
+// so a later reader can tell evidence from assumption. Update here when a finding changes.
+
+module.exports = {
+  healer: {
+    summary: 'Not evaluated. QE Live (Questionably Epic) has no API; its Upgrade Finder is part of a UI-coupled React app in a repository with no declared license, so it was not vendored or automated.',
+    verifiedOn: '2026-10-11',
+    evidence: [
+      'questionablyepic.com/live is a browser app; no API or export endpoint found (web search, site fetch returned only the title).',
+      'github.com/Voulk/QuestionablyEpic: license field is null (no license declared), last push 2026-10-08, UpgradeFinder module is a UI + engine folder with no headless entry point documented.',
+      'Project README lists support for Restoration Druid, Holy Paladin, Discipline Priest, Holy Priest, Mistweaver Monk, Restoration Shaman, Preservation Evoker; patch 12.1 status is stated on the site but no changelog by spec was confirmed.',
+    ],
+    path: 'Semi-manual: one SimC-format Armory profile per healer is written to reports/gear-upgrades/profiles/ for import into QE Live by hand. Results would be recorded as modeled healing and kept separate from DPS. One healer must be validated end to end before any scaling.',
+    asks: ['Ethan: OK to run QE Live by hand for the 5 core healers? Or ask the QE author about a supported integration/license?'],
+  },
+  tank: {
+    conclusion: 'No reliable survivability model found. Tank upgrade rows are "not evaluated", not zero.',
+    verifiedOn: '2026-10-11',
+    tested: {
+      what: 'SimulationCraft 1210-01 (WoW 12.1.0.69933) run on a real core tank (Blood Death Knight, Armory profile, Patchwerk, 2000 iterations).',
+      result: 'SimC reports DPS and DTPS for the tank, but DTPS is damage taken from SimC default boss melee swings only: no encounter magic damage, no raid damage patterns, no healer or external defensive input, and defensive-cooldown usage follows the default tank action list. Not evidence of survivability against our bosses.',
+    },
+    supportedSpecsOnRoster: ['Blood Death Knight (SimC runs it; DTPS vs generic boss melee only)'],
+    modelAssumptionsIfSimcUsed: ['single generic melee boss', 'no magic damage', 'no encounter mechanics', 'default tank action list'],
+    scenarioType: 'generic damage scenario, not a specific encounter',
+    whatLogsCanSay: 'Season logs can describe damage taken, death causes and defensive usage, but cannot show how different gear would have performed. Descriptive log observations and Armory defensive-stat totals are possible next steps and must be labeled descriptive, not simulated.',
+    thirdPartyClaims: 'Icy Veins tank pages (Midnight Season 1) say survivability cannot be simulated; a third-party simf project claims Raidbots and SimC do not support tank metrics. Both unverified secondary sources, consistent with the direct test above.',
+    noCombinedScore: true,
+  },
+  assumptions: [
+    'Heroic drop item level per boss = Hero-track rank by Raidbots itemSequenceLevel: 305 (seq 1), 308 (seq 2), 311 (seq 3), 315 (seq 4). Triangulated from Raidbots data, a third-party loot guide, and the lowest Heroic-tagged item levels in this guild logs. NOT confirmed from Blizzard or in game. Please verify with the in-game Encounter Journal.',
+    'Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time; the log snapshot is used to confirm the same spec. Bags and unequipped owned items are unknown.',
+    'Candidate items inherit the current slot enchant and, up to their own socket count, the current gems. Random bonus sockets are not modeled.',
+    'DPS metric: single-target Patchwerk, 300s with 20% length variance, optimal raid buffs, target error 0.05%. It is not encounter-specific.',
+    'A gain counts as an upgrade only if positive and larger than twice the combined simulation error.',
+    'Expected loot value is NOT computed. Drop counts per boss, individual loot eligibility, allocation and kill probability are not supported by verified data, so potential values and scenarios are shown instead.',
+  ],
+  limitations: [
+    'Single-item swaps: gains are alternatives against the same baseline and are not additive.',
+    'Weapons, shields and off-hands are evaluated only for weapon types the raider's class+spec was seen wearing this season (weaponRules.cjs) and with a matching primary stat; other types are listed as unsupported with a reason, not as zero. Swaps that would change the weapon configuration (e.g. 2H to dual-wield) are unsupported.',
+    'Tier pieces come from the Journal tokens and are evaluated as slot swaps. Token-to-piece contents come from Raidbots static data (cross-checked against the Journal token class groups).',
+    'Trash drops have no verified Heroic item level and are excluded (the Journal lists none).',
+    'Only raiders with a valid latest profile are evaluated; Armory spec must match the spec in logs or the raider is marked unknown for review.',
+    'Archived Warcraft Logs reports are inaccessible without a subscription; none fell inside the season window in this run.',
+    'Occasional raiders and guests are excluded from the comparison until an officer promotes them.',
+  ],
+};

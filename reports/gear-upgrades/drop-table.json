@@ -1,0 +1,3861 @@
+[
+ {
+  "itemId": 270167,
+  "name": "Wavecaller's Seastone",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268199,
+  "name": "Tidepiercer's Bubble Popper",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 10,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268221,
+  "name": "Tidebound Sorcereress's Robes",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268238,
+  "name": "Grips of Swirling Fury",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "hands",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268226,
+  "name": "Swelling Sea Spaulders",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "shoulder",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268263,
+  "name": "Frostscale's Mystic Frond",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 23,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   32,
+   49,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268262,
+  "name": "Bubblefin Splash Guard",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 14,
+  "itemClass": 4,
+  "itemSubClass": 6,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   49,
+   36,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268232,
+  "name": "Cincture of the Abyssal Grotto",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268247,
+  "name": "Breakwater Boots",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268217,
+  "name": "Rising Tide Wristguards",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 9,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "wrist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268244,
+  "name": "Forgotten Grotto Girdle",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268266,
+  "name": "Alluring Bubbleband",
+  "bossJournalId": 2849,
+  "boss": "Nymrissa Wavecaller",
+  "inventoryType": 11,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "finger",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268230,
+  "name": "Crown of the Eternal Fang",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270162,
+  "name": "Soulcoiler Ritual Vessel",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268203,
+  "name": "Hexing Spiritrender",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 15,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   32,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268236,
+  "name": "Initiate's Sacrificial Tights",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268235,
+  "name": "Vestment of the Awakening",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268229,
+  "name": "Skullguard of the Risen Sacrifice",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268245,
+  "name": "Entombed Cultist's Sabatons",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268208,
+  "name": "Strongblood's Ceremonial Cleaver",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 0,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 270930,
+  "name": "Tomb-Creeper's Claw",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 13,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268248,
+  "name": "Amani Summoning Shawl",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 16,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "back",
+  "allowableClasses": null,
+  "stats": [
+   71,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268218,
+  "name": "Nek'zali's Spiritwalkers",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268240,
+  "name": "Restless Spirit Shackles",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 9,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "wrist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268216,
+  "name": "Cursed Reliquary Cincture",
+  "bossJournalId": 2888,
+  "boss": "Nek'zali the Soulcoiler",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271457,
+  "name": "Jeweled Gauntlets of the Jade Warlord",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   1
+  ],
+  "stats": [
+   74,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2067,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270913,
+   "name": "Venomforged Idol"
+  }
+ },
+ {
+  "itemId": 271466,
+  "name": "Gauntlets of the Consecrated Flame",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   2
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2062,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270913,
+   "name": "Venomforged Idol"
+  }
+ },
+ {
+  "itemId": 271475,
+  "name": "Baleful Grave-Knight's Deathgrips",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   6
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2055,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270913,
+   "name": "Venomforged Idol"
+  }
+ },
+ {
+  "itemId": 271493,
+  "name": "Skulking Viper's Hidepiercers",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   3
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2059,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270912,
+   "name": "Venomcast Idol"
+  }
+ },
+ {
+  "itemId": 271484,
+  "name": "Hexing Grips of the Ophidian Oracle",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   7
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2065,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270912,
+   "name": "Venomcast Idol"
+  }
+ },
+ {
+  "itemId": 271502,
+  "name": "Calamitous Echo's Ebon Greathorns",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   13
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2058,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270912,
+   "name": "Venomcast Idol"
+  }
+ },
+ {
+  "itemId": 271511,
+  "name": "Chosen Bloodslayer's Fanged Grips",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   4
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2064,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270911,
+   "name": "Venomcured Idol"
+  }
+ },
+ {
+  "itemId": 271520,
+  "name": "Monkey King's Fighting Fists",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   10
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2061,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270911,
+   "name": "Venomcured Idol"
+  }
+ },
+ {
+  "itemId": 271529,
+  "name": "Enigmatic Dreamwatcher's Gauntlets",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   11
+  ],
+  "stats": [
+   73,
+   7,
+   40,
+   49
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2057,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270911,
+   "name": "Venomcured Idol"
+  }
+ },
+ {
+  "itemId": 271538,
+  "name": "Abyssal Doomhound's Studded Gauntlets",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   12
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2056,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270911,
+   "name": "Venomcured Idol"
+  }
+ },
+ {
+  "itemId": 271556,
+  "name": "Cosmic Penitent's Celestial Grips",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   5
+  ],
+  "stats": [
+   5,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2063,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270910,
+   "name": "Venomwoven Idol"
+  }
+ },
+ {
+  "itemId": 271565,
+  "name": "Primal Leywarden's Manashapers",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   8
+  ],
+  "stats": [
+   5,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2060,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270910,
+   "name": "Venomwoven Idol"
+  }
+ },
+ {
+  "itemId": 271547,
+  "name": "Damned Necrolyte's Charred Grasps",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "hands",
+  "allowableClasses": [
+   9
+  ],
+  "stats": [
+   5,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13691,
+   13697
+  ],
+  "itemSetId": 2066,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270910,
+   "name": "Venomwoven Idol"
+  }
+ },
+ {
+  "itemId": 268250,
+  "name": "Sentinel's Vitriolic Chain",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 2,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "neck",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270165,
+  "name": "Keeper's Seething Core",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   72
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268204,
+  "name": "Ancient Construct's Venomshiv",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 15,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268198,
+  "name": "Caustic Keeper-Crusher",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 5,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268224,
+  "name": "Venom Warden's Greaves",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268228,
+  "name": "Venom-Singed Cuffs",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 9,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "wrist",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268219,
+  "name": "Shadow Hunter's Warmask",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268197,
+  "name": "Spine of the Hissing Abyss",
+  "bossJournalId": 2874,
+  "boss": "Entombed Sentinels",
+  "inventoryType": 23,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   49,
+   36,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 271454,
+  "name": "Raging Pauldrons of the Jade Warlord",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   1
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2067,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270925,
+   "name": "Venomforged Remnant"
+  }
+ },
+ {
+  "itemId": 271463,
+  "name": "Pauldrons of the Consecrated Flame",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   2
+  ],
+  "stats": [
+   74,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2062,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270925,
+   "name": "Venomforged Remnant"
+  }
+ },
+ {
+  "itemId": 271472,
+  "name": "Baleful Grave-Knight's Gibbets",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   6
+  ],
+  "stats": [
+   74,
+   7,
+   40,
+   36
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2055,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270925,
+   "name": "Venomforged Remnant"
+  }
+ },
+ {
+  "itemId": 271490,
+  "name": "Jaws of the Skulking Viper",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   3
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2059,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270924,
+   "name": "Venomcast Remnant"
+  }
+ },
+ {
+  "itemId": 271481,
+  "name": "Hissing Mantle of the Ophidian Oracle",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   7
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2065,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270924,
+   "name": "Venomcast Remnant"
+  }
+ },
+ {
+  "itemId": 271499,
+  "name": "Calamitous Echo's Sundered Peaks",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   13
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2058,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270924,
+   "name": "Venomcast Remnant"
+  }
+ },
+ {
+  "itemId": 271508,
+  "name": "Chosen Bloodslayer's Voodoo Guards",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   4
+  ],
+  "stats": [
+   73,
+   7,
+   40,
+   36
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2064,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270923,
+   "name": "Venomcured Remnant"
+  }
+ },
+ {
+  "itemId": 271517,
+  "name": "Tassels of the Monkey King",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   10
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2061,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270923,
+   "name": "Venomcured Remnant"
+  }
+ },
+ {
+  "itemId": 271526,
+  "name": "Enigmatic Dreamwatcher's Plumage",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   11
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2057,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270923,
+   "name": "Venomcured Remnant"
+  }
+ },
+ {
+  "itemId": 271535,
+  "name": "Abyssal Doomhound's Jaws",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   12
+  ],
+  "stats": [
+   73,
+   7,
+   40,
+   32
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2056,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270923,
+   "name": "Venomcured Remnant"
+  }
+ },
+ {
+  "itemId": 271553,
+  "name": "Cosmic Penitent's Echoing Screams",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   5
+  ],
+  "stats": [
+   5,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2063,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270922,
+   "name": "Venomwoven Remnant"
+  }
+ },
+ {
+  "itemId": 271562,
+  "name": "Primal Leywarden's Manaflux",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   8
+  ],
+  "stats": [
+   5,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2060,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270922,
+   "name": "Venomwoven Remnant"
+  }
+ },
+ {
+  "itemId": 271544,
+  "name": "Spires of the Damned Necrolyte",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "shoulder",
+  "allowableClasses": [
+   9
+  ],
+  "stats": [
+   5,
+   7,
+   40,
+   36
+  ],
+  "bonusLists": [
+   13694,
+   13697
+  ],
+  "itemSetId": 2066,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270922,
+   "name": "Venomwoven Remnant"
+  }
+ },
+ {
+  "itemId": 270164,
+  "name": "Gebbo's Bottomless Bag",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   71
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270160,
+  "name": "First Mate's Shellward",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   72
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268210,
+  "name": "Malevolent Spiritcudgel",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 4,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   32,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268200,
+  "name": "Gebbo's Backup Blaster",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 26,
+  "itemClass": 2,
+  "itemSubClass": 3,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268227,
+  "name": "Unpossessed Skullsash",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268242,
+  "name": "Errant Scrollsage's Hood",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268258,
+  "name": "Boots of the Reckless Wayfarer",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268239,
+  "name": "Shellbound Bracers",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 9,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "wrist",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268196,
+  "name": "Venom-Slashed Scuteward",
+  "bossJournalId": 2894,
+  "boss": "The Lost Explorers",
+  "inventoryType": 14,
+  "itemClass": 4,
+  "itemSubClass": 6,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   36,
+   32,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 271459,
+  "name": "Cuirass of the Jade Warlord",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   1
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2067,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270929,
+   "name": "Venomforged Icon"
+  }
+ },
+ {
+  "itemId": 271468,
+  "name": "Bulwark of the Consecrated Flame",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   2
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2062,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270929,
+   "name": "Venomforged Icon"
+  }
+ },
+ {
+  "itemId": 271477,
+  "name": "Baleful Grave-Knight's Breastplate",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   6
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2055,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270929,
+   "name": "Venomforged Icon"
+  }
+ },
+ {
+  "itemId": 271495,
+  "name": "Skulking Viper's Scuteplate",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   3
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2059,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270928,
+   "name": "Venomcast Icon"
+  }
+ },
+ {
+  "itemId": 271486,
+  "name": "Fanged Raiment of the Ophidian Oracle",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   7
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2065,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270928,
+   "name": "Venomcast Icon"
+  }
+ },
+ {
+  "itemId": 271504,
+  "name": "Searing Caldera of Calamity",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   13
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2058,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270928,
+   "name": "Venomcast Icon"
+  }
+ },
+ {
+  "itemId": 271513,
+  "name": "Chosen Bloodslayer's Banded Poncho",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   4
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2064,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270927,
+   "name": "Venomcured Icon"
+  }
+ },
+ {
+  "itemId": 271522,
+  "name": "Battle Gi of the Monkey King",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   10
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2061,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270927,
+   "name": "Venomcured Icon"
+  }
+ },
+ {
+  "itemId": 271531,
+  "name": "Enigmatic Dreamwatcher's Lunar Raiment",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   11
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2057,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270927,
+   "name": "Venomcured Icon"
+  }
+ },
+ {
+  "itemId": 271540,
+  "name": "Abyssal Doomhound's Coreguard",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   12
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2056,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270927,
+   "name": "Venomcured Icon"
+  }
+ },
+ {
+  "itemId": 271558,
+  "name": "Cosmic Penitent's Eclipsing Robes",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   5
+  ],
+  "stats": [
+   5,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2063,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270926,
+   "name": "Venomwoven Icon"
+  }
+ },
+ {
+  "itemId": 271567,
+  "name": "Crest of the Primal Leywarden",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   8
+  ],
+  "stats": [
+   5,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2060,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270926,
+   "name": "Venomwoven Icon"
+  }
+ },
+ {
+  "itemId": 271549,
+  "name": "Damned Necrolyte's Rattling Robes",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 20,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "chest",
+  "allowableClasses": [
+   9
+  ],
+  "stats": [
+   5,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13690,
+   13698
+  ],
+  "itemSetId": 2066,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270926,
+   "name": "Venomwoven Icon"
+  }
+ },
+ {
+  "itemId": 268249,
+  "name": "Vile Alchemist's Band",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 11,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "finger",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268246,
+  "name": "Frothing Venom Spaulders",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "shoulder",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268254,
+  "name": "Serpentine Mixing Belt",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268260,
+  "name": "Scaled Fiend's Warboots",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268214,
+  "name": "Malignant Toothed Edge",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 8,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 270166,
+  "name": "Vashnik's Sanguine Rancor",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   3
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270161,
+  "name": "Fang of Umbral Malignance",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268205,
+  "name": "Venomancer's Winged Channeler",
+  "bossJournalId": 2882,
+  "boss": "Vashnik the Malignant",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 10,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   36,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 271455,
+  "name": "Greaves of the Jade Warlord",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   1
+  ],
+  "stats": [
+   74,
+   7,
+   40,
+   49
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2067,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270921,
+   "name": "Venomforged Relic"
+  }
+ },
+ {
+  "itemId": 271464,
+  "name": "Greaves of the Consecrated Flame",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   2
+  ],
+  "stats": [
+   74,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2062,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270921,
+   "name": "Venomforged Relic"
+  }
+ },
+ {
+  "itemId": 271473,
+  "name": "Baleful Grave-Knight's Greaves",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   6
+  ],
+  "stats": [
+   74,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2055,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270921,
+   "name": "Venomforged Relic"
+  }
+ },
+ {
+  "itemId": 271491,
+  "name": "Skulking Viper's Coiled Legwraps",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   3
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2059,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270920,
+   "name": "Venomcast Relic"
+  }
+ },
+ {
+  "itemId": 271482,
+  "name": "Leggings of the Ophidian Oracle",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   7
+  ],
+  "stats": [
+   73,
+   7,
+   40,
+   36
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2065,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270920,
+   "name": "Venomcast Relic"
+  }
+ },
+ {
+  "itemId": 271500,
+  "name": "Earthen Pillars of Calamity",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   13
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2058,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270920,
+   "name": "Venomcast Relic"
+  }
+ },
+ {
+  "itemId": 271509,
+  "name": "Chosen Bloodslayer's Reinforced Pants",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   4
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2064,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270919,
+   "name": "Venomcured Relic"
+  }
+ },
+ {
+  "itemId": 271518,
+  "name": "Pantaloons of the Monkey King",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   10
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   40
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2061,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270919,
+   "name": "Venomcured Relic"
+  }
+ },
+ {
+  "itemId": 271527,
+  "name": "Enigmatic Dreamwatcher's Leggings",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   11
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2057,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270919,
+   "name": "Venomcured Relic"
+  }
+ },
+ {
+  "itemId": 271536,
+  "name": "Abyssal Doomhound's Legwraps",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   12
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2056,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270919,
+   "name": "Venomcured Relic"
+  }
+ },
+ {
+  "itemId": 271554,
+  "name": "Enveloping Legwraps of the Cosmic Penitent",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   5
+  ],
+  "stats": [
+   5,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2063,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270918,
+   "name": "Venomwoven Relic"
+  }
+ },
+ {
+  "itemId": 271563,
+  "name": "Primal Leywarden's Tailored Legwraps",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   8
+  ],
+  "stats": [
+   5,
+   7,
+   40,
+   32
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2060,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270918,
+   "name": "Venomwoven Relic"
+  }
+ },
+ {
+  "itemId": 271545,
+  "name": "Damned Necrolyte's Leg Bindings",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "legs",
+  "allowableClasses": [
+   9
+  ],
+  "stats": [
+   5,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13693,
+   13698
+  ],
+  "itemSetId": 2066,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270918,
+   "name": "Venomwoven Relic"
+  }
+ },
+ {
+  "itemId": 270163,
+  "name": "Sszorak's Ferocity",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   4
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270174,
+  "name": "Idol of the Howling Nexus",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268206,
+  "name": "Slithering Savage's Gavel",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 4,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268201,
+  "name": "Venomous Boneglaive",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 9,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   32,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268257,
+  "name": "Caustic Chain-Wrapped Sash",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268234,
+  "name": "Ruthless Slaughtergrips",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "hands",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268233,
+  "name": "Ferocious Scaleboots",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268252,
+  "name": "Apex Brute's Claw Ring",
+  "bossJournalId": 2871,
+  "boss": "Sszorak",
+  "inventoryType": 11,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "finger",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271456,
+  "name": "Tempered Horns of the Jade Warlord",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "head",
+  "allowableClasses": [
+   1
+  ],
+  "stats": [
+   74,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2067,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270917,
+   "name": "Venomforged Effigy"
+  }
+ },
+ {
+  "itemId": 271465,
+  "name": "Warhelm of the Consecrated Flame",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "head",
+  "allowableClasses": [
+   2
+  ],
+  "stats": [
+   74,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2062,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270917,
+   "name": "Venomforged Effigy"
+  }
+ },
+ {
+  "itemId": 271474,
+  "name": "Baleful Grave-Knight's Casque",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "head",
+  "allowableClasses": [
+   6
+  ],
+  "stats": [
+   74,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2055,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270917,
+   "name": "Venomforged Effigy"
+  }
+ },
+ {
+  "itemId": 271492,
+  "name": "Skulking Viper's Weeping Fangs",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "head",
+  "allowableClasses": [
+   3
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2059,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270916,
+   "name": "Venomcast Effigy"
+  }
+ },
+ {
+  "itemId": 271483,
+  "name": "Serpent Crown of the Ophidian Oracle",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "head",
+  "allowableClasses": [
+   7
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2065,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270916,
+   "name": "Venomcast Effigy"
+  }
+ },
+ {
+  "itemId": 271501,
+  "name": "Calamitous Echo's Magmashapers",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "head",
+  "allowableClasses": [
+   13
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2058,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270916,
+   "name": "Venomcast Effigy"
+  }
+ },
+ {
+  "itemId": 271510,
+  "name": "Chosen Bloodslayer's Spirit Shroud",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": [
+   4
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2064,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270915,
+   "name": "Venomcured Effigy"
+  }
+ },
+ {
+  "itemId": 271519,
+  "name": "Monkey King's Unyielding Visage",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": [
+   10
+  ],
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2061,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270915,
+   "name": "Venomcured Effigy"
+  }
+ },
+ {
+  "itemId": 271528,
+  "name": "Enigmatic Dreamwatcher's Somnolent Stare",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": [
+   11
+  ],
+  "stats": [
+   73,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2057,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270915,
+   "name": "Venomcured Effigy"
+  }
+ },
+ {
+  "itemId": 271537,
+  "name": "Abyssal Doomhound's Relentless Stare",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": [
+   12
+  ],
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2056,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270915,
+   "name": "Venomcured Effigy"
+  }
+ },
+ {
+  "itemId": 271555,
+  "name": "Cosmic Penitent's Truesight",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "head",
+  "allowableClasses": [
+   5
+  ],
+  "stats": [
+   5,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2063,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270914,
+   "name": "Venomwoven Effigy"
+  }
+ },
+ {
+  "itemId": 271564,
+  "name": "Crown of the Primal Leywarden",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "head",
+  "allowableClasses": [
+   8
+  ],
+  "stats": [
+   5,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2060,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270914,
+   "name": "Venomwoven Effigy"
+  }
+ },
+ {
+  "itemId": 271546,
+  "name": "Skull of the Damned Necrolyte",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "head",
+  "allowableClasses": [
+   9
+  ],
+  "stats": [
+   5,
+   7,
+   49,
+   40
+  ],
+  "bonusLists": [
+   13692,
+   13698
+  ],
+  "itemSetId": 2066,
+  "uniqueEquipped": false,
+  "kind": "tier",
+  "viaToken": {
+   "id": 270914,
+   "name": "Venomwoven Effigy"
+  }
+ },
+ {
+  "itemId": 270171,
+  "name": "Preternatural Antivenom",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270170,
+  "name": "Vexhul's Everflowing Gland",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268251,
+  "name": "Amulet of the Twin Fangs",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 2,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "neck",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268264,
+  "name": "Ravenous Feaster's Fang",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 15,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268241,
+  "name": "Ornaments of the Eternal Coil",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "shoulder",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   40
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268261,
+  "name": "Bespittled Slitherslippers",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268223,
+  "name": "Ophidian Fangmail",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268220,
+  "name": "Scaleplate Strangulators",
+  "bossJournalId": 2887,
+  "boss": "The Twin Fangs",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "hands",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   32,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268225,
+  "name": "Coiled Hex Legguards",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268231,
+  "name": "Soulslither Spaulders",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 3,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "shoulder",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268209,
+  "name": "Aman'muso, Warlord's Vengeance",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 21,
+  "itemClass": 2,
+  "itemSubClass": 0,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   72,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": 2070,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 270173,
+  "name": "Zul'jin's Guillotine Technique",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   72
+  ],
+  "bonusLists": [],
+  "itemSetId": 2070,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268243,
+  "name": "Grasps of the Eternal Shadow",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "hands",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270169,
+  "name": "Hex Lord's Dooming Idol",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268237,
+  "name": "Cuisses of the Uncoiled Union",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268222,
+  "name": "Reckless Spirit Breastplate",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268213,
+  "name": "Maze-roa, Warlord's Fury",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 1,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   72,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": 2070,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268253,
+  "name": "Silken Voodoo Drape",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 16,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "back",
+  "allowableClasses": null,
+  "stats": [
+   71,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268255,
+  "name": "Cackling Soultreads",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 8,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "feet",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268256,
+  "name": "Sash of the Forlorn Vessel",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268259,
+  "name": "Girdle of Toxic Regret",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 6,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "waist",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268211,
+  "name": "Baleful Hexblade",
+  "bossJournalId": 2883,
+  "boss": "The Coiled Altar",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 7,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   49,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268202,
+  "name": "Jaw of the Shackled Goddess",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 7,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7,
+   36
+  ],
+  "bonusLists": [
+   13847
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268215,
+  "name": "Abyssal Broodfiend's Bardiche",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 6,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   49
+  ],
+  "bonusLists": [
+   13846
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 270168,
+  "name": "Font of Venomous Rage",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   49
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 270175,
+  "name": "Voracious Heart of Ula'tek",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 268207,
+  "name": "Caustic Repose Greatbow",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 15,
+  "itemClass": 2,
+  "itemSubClass": 2,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   32
+  ],
+  "bonusLists": [
+   13708
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 268265,
+  "name": "Aqirbane Reliquary",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 2,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "neck",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   32,
+   49,
+   36,
+   40
+  ],
+  "bonusLists": [
+   13987,
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271874,
+  "name": "Venomkeeper's Horrific Cowl",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49
+  ],
+  "bonusLists": [
+   13846
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271875,
+  "name": "Gaze of the Coiled Watcher",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36
+  ],
+  "bonusLists": [
+   13847
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271876,
+  "name": "Awoken Dreadfang Cuirass",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   49
+  ],
+  "bonusLists": [
+   13846
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271878,
+  "name": "Chausses of Unbound Rancor",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   32
+  ],
+  "bonusLists": [
+   13708
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 271093,
+  "name": "Zatha'tek, Breath of Corruption",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 15,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   3,
+   7,
+   32
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 271092,
+  "name": "Jan'thrazet, the Soul Fang",
+  "bossJournalId": 2895,
+  "boss": "Ula'tek",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 15,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   36,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ }
+]

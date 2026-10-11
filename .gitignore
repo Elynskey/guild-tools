@@ -13,3 +13,5 @@ addon-test/
 
 web-dist/
 .wrangler/
+.cache/
+reports/gear-upgrades/season-dataset.json
