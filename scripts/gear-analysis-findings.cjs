@@ -37,7 +37,7 @@ module.exports = {
   ],
   limitations: [
     'Single-item swaps: gains are alternatives against the same baseline and are not additive.',
-    'Weapons, shields and off-hands are evaluated only for weapon types the raider's class+spec was seen wearing this season (weaponRules.cjs) and with a matching primary stat; other types are listed as unsupported with a reason, not as zero. Swaps that would change the weapon configuration (e.g. 2H to dual-wield) are unsupported.',
+    'Weapons, shields and off-hands are evaluated only for weapon types the raider class+spec was seen wearing this season (weaponRules.cjs) and with a matching primary stat; other types are listed as unsupported with a reason, not as zero. Swaps that would change the weapon configuration (e.g. 2H to dual-wield) are unsupported.',
     'Tier pieces come from the Journal tokens and are evaluated as slot swaps. Token-to-piece contents come from Raidbots static data (cross-checked against the Journal token class groups).',
     'Trash drops have no verified Heroic item level and are excluded (the Journal lists none).',
     'Only raiders with a valid latest profile are evaluated; Armory spec must match the spec in logs or the raider is marked unknown for review.',

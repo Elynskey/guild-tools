@@ -1,0 +1,413 @@
+{
+ "generatedAt": "2026-10-11T18:04:34.951Z",
+ "characters": [
+  {
+   "name": "Penderrin",
+   "key": "penderrin-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Beast Mastery",
+    "role": "dps",
+    "class": "Hunter",
+    "capturedAt": 1791687596422,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Beast Mastery",
+    "lastLogin": 1791688073000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\penderrin-0d6de76f0633f329-v2-bed0bdd5"
+  },
+  {
+   "name": "Abractus",
+   "key": "abractus-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Frost",
+    "role": "dps",
+    "class": "Death Knight",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Frost",
+    "lastLogin": 1791687994000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\abractus-a7ccf416703be8f1-v2-bed0bdd5"
+  },
+  {
+   "name": "Arcticsnow",
+   "key": "arcticsnow-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Arms",
+    "role": "dps",
+    "class": "Warrior",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Protection",
+    "lastLogin": 1791733760000,
+    "specMatchesLogs": false
+   },
+   "status": "unknown",
+   "reason": "Armory active spec Protection differs from logged Arms; needs officer review"
+  },
+  {
+   "name": "Devkra",
+   "key": "devkra-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Blood",
+    "role": "tank",
+    "class": "Death Knight",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Blood",
+    "lastLogin": 1791695511000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "no reliable tank survivability model (see findings)"
+  },
+  {
+   "name": "Deyndine",
+   "key": "deyndine-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Affliction",
+    "role": "dps",
+    "class": "Warlock",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Demonology",
+    "lastLogin": 1791741186000,
+    "specMatchesLogs": false
+   },
+   "status": "unknown",
+   "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+  },
+  {
+   "name": "Dharma",
+   "key": "dharma-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Shadow",
+    "role": "dps",
+    "class": "Priest",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Shadow",
+    "lastLogin": 1791688097000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\dharma-77a4853e2c3154be-v2-bed0bdd5"
+  },
+  {
+   "name": "Eilerra",
+   "key": "eilerra-wildhammer",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Frost",
+    "role": "dps",
+    "class": "Mage",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Arcane",
+    "lastLogin": 1791695703000,
+    "specMatchesLogs": false
+   },
+   "status": "unknown",
+   "reason": "Armory active spec Arcane differs from logged Frost; needs officer review"
+  },
+  {
+   "name": "Jesmarie",
+   "key": "jesmarie-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Holy",
+    "role": "healer",
+    "class": "Priest",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Holy",
+    "lastLogin": 1791688085000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "healer model not integrated (see findings)"
+  },
+  {
+   "name": "Odasa",
+   "key": "odasa-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Elemental",
+    "role": "dps",
+    "class": "Shaman",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Elemental",
+    "lastLogin": 1791695484000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\odasa-b8fe8c96c822279b-v2-bed0bdd5"
+  },
+  {
+   "name": "Perseffonee",
+   "key": "perseffonee-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Holy",
+    "role": "healer",
+    "class": "Paladin",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Holy",
+    "lastLogin": 1791691746000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "healer model not integrated (see findings)"
+  },
+  {
+   "name": "Tarsi",
+   "key": "tarsi-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Havoc",
+    "role": "dps",
+    "class": "Demon Hunter",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Havoc",
+    "lastLogin": 1791688050000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\tarsi-92074a01cbf8707e-v2-bed0bdd5"
+  },
+  {
+   "name": "Vitaezra",
+   "key": "vitaezra-thrall",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Preservation",
+    "role": "healer",
+    "class": "Evoker",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Preservation",
+    "lastLogin": 1791688195000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "healer model not integrated (see findings)"
+  },
+  {
+   "name": "Dunbarke",
+   "key": "dunbarke-scarletcrusade",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Affliction",
+    "role": "dps",
+    "class": "Warlock",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Demonology",
+    "lastLogin": 1791721098000,
+    "specMatchesLogs": false
+   },
+   "status": "unknown",
+   "reason": "Armory active spec Demonology differs from logged Affliction; needs officer review"
+  },
+  {
+   "name": "Bubblé",
+   "key": "bubblé-sistersofelune",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Shadow",
+    "role": "dps",
+    "class": "Priest",
+    "capturedAt": 1791082996628,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Holy",
+    "lastLogin": 1791732839000,
+    "specMatchesLogs": false
+   },
+   "status": "unknown",
+   "reason": "Armory active spec Holy differs from logged Shadow; needs officer review"
+  },
+  {
+   "name": "Elishaunt",
+   "key": "elishaunt-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Havoc",
+    "role": "dps",
+    "class": "Demon Hunter",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Havoc",
+    "lastLogin": 1791688009000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\elishaunt-e562bd5852e0ec37-v2-bed0bdd5"
+  },
+  {
+   "name": "Queldraayan",
+   "key": "queldraayan-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Beast Mastery",
+    "role": "dps",
+    "class": "Hunter",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Beast Mastery",
+    "lastLogin": 1791692702000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\queldraayan-e4edbc55f45da4ed-v2-bed0bdd5"
+  },
+  {
+   "name": "Ranikina",
+   "key": "ranikina-thescryers",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Restoration",
+    "role": "healer",
+    "class": "Druid",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Restoration",
+    "lastLogin": 1791688123000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "healer model not integrated (see findings)"
+  },
+  {
+   "name": "Zakainu",
+   "key": "zakainu-feathermoon",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Enhancement",
+    "role": "dps",
+    "class": "Shaman",
+    "capturedAt": 1791082996628,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Enhancement",
+    "lastLogin": 1791603545000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\zakainu-18f06c98b7fd1e58-v2-bed0bdd5"
+  },
+  {
+   "name": "Narima",
+   "key": "narima-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Blood",
+    "role": "tank",
+    "class": "Death Knight",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Blood",
+    "lastLogin": 1791687983000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "no reliable tank survivability model (see findings)"
+  },
+  {
+   "name": "Silverhorn",
+   "key": "silverhorn-cenarioncircle",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Retribution",
+    "role": "dps",
+    "class": "Paladin",
+    "capturedAt": 1791687596423,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Retribution",
+    "lastLogin": 1791688065000,
+    "specMatchesLogs": true
+   },
+   "status": "ok",
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\silverhorn-30a11ea78c76135b-v2-bed0bdd5"
+  },
+  {
+   "name": "Vadailla",
+   "key": "vadailla-argentdawn",
+   "rosterStatus": "core",
+   "logProfile": {
+    "spec": "Restoration",
+    "role": "healer",
+    "class": "Shaman",
+    "capturedAt": 1791687596422,
+    "status": "ok"
+   },
+   "armory": {
+    "spec": "Restoration",
+    "lastLogin": 1791723945000,
+    "specMatchesLogs": true
+   },
+   "status": "not-evaluated",
+   "reason": "healer model not integrated (see findings)"
+  }
+ ]
+}
