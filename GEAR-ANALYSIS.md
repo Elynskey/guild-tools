@@ -17,6 +17,10 @@ in `reports/gear-upgrades/SUMMARY.md` and `gear-upgrade-report.json`.
 
 ## Refreshing the analysis
 
+**Normal way:** `node --env-file=.env scripts/gear-analysis-refresh.cjs` runs steps 1, 3 and 4 below in order, one run at a time, and records how long each stage and each raider's sim took (`reports/gear-upgrades/refresh-history.json`). It is what the **Refresh now** button on the Gear upgrades page (Test build) and the daily 05:00 Windows scheduled task **CRD Gear Analysis Refresh** run (log: `.cache/gear-analysis/scheduled-refresh.log`). The PC must be on and you must be logged in; a missed run starts at the next opportunity. The page's "Refresh timing" card shows average, median and 90th-percentile times once there are a few runs, which is the basis for choosing the cadence. To stop the daily run: `Unregister-ScheduledTask -TaskName 'CRD Gear Analysis Refresh'`.
+
+The individual steps:
+
 All commands run from the repo root. They read Warcraft Logs, Blizzard and Raider.IO; they write only under
 `.cache/` (ignored) and `reports/gear-upgrades/`.
 
