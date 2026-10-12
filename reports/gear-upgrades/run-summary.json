@@ -1,11 +1,15 @@
 {
- "generatedAt": "2026-10-11T18:38:37.616Z",
+ "generatedAt": "2026-10-12T03:56:38.340Z",
  "characters": [
   {
    "name": "Penderrin",
    "key": "penderrin-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Beast Mastery",
+    "specShare": {
+     "Beast Mastery": 1
+    },
     "spec": "Beast Mastery",
     "role": "dps",
     "class": "Hunter",
@@ -18,7 +22,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -29,6 +34,10 @@
    "key": "abractus-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Frost",
+    "specShare": {
+     "Frost": 1
+    },
     "spec": "Frost",
     "role": "dps",
     "class": "Death Knight",
@@ -37,11 +46,12 @@
    },
    "armory": {
     "spec": "Frost",
-    "lastLogin": 1791687994000,
+    "lastLogin": 1791760773000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -52,6 +62,10 @@
    "key": "arcticsnow-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Arms",
+    "specShare": {
+     "Arms": 1
+    },
     "spec": "Arms",
     "role": "dps",
     "class": "Warrior",
@@ -60,7 +74,7 @@
    },
    "armory": {
     "spec": "Protection",
-    "lastLogin": 1791733760000,
+    "lastLogin": 1791773376000,
     "specMatchesLogs": false
    },
    "profileSource": {
@@ -68,12 +82,12 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 0,
+    "ageDays": 1,
     "armorySpecNow": "Protection",
     "note": "Gear and talents are from the Arms raid snapshot, not the current Armory (Protection); they may be out of date."
    },
    "status": "ok",
-   "cached": false,
+   "cached": true,
    "resultsDir": ".cache\\gear-analysis\\chars\\arcticsnow-1ec80ffc52082e41-v2-bed0bdd5"
   },
   {
@@ -81,6 +95,10 @@
    "key": "devkra-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Blood",
+    "specShare": {
+     "Blood": 1
+    },
     "spec": "Blood",
     "role": "tank",
     "class": "Death Knight",
@@ -89,11 +107,12 @@
    },
    "armory": {
     "spec": "Blood",
-    "lastLogin": 1791695511000,
+    "lastLogin": 1791772676000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "no reliable tank survivability model (see findings)"
@@ -103,35 +122,39 @@
    "key": "deyndine-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
-    "spec": "Affliction",
+    "primarySpec": "Demonology",
+    "specShare": {
+     "Demonology": 0.6,
+     "Affliction": 0.4
+    },
+    "spec": "Demonology",
     "role": "dps",
     "class": "Warlock",
-    "capturedAt": 1791687596423,
+    "capturedAt": 1791686523279,
     "status": "ok"
    },
    "armory": {
     "spec": "Demonology",
-    "lastLogin": 1791741186000,
-    "specMatchesLogs": false
+    "lastLogin": 1791747891000,
+    "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "logs",
-    "reportCode": "KQagBdfqyMt9A1CW",
-    "boss": "The Twin Fangs",
-    "capturedAt": 1791687596423,
-    "ageDays": 0,
-    "armorySpecNow": "Demonology",
-    "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-bd7505c21ebb783d-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-1c93fbc8656cb0e4-v2-bed0bdd5"
   },
   {
    "name": "Dharma",
    "key": "dharma-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Shadow",
+    "specShare": {
+     "Shadow": 1
+    },
     "spec": "Shadow",
     "role": "dps",
     "class": "Priest",
@@ -144,7 +167,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -155,35 +179,39 @@
    "key": "eilerra-wildhammer",
    "rosterStatus": "core",
    "logProfile": {
-    "spec": "Frost",
+    "primarySpec": "Arcane",
+    "specShare": {
+     "Arcane": 0.584,
+     "Frost": 0.416
+    },
+    "spec": "Arcane",
     "role": "dps",
     "class": "Mage",
-    "capturedAt": 1791687596423,
+    "capturedAt": 1791686984041,
     "status": "ok"
    },
    "armory": {
     "spec": "Arcane",
     "lastLogin": 1791695703000,
-    "specMatchesLogs": false
+    "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "logs",
-    "reportCode": "KQagBdfqyMt9A1CW",
-    "boss": "The Twin Fangs",
-    "capturedAt": 1791687596423,
-    "ageDays": 0,
-    "armorySpecNow": "Arcane",
-    "note": "Gear and talents are from the Frost raid snapshot, not the current Armory (Arcane); they may be out of date."
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\eilerra-b5378938641a0599-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\eilerra-6887f9178df0e1a2-v2-bed0bdd5"
   },
   {
    "name": "Jesmarie",
    "key": "jesmarie-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Holy",
+    "specShare": {
+     "Holy": 1
+    },
     "spec": "Holy",
     "role": "healer",
     "class": "Priest",
@@ -196,7 +224,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -206,6 +235,10 @@
    "key": "odasa-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Elemental",
+    "specShare": {
+     "Elemental": 1
+    },
     "spec": "Elemental",
     "role": "dps",
     "class": "Shaman",
@@ -218,7 +251,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -229,6 +263,10 @@
    "key": "perseffonee-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Holy",
+    "specShare": {
+     "Holy": 1
+    },
     "spec": "Holy",
     "role": "healer",
     "class": "Paladin",
@@ -241,7 +279,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -251,6 +290,10 @@
    "key": "tarsi-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Havoc",
+    "specShare": {
+     "Havoc": 1
+    },
     "spec": "Havoc",
     "role": "dps",
     "class": "Demon Hunter",
@@ -263,7 +306,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "ok",
    "cached": true,
@@ -274,6 +318,11 @@
    "key": "vitaezra-thrall",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Preservation",
+    "specShare": {
+     "Preservation": 0.835,
+     "Devastation": 0.165
+    },
     "spec": "Preservation",
     "role": "healer",
     "class": "Evoker",
@@ -286,7 +335,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -296,6 +346,12 @@
    "key": "dunbarke-scarletcrusade",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Affliction",
+    "specShare": {
+     "Affliction": 0.649,
+     "Demonology": 0.32,
+     "Destruction": 0.031
+    },
     "spec": "Affliction",
     "role": "dps",
     "class": "Warlock",
@@ -303,28 +359,28 @@
     "status": "ok"
    },
    "armory": {
-    "spec": "Demonology",
-    "lastLogin": 1791721098000,
-    "specMatchesLogs": false
+    "spec": "Affliction",
+    "lastLogin": 1791770593000,
+    "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "logs",
-    "reportCode": "KQagBdfqyMt9A1CW",
-    "boss": "The Twin Fangs",
-    "capturedAt": 1791687596423,
-    "ageDays": 0,
-    "armorySpecNow": "Demonology",
-    "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-70779ce06de527e7-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-ad772ab1ede7f3ad-v2-bed0bdd5"
   },
   {
    "name": "Bubblé",
    "key": "bubblé-sistersofelune",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Shadow",
+    "specShare": {
+     "Shadow": 0.73,
+     "Holy": 0.27
+    },
     "spec": "Shadow",
     "role": "dps",
     "class": "Priest",
@@ -333,7 +389,7 @@
    },
    "armory": {
     "spec": "Holy",
-    "lastLogin": 1791732839000,
+    "lastLogin": 1791776940000,
     "specMatchesLogs": false
    },
    "profileSource": {
@@ -341,12 +397,12 @@
     "reportCode": "y8fK4v1xnNH7Xw6L",
     "boss": "Sszorak",
     "capturedAt": 1791082996628,
-    "ageDays": 7,
+    "ageDays": 8,
     "armorySpecNow": "Holy",
     "note": "Gear and talents are from the Shadow raid snapshot, not the current Armory (Holy); they may be out of date."
    },
    "status": "ok",
-   "cached": false,
+   "cached": true,
    "resultsDir": ".cache\\gear-analysis\\chars\\bubblé-c856d63a837e51ef-v2-bed0bdd5"
   },
   {
@@ -354,6 +410,11 @@
    "key": "elishaunt-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Havoc",
+    "specShare": {
+     "Havoc": 0.525,
+     "Vengeance": 0.475
+    },
     "spec": "Havoc",
     "role": "dps",
     "class": "Demon Hunter",
@@ -366,7 +427,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -377,6 +439,10 @@
    "key": "queldraayan-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Beast Mastery",
+    "specShare": {
+     "Beast Mastery": 1
+    },
     "spec": "Beast Mastery",
     "role": "dps",
     "class": "Hunter",
@@ -385,11 +451,12 @@
    },
    "armory": {
     "spec": "Beast Mastery",
-    "lastLogin": 1791692702000,
+    "lastLogin": 1791766791000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "ok",
    "cached": true,
@@ -400,6 +467,10 @@
    "key": "ranikina-thescryers",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Restoration",
+    "specShare": {
+     "Restoration": 1
+    },
     "spec": "Restoration",
     "role": "healer",
     "class": "Druid",
@@ -408,11 +479,12 @@
    },
    "armory": {
     "spec": "Restoration",
-    "lastLogin": 1791688123000,
+    "lastLogin": 1791765961000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -422,6 +494,10 @@
    "key": "zakainu-feathermoon",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Enhancement",
+    "specShare": {
+     "Enhancement": 1
+    },
     "spec": "Enhancement",
     "role": "dps",
     "class": "Shaman",
@@ -434,7 +510,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "ok",
    "cached": true,
@@ -445,6 +522,10 @@
    "key": "narima-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Blood",
+    "specShare": {
+     "Blood": 1
+    },
     "spec": "Blood",
     "role": "tank",
     "class": "Death Knight",
@@ -457,7 +538,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "not-evaluated",
    "reason": "no reliable tank survivability model (see findings)"
@@ -467,6 +549,10 @@
    "key": "silverhorn-cenarioncircle",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Retribution",
+    "specShare": {
+     "Retribution": 1
+    },
     "spec": "Retribution",
     "role": "dps",
     "class": "Paladin",
@@ -479,7 +565,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": true
    },
    "status": "ok",
    "cached": true,
@@ -490,6 +577,11 @@
    "key": "vadailla-argentdawn",
    "rosterStatus": "core",
    "logProfile": {
+    "primarySpec": "Restoration",
+    "specShare": {
+     "Restoration": 0.811,
+     "Elemental": 0.189
+    },
     "spec": "Restoration",
     "role": "healer",
     "class": "Shaman",
@@ -502,7 +594,8 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory"
+    "kind": "armory",
+    "talentsMatchLogs": false
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"

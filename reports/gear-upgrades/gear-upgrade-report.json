@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-12T03:52:21.274Z",
+ "generatedAt": "2026-10-12T03:56:45.845Z",
  "status": "DRAFT for Ethan validation, then Atlas review. Not deployed. Does not change in-game lockouts.",
  "season": {
   "raids": [
@@ -287,7 +287,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -324,11 +325,12 @@
     },
     "armory": {
      "spec": "Frost",
-     "lastLogin": 1791687994000,
+     "lastLogin": 1791760773000,
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -362,7 +364,7 @@
     },
     "armory": {
      "spec": "Protection",
-     "lastLogin": 1791733760000,
+     "lastLogin": 1791773376000,
      "specMatchesLogs": false
     },
     "profileSource": {
@@ -370,7 +372,7 @@
      "reportCode": "KQagBdfqyMt9A1CW",
      "boss": "The Twin Fangs",
      "capturedAt": 1791687596423,
-     "ageDays": 0,
+     "ageDays": 1,
      "armorySpecNow": "Protection",
      "note": "Gear and talents are from the Arms raid snapshot, not the current Armory (Protection); they may be out of date."
     },
@@ -410,11 +412,12 @@
     },
     "armory": {
      "spec": "Blood",
-     "lastLogin": 1791695511000,
+     "lastLogin": 1791772676000,
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -438,33 +441,27 @@
     },
     "armory": {
      "spec": "Demonology",
-     "lastLogin": 1791741186000,
-     "specMatchesLogs": false
+     "lastLogin": 1791747891000,
+     "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "logs",
-     "reportCode": "KQagBdfqyMt9A1CW",
-     "boss": "The Twin Fangs",
-     "capturedAt": 1791687596423,
-     "ageDays": 0,
-     "armorySpecNow": "Demonology",
-     "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "ok",
-     "baselineDps": 190536,
-     "runtimeSeconds": 182,
-     "candidateCount": 51,
+     "baselineDps": 187145,
+     "runtimeSeconds": 285,
+     "candidateCount": 52,
      "skippedAlreadyEquipped": [
       "Wavecaller's Seastone",
       "Damned Necrolyte's Charred Grasps",
-      "Sentinel's Vitriolic Chain",
       "Spires of the Damned Necrolyte",
-      "Errant Scrollsage's Hood",
       "Damned Necrolyte's Rattling Robes",
-      "Damned Necrolyte's Leg Bindings"
+      "Damned Necrolyte's Leg Bindings",
+      "Skull of the Damned Necrolyte"
      ],
-     "profileSha": "bd7505c21ebb783d"
+     "profileSha": "1c93fbc8656cb0e4"
     }
    },
    {
@@ -487,7 +484,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -525,21 +523,16 @@
     "armory": {
      "spec": "Arcane",
      "lastLogin": 1791695703000,
-     "specMatchesLogs": false
+     "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "logs",
-     "reportCode": "KQagBdfqyMt9A1CW",
-     "boss": "The Twin Fangs",
-     "capturedAt": 1791687596423,
-     "ageDays": 0,
-     "armorySpecNow": "Arcane",
-     "note": "Gear and talents are from the Frost raid snapshot, not the current Armory (Arcane); they may be out of date."
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
-     "baselineDps": 165945,
-     "runtimeSeconds": 142,
+     "baselineDps": 181638,
+     "runtimeSeconds": 293,
      "candidateCount": 53,
      "skippedAlreadyEquipped": [
       "Wavecaller's Seastone",
@@ -548,7 +541,7 @@
       "Primal Leywarden's Tailored Legwraps",
       "Crown of the Primal Leywarden"
      ],
-     "profileSha": "b5378938641a0599"
+     "profileSha": "6887f9178df0e1a2"
     }
    },
    {
@@ -571,7 +564,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -598,7 +592,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -637,7 +632,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -664,7 +660,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "ok",
@@ -704,7 +701,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -728,23 +726,18 @@
      "Destruction": 0.031
     },
     "armory": {
-     "spec": "Demonology",
-     "lastLogin": 1791721098000,
-     "specMatchesLogs": false
+     "spec": "Affliction",
+     "lastLogin": 1791770593000,
+     "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "logs",
-     "reportCode": "KQagBdfqyMt9A1CW",
-     "boss": "The Twin Fangs",
-     "capturedAt": 1791687596423,
-     "ageDays": 0,
-     "armorySpecNow": "Demonology",
-     "note": "Gear and talents are from the Affliction raid snapshot, not the current Armory (Demonology); they may be out of date."
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "ok",
-     "baselineDps": 185269,
-     "runtimeSeconds": 179,
+     "baselineDps": 154344,
+     "runtimeSeconds": 161,
      "candidateCount": 52,
      "skippedAlreadyEquipped": [
       "Wavecaller's Seastone",
@@ -754,7 +747,7 @@
       "Damned Necrolyte's Leg Bindings",
       "Skull of the Damned Necrolyte"
      ],
-     "profileSha": "70779ce06de527e7"
+     "profileSha": "ad772ab1ede7f3ad"
     }
    },
    {
@@ -774,7 +767,7 @@
     },
     "armory": {
      "spec": "Holy",
-     "lastLogin": 1791732839000,
+     "lastLogin": 1791776940000,
      "specMatchesLogs": false
     },
     "profileSource": {
@@ -782,7 +775,7 @@
      "reportCode": "y8fK4v1xnNH7Xw6L",
      "boss": "Sszorak",
      "capturedAt": 1791082996628,
-     "ageDays": 7,
+     "ageDays": 8,
      "armorySpecNow": "Holy",
      "note": "Gear and talents are from the Shadow raid snapshot, not the current Armory (Holy); they may be out of date."
     },
@@ -824,7 +817,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -860,11 +854,12 @@
     },
     "armory": {
      "spec": "Beast Mastery",
-     "lastLogin": 1791692702000,
+     "lastLogin": 1791766791000,
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "ok",
@@ -900,11 +895,12 @@
     },
     "armory": {
      "spec": "Restoration",
-     "lastLogin": 1791688123000,
+     "lastLogin": 1791765961000,
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -931,7 +927,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "ok",
@@ -970,7 +967,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -997,7 +995,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": true
     },
     "evaluation": {
      "status": "ok",
@@ -1041,7 +1040,8 @@
      "specMatchesLogs": true
     },
     "profileSource": {
-     "kind": "armory"
+     "kind": "armory",
+     "talentsMatchLogs": false
     },
     "evaluation": {
      "status": "not-evaluated",
@@ -2087,9 +2087,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10622,
-       "gainPct": -5.575,
-       "gainError": 90,
+       "gain": -798,
+       "gainPct": -0.427,
+       "gainError": 93,
        "slot": "chest",
        "upgrade": false,
        "status": "ok"
@@ -2115,9 +2115,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -7047,
-       "gainPct": -4.247,
-       "gainError": 79,
+       "gain": -9498,
+       "gainPct": -5.229,
+       "gainError": 114,
        "slot": "chest",
        "upgrade": false,
        "status": "ok"
@@ -2140,9 +2140,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1441,
-       "gainPct": -0.778,
-       "gainError": 92,
+       "gain": -817,
+       "gainPct": -0.529,
+       "gainError": 77,
        "slot": "chest",
        "upgrade": false,
        "status": "ok"
@@ -2174,8 +2174,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dunbarke",
-       "gain": -1441
+       "raider": "Deyndine",
+       "gain": -798
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -3019,9 +3019,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -4388,
-       "gainPct": -2.303,
-       "gainError": 93,
+       "gain": -3263,
+       "gainPct": -1.744,
+       "gainError": 92,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -3047,9 +3047,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1567,
-       "gainPct": -0.944,
-       "gainError": 82,
+       "gain": -1064,
+       "gainPct": -0.586,
+       "gainError": 128,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -3072,9 +3072,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1982,
-       "gainPct": -1.07,
-       "gainError": 91,
+       "gain": -1527,
+       "gainPct": -0.989,
+       "gainError": 76,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -3106,8 +3106,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -1463
+       "raider": "Eilerra",
+       "gain": -1064
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -3515,10 +3515,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2063,
-       "gainPct": -1.083,
-       "gainError": 94,
-       "slot": "finger2",
+       "gain": -3250,
+       "gainPct": -1.737,
+       "gainError": 92,
+       "slot": "finger1",
        "upgrade": false,
        "status": "ok"
       },
@@ -3543,9 +3543,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2316,
-       "gainPct": -1.396,
-       "gainError": 82,
+       "gain": -774,
+       "gainPct": -0.426,
+       "gainError": 128,
        "slot": "finger1",
        "upgrade": false,
        "status": "ok"
@@ -3618,9 +3618,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -414,
-       "gainPct": -0.223,
-       "gainError": 92,
+       "gain": -94,
+       "gainPct": -0.061,
+       "gainError": 77,
        "slot": "finger2",
        "upgrade": false,
        "status": "ok"
@@ -3753,7 +3753,7 @@
       ],
       "bestModeled": {
        "raider": "Dunbarke",
-       "gain": -414
+       "gain": -94
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -3997,9 +3997,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -9408,
-       "gainPct": -4.938,
-       "gainError": 90,
+       "gain": -8110,
+       "gainPct": -4.334,
+       "gainError": 89,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -4025,9 +4025,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8702,
-       "gainPct": -5.244,
-       "gainError": 78,
+       "gain": -7337,
+       "gainPct": -4.04,
+       "gainError": 122,
        "slot": "trinket1",
        "upgrade": false,
        "status": "ok"
@@ -4100,9 +4100,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -7920,
-       "gainPct": -4.275,
-       "gainError": 89,
+       "gain": -4924,
+       "gainPct": -3.19,
+       "gainError": 74,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -4232,8 +4232,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -7760
+       "raider": "Dunbarke",
+       "gain": -4924
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -4560,9 +4560,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10765,
-       "gainPct": -5.65,
-       "gainError": 90,
+       "gain": -1168,
+       "gainPct": -0.624,
+       "gainError": 93,
        "slot": "legs",
        "upgrade": false,
        "status": "ok"
@@ -4588,9 +4588,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8083,
-       "gainPct": -4.871,
-       "gainError": 79,
+       "gain": -11082,
+       "gainPct": -6.101,
+       "gainError": 114,
        "slot": "legs",
        "upgrade": false,
        "status": "ok"
@@ -4613,9 +4613,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2054,
-       "gainPct": -1.108,
-       "gainError": 91,
+       "gain": -1450,
+       "gainPct": -0.939,
+       "gainError": 76,
        "slot": "legs",
        "upgrade": false,
        "status": "ok"
@@ -4647,8 +4647,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dunbarke",
-       "gain": -2054
+       "raider": "Deyndine",
+       "gain": -1168
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -5579,9 +5579,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1216,
-       "gainPct": -0.638,
-       "gainError": 94,
+       "gain": -55,
+       "gainPct": -0.029,
+       "gainError": 93,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -5607,9 +5607,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3643,
-       "gainPct": -2.195,
-       "gainError": 81,
+       "gain": -3056,
+       "gainPct": -1.682,
+       "gainError": 127,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -5632,9 +5632,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -701,
-       "gainPct": -0.379,
-       "gainError": 92,
+       "gain": -446,
+       "gainPct": -0.289,
+       "gainError": 77,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -5666,8 +5666,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Bubblé",
-       "gain": -681
+       "raider": "Deyndine",
+       "gain": -55
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -5707,9 +5707,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2258,
-       "gainPct": -1.185,
-       "gainError": 94,
+       "gain": -2453,
+       "gainPct": -1.311,
+       "gainError": 92,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -5731,9 +5731,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -667,
-       "gainPct": -0.402,
-       "gainError": 83,
+       "gain": -1146,
+       "gainPct": -0.631,
+       "gainError": 127,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -5756,9 +5756,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1292,
-       "gainPct": -0.697,
-       "gainError": 92,
+       "gain": -840,
+       "gainPct": -0.544,
+       "gainError": 77,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -5792,8 +5792,8 @@
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Eilerra",
-       "gain": -667
+       "raider": "Dunbarke",
+       "gain": -840
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -6866,8 +6866,12 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:not-simulated"
+       "gain": -1592,
+       "gainPct": -0.851,
+       "gainError": 93,
+       "slot": "neck",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -6890,9 +6894,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1183,
-       "gainPct": -0.713,
-       "gainError": 82,
+       "gain": -662,
+       "gainPct": -0.364,
+       "gainError": 127,
        "slot": "neck",
        "upgrade": false,
        "status": "ok"
@@ -6965,9 +6969,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1845,
-       "gainPct": -0.996,
-       "gainError": 91,
+       "gain": -1562,
+       "gainPct": -1.012,
+       "gainError": 76,
        "slot": "neck",
        "upgrade": false,
        "status": "ok"
@@ -7093,11 +7097,9 @@
        "Zakainu",
        "Silverhorn"
       ],
-      "modeledCount": 13,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:not-simulated"
-      ],
+      "modeledCount": 14,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Tarsi",
        "gain": 701
@@ -7195,9 +7197,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10177,
-       "gainPct": -5.341,
-       "gainError": 90,
+       "gain": -9708,
+       "gainPct": -5.187,
+       "gainError": 88,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -7223,9 +7225,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8502,
-       "gainPct": -5.123,
-       "gainError": 79,
+       "gain": -8827,
+       "gainPct": -4.86,
+       "gainError": 122,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -7294,9 +7296,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8456,
-       "gainPct": -4.564,
-       "gainError": 88,
+       "gain": -7020,
+       "gainPct": -4.548,
+       "gainError": 74,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -8147,9 +8149,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2570,
-       "gainPct": -1.349,
-       "gainError": 94,
+       "gain": -1857,
+       "gainPct": -0.992,
+       "gainError": 92,
        "slot": "wrist",
        "upgrade": false,
        "status": "ok"
@@ -8175,9 +8177,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3135,
-       "gainPct": -1.889,
-       "gainError": 81,
+       "gain": -2984,
+       "gainPct": -1.643,
+       "gainError": 126,
        "slot": "wrist",
        "upgrade": false,
        "status": "ok"
@@ -8200,9 +8202,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3729,
-       "gainPct": -2.013,
-       "gainError": 90,
+       "gain": -3053,
+       "gainPct": -1.978,
+       "gainError": 76,
        "slot": "wrist",
        "upgrade": false,
        "status": "ok"
@@ -8235,7 +8237,7 @@
       "unknownReasons": [],
       "bestModeled": {
        "raider": "Deyndine",
-       "gain": -2570
+       "gain": -1857
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -8622,7 +8624,7 @@
      "Queldraayan",
      "Tarsi"
     ],
-    "unknownDpsEvaluations": 59,
+    "unknownDpsEvaluations": 58,
     "itemsWithHealerUpgrade": 0
    }
   },
@@ -9309,9 +9311,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1791,
-       "gainPct": -1.079,
-       "gainError": 82,
+       "gain": -1866,
+       "gainPct": -1.027,
+       "gainError": 127,
        "slot": "shoulder",
        "upgrade": false,
        "status": "ok"
@@ -9326,7 +9328,7 @@
       "unknownReasons": [],
       "bestModeled": {
        "raider": "Eilerra",
-       "gain": -1791
+       "gain": -1866
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -9472,9 +9474,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2700,
-       "gainPct": -1.417,
-       "gainError": 94,
+       "gain": -1420,
+       "gainPct": -0.759,
+       "gainError": 92,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -9496,9 +9498,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1225,
-       "gainPct": -0.738,
-       "gainError": 82,
+       "gain": -1873,
+       "gainPct": -1.031,
+       "gainError": 127,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -9567,9 +9569,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1041,
-       "gainPct": -0.562,
-       "gainError": 92,
+       "gain": -675,
+       "gainPct": -0.438,
+       "gainError": 77,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -9797,9 +9799,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -15099,
-       "gainPct": -7.925,
-       "gainError": 88,
+       "gain": -14121,
+       "gainPct": -7.545,
+       "gainError": 87,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -9825,10 +9827,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -12418,
-       "gainPct": -7.483,
-       "gainError": 77,
-       "slot": "trinket1",
+       "gain": -13479,
+       "gainPct": -7.421,
+       "gainError": 118,
+       "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
       },
@@ -9900,9 +9902,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -13441,
-       "gainPct": -7.255,
-       "gainError": 86,
+       "gain": -10799,
+       "gainPct": -6.997,
+       "gainError": 72,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -10717,8 +10719,12 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": null,
-       "status": "unknown:not-simulated"
+       "gain": -3182,
+       "gainPct": -1.7,
+       "gainError": 92,
+       "slot": "head",
+       "upgrade": false,
+       "status": "ok"
       },
       {
        "raider": "Dharma",
@@ -10741,9 +10747,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -7942,
-       "gainPct": -4.786,
-       "gainError": 79,
+       "gain": -9329,
+       "gainPct": -5.136,
+       "gainError": 115,
        "slot": "head",
        "upgrade": false,
        "status": "ok"
@@ -10766,9 +10772,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1491,
-       "gainPct": -0.805,
-       "gainError": 92,
+       "gain": -801,
+       "gainPct": -0.519,
+       "gainError": 77,
        "slot": "head",
        "upgrade": false,
        "status": "ok"
@@ -10796,14 +10802,12 @@
        "Dunbarke",
        "Bubblé"
       ],
-      "modeledCount": 4,
-      "unknownCount": 1,
-      "unknownReasons": [
-       "unknown:not-simulated"
-      ],
+      "modeledCount": 5,
+      "unknownCount": 0,
+      "unknownReasons": [],
       "bestModeled": {
        "raider": "Dunbarke",
-       "gain": -1491
+       "gain": -801
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -11346,7 +11350,7 @@
     "raidersWithAnyMeaningfulDpsUpgrade": [
      "Queldraayan"
     ],
-    "unknownDpsEvaluations": 60,
+    "unknownDpsEvaluations": 59,
     "itemsWithHealerUpgrade": 0
    }
   },
@@ -12178,9 +12182,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2202,
-       "gainPct": -1.156,
-       "gainError": 94,
+       "gain": -1252,
+       "gainPct": -0.669,
+       "gainError": 93,
        "slot": "finger1",
        "upgrade": false,
        "status": "ok"
@@ -12202,11 +12206,11 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 1588,
-       "gainPct": 0.957,
-       "gainError": 83,
-       "slot": "finger1",
-       "upgrade": true,
+       "gain": -624,
+       "gainPct": -0.343,
+       "gainError": 127,
+       "slot": "finger2",
+       "upgrade": false,
        "status": "ok"
       },
       {
@@ -12273,9 +12277,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1341,
-       "gainPct": -0.724,
-       "gainError": 92,
+       "gain": -702,
+       "gainPct": -0.455,
+       "gainError": 77,
        "slot": "finger2",
        "upgrade": false,
        "status": "ok"
@@ -12395,12 +12399,11 @@
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Eilerra",
-       "gain": 1588
+       "raider": "Bubblé",
+       "gain": 1571
       }
      },
      "meaningfulDpsUpgradeFor": [
-      "Eilerra",
       "Tarsi",
       "Bubblé"
      ],
@@ -13106,9 +13109,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10452,
-       "gainPct": -5.486,
-       "gainError": 90,
+       "gain": -10343,
+       "gainPct": -5.527,
+       "gainError": 88,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13134,9 +13137,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -9109,
-       "gainPct": -5.489,
-       "gainError": 78,
+       "gain": -10091,
+       "gainPct": -5.556,
+       "gainError": 119,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13209,9 +13212,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8795,
-       "gainPct": -4.747,
-       "gainError": 88,
+       "gain": -6574,
+       "gainPct": -4.26,
+       "gainError": 74,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13439,9 +13442,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3464,
-       "gainPct": -1.818,
-       "gainError": 93,
+       "gain": -3225,
+       "gainPct": -1.723,
+       "gainError": 92,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13467,9 +13470,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2879,
-       "gainPct": -1.735,
-       "gainError": 81,
+       "gain": -3410,
+       "gainPct": -1.878,
+       "gainError": 123,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13542,9 +13545,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2112,
-       "gainPct": -1.14,
-       "gainError": 91,
+       "gain": -923,
+       "gainPct": -0.598,
+       "gainError": 77,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -13675,7 +13678,7 @@
       "unknownReasons": [],
       "bestModeled": {
        "raider": "Dunbarke",
-       "gain": -2112
+       "gain": -923
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -13760,9 +13763,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "unverified",
-       "gain": -10766,
-       "gainPct": -5.65,
-       "gainError": 90,
+       "gain": -10169,
+       "gainPct": -5.434,
+       "gainError": 88,
        "slot": "main_hand",
        "upgrade": false,
        "status": "ok"
@@ -13788,9 +13791,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "unverified",
-       "gain": -9001,
-       "gainPct": -5.424,
-       "gainError": 78,
+       "gain": -8753,
+       "gainPct": -4.819,
+       "gainError": 123,
        "slot": "main_hand",
        "upgrade": false,
        "status": "ok"
@@ -13859,9 +13862,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "unverified",
-       "gain": -11383,
-       "gainPct": -6.144,
-       "gainError": 87,
+       "gain": -9525,
+       "gainPct": -6.171,
+       "gainError": 72,
        "slot": "main_hand",
        "upgrade": false,
        "status": "ok"
@@ -14010,7 +14013,6 @@
     "raidersWithAnyMeaningfulDpsUpgrade": [
      "Bubblé",
      "Dharma",
-     "Eilerra",
      "Queldraayan",
      "Tarsi"
     ],
@@ -14861,9 +14863,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -14884,
-       "gainPct": -7.812,
-       "gainError": 88,
+       "gain": -13322,
+       "gainPct": -7.119,
+       "gainError": 87,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -14889,9 +14891,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -12499,
-       "gainPct": -7.532,
-       "gainError": 77,
+       "gain": -10431,
+       "gainPct": -5.743,
+       "gainError": 120,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -14964,9 +14966,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -13186,
-       "gainPct": -7.117,
-       "gainError": 86,
+       "gain": -10705,
+       "gainPct": -6.936,
+       "gainError": 72,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -15194,8 +15196,8 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -11697,
-       "gainPct": -6.139,
+       "gain": -10006,
+       "gainPct": -5.347,
        "gainError": 89,
        "slot": "trinket2",
        "upgrade": false,
@@ -15222,9 +15224,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8001,
-       "gainPct": -4.822,
-       "gainError": 79,
+       "gain": -9876,
+       "gainPct": -5.437,
+       "gainError": 120,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -15297,9 +15299,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10053,
-       "gainPct": -5.426,
-       "gainError": 88,
+       "gain": -8261,
+       "gainPct": -5.352,
+       "gainError": 73,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -16044,9 +16046,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3993,
-       "gainPct": -2.096,
-       "gainError": 93,
+       "gain": -4003,
+       "gainPct": -2.139,
+       "gainError": 91,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -16068,9 +16070,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1420,
-       "gainPct": -0.855,
-       "gainError": 82,
+       "gain": -553,
+       "gainPct": -0.304,
+       "gainError": 128,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -16093,9 +16095,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2250,
-       "gainPct": -1.214,
-       "gainError": 91,
+       "gain": -2030,
+       "gainPct": -1.315,
+       "gainError": 76,
        "slot": "waist",
        "upgrade": false,
        "status": "ok"
@@ -16129,8 +16131,8 @@
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Bubblé",
-       "gain": -604
+       "raider": "Eilerra",
+       "gain": -553
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -16422,10 +16424,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1008,
-       "gainPct": -0.529,
-       "gainError": 95,
-       "slot": "finger1",
+       "gain": -439,
+       "gainPct": -0.234,
+       "gainError": 93,
+       "slot": "finger2",
        "upgrade": false,
        "status": "ok"
       },
@@ -16450,10 +16452,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -943,
-       "gainPct": -0.568,
-       "gainError": 82,
-       "slot": "finger1",
+       "gain": -546,
+       "gainPct": -0.3,
+       "gainError": 129,
+       "slot": "finger2",
        "upgrade": false,
        "status": "ok"
       },
@@ -16525,9 +16527,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 683,
-       "gainPct": 0.369,
-       "gainError": 93,
+       "gain": 1430,
+       "gainPct": 0.926,
+       "gainError": 78,
        "slot": "finger2",
        "upgrade": true,
        "status": "ok"
@@ -17446,12 +17448,8 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1817,
-       "gainPct": -0.954,
-       "gainError": 94,
-       "slot": "head",
-       "upgrade": false,
-       "status": "ok"
+       "gain": null,
+       "status": "unknown:not-simulated"
       },
       {
        "raider": "Dunbarke",
@@ -17469,15 +17467,12 @@
        "Deyndine",
        "Dunbarke"
       ],
-      "modeledCount": 1,
-      "unknownCount": 1,
+      "modeledCount": 0,
+      "unknownCount": 2,
       "unknownReasons": [
        "unknown:not-simulated"
       ],
-      "bestModeled": {
-       "raider": "Deyndine",
-       "gain": -1817
-      }
+      "bestModeled": null
      },
      "meaningfulDpsUpgradeFor": [],
      "healer": {
@@ -17565,9 +17560,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -11270,
-       "gainPct": -5.915,
-       "gainError": 89,
+       "gain": -9871,
+       "gainPct": -5.274,
+       "gainError": 88,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -17593,10 +17588,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8691,
-       "gainPct": -5.238,
-       "gainError": 78,
-       "slot": "trinket1",
+       "gain": -9884,
+       "gainPct": -5.441,
+       "gainError": 121,
+       "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
       },
@@ -17668,9 +17663,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -9114,
-       "gainPct": -4.919,
-       "gainError": 88,
+       "gain": -7193,
+       "gainPct": -4.661,
+       "gainError": 73,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -17898,9 +17893,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2097,
-       "gainPct": -1.101,
-       "gainError": 94,
+       "gain": -2198,
+       "gainPct": -1.174,
+       "gainError": 92,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -17926,9 +17921,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1584,
-       "gainPct": -0.954,
-       "gainError": 82,
+       "gain": -2709,
+       "gainPct": -1.491,
+       "gainError": 124,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -18001,10 +17996,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -741,
-       "gainPct": -0.4,
-       "gainError": 92,
-       "slot": "trinket2",
+       "gain": -1025,
+       "gainPct": -0.664,
+       "gainError": 76,
+       "slot": "trinket1",
        "upgrade": false,
        "status": "ok"
       },
@@ -18134,7 +18129,7 @@
       "unknownReasons": [],
       "bestModeled": {
        "raider": "Dunbarke",
-       "gain": -741
+       "gain": -1025
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -18232,9 +18227,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2585,
-       "gainPct": -1.357,
-       "gainError": 94,
+       "gain": -1114,
+       "gainPct": -0.595,
+       "gainError": 93,
        "slot": "neck",
        "upgrade": false,
        "status": "ok"
@@ -18260,11 +18255,11 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 1674,
-       "gainPct": 1.009,
-       "gainError": 84,
+       "gain": -1014,
+       "gainPct": -0.558,
+       "gainError": 127,
        "slot": "neck",
-       "upgrade": true,
+       "upgrade": false,
        "status": "ok"
       },
       {
@@ -18335,9 +18330,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3176,
-       "gainPct": -1.714,
-       "gainError": 91,
+       "gain": -3100,
+       "gainPct": -2.008,
+       "gainError": 75,
        "slot": "neck",
        "upgrade": false,
        "status": "ok"
@@ -18470,7 +18465,6 @@
       }
      },
      "meaningfulDpsUpgradeFor": [
-      "Eilerra",
       "Bubblé"
      ],
      "healer": {
@@ -18789,9 +18783,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -10871,
-       "gainPct": -5.705,
-       "gainError": 90,
+       "gain": -2235,
+       "gainPct": -1.194,
+       "gainError": 92,
        "slot": "shoulder",
        "upgrade": false,
        "status": "ok"
@@ -18817,9 +18811,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2484,
-       "gainPct": -1.497,
-       "gainError": 81,
+       "gain": -1607,
+       "gainPct": -0.885,
+       "gainError": 128,
        "slot": "shoulder",
        "upgrade": false,
        "status": "ok"
@@ -18842,9 +18836,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -720,
-       "gainPct": -0.389,
-       "gainError": 92,
+       "gain": -601,
+       "gainPct": -0.39,
+       "gainError": 77,
        "slot": "shoulder",
        "upgrade": false,
        "status": "ok"
@@ -18877,7 +18871,7 @@
       "unknownReasons": [],
       "bestModeled": {
        "raider": "Dunbarke",
-       "gain": -720
+       "gain": -601
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -19230,10 +19224,9 @@
     "itemsWithMeaningfulDpsUpgrade": 2,
     "raidersWithAnyMeaningfulDpsUpgrade": [
      "Bubblé",
-     "Eilerra",
      "Queldraayan"
     ],
-    "unknownDpsEvaluations": 24,
+    "unknownDpsEvaluations": 25,
     "itemsWithHealerUpgrade": 0
    }
   },
@@ -19825,9 +19818,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -14834,
-       "gainPct": -7.785,
-       "gainError": 88,
+       "gain": -12938,
+       "gainPct": -6.913,
+       "gainError": 87,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -19853,9 +19846,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -12412,
-       "gainPct": -7.48,
-       "gainError": 76,
+       "gain": -8764,
+       "gainPct": -4.825,
+       "gainError": 121,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -19928,9 +19921,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -13178,
-       "gainPct": -7.113,
-       "gainError": 86,
+       "gain": -10695,
+       "gainPct": -6.93,
+       "gainError": 72,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -20108,9 +20101,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -9360,
-       "gainPct": -4.912,
-       "gainError": 90,
+       "gain": -399,
+       "gainPct": -0.213,
+       "gainError": 93,
        "slot": "hands",
        "upgrade": false,
        "status": "ok"
@@ -20136,9 +20129,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8053,
-       "gainPct": -4.853,
-       "gainError": 79,
+       "gain": -8409,
+       "gainPct": -4.629,
+       "gainError": 116,
        "slot": "hands",
        "upgrade": false,
        "status": "ok"
@@ -20161,9 +20154,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -459,
-       "gainPct": -0.248,
-       "gainError": 92,
+       "gain": -381,
+       "gainPct": -0.247,
+       "gainError": 77,
        "slot": "hands",
        "upgrade": false,
        "status": "ok"
@@ -20289,9 +20282,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3706,
-       "gainPct": -1.945,
-       "gainError": 93,
+       "gain": -3529,
+       "gainPct": -1.886,
+       "gainError": 91,
        "slot": "trinket1",
        "upgrade": false,
        "status": "ok"
@@ -20317,10 +20310,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -4109,
-       "gainPct": -2.476,
-       "gainError": 81,
-       "slot": "trinket2",
+       "gain": -3388,
+       "gainPct": -1.865,
+       "gainError": 125,
+       "slot": "trinket1",
        "upgrade": false,
        "status": "ok"
       },
@@ -20392,9 +20385,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -3385,
-       "gainPct": -1.827,
-       "gainError": 90,
+       "gain": -2739,
+       "gainPct": -1.775,
+       "gainError": 76,
        "slot": "trinket1",
        "upgrade": false,
        "status": "ok"
@@ -21105,9 +21098,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -690,
-       "gainPct": -0.362,
-       "gainError": 95,
+       "gain": -113,
+       "gainPct": -0.061,
+       "gainError": 93,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -21133,9 +21126,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2850,
-       "gainPct": -1.717,
-       "gainError": 81,
+       "gain": -2663,
+       "gainPct": -1.466,
+       "gainError": 125,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -21158,9 +21151,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -740,
-       "gainPct": -0.399,
-       "gainError": 92,
+       "gain": -827,
+       "gainPct": -0.536,
+       "gainError": 77,
        "slot": "back",
        "upgrade": false,
        "status": "ok"
@@ -21235,9 +21228,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -1797,
-       "gainPct": -0.943,
-       "gainError": 94,
+       "gain": -1917,
+       "gainPct": -1.025,
+       "gainError": 92,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -21263,9 +21256,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -693,
-       "gainPct": -0.418,
-       "gainError": 82,
+       "gain": -251,
+       "gainPct": -0.138,
+       "gainError": 128,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -21288,9 +21281,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -773,
-       "gainPct": -0.417,
-       "gainError": 92,
+       "gain": -871,
+       "gainPct": -0.564,
+       "gainError": 77,
        "slot": "feet",
        "upgrade": false,
        "status": "ok"
@@ -21322,8 +21315,8 @@
       "unknownCount": 0,
       "unknownReasons": [],
       "bestModeled": {
-       "raider": "Dharma",
-       "gain": -666
+       "raider": "Eilerra",
+       "gain": -251
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -22482,9 +22475,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -580,
-       "gainPct": -0.304,
-       "gainError": 95,
+       "gain": -421,
+       "gainPct": -0.225,
+       "gainError": 93,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -22510,11 +22503,11 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 1145,
-       "gainPct": 0.69,
-       "gainError": 83,
-       "slot": "trinket1",
-       "upgrade": true,
+       "gain": -3199,
+       "gainPct": -1.761,
+       "gainError": 120,
+       "slot": "trinket2",
+       "upgrade": false,
        "status": "ok"
       },
       {
@@ -22581,10 +22574,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 475,
-       "gainPct": 0.256,
-       "gainError": 93,
-       "slot": "trinket2",
+       "gain": 1563,
+       "gainPct": 1.012,
+       "gainError": 78,
+       "slot": "trinket1",
        "upgrade": true,
        "status": "ok"
       },
@@ -22721,7 +22714,6 @@
      },
      "meaningfulDpsUpgradeFor": [
       "Arcticsnow",
-      "Eilerra",
       "Dunbarke",
       "Elishaunt"
      ],
@@ -22818,9 +22810,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -11414,
-       "gainPct": -5.991,
-       "gainError": 89,
+       "gain": -9900,
+       "gainPct": -5.29,
+       "gainError": 88,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -22846,10 +22838,10 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -8430,
-       "gainPct": -5.08,
-       "gainError": 78,
-       "slot": "trinket1",
+       "gain": -9816,
+       "gainPct": -5.404,
+       "gainError": 121,
+       "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
       },
@@ -22921,9 +22913,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -9225,
-       "gainPct": -4.979,
-       "gainError": 88,
+       "gain": -7287,
+       "gainPct": -4.721,
+       "gainError": 73,
        "slot": "trinket2",
        "upgrade": false,
        "status": "ok"
@@ -23448,9 +23440,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 793,
-       "gainPct": 0.416,
-       "gainError": 96,
+       "gain": 1610,
+       "gainPct": 0.86,
+       "gainError": 94,
        "slot": "neck",
        "upgrade": true,
        "status": "ok"
@@ -23476,9 +23468,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 2643,
-       "gainPct": 1.593,
-       "gainError": 84,
+       "gain": 1615,
+       "gainPct": 0.889,
+       "gainError": 129,
        "slot": "neck",
        "upgrade": true,
        "status": "ok"
@@ -23551,9 +23543,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": 650,
-       "gainPct": 0.351,
-       "gainError": 93,
+       "gain": 528,
+       "gainPct": 0.342,
+       "gainError": 77,
        "slot": "neck",
        "upgrade": true,
        "status": "ok"
@@ -23742,9 +23734,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -395,
-       "gainPct": -0.207,
-       "gainError": 95,
+       "gain": 42,
+       "gainPct": 0.023,
+       "gainError": 94,
        "slot": "head",
        "upgrade": false,
        "status": "ok"
@@ -23770,9 +23762,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -2771,
-       "gainPct": -1.67,
-       "gainError": 81,
+       "gain": -7216,
+       "gainPct": -3.973,
+       "gainError": 115,
        "slot": "head",
        "upgrade": false,
        "status": "ok"
@@ -23795,9 +23787,9 @@
        "metric": "dps",
        "profileAgeDays": 1,
        "eligibility": "eligible",
-       "gain": -62,
-       "gainPct": -0.033,
-       "gainError": 93,
+       "gain": -229,
+       "gainPct": -0.148,
+       "gainError": 77,
        "slot": "head",
        "upgrade": false,
        "status": "ok"
@@ -23827,8 +23819,8 @@
        "unknown:not-simulated"
       ],
       "bestModeled": {
-       "raider": "Dunbarke",
-       "gain": -62
+       "raider": "Deyndine",
+       "gain": 42
       }
      },
      "meaningfulDpsUpgradeFor": [],
@@ -24857,7 +24849,7 @@
      "Sszorak"
     ],
     "itemsWithMeaningfulDpsUpgrade": 7,
-    "dpsRaidersWithAnyUpgrade": 8,
+    "dpsRaidersWithAnyUpgrade": 7,
     "dpsRaidersEvaluated": 14,
     "dpsRaidersUnknown": [],
     "bestSingleUpgradePerRaider": {
@@ -24882,15 +24874,7 @@
       "gainPct": 24.865,
       "gainError": 88
      },
-     "Eilerra": {
-      "boss": "Vashnik the Malignant",
-      "item": "Vile Alchemist's Band",
-      "slot": "finger1",
-      "itemLevel": 311,
-      "gain": 1588,
-      "gainPct": 0.957,
-      "gainError": 83
-     },
+     "Eilerra": null,
      "Odasa": null,
      "Tarsi": {
       "boss": "Sszorak",
@@ -24906,9 +24890,9 @@
       "item": "Apex Brute's Claw Ring",
       "slot": "finger2",
       "itemLevel": 311,
-      "gain": 683,
-      "gainPct": 0.369,
-      "gainError": 93
+      "gain": 1430,
+      "gainPct": 0.926,
+      "gainError": 78
      },
      "Bubblé": {
       "boss": "Vashnik the Malignant",
@@ -25000,9 +24984,9 @@
       "item": "Aqirbane Reliquary",
       "slot": "neck",
       "itemLevel": 315,
-      "gain": 793,
-      "gainPct": 0.416,
-      "gainError": 96
+      "gain": 1610,
+      "gainPct": 0.86,
+      "gainError": 94
      },
      "Dharma": {
       "boss": "Ula'tek",
@@ -25018,9 +25002,9 @@
       "item": "Aqirbane Reliquary",
       "slot": "neck",
       "itemLevel": 315,
-      "gain": 2643,
-      "gainPct": 1.593,
-      "gainError": 84
+      "gain": 1615,
+      "gainPct": 0.889,
+      "gainError": 129
      },
      "Odasa": {
       "boss": "Ula'tek",
@@ -25042,12 +25026,12 @@
      },
      "Dunbarke": {
       "boss": "Ula'tek",
-      "item": "Aqirbane Reliquary",
-      "slot": "neck",
+      "item": "Font of Venomous Rage",
+      "slot": "trinket1",
       "itemLevel": 315,
-      "gain": 650,
-      "gainPct": 0.351,
-      "gainError": 93
+      "gain": 1563,
+      "gainPct": 1.012,
+      "gainError": 78
      },
      "Bubblé": {
       "boss": "Ula'tek",

@@ -1,6 +1,6 @@
 # Gear upgrade analysis: reviewer summary
 
-Generated 2026-10-12T03:52:21.274Z. DRAFT, not deployed.
+Generated 2026-10-12T03:56:45.845Z. DRAFT, not deployed.
 
 **Season:** 2026-08-18 to now. Raids: The Tidebound Grotto, The Venomous Abyss.
 **Report coverage:** 22/22 in-season guild reports ingested, 0 failed, 55 duplicate pulls removed. Only reports the Warcraft Logs API lists for the guild are visible; private/unlinked reports cannot be seen and are not counted.
@@ -12,7 +12,7 @@ Generated 2026-10-12T03:52:21.274Z. DRAFT, not deployed.
 - **B. Hold the lockout (bosses not yet killed): POTENTIAL only:** bosses none; items with a meaningful modeled DPS upgrade for at least one evaluated raider: 0; DPS raiders with any upgrade: 0/14 evaluated.
 
 ## The Venomous Abyss
-- **A. Fresh clear (bosses killed on Heroic):** bosses Nek'zali the Soulcoiler, Entombed Sentinels, The Lost Explorers, Vashnik the Malignant, Sszorak; items with a meaningful modeled DPS upgrade for at least one evaluated raider: 7; DPS raiders with any upgrade: 8/14 evaluated.
+- **A. Fresh clear (bosses killed on Heroic):** bosses Nek'zali the Soulcoiler, Entombed Sentinels, The Lost Explorers, Vashnik the Malignant, Sszorak; items with a meaningful modeled DPS upgrade for at least one evaluated raider: 7; DPS raiders with any upgrade: 7/14 evaluated.
 - **B. Hold the lockout (bosses not yet killed): POTENTIAL only:** bosses The Twin Fangs, The Coiled Altar, Ula'tek; items with a meaningful modeled DPS upgrade for at least one evaluated raider: 9; DPS raiders with any upgrade: 13/14 evaluated.
 
 Gains are single-item swaps and are not additive. Healer and tank gains are not modeled. See gear-upgrade-report.json for every row.

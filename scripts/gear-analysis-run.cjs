@@ -72,6 +72,12 @@ async function main() {
       const specMatch = built.ok && built.header.spec === cur.profile.spec;
       const item = { ...base, armory: { spec: armorySpec, lastLogin: armory.summary.last_login_timestamp ?? null, specMatchesLogs: specMatch } };
       item.profileSource = { kind: 'armory' };
+      if (specMatch) {
+        // Same spec as raided: is the active Armory loadout the build they raid with? Compare with the logged raid snapshot's talents.
+        const tree = traits.find((t) => t.classId === CLASS_ID[cur.profile.class]);
+        const logEnc = tree ? encodeLoadout(cur.profile, tree) : { ok: false };
+        item.profileSource.talentsMatchLogs = logEnc.ok ? logEnc.code === built.header.talentLoadout : null;
+      }
       if (!specMatch) {
         // The Armory shows a different active spec than the one raided in. Use what they wore, and had talented, in that raid
         // snapshot (gear + talents from the SAME event), with race from the Armory (race does not change with spec).
