@@ -46,7 +46,9 @@ Download the nightly whose build matches the live game (`simc.exe` prints the Wo
 
 ## Primary spec and profiles
 
-A raider's spec is taken from the logs, not the Armory: their **primary spec** is the one they played in the most deduplicated Heroic pulls this season (ties go to the most recent). The page shows the split for anyone who flexes. If the Armory's active spec matches the primary spec, the Armory is the baseline (current gear and talent loadout). If it differs, the baseline is the gear, enchants, gems and talents from their latest raid snapshot in the primary spec, with race from the Armory, and the page says so. Talents from logs are rebuilt into a loadout string (`talentCodec.cjs`), checked byte for byte against real Armory strings.
+A raider's spec is taken from the logs, not the Armory: their **primary spec** is the one they played in the most deduplicated Heroic pulls this season (ties go to the most recent). The page shows the split for anyone who flexes. To pin a spec (for example a main DPS who also tanks as a backup), add the raider to `reports/gear-upgrades/spec-overrides.json`; an override for a spec the raider was never seen in is ignored and reported.
+
+The baseline is **always the logged raid build** (Ethan, 2026-10-12): gear, enchants, gems and talents from one combatantinfo event in the primary spec, so specs and dates are never mixed. Talents from logs are rebuilt into a loadout string (`talentCodec.cjs`), checked byte for byte against real Armory strings. Race and level come from the Armory. The Armory is only a fallback if the log cannot be used (for example the talent tree data is stale after a patch) and its active spec is the primary spec. The page shows the snapshot age, the spec the Armory shows now, and how many gear slots differ in the Armory since the snapshot.
 
 ## Entering healer results (QE Live)
 

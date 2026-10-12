@@ -162,9 +162,10 @@ function selectCurrentProfiles(snapshots, { nowMs, staleAfterMs = 14 * 86400000 
  * Each character's PRIMARY raid spec = the spec they played in the most deduplicated Heroic pulls this season
  * (ties go to the spec seen most recently). Their profile is then the latest complete valid snapshot IN THAT SPEC,
  * so a one-off off-spec night never becomes the baseline. `specShare` shows the split for review.
+ * `specOverrides` ({ [charKey]: 'Spec' }) lets officers pin a spec (e.g. a main DPS who also tanks as a backup).
  * Snapshots of other specs are kept out of the profile choice entirely (gear and talents are never mixed across specs).
  */
-function selectPrimaryProfiles(snapshots, { nowMs, staleAfterMs } = {}) {
+function selectPrimaryProfiles(snapshots, { nowMs, staleAfterMs, specOverrides = {} } = {}) {
   const byChar = new Map();
   for (const s of snapshots) {
     if (!s.spec) continue; // unknown spec cannot be a primary spec
@@ -176,9 +177,14 @@ function selectPrimaryProfiles(snapshots, { nowMs, staleAfterMs } = {}) {
   }
   const primary = new Map();
   const share = new Map();
+  const overrideInfo = new Map();
   for (const [key, e] of byChar) {
     const ranked = [...e.counts.entries()].sort((a, b) => b[1] - a[1] || e.last.get(b[0]) - e.last.get(a[0]));
-    primary.set(key, ranked[0][0]);
+    // An officer-set primary spec wins, but only if the raider was actually seen in that spec (otherwise there is no snapshot to use).
+    const forced = specOverrides[key];
+    const usable = forced && e.counts.has(forced);
+    primary.set(key, usable ? forced : ranked[0][0]);
+    if (forced) overrideInfo.set(key, usable ? { applied: true, spec: forced } : { applied: false, spec: forced, reason: 'raider was not seen in that spec this season' });
     share.set(key, Object.fromEntries(ranked.map(([spec, n]) => [spec, Number((n / e.total).toFixed(3))])));
   }
   const inPrimary = snapshots.filter((s) => s.spec && primary.get(s.character.key) === s.spec);
@@ -186,6 +192,7 @@ function selectPrimaryProfiles(snapshots, { nowMs, staleAfterMs } = {}) {
   for (const [key, p] of Object.entries(profiles)) {
     p.primarySpec = primary.get(key);
     p.specShare = share.get(key);
+    if (overrideInfo.has(key)) p.specOverride = overrideInfo.get(key);
   }
   return profiles;
 }

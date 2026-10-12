@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-12T03:56:38.340Z",
+ "generatedAt": "2026-10-12T17:20:16.218Z",
  "characters": [
   {
    "name": "Penderrin",
@@ -22,8 +22,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596422,
+    "ageDays": 1,
+    "armorySpecNow": "Beast Mastery",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -50,8 +55,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Frost",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -74,7 +84,7 @@
    },
    "armory": {
     "spec": "Protection",
-    "lastLogin": 1791773376000,
+    "lastLogin": 1791811124000,
     "specMatchesLogs": false
    },
    "profileSource": {
@@ -84,7 +94,7 @@
     "capturedAt": 1791687596423,
     "ageDays": 1,
     "armorySpecNow": "Protection",
-    "note": "Gear and talents are from the Arms raid snapshot, not the current Armory (Protection); they may be out of date."
+    "gearChangedSinceLog": 3
    },
    "status": "ok",
    "cached": true,
@@ -107,12 +117,17 @@
    },
    "armory": {
     "spec": "Blood",
-    "lastLogin": 1791772676000,
+    "lastLogin": 1791780581000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Blood",
+    "gearChangedSinceLog": 3
    },
    "status": "not-evaluated",
    "reason": "no reliable tank survivability model (see findings)"
@@ -135,16 +150,21 @@
    },
    "armory": {
     "spec": "Demonology",
-    "lastLogin": 1791747891000,
+    "lastLogin": 1791806590000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791686523279,
+    "ageDays": 1,
+    "armorySpecNow": "Demonology",
+    "gearChangedSinceLog": 2
    },
    "status": "ok",
-   "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-1c93fbc8656cb0e4-v2-bed0bdd5"
+   "cached": false,
+   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-e9c46946288972fc-v2-bed0bdd5"
   },
   {
    "name": "Dharma",
@@ -167,8 +187,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Shadow",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -192,12 +217,17 @@
    },
    "armory": {
     "spec": "Arcane",
-    "lastLogin": 1791695703000,
+    "lastLogin": 1791799600000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791686984041,
+    "ageDays": 1,
+    "armorySpecNow": "Arcane",
+    "gearChangedSinceLog": 1
    },
    "status": "ok",
    "cached": true,
@@ -220,12 +250,17 @@
    },
    "armory": {
     "spec": "Holy",
-    "lastLogin": 1791688085000,
+    "lastLogin": 1791798098000,
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Holy",
+    "gearChangedSinceLog": 1
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -251,8 +286,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Elemental",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -279,8 +319,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Holy",
+    "gearChangedSinceLog": 3
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -306,12 +351,17 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Havoc",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
-   "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\tarsi-92074a01cbf8707e-v2-bed0bdd5"
+   "cached": false,
+   "resultsDir": ".cache\\gear-analysis\\chars\\tarsi-3d5b8f066a1bb82a-v2-bed0bdd5"
   },
   {
    "name": "Vitaezra",
@@ -335,8 +385,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Preservation",
+    "gearChangedSinceLog": 0
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -364,12 +419,17 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Affliction",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-ad772ab1ede7f3ad-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-70779ce06de527e7-v2-bed0bdd5"
   },
   {
    "name": "Bubblé",
@@ -399,7 +459,7 @@
     "capturedAt": 1791082996628,
     "ageDays": 8,
     "armorySpecNow": "Holy",
-    "note": "Gear and talents are from the Shadow raid snapshot, not the current Armory (Holy); they may be out of date."
+    "gearChangedSinceLog": 5
    },
    "status": "ok",
    "cached": true,
@@ -427,8 +487,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Havoc",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -455,12 +520,17 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Beast Mastery",
+    "gearChangedSinceLog": 2
    },
    "status": "ok",
-   "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\queldraayan-e4edbc55f45da4ed-v2-bed0bdd5"
+   "cached": false,
+   "resultsDir": ".cache\\gear-analysis\\chars\\queldraayan-e913a939be61c303-v2-bed0bdd5"
   },
   {
    "name": "Ranikina",
@@ -483,8 +553,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Restoration",
+    "gearChangedSinceLog": 2
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -510,12 +585,17 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "y8fK4v1xnNH7Xw6L",
+    "boss": "Sszorak",
+    "capturedAt": 1791082996628,
+    "ageDays": 8,
+    "armorySpecNow": "Enhancement",
+    "gearChangedSinceLog": 2
    },
    "status": "ok",
-   "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\zakainu-18f06c98b7fd1e58-v2-bed0bdd5"
+   "cached": false,
+   "resultsDir": ".cache\\gear-analysis\\chars\\zakainu-1af2216de1842fe8-v2-bed0bdd5"
   },
   {
    "name": "Narima",
@@ -538,8 +618,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Blood",
+    "gearChangedSinceLog": 0
    },
    "status": "not-evaluated",
    "reason": "no reliable tank survivability model (see findings)"
@@ -565,8 +650,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": true
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596423,
+    "ageDays": 1,
+    "armorySpecNow": "Retribution",
+    "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
@@ -594,8 +684,13 @@
     "specMatchesLogs": true
    },
    "profileSource": {
-    "kind": "armory",
-    "talentsMatchLogs": false
+    "kind": "logs",
+    "reportCode": "KQagBdfqyMt9A1CW",
+    "boss": "The Twin Fangs",
+    "capturedAt": 1791687596422,
+    "ageDays": 1,
+    "armorySpecNow": "Restoration",
+    "gearChangedSinceLog": 1
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"

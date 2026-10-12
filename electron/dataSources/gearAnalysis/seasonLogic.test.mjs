@@ -100,6 +100,22 @@ describe('selectPrimaryProfiles (primary spec from logs)', () => {
     const cur = Object.values(L.selectPrimaryProfiles([at(9, 71), at(1, 72)], { nowMs: now }))[0];
     expect(cur.primarySpec).toBe('Fury');
   });
+  it('lets an officer pin the primary spec, using that spec snapshot even when another is played more', () => {
+    const snaps = [at(9, 71), at(7, 72), at(5, 72), at(1, 72)];
+    const key = snaps[0].character.key;
+    const cur = Object.values(L.selectPrimaryProfiles(snaps, { nowMs: now, specOverrides: { [key]: 'Arms' } }))[0];
+    expect(cur.primarySpec).toBe('Arms');
+    expect(cur.profile.spec).toBe('Arms');
+    expect(cur.specOverride).toEqual({ applied: true, spec: 'Arms' });
+    expect(cur.specShare).toEqual({ Fury: 0.75, Arms: 0.25 });
+  });
+  it('ignores an override for a spec the raider was never seen in, and says so', () => {
+    const snaps = [at(9, 71), at(7, 71)];
+    const key = snaps[0].character.key;
+    const cur = Object.values(L.selectPrimaryProfiles(snaps, { nowMs: now, specOverrides: { [key]: 'Fury' } }))[0];
+    expect(cur.primarySpec).toBe('Arms');
+    expect(cur.specOverride).toMatchObject({ applied: false });
+  });
   it('never mixes specs: a spec with no valid snapshot is unknown, not borrowed from another spec', () => {
     const bad = (days) => snap({ report: { code: `B${days}`, startTime: now - days * 86400000 }, event: { timestamp: 0, specID: 71, talentTree: [] }, fight: { startTime: 0 } });
     const cur = Object.values(L.selectPrimaryProfiles([bad(5), bad(4), at(1, 72)], { nowMs: now }))[0];

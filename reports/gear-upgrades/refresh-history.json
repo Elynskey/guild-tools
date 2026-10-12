@@ -1,0 +1,22 @@
+[
+ {
+  "startedAt": 1791799201869,
+  "endedAt": 1791799219586,
+  "trigger": "scheduled",
+  "totalMs": 17717,
+  "outcome": "ok",
+  "error": null,
+  "stagesMs": {
+   "ingest": 3731,
+   "sims": 13620,
+   "report": 363
+  },
+  "sims": {
+   "simulated": 0,
+   "cached": 14,
+   "notEvaluated": 7,
+   "failed": 0
+  },
+  "perCharacterSimSeconds": []
+ }
+]

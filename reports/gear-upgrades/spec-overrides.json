@@ -1,0 +1,7 @@
+{
+  "_readme": "Pin a raider's primary spec: { \"<name>-<server>\": { \"spec\": \"Havoc\", \"note\": \"why\" } }. Default is the spec played in the most Heroic pulls this season. Ignored (and reported) if the raider was never seen in that spec.",
+  "elishaunt-argentdawn": {
+    "spec": "Havoc",
+    "note": "Main DPS, backup tank (Ethan, 2026-10-12)"
+  }
+}

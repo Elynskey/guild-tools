@@ -83,7 +83,9 @@ async function main() {
   const heroicPulls = seasonPulls.filter((p) => p.difficulty === HEROIC);
   const roster = logic.proposeRoster({ pulls: heroicPulls, windowStartMs: nowMs - RECENT_WEEKS * 7 * 86400000, overrides });
   const heroicSnaps = dedupedSnapshots.filter((s) => s.source.difficulty === HEROIC);
-  const profiles = logic.selectPrimaryProfiles(heroicSnaps, { nowMs });
+  const specOverridesFile = path.join(OUT_DIR, 'spec-overrides.json');
+  const specOverrides = fs.existsSync(specOverridesFile) ? JSON.parse(fs.readFileSync(specOverridesFile, 'utf8')) : {};
+  const profiles = logic.selectPrimaryProfiles(heroicSnaps, { nowMs, specOverrides: Object.fromEntries(Object.entries(specOverrides).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, typeof v === 'string' ? v : v.spec])) });
 
   // Progression: per boss, kills / pulls and first kill, Heroic only, deduped.
   const progression = {};

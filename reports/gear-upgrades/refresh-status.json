@@ -1,0 +1,35 @@
+{
+ "state": "idle",
+ "trigger": "scheduled",
+ "startedAt": 1791799201869,
+ "stage": null,
+ "stages": [
+  {
+   "key": "ingest",
+   "label": "Season logs and roster",
+   "startedAt": 1791799201870,
+   "endedAt": 1791799205601,
+   "ms": 3731,
+   "ok": true
+  },
+  {
+   "key": "sims",
+   "label": "Armory profiles and DPS sims",
+   "startedAt": 1791799205602,
+   "endedAt": 1791799219222,
+   "ms": 13620,
+   "ok": true
+  },
+  {
+   "key": "report",
+   "label": "Build report",
+   "startedAt": 1791799219223,
+   "endedAt": 1791799219586,
+   "ms": 363,
+   "ok": true
+  }
+ ],
+ "lastLine": "Gains are single-item swaps and are not additive. Healer and tank gains are not modeled. See gear-upgrade-report.json for every row.",
+ "endedAt": 1791799219586,
+ "error": null
+}
