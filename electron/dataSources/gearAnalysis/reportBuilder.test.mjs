@@ -78,6 +78,37 @@ describe('weapons and tier pieces', () => {
   });
 });
 
+describe('healer results (QE Live, entered by hand)', () => {
+  const healer = (over = {}) => raider('Heals', { class: 'Priest', spec: 'Holy', role: 'healer', evaluation: { status: 'ok', unit: 'percent', healerResults: [{ itemId: 1, value: 1.4 }, { item: 'Other Ring', value: -0.2 }, { itemId: 3, value: null }] }, ...over });
+  it('matches by item id or name and keeps the value as a separate healing metric', () => {
+    const rs = [healer(), raider('Dps', { evaluation: { status: 'ok', results: [res(1, 'finger1', 900)] } })];
+    const [b] = R.buildBossReport({ bosses: [boss(1, true)], lootItems: [item(1, 1), { ...item(2, 1), name: 'Other Ring' }, item(3, 1)], raiders: rs });
+    const rowFor = (i, who) => b.items[i].raiders.find((r) => r.raider === who);
+    expect(rowFor(0, 'Heals')).toMatchObject({ metric: 'healer', status: 'ok', gain: 1.4, unit: 'percent', upgrade: true });
+    expect(rowFor(1, 'Heals')).toMatchObject({ gain: -0.2, upgrade: false });
+    expect(rowFor(0, 'Dps')).toMatchObject({ metric: 'dps', gain: 900 });
+    expect(b.items[0].healer.bestModeled).toEqual({ raider: 'Heals', gain: 1.4 });
+    expect(b.items[0].dps.bestModeled).toEqual({ raider: 'Dps', gain: 900 });
+  });
+  it('treats an item the healer run does not list, or a non-number, as unknown rather than zero', () => {
+    const [b] = R.buildBossReport({ bosses: [boss(1, true)], lootItems: [item(3, 1), item(9, 1)], raiders: [healer()] });
+    expect(b.items[0].raiders[0]).toMatchObject({ gain: null, status: 'unknown:not-in-healer-results' });
+    expect(b.items[1].raiders[0]).toMatchObject({ gain: null, status: 'unknown:not-in-healer-results' });
+  });
+  it('a healer with no results stays not-evaluated', () => {
+    const [b] = R.buildBossReport({ bosses: [boss(1, true)], lootItems: [item(1, 1)], raiders: [healer({ evaluation: { status: 'not-evaluated' } })] });
+    expect(b.items[0].raiders[0]).toMatchObject({ gain: null, status: 'not-evaluated' });
+  });
+  it('scenario summary lists the best healer value per healer, separate from DPS and never summed', () => {
+    const rs = [healer({ evaluation: { status: 'ok', unit: 'percent', healerResults: [{ itemId: 1, value: 1.4 }, { itemId: 2, value: 2.1 }] } })];
+    const reports = R.buildBossReport({ bosses: [boss(1, true)], lootItems: [item(1, 1), item(2, 1)], raiders: rs });
+    const c = R.compareScenarios(reports, rs)['The Venomous Abyss'].freshClear;
+    expect(c.healers).toMatchObject({ evaluated: 1, total: 1, withAnyUpgrade: 1 });
+    expect(c.healers.bestSingleUpgradePerHealer.Heals).toMatchObject({ value: 2.1, unit: 'percent' });
+    expect(c.dpsRaidersEvaluated).toBe(0);
+  });
+});
+
 describe('compareScenarios', () => {
   const rs = [raider('A', { evaluation: { status: 'ok', results: [res(1, 'finger1', 500), res(2, 'finger1', 900)] } }), raider('Broken', { evaluation: { status: 'failed' } })];
   const reports = R.buildBossReport({ bosses: [boss(1, true), boss(2, false)], lootItems: [item(1, 1), item(2, 2)], raiders: rs });

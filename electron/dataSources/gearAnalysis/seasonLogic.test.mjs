@@ -85,6 +85,30 @@ describe('selectCurrentProfiles (freshness)', () => {
   });
 });
 
+describe('selectPrimaryProfiles (primary spec from logs)', () => {
+  const now = 1_000_000 + 40 * 86400000;
+  const at = (days, specID) => snap({ report: { code: `R${days}-${specID}`, startTime: now - days * 86400000 }, event: { timestamp: 0, specID }, fight: { startTime: 0 } });
+  it('picks the most-played spec and uses its latest snapshot, not the newest snapshot overall', () => {
+    // Arms (71) x3, one recent night of Protection (73)
+    const cur = Object.values(L.selectPrimaryProfiles([at(9, 71), at(7, 71), at(5, 71), at(1, 73)], { nowMs: now }))[0];
+    expect(cur.primarySpec).toBe('Arms');
+    expect(cur.profile.spec).toBe('Arms');
+    expect(cur.profile.source.reportCode).toBe('R5-71');
+    expect(cur.specShare).toEqual({ Arms: 0.75, Protection: 0.25 });
+  });
+  it('breaks a tie toward the spec seen most recently', () => {
+    const cur = Object.values(L.selectPrimaryProfiles([at(9, 71), at(1, 72)], { nowMs: now }))[0];
+    expect(cur.primarySpec).toBe('Fury');
+  });
+  it('never mixes specs: a spec with no valid snapshot is unknown, not borrowed from another spec', () => {
+    const bad = (days) => snap({ report: { code: `B${days}`, startTime: now - days * 86400000 }, event: { timestamp: 0, specID: 71, talentTree: [] }, fight: { startTime: 0 } });
+    const cur = Object.values(L.selectPrimaryProfiles([bad(5), bad(4), at(1, 72)], { nowMs: now }))[0];
+    expect(cur.primarySpec).toBe('Arms');
+    expect(cur.status).toBe('unknown');
+    expect(cur.profile).toBeNull();
+  });
+});
+
 describe('proposeRoster', () => {
   const pull = (startAbs, keys) => ({ startAbs, participantKeys: keys, names: Object.fromEntries(keys.map((k) => [k, k])) });
   it('proposes core / occasional / former and lets overrides win', () => {

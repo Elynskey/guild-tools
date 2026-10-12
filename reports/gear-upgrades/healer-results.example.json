@@ -1,0 +1,21 @@
+{
+  "source": "QE Live Upgrade Finder",
+  "healers": {
+    "ExampleHealer": {
+      "runDate": "2026-10-12",
+      "settings": "write down the content type and settings chosen in QE Live",
+      "unit": "percent",
+      "items": [
+        {
+          "itemId": 268230,
+          "item": "Crown of the Eternal Fang",
+          "value": 1.4
+        },
+        {
+          "item": "Some Other Item",
+          "value": -0.2
+        }
+      ]
+    }
+  }
+}

@@ -53,6 +53,11 @@ const lootItems = drop.map((c) => {
   };
 });
 
+// Healer results entered by hand from QE Live runs: reports/gear-upgrades/healer-results.json (format in GEAR-ANALYSIS.md).
+const healerFile = path.join(OUT, 'healer-results.json');
+const healerResults = fs.existsSync(healerFile) ? read(healerFile) : { healers: {} };
+const healerByName = Object.fromEntries(Object.entries(healerResults.healers ?? {}).map(([k, v]) => [k.toLowerCase(), v]));
+
 // Raiders: reviewed roster (core) joined to their evaluation.
 const evalByKey = Object.fromEntries(runs.characters.map((c) => [c.key, c]));
 const raiders = [];
@@ -64,10 +69,14 @@ for (const r of dataset.roster.filter((x) => x.final === 'core')) {
     const res = read(path.join(ROOT, ev.resultsDir, 'results.json'));
     evaluation = { status: 'ok', results: res.results, baselineDps: res.baselineDps, provenance: res.provenance };
   }
+  const hr = cur?.profile?.role === 'healer' ? healerByName[r.name.toLowerCase()] : null;
+  if (hr && Array.isArray(hr.items) && hr.items.length) {
+    evaluation = { status: 'ok', healerResults: hr.items, unit: hr.unit ?? 'percent', source: healerResults.source ?? 'QE Live', runDate: hr.runDate ?? null, settings: hr.settings ?? null, reason: undefined };
+  }
   raiders.push({
     name: r.name, key: r.key, class: cur?.profile?.class, spec: cur?.profile?.spec, role: cur?.profile?.role ?? 'unknown',
     rosterStatus: r.final, recentShare: r.recentShare, profileAgeDays: cur?.ageDays ?? null, profileStatus: cur?.status ?? 'missing',
-    armory: ev?.armory ?? null, profileSource: ev?.profileSource ?? null, evaluation,
+    primarySpec: cur?.primarySpec ?? null, specShare: cur?.specShare ?? null, armory: ev?.armory ?? null, profileSource: ev?.profileSource ?? null, evaluation,
   });
 }
 
@@ -94,7 +103,7 @@ const report = {
   },
   evaluationStatus: {
     dps: { raiders: count('dps'), completed: count('dps', 'ok'), notCompleted: raiders.filter((r) => r.role === 'dps' && r.evaluation.status !== 'ok').map((r) => ({ name: r.name, status: r.evaluation.status, reason: r.evaluation.reason })) },
-    healer: { raiders: count('healer'), completed: 0, status: 'not evaluated', reason: findings.healer.summary },
+    healer: { raiders: count('healer'), completed: count('healer', 'ok'), status: count('healer', 'ok') ? 'modeled by QE Live, entered by hand' : 'not evaluated', reason: findings.healer.summary },
     tank: { raiders: count('tank'), completed: 0, status: 'not evaluated', reason: findings.tank.conclusion },
   },
   healerFeasibility: findings.healer,
@@ -113,7 +122,7 @@ L.push('# Gear upgrade analysis: reviewer summary', '', `Generated ${report.gene
 L.push(`**Season:** ${dataset.season.startIso.slice(0, 10)} to now. Raids: ${dataset.season.raids.map((r) => r.name).join(', ')}.`);
 L.push(`**Report coverage:** ${dataset.coverage.reportsIngested}/${dataset.coverage.reportsListed} in-season guild reports ingested, ${dataset.coverage.reportsFailed.length} failed, ${dataset.coverage.duplicatePullsRemoved} duplicate pulls removed. ${dataset.coverage.caveat}`);
 L.push(`**Roster (proposed, needs review):** ${raiders.length} core (${count('dps')} DPS, ${count('healer')} healers, ${count('tank')} tanks); ${report.roster.counts.occasional} occasional, ${report.roster.counts.former} former.`);
-L.push(`**Evaluations:** DPS ${count('dps', 'ok')}/${count('dps')} completed. Healers 0/${count('healer')}. Tanks 0/${count('tank')}.`, '');
+L.push(`**Evaluations:** DPS ${count('dps', 'ok')}/${count('dps')} completed. Healers ${count('healer', 'ok')}/${count('healer')} (QE Live, entered by hand). Tanks 0/${count('tank')}.`, '');
 for (const [raid, c] of Object.entries(comparison)) {
   L.push(`## ${raid}`);
   for (const [k, label] of [['freshClear', 'A. Fresh clear (bosses killed on Heroic)'], ['holdLockout', 'B. Hold the lockout (bosses not yet killed): POTENTIAL only']]) {

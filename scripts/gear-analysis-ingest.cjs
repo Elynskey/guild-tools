@@ -83,7 +83,7 @@ async function main() {
   const heroicPulls = seasonPulls.filter((p) => p.difficulty === HEROIC);
   const roster = logic.proposeRoster({ pulls: heroicPulls, windowStartMs: nowMs - RECENT_WEEKS * 7 * 86400000, overrides });
   const heroicSnaps = dedupedSnapshots.filter((s) => s.source.difficulty === HEROIC);
-  const profiles = logic.selectCurrentProfiles(heroicSnaps, { nowMs });
+  const profiles = logic.selectPrimaryProfiles(heroicSnaps, { nowMs });
 
   // Progression: per boss, kills / pulls and first kill, Heroic only, deduped.
   const progression = {};

@@ -18,6 +18,7 @@ const METRIC = {
   tank: { key: 'tank', label: 'Tank survivability (not modeled -- no reliable simulation)' },
 };
 
+const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
 const isUpgrade = (r) => r.status === 'ok' && r.gain > 0 && r.gain > 2 * (r.gainError ?? 0);
 
 /**
@@ -45,6 +46,20 @@ function bestPerItem(results) {
  */
 function buildBossReport({ bosses, lootItems, raiders }) {
   const evalByRaider = new Map(raiders.map((r) => [r.name, r.evaluation?.results ? bestPerItem(r.evaluation.results) : new Map()]));
+  // Healer values entered from QE Live runs (reports/gear-upgrades/healer-results.json). Matched by item id or normalised name.
+  const healerByRaider = new Map();
+  for (const r of raiders) {
+    if (r.role !== 'healer' || !r.evaluation?.healerResults) continue;
+    const byId = new Map();
+    const byName = new Map();
+    for (const h of r.evaluation.healerResults) {
+      if (typeof h.value !== 'number' || !Number.isFinite(h.value)) continue; // a non-number is unknown, not zero
+      const v = { value: h.value, unit: h.unit ?? r.evaluation.unit ?? 'percent' };
+      if (h.itemId != null) byId.set(Number(h.itemId), v);
+      if (h.item) byName.set(norm(h.item), v);
+    }
+    healerByRaider.set(r.name, { byId, byName });
+  }
   const unsupportedByRaider = new Map(raiders.map((r) => [r.name, new Map((r.evaluation?.unsupported ?? []).map((u) => [u.itemId, u.reason]))]));
 
   return bosses.map((b) => {
@@ -56,6 +71,13 @@ function buildBossReport({ bosses, lootItems, raiders }) {
         if (it.allowableClasses && !it.allowableClasses.includes(CLASS_ID[rd.class])) continue; // tier pieces: only the token's class group
         const metric = METRIC[rd.role]?.key ?? 'dps';
         const base = { raider: rd.name, role: rd.role, spec: rd.spec, metric, profileAgeDays: rd.profileAgeDays ?? null, eligibility: elig };
+        if (rd.role === 'healer' && rd.evaluation?.status === 'ok') {
+          const h = healerByRaider.get(rd.name);
+          const hit = h?.byId.get(it.itemId) ?? h?.byName.get(norm(it.name));
+          if (!hit) rows.push({ ...base, gain: null, status: 'unknown:not-in-healer-results', note: 'QE Live results do not list this item for this healer' });
+          else rows.push({ ...base, gain: hit.value, unit: hit.unit, upgrade: hit.value > 0, status: 'ok', note: 'Modeled healing change from QE Live; not a measured encounter healing gain' });
+          continue;
+        }
         if (rd.role !== 'dps' || rd.evaluation?.status !== 'ok') {
           rows.push({ ...base, gain: null, status: rd.role === 'dps' ? `unknown:${rd.evaluation?.status ?? 'missing'}` : 'not-evaluated', note: rd.evaluation?.reason ?? METRIC[rd.role]?.label });
           continue;
@@ -70,13 +92,17 @@ function buildBossReport({ bosses, lootItems, raiders }) {
         rows.push({ ...base, gain: ev.gain, gainPct: ev.gainPct, gainError: ev.gainError, slot: ev.slot, upgrade: isUpgrade(ev), status: 'ok' });
       }
       const dpsRows = rows.filter((r) => r.metric === 'dps');
+      const healerRows = rows.filter((r) => r.metric === 'healer');
       return {
         itemId: it.itemId, name: it.name, slot: it.slot, kind: it.kind ?? 'armor', variant: { itemLevel: it.dropIlvl, bonusIds: it.bonusIds, difficulty: 'Heroic' },
         raiders: rows,
         // Per-metric summaries; no cross-metric or cross-raider totals.
         dps: summarizeItemResults(dpsRows.map((r) => ({ raider: r.raider, gain: r.gain, status: r.status }))),
         meaningfulDpsUpgradeFor: dpsRows.filter((r) => r.upgrade).map((r) => r.raider),
-        healerStatus: rows.some((r) => r.metric === 'healer') ? 'not-evaluated' : 'n/a',
+        // Healer metric stays separate from DPS: its own summary, never merged.
+        healer: summarizeItemResults(healerRows.map((r) => ({ raider: r.raider, gain: r.gain, status: r.status }))),
+        healerUpgradeFor: healerRows.filter((r) => r.upgrade).map((r) => r.raider),
+        healerStatus: healerRows.length === 0 ? 'n/a' : healerRows.some((r) => r.status === 'ok') ? 'evaluated (QE Live, modeled)' : 'not-evaluated',
         tankStatus: rows.some((r) => r.metric === 'tank') ? 'not-evaluated' : 'n/a',
       };
     });
@@ -90,6 +116,7 @@ function buildBossReport({ bosses, lootItems, raiders }) {
         itemsWithMeaningfulDpsUpgrade: withUpgrade.length,
         raidersWithAnyMeaningfulDpsUpgrade: [...new Set(withUpgrade.flatMap((i) => i.meaningfulDpsUpgradeFor))].sort(),
         unknownDpsEvaluations: items.reduce((n, i) => n + i.dps.unknownCount, 0),
+        itemsWithHealerUpgrade: items.filter((i) => i.healerUpgradeFor.length > 0).length,
       },
     };
   });
@@ -101,7 +128,18 @@ function buildBossReport({ bosses, lootItems, raiders }) {
  */
 function compareScenarios(bossReports, raiders) {
   const dpsRaiders = raiders.filter((r) => r.role === 'dps');
+  const healers = raiders.filter((r) => r.role === 'healer');
   const summarize = (bosses) => {
+    // Healer values: the single best modeled value per healer (max, never a sum), kept apart from DPS.
+    const healerBest = {};
+    for (const rd of healers) {
+      let top = null;
+      for (const b of bosses) for (const it of b.items) {
+        const row = it.raiders.find((x) => x.raider === rd.name && x.status === 'ok' && x.upgrade);
+        if (row && (!top || row.gain > top.value)) top = { boss: b.boss, item: it.name, itemLevel: it.variant.itemLevel, value: row.gain, unit: row.unit };
+      }
+      healerBest[rd.name] = top;
+    }
     const best = {};
     for (const rd of dpsRaiders) {
       let top = null;
@@ -118,7 +156,15 @@ function compareScenarios(bossReports, raiders) {
       dpsRaidersEvaluated: dpsRaiders.filter((r) => r.evaluation?.status === 'ok').length,
       dpsRaidersUnknown: dpsRaiders.filter((r) => r.evaluation?.status !== 'ok').map((r) => r.name),
       bestSingleUpgradePerRaider: best,
-      healerAndTank: 'not evaluated -- see findings',
+      healers: {
+        evaluated: healers.filter((r) => r.evaluation?.status === 'ok').length,
+        total: healers.length,
+        withAnyUpgrade: Object.values(healerBest).filter(Boolean).length,
+        itemsWithUpgrade: bosses.reduce((n, b) => n + (b.potential.itemsWithHealerUpgrade ?? 0), 0),
+        bestSingleUpgradePerHealer: healerBest,
+        label: 'Modeled healing change (QE Live), not measured encounter healing. Separate from DPS.',
+      },
+      tanks: 'not evaluated -- see findings',
     };
   };
   const raidNames = [...new Set(bossReports.map((b) => b.raid))];

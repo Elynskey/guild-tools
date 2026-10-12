@@ -72,6 +72,18 @@ function ScenarioPanel({ raid, c }: { raid: string; c: { freshClear: GearScenari
           DPS raiders with any upgrade: <strong>{s.dpsRaidersWithAnyUpgrade}</strong> of {s.dpsRaidersEvaluated} evaluated
           {s.dpsRaidersUnknown.length > 0 && <span style={{ color: 'var(--accent-ember)' }}> ({s.dpsRaidersUnknown.length} unknown: {s.dpsRaidersUnknown.join(', ')})</span>}
         </div>
+        {s.healers && s.healers.evaluated > 0 && (
+          <div style={{ marginTop: 8, fontSize: 'var(--text-body-s)' }}>
+            <strong>Healers (modeled healing, QE Live):</strong> {s.healers.withAnyUpgrade} of {s.healers.evaluated} evaluated have an upgrade across {s.healers.itemsWithUpgrade} items.
+            <span style={{ color: 'var(--text-faint)' }}> {s.healers.label}</span>
+            {Object.entries(s.healers.bestSingleUpgradePerHealer).filter(([, v]) => v).map(([name, v]) => (
+              <div key={name} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 8, padding: '3px 0', borderTop: '1px solid var(--border-hairline)' }}>
+                <span>{name}</span>
+                <span>{v!.item} <span style={{ color: 'var(--text-faint)' }}>({v!.boss}, ilvl {v!.itemLevel})</span> <span style={{ fontFamily: 'var(--font-mono)' }}>{formatGain({ gain: v!.value, unit: v!.unit, metric: 'healer' })}</span></span>
+              </div>
+            ))}
+          </div>
+        )}
         {bests.length > 0 && (
           <details style={{ marginTop: 8 }}>
             <summary style={{ cursor: 'pointer', color: 'var(--text-muted)', fontSize: 'var(--text-body-s)' }}>Best single upgrade per raider (alternatives, not a total)</summary>
@@ -353,7 +365,7 @@ export function GearUpgrades() {
                       <span style={{ color: 'var(--text-muted)' }}>{r.spec} {r.class}</span>
                       <Badge tone={r.evaluation.status === 'ok' ? 'success' : r.evaluation.status === 'not-evaluated' ? 'neutral' : 'warning'}>{r.evaluation.status === 'ok' ? 'Evaluated' : r.evaluation.status === 'not-evaluated' ? 'Not evaluated' : 'Unknown'}</Badge>
                       <span style={{ color: 'var(--text-muted)' }}>
-                        {r.evaluation.baselineDps ? `${r.evaluation.baselineDps.toLocaleString('en-US')} DPS baseline · ` : ''}attends {Math.round(r.recentShare * 100)}% of recent pulls{r.evaluation.reason ? ` · ${r.evaluation.reason}` : ''}{r.profileSource?.kind === 'logs' ? ` · gear and talents from the ${r.spec} raid snapshot (${r.profileSource.ageDays ?? '?'}d old); Armory now shows ${r.profileSource.armorySpecNow}` : ''}
+                        {r.evaluation.baselineDps ? `${r.evaluation.baselineDps.toLocaleString('en-US')} DPS baseline · ` : ''}attends {Math.round(r.recentShare * 100)}% of recent pulls{r.specShare && Object.keys(r.specShare).length > 1 ? ` · specs played: ${Object.entries(r.specShare).map(([s, v]) => `${s} ${Math.round(v * 100)}%`).join(', ')}` : ''}{r.evaluation.reason ? ` · ${r.evaluation.reason}` : ''}{r.profileSource?.kind === 'logs' ? ` · gear and talents from the ${r.spec} raid snapshot (${r.profileSource.ageDays ?? '?'}d old); Armory now shows ${r.profileSource.armorySpecNow}` : ''}
                       </span>
                     </div>
                   ))}

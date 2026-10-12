@@ -24,6 +24,14 @@ describe('formatGain', () => {
   });
 });
 
+describe('formatGain for healers', () => {
+  it('labels healer values as modeled healing, not DPS', () => {
+    expect(formatGain({ gain: 1.4, metric: 'healer', unit: 'percent' })).toBe('+1.4% (modeled healing)');
+    expect(formatGain({ gain: 250, metric: 'healer', unit: 'hps' })).toBe('+250 HPS (modeled)');
+    expect(formatGain({ gain: null, metric: 'healer', unit: 'percent' })).toBe('unknown');
+  });
+});
+
 describe('rowKind', () => {
   it('only a completed evaluation can be an upgrade or no-upgrade', () => {
     expect(rowKind({ status: 'ok', upgrade: true })).toBe('upgrade');

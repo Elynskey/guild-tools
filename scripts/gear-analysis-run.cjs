@@ -60,7 +60,7 @@ async function main() {
   const summary = [];
   for (const r of roster) {
     const cur = dataset.profiles[r.key];
-    const base = { name: r.name, key: r.key, rosterStatus: r.final, logProfile: cur?.profile ? { spec: cur.profile.spec, role: cur.profile.role, class: cur.profile.class, capturedAt: cur.profile.source.capturedAt, status: cur.status } : null };
+    const base = { name: r.name, key: r.key, rosterStatus: r.final, logProfile: cur?.profile ? { primarySpec: cur.primarySpec, specShare: cur.specShare, spec: cur.profile.spec, role: cur.profile.role, class: cur.profile.class, capturedAt: cur.profile.source.capturedAt, status: cur.status } : null };
     if (!cur?.profile) { summary.push({ ...base, status: 'unknown', reason: `log profile ${cur?.status ?? 'missing'}` }); continue; }
     const slug = realmSlugs.get(realmKey(cur.profile.character.server));
     if (!slug) { summary.push({ ...base, status: 'unknown', reason: `realm ${cur.profile.character.server} not found in Blizzard realm list` }); continue; }

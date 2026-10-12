@@ -13,8 +13,13 @@ export function formatDuration(seconds: number | null | undefined): string {
 }
 
 /** A modeled DPS change: "+1,234 DPS (+0.56%)". Unknown values never render as 0. */
-export function formatGain(row: Pick<GearRaiderRow, 'gain' | 'gainPct'>): string {
+export function formatGain(row: Pick<GearRaiderRow, 'gain' | 'gainPct'> & { unit?: string; metric?: string }): string {
   if (row.gain == null) return 'unknown';
+  if (row.metric === 'healer' || row.unit) {
+    const sign = row.gain > 0 ? '+' : row.gain < 0 ? '-' : '';
+    const n = Math.abs(row.gain);
+    return row.unit === 'hps' ? `${sign}${n.toLocaleString('en-US')} HPS (modeled)` : `${sign}${n}% (modeled healing)`;
+  }
   const sign = row.gain > 0 ? '+' : row.gain < 0 ? '-' : '';
   const pct = row.gainPct == null ? '' : ` (${row.gainPct > 0 ? '+' : ''}${row.gainPct.toFixed(2)}%)`;
   return `${sign}${Math.abs(row.gain).toLocaleString('en-US')} DPS${pct}`;

@@ -10,7 +10,7 @@ in `reports/gear-upgrades/SUMMARY.md` and `gear-upgrade-report.json`.
 ## What it does and does not do
 
 - DPS: SimulationCraft (local nightly, build matching the live game) single-item swaps against each raider's Armory baseline.
-- Healers: not automated. SimC-format profiles are written to `reports/gear-upgrades/profiles/` for manual import into QE Live.
+- Healers: not automated. SimC-format profiles are written to `reports/gear-upgrades/profiles/` for manual import into QE Live; the results you collect go in `reports/gear-upgrades/healer-results.json` (below) and appear as a separate modeled-healing metric.
 - Tanks: no reliable survivability model exists, so tank rows are "not evaluated" (never zero). See `scripts/gear-analysis-findings.cjs`.
 - Results compare against **equipped** gear. Bags and owned unequipped items are unknown.
 - Single-item gains are alternatives, not additive. No combined raid score exists. Expected loot value is not computed.
@@ -43,3 +43,30 @@ Download the nightly whose build matches the live game (`simc.exe` prints the Wo
 
 ## Tests
 `npx vitest run electron/dataSources/gearAnalysis` covers profile conversion, item variants, eligibility, snapshot freshness, failed evaluations, deduplication and aggregation rules.
+
+## Primary spec and profiles
+
+A raider's spec is taken from the logs, not the Armory: their **primary spec** is the one they played in the most deduplicated Heroic pulls this season (ties go to the most recent). The page shows the split for anyone who flexes. If the Armory's active spec matches the primary spec, the Armory is the baseline (current gear and talent loadout). If it differs, the baseline is the gear, enchants, gems and talents from their latest raid snapshot in the primary spec, with race from the Armory, and the page says so. Talents from logs are rebuilt into a loadout string (`talentCodec.cjs`), checked byte for byte against real Armory strings.
+
+## Entering healer results (QE Live)
+
+Create `reports/gear-upgrades/healer-results.json` (it is not created automatically; copy `healer-results.example.json`). One entry per healer, keyed by character name:
+
+```json
+{
+  "source": "QE Live Upgrade Finder",
+  "healers": {
+    "Perseffonee": {
+      "runDate": "2026-10-12",
+      "settings": "what content/settings were selected in QE Live",
+      "unit": "percent",
+      "items": [ { "itemId": 268230, "item": "Crown of the Eternal Fang", "value": 1.4 } ]
+    }
+  }
+}
+```
+
+- `unit` is `percent` or `hps`, whichever QE Live shows. `value` is the number QE Live reports for that Heroic item (negative is allowed).
+- Items match by `itemId` or by exact item name. An item QE Live does not list, or a `value` that is not a number, shows as **unknown**, never zero.
+- Healer values are labeled "modeled healing" and are never added to or compared with DPS values. There is no combined score.
+- Validate one healer end to end first, then enter the rest. Re-run `node scripts/gear-analysis-report.cjs` to rebuild the report.

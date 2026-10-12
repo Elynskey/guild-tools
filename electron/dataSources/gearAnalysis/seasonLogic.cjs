@@ -157,6 +157,39 @@ function selectCurrentProfiles(snapshots, { nowMs, staleAfterMs = 14 * 86400000 
   return result;
 }
 
+
+/**
+ * Each character's PRIMARY raid spec = the spec they played in the most deduplicated Heroic pulls this season
+ * (ties go to the spec seen most recently). Their profile is then the latest complete valid snapshot IN THAT SPEC,
+ * so a one-off off-spec night never becomes the baseline. `specShare` shows the split for review.
+ * Snapshots of other specs are kept out of the profile choice entirely (gear and talents are never mixed across specs).
+ */
+function selectPrimaryProfiles(snapshots, { nowMs, staleAfterMs } = {}) {
+  const byChar = new Map();
+  for (const s of snapshots) {
+    if (!s.spec) continue; // unknown spec cannot be a primary spec
+    const e = byChar.get(s.character.key) ?? { counts: new Map(), last: new Map(), total: 0 };
+    e.counts.set(s.spec, (e.counts.get(s.spec) ?? 0) + 1);
+    e.last.set(s.spec, Math.max(e.last.get(s.spec) ?? 0, s.source.capturedAt));
+    e.total += 1;
+    byChar.set(s.character.key, e);
+  }
+  const primary = new Map();
+  const share = new Map();
+  for (const [key, e] of byChar) {
+    const ranked = [...e.counts.entries()].sort((a, b) => b[1] - a[1] || e.last.get(b[0]) - e.last.get(a[0]));
+    primary.set(key, ranked[0][0]);
+    share.set(key, Object.fromEntries(ranked.map(([spec, n]) => [spec, Number((n / e.total).toFixed(3))])));
+  }
+  const inPrimary = snapshots.filter((s) => s.spec && primary.get(s.character.key) === s.spec);
+  const profiles = selectCurrentProfiles(inPrimary, { nowMs, ...(staleAfterMs ? { staleAfterMs } : {}) });
+  for (const [key, p] of Object.entries(profiles)) {
+    p.primarySpec = primary.get(key);
+    p.specShare = share.get(key);
+  }
+  return profiles;
+}
+
 /**
  * PROPOSED roster, not a decision: a character is `core` when they appeared in at least
  * `coreShare` of the guild's recent Heroic pulls (deduped), `occasional` when seen in the
@@ -241,5 +274,5 @@ function summarizeItemResults(results) {
 
 module.exports = {
   CLASS_ID, GEAR_SLOTS, SPECS, specInfo, charKey, toSnapshot, profileProblems, dedupeFights,
-  selectCurrentProfiles, proposeRoster, summarizeCoverage, eligibility, summarizeItemResults,
+  selectCurrentProfiles, selectPrimaryProfiles, proposeRoster, summarizeCoverage, eligibility, summarizeItemResults,
 };

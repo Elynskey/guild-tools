@@ -169,7 +169,7 @@ async function runCharacter(profilePath, outDir, { drop, observedWeapons, spec, 
     metric: 'single-target DPS (Patchwerk), single-item swap vs equipped', baselineDps: Math.round(base.mean), baselineError: Math.round(base.mean_error),
     provenance: {
       simc: res.version + ' ' + (res.build_date ?? ''), wowBuild: res.game_version ?? meta.wowBuild, raidbotsDataBuild: meta.wowBuild, raidbotsDataHash: meta.contentHash,
-      settings, profileSha: sha(profile), assumedHeroicDrop: { rule: HEROIC_RANK_BY_SEQUENCE, status: 'ASSUMPTION - triangulated, not verified in game' }, unresolvedItems: unresolved,
+      settings, profileSha: sha(profile), assumedHeroicDrop: { rule: HEROIC_RANK_BY_SEQUENCE, status: 'Derived from Raidbots/guide/log floors; Ethan reported the drops look correct (2026-10-11)' }, unresolvedItems: unresolved,
       candidateCount: jobs.length, skippedAlreadyEquipped: plan.alreadyEquipped, runnerVersion: RUNNER_VERSION, runtimeSeconds: seconds, generatedAt: new Date().toISOString(),
     },
     limits: ['single-item swaps; not additive', 'weapons: only types the spec was seen wearing in this season; others listed as unsupported', 'tier pieces evaluated as slot swaps; SimC applies the resulting 2/4-piece set bonus', 'rings/trinkets: better of the two slots', 'candidate inherits the slot enchant and up to its socket count of gems; random/bonus sockets are not modeled', 'Heroic drop item level is an assumption input'],

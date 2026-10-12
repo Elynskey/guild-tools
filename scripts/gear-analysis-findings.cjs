@@ -10,8 +10,8 @@ module.exports = {
       'github.com/Voulk/QuestionablyEpic: license field is null (no license declared), last push 2026-10-08, UpgradeFinder module is a UI + engine folder with no headless entry point documented.',
       'Project README lists support for Restoration Druid, Holy Paladin, Discipline Priest, Holy Priest, Mistweaver Monk, Restoration Shaman, Preservation Evoker; patch 12.1 status is stated on the site but no changelog by spec was confirmed.',
     ],
-    path: 'Semi-manual: one SimC-format Armory profile per healer is written to reports/gear-upgrades/profiles/ for import into QE Live by hand. Results would be recorded as modeled healing and kept separate from DPS. One healer must be validated end to end before any scaling.',
-    asks: ['Ethan: OK to run QE Live by hand for the 5 core healers? Or ask the QE author about a supported integration/license?'],
+    path: 'Manual: Ethan runs QE Live per healer (profiles to import are in reports/gear-upgrades/profiles/, built from the Armory or, if the Armory spec differs from the primary spec in the logs, from the logged raid snapshot). Results go in reports/gear-upgrades/healer-results.json (format in GEAR-ANALYSIS.md) and are shown as separate modeled healing values, never combined with DPS.',
+    asks: ['Ethan will run QE Live by hand (2026-10-11). Validate one healer end to end before the rest: confirm QE Live reads the profile, check its spec and patch support, and note what its Upgrade Finder output means (percent or HPS).'],
   },
   tank: {
     conclusion: 'No reliable survivability model found. Tank upgrade rows are "not evaluated", not zero.',
@@ -28,7 +28,7 @@ module.exports = {
     noCombinedScore: true,
   },
   assumptions: [
-    'Heroic drop item level per boss = Hero-track rank by Raidbots itemSequenceLevel: 305 (seq 1), 308 (seq 2), 311 (seq 3), 315 (seq 4). Triangulated from Raidbots data, a third-party loot guide, and the lowest Heroic-tagged item levels in this guild logs. NOT confirmed from Blizzard or in game. Please verify with the in-game Encounter Journal.',
+    'Heroic drop item level per boss = Hero-track rank by Raidbots itemSequenceLevel: 305 (seq 1), 308 (seq 2), 311 (seq 3), 315 (seq 4). Derived from Raidbots data, a third-party loot guide, and the lowest Heroic-tagged item levels in this guild logs. Ethan reported on 2026-10-11 that the drops look correct (not independently verified by the analyzer).',
     'Baseline is the raider Armory snapshot (gear, enchants, gems, active talent loadout) at run time. If the Armory active spec differs from the spec raided in, the baseline is instead the gear, enchants, gems and talents from that raid snapshot in the logs (same event, talents rebuilt into a loadout string and checked byte-for-byte against real Armory strings), with race from the Armory; those raiders are labeled "from logs" with the snapshot date. Bags and unequipped owned items are unknown.',
     'Candidate items inherit the current slot enchant and, up to their own socket count, the current gems. Random bonus sockets are not modeled.',
     'DPS metric: single-target Patchwerk, 300s with 20% length variance, optimal raid buffs, target error 0.05%. It is not encounter-specific.',
