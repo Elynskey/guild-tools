@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-12T17:20:16.218Z",
+ "generatedAt": "2026-10-13T22:20:15.341Z",
  "characters": [
   {
    "name": "Penderrin",
@@ -18,7 +18,7 @@
    },
    "armory": {
     "spec": "Beast Mastery",
-    "lastLogin": 1791688073000,
+    "lastLogin": 1791929203000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -26,13 +26,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596422,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Beast Mastery",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\penderrin-0d6de76f0633f329-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\penderrin-0d6de76f0633f329-v3-f5b4a9a2"
   },
   {
    "name": "Abractus",
@@ -51,7 +51,7 @@
    },
    "armory": {
     "spec": "Frost",
-    "lastLogin": 1791760773000,
+    "lastLogin": 1791854196000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -59,13 +59,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Frost",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\abractus-a7ccf416703be8f1-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\abractus-a7ccf416703be8f1-v3-f5b4a9a2"
   },
   {
    "name": "Arcticsnow",
@@ -84,7 +84,7 @@
    },
    "armory": {
     "spec": "Protection",
-    "lastLogin": 1791811124000,
+    "lastLogin": 1791898773000,
     "specMatchesLogs": false
    },
    "profileSource": {
@@ -92,13 +92,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Protection",
     "gearChangedSinceLog": 3
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\arcticsnow-1ec80ffc52082e41-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\arcticsnow-1ec80ffc52082e41-v3-f5b4a9a2"
   },
   {
    "name": "Devkra",
@@ -117,7 +117,7 @@
    },
    "armory": {
     "spec": "Blood",
-    "lastLogin": 1791780581000,
+    "lastLogin": 1791864317000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -125,7 +125,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Blood",
     "gearChangedSinceLog": 3
    },
@@ -150,7 +150,7 @@
    },
    "armory": {
     "spec": "Demonology",
-    "lastLogin": 1791806590000,
+    "lastLogin": 1791893560000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -158,13 +158,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791686523279,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Demonology",
     "gearChangedSinceLog": 2
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-e9c46946288972fc-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\deyndine-e9c46946288972fc-v3-f5b4a9a2"
   },
   {
    "name": "Dharma",
@@ -191,13 +191,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Shadow",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\dharma-77a4853e2c3154be-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\dharma-77a4853e2c3154be-v3-f5b4a9a2"
   },
   {
    "name": "Eilerra",
@@ -217,7 +217,7 @@
    },
    "armory": {
     "spec": "Arcane",
-    "lastLogin": 1791799600000,
+    "lastLogin": 1791928771000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -225,13 +225,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791686984041,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Arcane",
     "gearChangedSinceLog": 1
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\eilerra-6887f9178df0e1a2-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\eilerra-6887f9178df0e1a2-v3-f5b4a9a2"
   },
   {
    "name": "Jesmarie",
@@ -258,7 +258,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Holy",
     "gearChangedSinceLog": 1
    },
@@ -282,7 +282,7 @@
    },
    "armory": {
     "spec": "Elemental",
-    "lastLogin": 1791695484000,
+    "lastLogin": 1791896374000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -290,13 +290,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Elemental",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\odasa-b8fe8c96c822279b-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\odasa-b8fe8c96c822279b-v3-f5b4a9a2"
   },
   {
    "name": "Perseffonee",
@@ -315,7 +315,7 @@
    },
    "armory": {
     "spec": "Holy",
-    "lastLogin": 1791691746000,
+    "lastLogin": 1791836919000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -323,7 +323,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Holy",
     "gearChangedSinceLog": 3
    },
@@ -355,13 +355,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Havoc",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\tarsi-3d5b8f066a1bb82a-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\tarsi-d079922631093792-v3-f5b4a9a2"
   },
   {
    "name": "Vitaezra",
@@ -389,7 +389,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Preservation",
     "gearChangedSinceLog": 0
    },
@@ -415,7 +415,7 @@
    },
    "armory": {
     "spec": "Affliction",
-    "lastLogin": 1791770593000,
+    "lastLogin": 1791848584000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -423,13 +423,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Affliction",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-70779ce06de527e7-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\dunbarke-70779ce06de527e7-v3-f5b4a9a2"
   },
   {
    "name": "Bubblé",
@@ -449,7 +449,7 @@
    },
    "armory": {
     "spec": "Holy",
-    "lastLogin": 1791776940000,
+    "lastLogin": 1791862048000,
     "specMatchesLogs": false
    },
    "profileSource": {
@@ -457,13 +457,13 @@
     "reportCode": "y8fK4v1xnNH7Xw6L",
     "boss": "Sszorak",
     "capturedAt": 1791082996628,
-    "ageDays": 8,
+    "ageDays": 9,
     "armorySpecNow": "Holy",
     "gearChangedSinceLog": 5
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\bubblé-c856d63a837e51ef-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\bubblé-c856d63a837e51ef-v3-f5b4a9a2"
   },
   {
    "name": "Elishaunt",
@@ -491,13 +491,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Havoc",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
    "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\elishaunt-e562bd5852e0ec37-v2-bed0bdd5"
+   "resultsDir": ".cache\\gear-analysis\\chars\\elishaunt-3f3ea26498354a82-v3-f5b4a9a2"
   },
   {
    "name": "Queldraayan",
@@ -516,7 +516,7 @@
    },
    "armory": {
     "spec": "Beast Mastery",
-    "lastLogin": 1791766791000,
+    "lastLogin": 1791898272000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -524,13 +524,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Beast Mastery",
     "gearChangedSinceLog": 2
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\queldraayan-e913a939be61c303-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\queldraayan-e913a939be61c303-v3-f5b4a9a2"
   },
   {
    "name": "Ranikina",
@@ -548,18 +548,18 @@
     "status": "ok"
    },
    "armory": {
-    "spec": "Restoration",
-    "lastLogin": 1791765961000,
-    "specMatchesLogs": true
+    "spec": "Balance",
+    "lastLogin": 1791855466000,
+    "specMatchesLogs": false
    },
    "profileSource": {
     "kind": "logs",
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
-    "armorySpecNow": "Restoration",
-    "gearChangedSinceLog": 2
+    "ageDays": 2,
+    "armorySpecNow": "Balance",
+    "gearChangedSinceLog": 6
    },
    "status": "not-evaluated",
    "reason": "healer model not integrated (see findings)"
@@ -581,7 +581,7 @@
    },
    "armory": {
     "spec": "Enhancement",
-    "lastLogin": 1791603545000,
+    "lastLogin": 1791863826000,
     "specMatchesLogs": true
    },
    "profileSource": {
@@ -589,13 +589,13 @@
     "reportCode": "y8fK4v1xnNH7Xw6L",
     "boss": "Sszorak",
     "capturedAt": 1791082996628,
-    "ageDays": 8,
+    "ageDays": 9,
     "armorySpecNow": "Enhancement",
-    "gearChangedSinceLog": 2
+    "gearChangedSinceLog": 3
    },
    "status": "ok",
-   "cached": false,
-   "resultsDir": ".cache\\gear-analysis\\chars\\zakainu-1af2216de1842fe8-v2-bed0bdd5"
+   "cached": true,
+   "resultsDir": ".cache\\gear-analysis\\chars\\zakainu-1af2216de1842fe8-v3-f5b4a9a2"
   },
   {
    "name": "Narima",
@@ -622,7 +622,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Blood",
     "gearChangedSinceLog": 0
    },
@@ -654,13 +654,13 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596423,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Retribution",
     "gearChangedSinceLog": 0
    },
    "status": "ok",
-   "cached": true,
-   "resultsDir": ".cache\\gear-analysis\\chars\\silverhorn-30a11ea78c76135b-v2-bed0bdd5"
+   "cached": false,
+   "resultsDir": ".cache\\gear-analysis\\chars\\silverhorn-30a11ea78c76135b-v3-f5b4a9a2"
   },
   {
    "name": "Vadailla",
@@ -688,7 +688,7 @@
     "reportCode": "KQagBdfqyMt9A1CW",
     "boss": "The Twin Fangs",
     "capturedAt": 1791687596422,
-    "ageDays": 1,
+    "ageDays": 2,
     "armorySpecNow": "Restoration",
     "gearChangedSinceLog": 1
    },

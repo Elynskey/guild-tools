@@ -298,7 +298,7 @@ export function GearUpgrades() {
   const bosses = useMemo(() => (report?.bosses ?? []).filter((b) => (raid === 'all' || b.raid === raid) && (killed === 'all' || (killed === 'killed') === b.killedByGuild)), [report, raid, killed]);
 
   const status = snap?.available ? snap.status : null;
-  const stageIndex = status?.stage ? ['ingest', 'sims', 'report'].indexOf(status.stage) + 1 : 0;
+  const stageIndex = status?.stage ? ['simc', 'ingest', 'sims', 'report'].indexOf(status.stage) + 1 : 0;
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
@@ -329,8 +329,13 @@ export function GearUpgrades() {
               Modeled DPS only (SimulationCraft, single target, one item swapped at a time). Gains are alternatives, never added up. Healers and tanks are not evaluated, and an unknown is never shown as zero.
             </Notice>
             <HowItWorks />
+            {report?.dataVersion && report.dataVersion.match === false && (
+              <Notice kind="warn" title="Sim data is older than the game">
+                SimulationCraft is on game build {report.dataVersion.simcWowBuild}; the live item data is {report.dataVersion.itemDataWowBuild}. Items it does not know yet (such as new raid loot) are marked unsupported, and anything changed in the patch may be modeled on old numbers. A newer SimulationCraft build is picked up automatically at the start of each refresh.
+              </Notice>
+            )}
             {running && status && (
-              <Notice kind="info" title={`Refreshing: step ${stageIndex} of 3`}>
+              <Notice kind="info" title={`Refreshing: step ${stageIndex} of 4`}>
                 {status.stages.find((s) => s.key === status.stage)?.label}. {status.lastLine}
               </Notice>
             )}

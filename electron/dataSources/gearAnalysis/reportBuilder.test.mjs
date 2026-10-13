@@ -78,6 +78,20 @@ describe('weapons and tier pieces', () => {
   });
 });
 
+describe('items the sim data does not have, and unusable weapons', () => {
+  it('shows an item SimC does not know as unsupported with the reason, never as zero or a failure', () => {
+    const rs = [raider('A', { evaluation: { status: 'ok', results: [], unsupported: [{ itemId: 5, reason: 'item-not-in-simc-data' }] } })];
+    const [b] = R.buildBossReport({ bosses: [boss(1, false)], lootItems: [item(5, 1)], raiders: rs });
+    expect(b.items[0].raiders[0]).toMatchObject({ gain: null, status: 'unsupported:item-not-in-simc-data' });
+    expect(b.potential.itemsWithMeaningfulDpsUpgrade).toBe(0);
+  });
+  it('does not list a weapon with the wrong primary stat for the spec at all', () => {
+    const rs = [raider('A', { evaluation: { status: 'ok', results: [], unsupported: [{ itemId: 6, reason: 'primary-stat-mismatch' }] } })];
+    const [b] = R.buildBossReport({ bosses: [boss(1, true)], lootItems: [item(6, 1, 'weapon', { kind: 'weapon' })], raiders: rs });
+    expect(b.items[0].raiders).toHaveLength(0);
+  });
+});
+
 describe('healer results (QE Live, entered by hand)', () => {
   const healer = (over = {}) => raider('Heals', { class: 'Priest', spec: 'Holy', role: 'healer', evaluation: { status: 'ok', unit: 'percent', healerResults: [{ itemId: 1, value: 1.4 }, { item: 'Other Ring', value: -0.2 }, { itemId: 3, value: null }] }, ...over });
   it('matches by item id or name and keeps the value as a separate healing metric', () => {

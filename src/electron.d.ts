@@ -478,6 +478,7 @@ export interface GearReport {
   tankSurvivabilityFeasibility: { conclusion: string; tested: { what: string; result: string }; scenarioType: string; whatLogsCanSay: string };
   assumptions: string[];
   limitations: string[];
+  dataVersion?: { simcWowBuild: string | null; simcHotfix: string | null; itemDataWowBuild: string; match: boolean | null };
   bosses: GearBoss[];
   comparison: Record<string, { freshClear: GearScenario; holdLockout: GearScenario }>;
 }
@@ -498,7 +499,7 @@ export interface GearTimingStats {
   incremental: { runs: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null };
   resim: { runs: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null; avgCharactersSimulated: number | null };
   allRuns: { avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null };
-  avgStageSeconds: { ingest: number | null; sims: number | null; report: number | null };
+  avgStageSeconds: { simc?: number | null; ingest: number | null; sims: number | null; report: number | null };
   perCharacterSim: { samples: number; avgSeconds: number | null; medianSeconds: number | null; p90Seconds: number | null; maxSeconds: number | null };
   cadence: { ready: boolean; text: string };
   lastRun: { startedAt: number; endedAt: number; trigger: string; totalMs: number; outcome: string } | null;

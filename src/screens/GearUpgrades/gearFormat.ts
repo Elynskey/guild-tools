@@ -42,6 +42,7 @@ const REASONS: Record<string, string> = {
   'main-hand-is-two-handed': 'Main hand is two-handed, no off-hand slot',
   'no-observed-weapon-use-for-spec': 'No weapon data for this spec in the logs',
   'not-simulated': 'Not simulated',
+  'item-not-in-simc-data': "SimulationCraft's data does not have this item yet (the game patch is newer than the sim build)",
 };
 
 /** Plain-language reason for an unknown/unsupported row. */

@@ -13,7 +13,7 @@ const ingest = require('../electron/dataSources/gearAnalysis/seasonIngest.cjs');
 const ROOT = path.join(__dirname, '..');
 const CACHE = path.join(ROOT, '.cache', 'gear-analysis', 'reports');
 const OUT_DIR = path.join(ROOT, 'reports', 'gear-upgrades');
-const TIER_ZONES = ['The Venomous Abyss', 'The Tidebound Grotto'];
+const TIER_ZONES = ['The Venomous Abyss', 'The Tidebound Grotto', "The Unbinding of Kith'ix"];
 const HEROIC = 4;
 const RECENT_WEEKS = 3;
 
@@ -27,8 +27,8 @@ async function main() {
   // Season boundary and raid/encounter mapping come from Raider.IO's static data (public API), not from report zones:
   // WCL files the single-boss Grotto fights under whichever zone the logger had selected.
   const staticData = await (await fetch('https://raider.io/api/v1/raiding/static-data?expansion_id=11')).json();
-  const tierRaids = staticData.raids.filter((r) => ['the-venomous-abyss', 'the-tidebound-grotto'].includes(r.slug));
-  if (tierRaids.length !== 2) throw new Error('Could not confirm current raids from Raider.IO static data');
+  const tierRaids = staticData.raids.filter((r) => ['the-venomous-abyss', 'the-tidebound-grotto', 'the-unbinding-of-kithix'].includes(r.slug));
+  if (tierRaids.length !== 3) throw new Error('Could not confirm current raids from Raider.IO static data');
   const seasonStartMs = Math.min(...tierRaids.map((r) => Date.parse(r.starts.us)));
   const raidByEncounter = {};
   for (const r of tierRaids) for (const e of r.encounters) raidByEncounter[e.slug] = { raid: r.slug, raidName: r.name, bosses: r.encounters.length };

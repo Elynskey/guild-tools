@@ -85,6 +85,7 @@ function buildBossReport({ bosses, lootItems, raiders }) {
         const ev = evalByRaider.get(rd.name)?.get(it.itemId);
         if (!ev) {
           const why = unsupportedByRaider.get(rd.name)?.get(it.itemId);
+          if (why === 'primary-stat-mismatch') continue; // wrong primary stat for this spec = not usable by them, not an unsupported evaluation
           rows.push({ ...base, gain: null, status: why ? `unsupported:${why}` : 'unknown:not-simulated' });
           continue;
         }

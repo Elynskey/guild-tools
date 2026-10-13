@@ -12,7 +12,7 @@ const { buildSimcProfile, buildSimcProfileFromLog, armoryItemToSimc } = require(
 const { encodeLoadout } = require('../electron/dataSources/gearAnalysis/talentCodec.cjs');
 const { CLASS_ID } = require('../electron/dataSources/gearAnalysis/seasonLogic.cjs');
 const { runCharacter, rbFile, RUNNER_VERSION } = require('../electron/dataSources/gearAnalysis/simRunner.cjs');
-const { fetchBossLootTable } = require('../electron/dataSources/bossLootTable.cjs');
+const { fetchBossLootTable, INSTANCE_IDS } = require('../electron/dataSources/bossLootTable.cjs');
 const { buildDropTable } = require('../electron/dataSources/gearAnalysis/dropTable.cjs');
 const { observedWeaponUse } = require('../electron/dataSources/gearAnalysis/weaponRules.cjs');
 
@@ -47,7 +47,7 @@ async function main() {
   // Drop table: Blizzard Journal (authority for what drops where, incl. tier tokens) x Raidbots item data.
   const journal = await fetchBossLootTable('us');
   const rbEnc = await rbFile('encounter-items.json');
-  const { candidates: drop, notes } = buildDropTable(journal, rbEnc, [1317, 1320]);
+  const { candidates: drop, notes } = buildDropTable(journal, rbEnc, INSTANCE_IDS);
   fs.writeFileSync(path.join(OUT, 'drop-table-crosscheck.json'), JSON.stringify({ generatedAt: new Date().toISOString(), journalMissingItemIds: journal.missingItemIds, counts: drop.reduce((c, x) => ({ ...c, [x.kind]: (c[x.kind] ?? 0) + 1 }), {}), ...notes }, null, 1));
   fs.writeFileSync(path.join(OUT, 'drop-table.json'), JSON.stringify(drop, null, 1));
   const dropSha = crypto.createHash('sha256').update(JSON.stringify(drop)).digest('hex').slice(0, 8);

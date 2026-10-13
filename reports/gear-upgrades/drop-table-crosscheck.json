@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-10-12T17:02:39.744Z",
+ "generatedAt": "2026-10-13T22:16:19.707Z",
  "journalMissingItemIds": [],
  "counts": {
-  "armor": 67,
-  "weapon": 25,
+  "armor": 75,
+  "weapon": 27,
   "tier": 65
  },
  "journalItemsNotInRaidbots": [
@@ -78,6 +78,18 @@
   {
    "boss": "Ula'tek",
    "itemId": 275658
+  },
+  {
+   "boss": "Kith'ix",
+   "itemId": 281615
+  },
+  {
+   "boss": "Kith'ix",
+   "itemId": 281213
+  },
+  {
+   "boss": "Kith'ix",
+   "itemId": 284159
   }
  ],
  "tokens": [

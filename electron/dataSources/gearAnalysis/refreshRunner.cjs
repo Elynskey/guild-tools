@@ -38,6 +38,7 @@ function lockState(root, now = Date.now()) {
 }
 
 const STAGES = [
+  { key: 'simc', label: 'Update SimulationCraft', script: 'scripts/gear-analysis-update-simc.cjs' },
   { key: 'ingest', label: 'Season logs and roster', script: 'scripts/gear-analysis-ingest.cjs' },
   { key: 'sims', label: 'Armory profiles and DPS sims', script: 'scripts/gear-analysis-run.cjs' },
   { key: 'report', label: 'Build report', script: 'scripts/gear-analysis-report.cjs' },
@@ -144,7 +145,7 @@ function summarizeHistory(history) {
     incremental: { runs: inc.length, avgSeconds: mean(secs(inc)), medianSeconds: median(secs(inc)), p90Seconds: pct(secs(inc), 0.9) },
     resim: { runs: resim.length, avgSeconds: mean(secs(resim)), medianSeconds: median(secs(resim)), p90Seconds: pct(secs(resim), 0.9), avgCharactersSimulated: mean(resim.map((h) => h.sims.simulated)) },
     allRuns: { avgSeconds: mean(secs(ok)), medianSeconds: median(secs(ok)), p90Seconds: pct(secs(ok), 0.9) },
-    avgStageSeconds: { ingest: stageAvg('ingest'), sims: stageAvg('sims'), report: stageAvg('report') },
+    avgStageSeconds: { simc: stageAvg('simc'), ingest: stageAvg('ingest'), sims: stageAvg('sims'), report: stageAvg('report') },
     perCharacterSim: { samples: perChar.length, avgSeconds: mean(perChar), medianSeconds: median(perChar), p90Seconds: pct(perChar, 0.9), maxSeconds: perChar.length ? Math.max(...perChar) : null },
     lastRun: history.length ? history[history.length - 1] : null,
   };

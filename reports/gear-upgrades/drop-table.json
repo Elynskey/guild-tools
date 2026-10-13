@@ -3857,5 +3857,214 @@
   "itemSetId": null,
   "uniqueEquipped": true,
   "kind": "weapon"
+ },
+ {
+  "itemId": 281235,
+  "name": "Voidweaver's Leggings",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 7,
+  "itemClass": 4,
+  "itemSubClass": 1,
+  "slotGroup": "legs",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   32
+  ],
+  "bonusLists": [
+   14049
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 281236,
+  "name": "Chestwrap of Palpable Terror",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 5,
+  "itemClass": 4,
+  "itemSubClass": 2,
+  "slotGroup": "chest",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   36,
+   32
+  ],
+  "bonusLists": [
+   14049
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 281238,
+  "name": "Aberrant Commander's Gauntlets",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 10,
+  "itemClass": 4,
+  "itemSubClass": 3,
+  "slotGroup": "hands",
+  "allowableClasses": null,
+  "stats": [
+   73,
+   7,
+   32,
+   49
+  ],
+  "bonusLists": [
+   14049
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 281239,
+  "name": "Corroded Hulk's Skullcap",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 1,
+  "itemClass": 4,
+  "itemSubClass": 4,
+  "slotGroup": "head",
+  "allowableClasses": null,
+  "stats": [
+   74,
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   14049
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "armor"
+ },
+ {
+  "itemId": 281029,
+  "name": "Band of the Swarmcaller",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 11,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "finger",
+  "allowableClasses": null,
+  "stats": [
+   7,
+   49,
+   36
+  ],
+  "bonusLists": [
+   13668
+  ],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 281056,
+  "name": "Sanctified Knight's Phoenixblade",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 13,
+  "itemClass": 2,
+  "itemSubClass": 7,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   5,
+   7,
+   49,
+   32,
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": false,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 281215,
+  "name": "Twisted Horror's Tendril",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   71
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 280617,
+  "name": "Lightbearer's Shield Fragment",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   72
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
+ },
+ {
+  "itemId": 280799,
+  "name": "Lu'selama, Light's Justice",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 17,
+  "itemClass": 2,
+  "itemSubClass": 8,
+  "slotGroup": "weapon",
+  "allowableClasses": null,
+  "stats": [
+   4,
+   7
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "weapon"
+ },
+ {
+  "itemId": 280835,
+  "name": "Sigil of the Impending Eclipse",
+  "bossJournalId": 2896,
+  "boss": "Kith'ix",
+  "inventoryType": 12,
+  "itemClass": 4,
+  "itemSubClass": 0,
+  "slotGroup": "trinket",
+  "allowableClasses": null,
+  "stats": [
+   5
+  ],
+  "bonusLists": [],
+  "itemSetId": null,
+  "uniqueEquipped": true,
+  "kind": "armor"
  }
 ]

@@ -33,10 +33,12 @@ module.exports = {
     'Candidate items inherit the current slot enchant and, up to their own socket count, the current gems. Random bonus sockets are not modeled.',
     'DPS metric: single-target Patchwerk, 300s with 20% length variance, optimal raid buffs, target error 0.05%. It is not encounter-specific.',
     'A gain counts as an upgrade only if positive and larger than twice the combined simulation error.',
+    "The Unbinding of Kith'ix (opened 2026-10-13): its Heroic drop level is assumed 311 (Raidbots item sequence 3 = Hero 3/6) by the same rule as the Abyss bosses. Ethan has not yet confirmed this one in game.",
     'Expected loot value is NOT computed. Drop counts per boss, individual loot eligibility, allocation and kill probability are not supported by verified data, so potential values and scenarios are shown instead.',
   ],
   limitations: [
     'Single-item swaps: gains are alternatives against the same baseline and are not additive.',
+    "Items SimulationCraft's data predates (the game patch moved to 12.1.5 on 2026-10-13 while the newest SimC build was still 12.1.0.69933) are listed as unsupported, never simulated: SimC silently simulates an unknown item with no stats, so every run checks its output for that and refuses to use it. Kith'ix's loot is unsupported until a SimC build with the new data is published; the refresh installs the newest build automatically.",
     'Weapons, shields and off-hands are evaluated only for weapon types the raider class+spec was seen wearing this season (weaponRules.cjs) and with a matching primary stat; other types are listed as unsupported with a reason, not as zero. Swaps that would change the weapon configuration (e.g. 2H to dual-wield) are unsupported.',
     'Tier pieces come from the Journal tokens and are evaluated as slot swaps. Token-to-piece contents come from Raidbots static data (cross-checked against the Journal token class groups).',
     'Trash drops have no verified Heroic item level and are excluded (the Journal lists none).',

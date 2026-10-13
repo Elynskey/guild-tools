@@ -47,6 +47,7 @@ describe('statusReason / ageLabel', () => {
   it('translates known reasons and falls back to readable text', () => {
     expect(statusReason('unsupported:unverified-weapon-type')).toMatch(/not seen wearing/);
     expect(statusReason('unknown:some-new-thing')).toBe('some new thing');
+    expect(statusReason('unsupported:item-not-in-simc-data')).toMatch(/does not have this item yet/);
   });
   it('describes age', () => {
     const now = Date.parse('2026-10-11T12:00:00Z');

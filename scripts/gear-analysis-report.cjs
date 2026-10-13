@@ -8,6 +8,7 @@ const path = require('node:path');
 const { buildBossReport, compareScenarios } = require('../electron/dataSources/gearAnalysis/reportBuilder.cjs');
 const { HEROIC_RANK_BY_SEQUENCE } = require('../electron/dataSources/gearAnalysis/simRunner.cjs');
 const findings = require('./gear-analysis-findings.cjs');
+const { INSTANCE_IDS } = require('../electron/dataSources/bossLootTable.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'reports', 'gear-upgrades');
@@ -26,7 +27,7 @@ const meta = read(path.join(RB, 'metadata.json'));
 const progByBoss = Object.fromEntries(dataset.progression.map((p) => [slug(p.boss), p]));
 const bosses = [];
 const seqByJournal = {};
-for (const inst of instances.filter((i) => [1317, 1320].includes(i.id))) {
+for (const inst of instances.filter((i) => INSTANCE_IDS.includes(i.id))) {
   for (const e of inst.encounters.filter((x) => x.id > 0)) {
     seqByJournal[e.id] = e.itemSequenceLevel;
     const p = progByBoss[slug(e.name)] ?? null;
@@ -67,7 +68,7 @@ for (const r of dataset.roster.filter((x) => x.final === 'core')) {
   let evaluation = { status: ev?.status ?? 'unknown', reason: ev?.reason };
   if (ev?.status === 'ok') {
     const res = read(path.join(ROOT, ev.resultsDir, 'results.json'));
-    evaluation = { status: 'ok', results: res.results, baselineDps: res.baselineDps, provenance: res.provenance };
+    evaluation = { status: 'ok', results: res.results, unsupported: res.unsupported ?? [], baselineDps: res.baselineDps, provenance: res.provenance };
   }
   const hr = cur?.profile?.role === 'healer' ? healerByName[r.name.toLowerCase()] : null;
   if (hr && Array.isArray(hr.items) && hr.items.length) {
@@ -113,6 +114,12 @@ const report = {
   tierSetPieces: { status: 'evaluated as slot swaps', source: 'Blizzard Journal tokens x Raidbots token contents', tokens: crosscheck.tokens, note: 'SimC applies the resulting 2/4-piece set bonus automatically; a swap that lowers the equipped tier count shows the loss.' },
   dropTableCrosscheck: { counts: crosscheck.counts, journalItemsNotInRaidbotsAreNonGear: crosscheck.journalItemsNotInRaidbots.length, raidbotsSourcedNotInJournal: crosscheck.raidbotsSourcedNotInJournal, tokenPiecesMissing: crosscheck.tokenPiecesMissing },
   itemData: { source: 'Raidbots public static data', wowBuild: meta.wowBuild, contentHash: meta.contentHash },
+  // Does SimulationCraft's game data match the item data / live game? If not, items it predates are unsupported and anything
+  // that changed in the patch may be modeled on old numbers. (Found 2026-10-13: live 12.1.5.70340, SimC still 12.1.0.69933.)
+  dataVersion: (() => {
+    const p = raiders.map((r) => r.evaluation?.provenance).find((x) => x?.simcWowBuild);
+    return { simcWowBuild: p?.simcWowBuild ?? null, simcHotfix: p?.simcHotfix ?? null, itemDataWowBuild: meta.wowBuild, match: p ? !!p.buildsMatchItemData : null };
+  })(),
   bosses: bossReports, comparison,
 };
 fs.writeFileSync(path.join(OUT, 'gear-upgrade-report.json'), JSON.stringify(report, null, 1));

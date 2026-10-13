@@ -33,19 +33,26 @@ All assets are now local — nothing on this page hot-links to Wix or the icon C
 - Roster, scores, deaths, trends — all come from the pipeline data.
 - The scoring rules themselves (gates → weighted score → death cap) are structural.
 
-## New raid: The Unbinding of Kithix (opens 2026-10-13 15:00 UTC)
+## New raid: The Unbinding of Kith'ix (opened 2026-10-13 15:00 UTC, game build 12.1.5)
 
-Findings 2026-10-11 (AI source findings from Raider.IO static data and the Blizzard Journal API; not yet confirmed in game):
-Raider.IO lists it as a one-boss raid (`kithix`) starting 2026-10-13, same shape as The Tidebound Grotto. Blizzard's Journal index does **not** list it yet (only Abyss 1320 and Grotto 1317), so item/boss data cannot be pulled until it appears. Do not guess ids.
+Source findings 2026-10-13 (Blizzard Journal API and Raider.IO static data, checked live that day): one boss, **Kith'ix** (Journal instance 1324, encounter 2896, portrait creature display 145178), 13 Journal items of which 10 are gear (4 armor pieces, a ring, two swords, three trinkets/shield fragment), no tier tokens. The name has an apostrophe; earlier notes said "Kithix".
 
-Checklist once it is live (each item is a change, none done yet; anything touching the proxy/prod needs explicit approval):
+Done in the repo (committed locally, **nothing deployed or released**; tests pass):
 
-| What | Where | Note |
-| --- | --- | --- |
-| Tracked raid name(s) | `addon/GuildToolsLoot/GuildToolsLoot.lua` (`TRACKED_RAID_NAME`, `TRACKED_LAIR_ZONE_NAME`) plus the Test addon and `scripts/test-addon/*.lua` | `TRACKED_LAIR_ZONE_NAME` is a single string; Kithix needs a second name. Confirm the real `GetInstanceInfo()` name live -- the Grotto reported a different name/type than expected. Players must update the addon. |
-| Journal instance id | `electron/dataSources/bossLootTable.cjs` `INSTANCE_IDS` | Add the Blizzard id when published; refresh the weekly boss-loot cache. |
-| Boss portrait + mechanics | `src/raid/bossIcons.ts`, `electron/dataSources/mechanicReference.cjs` | Key by the exact WCL fight name from a real log. |
-| WCL zone filter | `TIER_ZONE_NAME` env (single value) used by `fetchRoster.cjs` / `fetchPullFeedback.cjs` | Single zone today; check how Kithix fights are filed in WCL before changing. Prod env change = approval needed. |
-| Tier name / boss counts | `src/config.ts` `tier` | Decide whether Kithix is part of the Season 2 tier line or shown separately. |
-| Raid signup placeholder text | `src/screens/RaidSignups/RaidSignups.tsx` | Cosmetic. |
-| Gear analyzer | `scripts/gear-analysis-ingest.cjs` (`TIER_ZONES`, raid slugs), `simRunner.cjs` / `gear-analysis-run.cjs` (`[1317, 1320]`) | Then re-run per `GEAR-ANALYSIS.md`; verify the Heroic drop item level for the new boss in game. |
+| What | Where |
+| --- | --- |
+| Journal instance id 1324 added; a cached loot table is invalidated automatically | `electron/dataSources/bossLootTable.cjs` (`INSTANCE_IDS`), test in `bossLootTable.test.mjs` |
+| Boss portrait + Settings DPS-exclusion list entry | `src/raid/bossIcons.ts`, `src/raid/bossIcons.test.ts` |
+| Addon tracks the zone name `The Unbinding of Kith'ix` (a name set replaces the single Grotto name); addon version 1.9 -> 1.10 | `addon/GuildToolsLoot/GuildToolsLoot.lua`, `.toc`, `scripts/test-addon/check-tracking.lua` |
+| Gear analyzer includes the raid (ingest zones/slugs, drop table, report) | `scripts/gear-analysis-*.cjs`, `GEAR-ANALYSIS.md` |
+
+Still open (each needs a decision, live evidence, or approval):
+
+- **Addon release.** Version 1.10 exists in the repo only. Officers get it through a normal release; not done.
+- **Real in-game zone name and instance type.** The addon matches Blizzard's Journal name. The Grotto reported something different from what was expected, so confirm on the first real pull (the Test addon's track-all mode shows it). If Kith'ix turns out to be a scenario, its ENCOUNTER_START id must be added to `TRACKED_LAIR_ENCOUNTER_IDS`.
+- **Warcraft Logs zone filter** (`TIER_ZONE_NAME`, a single value used by `fetchRoster.cjs` and `fetchPullFeedback.cjs`). Check how Kith'ix fights are filed in a real report before changing it. Changing the prod env needs approval.
+- **Boss mechanics** (`electron/dataSources/mechanicReference.cjs`). Left unlisted on purpose (an unlisted boss is skipped safely): the Journal lists the spells but not which are avoidable mistakes, and the file only holds mechanics confirmed that way. Add them from a real log.
+- **Tier name / boss counts** (`src/config.ts`). Unchanged: like the Grotto, the one-boss raid is not part of the 8-boss tier line. Say if you want it counted.
+- **Heroic drop item level for Kith'ix** is assumed 311 (Raidbots sequence 3); not yet confirmed in game.
+- **Sim data.** On 2026-10-13 the live game moved to 12.1.5.70340 while the newest SimulationCraft build still reported 12.1.0.69933 and did not know the new items (it silently simulates an unknown item with no stats). The analyzer now detects that and marks such items unsupported; Kith'ix loot becomes evaluable once a newer SimC build is published, which each refresh installs automatically.
+- **Raid signups placeholder text** (`src/screens/RaidSignups/RaidSignups.tsx`): cosmetic.

@@ -17,16 +17,15 @@ const { spawnSync } = require('node:child_process');
 const { weaponPlacements } = require('./weaponRules.cjs');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
-const SIMC = path.join(ROOT, '.cache', 'simc', 'simc-1210.01.af05b9e-win64', 'simc.exe');
+const { resolveSimc, parseUnknownItems, parseVersionLine, buildsMatch } = require('./simcTools.cjs');
 const RB_DIR = path.join(ROOT, '.cache', 'gear-analysis', 'raidbots');
 const RB = 'https://www.raidbots.com/static/data/live';
-const RAID_INSTANCES = new Set([1317, 1320]);
 // Heroic drop level per boss = Hero-track rank 1..4 by the boss's itemSequenceLevel (Raidbots instances.json):
 // seq1 Hero1/6=305 (12841), seq2 308 (12842), seq3 311 (12843), seq4 315 (12844). Triangulated 2026-10-11 from (a) Raidbots
 // sequence levels, (b) a third-party loot guide listing Heroic steps 305/308/311/315, and (c) the lowest Heroic-tagged
 // item level this guild's logs show per boss. NOT confirmed from Blizzard or in game -- surfaced as an assumption.
 const HEROIC_RANK_BY_SEQUENCE = { 1: 12841, 2: 12842, 3: 12843, 4: 12844 };
-const RUNNER_VERSION = 2; // bump when candidate construction changes: invalidates cached per-character results
+const RUNNER_VERSION = 3; // bump when candidate construction or result validation changes: invalidates cached per-character results (3: SimC unknown-item guard)
 const HEROIC_TAG_BONUS = 13334; // 'Heroic' difficulty tag bonus (Raidbots bonuses.json)
 
 const SLOT_BY_INVTYPE = { 1: ['head'], 2: ['neck'], 3: ['shoulder'], 5: ['chest'], 20: ['chest'], 6: ['waist'], 7: ['legs'], 8: ['feet'], 9: ['wrist'], 10: ['hands'], 11: ['finger1', 'finger2'], 12: ['trinket1', 'trinket2'], 16: ['back'] };
@@ -104,7 +103,7 @@ async function runCharacter(profilePath, outDir, { drop, observedWeapons, spec, 
   const plan = planCandidates({ drop, className, spec, equipped, equippedMeta, observedWeapons });
   const items = plan.items.slice(0, max);
 
-  const lines = [];
+  const lineByJob = new Map();
   const jobs = [];
   const unresolved = [...plan.unsupported];
   for (const { cand: it, slots } of items) {
@@ -121,8 +120,9 @@ async function runCharacter(profilePath, outDir, { drop, observedWeapons, spec, 
       const sockets = bonusIds.reduce((n, b) => n + (bonuses[b]?.socket ?? 0), 0);
       const gems = cur.gems.slice(0, sockets);
       const extras = `${gems.length ? `,gem_id=${gems.join('/')}` : ''}${cur.enchant ? `,enchant_id=${cur.enchant}` : ''}`;
-      lines.push(`profileset."${name}"+=${slot}=,id=${it.itemId},bonus_id=${bonusIds.join('/')}${extras}`);
-      if (clearOffHand) lines.push(`profileset."${name}"+=off_hand=`);
+      const jobLines = [`profileset."${name}"+=${slot}=,id=${it.itemId},bonus_id=${bonusIds.join('/')}${extras}`];
+      if (clearOffHand) jobLines.push(`profileset."${name}"+=off_hand=`);
+      lineByJob.set(name, jobLines);
       jobs.push({ name, itemId: it.itemId, itemName: it.name, kind: it.kind, slot, clearOffHand, bonusIds, dropIlvl: bonuses[upgradeBonus].upgrade.itemLevel, boss: it.boss, bossJournalId: it.bossJournalId });
     }
   }
@@ -131,33 +131,65 @@ async function runCharacter(profilePath, outDir, { drop, observedWeapons, spec, 
   const head = (profile.match(/^head=,id=(\d+),bonus_id=([\d/]+)/m) ?? []);
   if (head[1]) {
     const ids = head[2].split('/').filter((b) => !(bonuses[b]?.upgrade));
-    lines.push(`profileset."control_head_myth6"+=head=,id=${head[1]},bonus_id=${[...ids, 12854].join('/')}`);
+    lineByJob.set('control_head_myth6', [`profileset."control_head_myth6"+=head=,id=${head[1]},bonus_id=${[...ids, 12854].join('/')}`]);
     jobs.push({ name: 'control_head_myth6', itemId: Number(head[1]), itemName: 'CONTROL: equipped head at Myth 6/6 (334)', slot: 'head', bonusIds: [...ids, 12854], control: true });
   }
 
   const settings = { fight_style: 'Patchwerk', max_time: 300, vary_combat_length: 0.2, target_error: 0.05, iterations: 20000, optimal_raid: 1, seed: 1 };
-  const input = [
+  const inputFile = path.join(outDir, 'input.simc');
+  const simcExe = resolveSimc(ROOT);
+  // Items SimC's data does not have, remembered per SimC build so later runs skip them up front. A run can ABORT on such an item
+  // (e.g. an unknown two-hander leaves the main hand empty: "No active players in sim"), so unknown ids found in a failed run are
+  // excluded and the run is retried ONCE; anything else that fails is a real failure and is recorded, not retried.
+  const unknownFile = path.join(ROOT, '.cache', 'gear-analysis', `simc-unknown-items.${path.basename(path.dirname(simcExe))}.json`);
+  let knownUnknown = new Set();
+  try { knownUnknown = new Set(JSON.parse(fs.readFileSync(unknownFile, 'utf8'))); } catch { /* none recorded yet */ }
+  const wornIds = Object.values(equipped).map((e) => e.id);
+  const wornEarly = wornIds.filter((id) => knownUnknown.has(id));
+  if (wornEarly.length) throw new Error(`equipped item(s) ${wornEarly.join(', ')} are not in this SimC build's data (game patch newer than SimC); baseline would be wrong`);
+  const compose = (excluded) => [
     profile.trim(),
     ...Object.entries(settings).filter(([k]) => k !== 'optimal_raid').map(([k, v]) => `${k}=${v}`),
     'threads=8', 'profileset_work_threads=1', 'single_actor_batch=1', 'profileset_metric=dps',
     `json2=${path.resolve(outDir, 'result.json')}`,
-    ...lines,
+    ...jobs.filter((j) => j.control || !excluded.has(j.itemId)).flatMap((j) => lineByJob.get(j.name)),
   ].join('\n');
-  const inputFile = path.join(outDir, 'input.simc');
-  fs.writeFileSync(inputFile, input);
 
-  log(`candidates=${jobs.length} running SimC...`);
-  const t0 = Date.now();
-  const run = spawnSync(SIMC, [inputFile], { encoding: 'utf8', maxBuffer: 1 << 28 });
-  const seconds = Math.round((Date.now() - t0) / 1000);
-  if (run.status !== 0) {
-    fs.writeFileSync(path.join(outDir, 'simc-stderr.txt'), `${run.stdout?.slice(-4000)}\n${run.stderr}`);
-    throw new Error(`SimC exited ${run.status}; see simc-stderr.txt`);
+  let excluded = new Set(knownUnknown);
+  let run;
+  let seconds = 0;
+  let found = new Set();
+  for (let attempt = 1; ; attempt++) {
+    fs.writeFileSync(inputFile, compose(excluded));
+    log(`candidates=${jobs.filter((j) => j.control || !excluded.has(j.itemId)).length}${excluded.size ? ` (${excluded.size} item(s) unknown to SimC skipped)` : ''} running SimC...`);
+    const t0 = Date.now();
+    run = spawnSync(simcExe, [inputFile], { encoding: 'utf8', maxBuffer: 1 << 28 });
+    seconds += Math.round((Date.now() - t0) / 1000);
+    found = parseUnknownItems(`${run.stdout}\n${run.stderr}`);
+    if (found.size) {
+      knownUnknown = new Set([...knownUnknown, ...found]);
+      fs.mkdirSync(path.dirname(unknownFile), { recursive: true });
+      fs.writeFileSync(unknownFile, JSON.stringify([...knownUnknown]));
+    }
+    const wornUnknownNow = wornIds.filter((id) => found.has(id));
+    if (wornUnknownNow.length) throw new Error(`equipped item(s) ${wornUnknownNow.join(', ')} are not in this SimC build's data (game patch newer than SimC); baseline would be wrong`);
+    if (run.status === 0) break;
+    const fresh = [...found].filter((id) => !excluded.has(id));
+    if (attempt >= 2 || !fresh.length) {
+      fs.writeFileSync(path.join(outDir, 'simc-stderr.txt'), `${run.stdout?.slice(-4000)}\n${run.stderr}`);
+      throw new Error(`SimC exited ${run.status}; see simc-stderr.txt`);
+    }
+    excluded = new Set([...excluded, ...fresh]);
   }
+  // SimC prints "unable to download item id=N" for items its data predates and then simulates them with NO STATS.
+  // Never trust a number from that: unknown equipped item => the raider is unknown; unknown candidate => unsupported.
+  const unknownIds = new Set([...excluded, ...found]);
+  for (const j of jobs.filter((x) => !x.control && unknownIds.has(x.itemId))) unresolved.push({ itemId: j.itemId, name: j.itemName, boss: j.boss, reason: 'item-not-in-simc-data' });
+  const banner = parseVersionLine(`${run.stdout}\n${run.stderr}`);
   const res = JSON.parse(fs.readFileSync(path.join(outDir, 'result.json'), 'utf8'));
   const base = res.sim.players[0].collected_data.dps;
   const sets = new Map((res.sim.profilesets?.results ?? []).map((r) => [r.name, r]));
-  const results = jobs.map((j) => {
+  const results = jobs.filter((j) => j.control || !unknownIds.has(j.itemId)).map((j) => {
     const r = sets.get(j.name);
     if (!r) return { ...j, status: 'failed', gain: null, gainPct: null };
     const gain = r.mean - base.mean;
@@ -168,7 +200,7 @@ async function runCharacter(profilePath, outDir, { drop, observedWeapons, spec, 
     character: res.sim.players[0].name, spec: res.sim.players[0].specialization,
     metric: 'single-target DPS (Patchwerk), single-item swap vs equipped', baselineDps: Math.round(base.mean), baselineError: Math.round(base.mean_error),
     provenance: {
-      simc: res.version + ' ' + (res.build_date ?? ''), wowBuild: res.game_version ?? meta.wowBuild, raidbotsDataBuild: meta.wowBuild, raidbotsDataHash: meta.contentHash,
+      simc: res.version + ' ' + (res.build_date ?? ''), simcWowBuild: banner?.wowBuild ?? null, simcHotfix: banner?.hotfix ?? null, buildsMatchItemData: buildsMatch(banner?.wowBuild, meta.wowBuild), wowBuild: res.game_version ?? meta.wowBuild, raidbotsDataBuild: meta.wowBuild, raidbotsDataHash: meta.contentHash,
       settings, profileSha: sha(profile), assumedHeroicDrop: { rule: HEROIC_RANK_BY_SEQUENCE, status: 'Derived from Raidbots/guide/log floors; Ethan reported the drops look correct (2026-10-11)' }, unresolvedItems: unresolved,
       candidateCount: jobs.length, skippedAlreadyEquipped: plan.alreadyEquipped, runnerVersion: RUNNER_VERSION, runtimeSeconds: seconds, generatedAt: new Date().toISOString(),
     },
