@@ -310,9 +310,9 @@ local TRACKED_RAID_NAME = "The Venomous Abyss"
 -- it and the live addon recorded nothing (the Test addon's track-all mode caught it).
 local TRACKED_LAIR_ZONE_NAMES = {
   ["The Tidebound Grotto"] = true,
-  -- The Unbinding of Kith'ix opened 2026-10-13 (one boss, like the Grotto). The name is Blizzard's own Journal name; the
-  -- live in-game name/instance type is NOT yet confirmed -- the Grotto reported something different from what was expected.
-  -- If it turns out to be a scenario, its ENCOUNTER_START id (from a real log) must be added to TRACKED_LAIR_ENCOUNTER_IDS.
+  -- The Unbinding of Kith'ix opened 2026-10-13 (one boss, like the Grotto). Confirmed from the game's own combat log
+  -- 2026-10-23: ZONE_CHANGE 3095 "The Unbinding of Kith'ix", Normal (14), encounter 3513. (It still wasn't logged that night:
+  -- the installed addon was 1.13, which predated this entry. The encounter-id match below is the belt-and-braces backup.)
   ["The Unbinding of Kith'ix"] = true,
 }
 
@@ -323,8 +323,8 @@ local TRACKED_LAIR_ZONE_NAMES = {
 -- session, and would otherwise keep capturing into an untracked run walked into
 -- afterward with no fresh prompt to decline.
 -- Encounter ids that count even when the instance name is not one we know: the Lair (3379) and Kith'ix (3513). Kith'ix's
--- encounter was seen live 2026-10-23 but its loot was not logged (addon 1.13 only knew the Grotto's zone name), and its real
--- in-game zone name/instance type is still unconfirmed -- so it is matched by encounter id, which is what the game fires.
+-- encounter was seen live 2026-10-23 but its loot was not logged (addon 1.13 only knew the Grotto's zone name), so it is also
+-- matched by encounter id, which is what the game fires whatever the zone is called.
 local TRACKED_LAIR_ENCOUNTER_IDS = { [3379] = true, [3513] = true }
 
 local function currentRaidDifficultyLabel()

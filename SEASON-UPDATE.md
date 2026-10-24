@@ -48,8 +48,8 @@ Done in the repo (committed locally, **nothing deployed or released**; tests pas
 
 Still open (each needs a decision, live evidence, or approval):
 
-- **Addon release.** Version 1.10 exists in the repo only. Officers get it through a normal release; not done.
-- **Real in-game zone name and instance type.** The addon matches Blizzard's Journal name. The Grotto reported something different from what was expected, so confirm on the first real pull (the Test addon's track-all mode shows it). If Kith'ix turns out to be a scenario, its ENCOUNTER_START id must be added to `TRACKED_LAIR_ENCOUNTER_IDS`.
+- **Addon release.** Done 2026-10-23: v1.1.12 (addon 1.14) and v1.1.13 (app + server loot table). Confirmed by Ethan that it must work now; first real Kith'ix loot capture still to be seen.
+- **Real in-game zone name and instance type.** Source finding 2026-10-23 (WoWCombatLog): `ZONE_CHANGE,3095,"The Unbinding of Kith'ix"`, Normal (14), encounter 3513, group size 18. The Journal name was right. Raid vs scenario instance type is still unconfirmed; the addon also matches encounter 3513 directly.
 - **Warcraft Logs zone filter** (`TIER_ZONE_NAME`, a single value used by `fetchRoster.cjs` and `fetchPullFeedback.cjs`). Check how Kith'ix fights are filed in a real report before changing it. Changing the prod env needs approval.
 - **Boss mechanics** (`electron/dataSources/mechanicReference.cjs`). Left unlisted on purpose (an unlisted boss is skipped safely): the Journal lists the spells but not which are avoidable mistakes, and the file only holds mechanics confirmed that way. Add them from a real log.
 - **Tier name / boss counts** (`src/config.ts`). Unchanged: like the Grotto, the one-boss raid is not part of the 8-boss tier line. Say if you want it counted.
