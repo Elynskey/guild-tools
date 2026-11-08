@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { buildIndex, findCharacter } = require('./foreverLookup.cjs');
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = Date.parse('2026-12-10T00:00:00Z');
+
+const rosterOf = (members) => ({ exportedAt: NOW - DAY, members });
+const rosterMember = (name, extra = {}) => ({ name, level: 12, class: 'PALADIN', rank: 'Member', rankIndex: 3, note: '', online: false, lastOnlineAt: NOW - 2 * DAY, ...extra });
+const item = (itemId, ilvl, extra = {}) => ({ itemId, name: `Item ${itemId}`, ilvl, enchantId: null, gemIds: [], ...extra });
+
+describe('foreverLookup', () => {
+  it('finds a guildmate from the roster alone, whatever the capitals', () => {
+    const idx = buildIndex({ roster: rosterOf([rosterMember('Zarnok Darkfear', { level: 31, class: 'WARRIOR', note: 'Odasa' })]), now: NOW });
+    const r = findCharacter(idx, 'zarnok DARKFEAR');
+    expect(r.found).toBe(true);
+    expect(r.character).toMatchObject({ name: 'Zarnok Darkfear', level: 31, class: 'WARRIOR', rank: 'Member', note: 'Odasa' });
+    expect(Object.keys(r.character.sources)).toEqual(['roster']);
+    expect(r.character.gear).toBeNull();
+  });
+
+  it('says plainly when a character is not found, and suggests close names', () => {
+    const idx = buildIndex({ roster: rosterOf([rosterMember('Zarnok Darkfear'), rosterMember('Zarnak Darkfear'), rosterMember('Tofu Melf')]), now: NOW });
+    const r = findCharacter(idx, 'Zarnuk Darkfear');
+    expect(r.found).toBe(false);
+    expect(r.suggestions.slice(0, 2).sort()).toEqual(['Zarnak Darkfear', 'Zarnok Darkfear']);
+    expect(findCharacter(idx, 'Nobody Atall').suggestions).toEqual([]);
+  });
+
+  it('matches a first name alone only when it is unambiguous', () => {
+    const idx = buildIndex({ roster: rosterOf([rosterMember('Tofu Melf'), rosterMember('Patty Melf'), rosterMember('Inwe Swiftwind')]), now: NOW });
+    expect(findCharacter(idx, 'Inwe').character.name).toBe('Inwe Swiftwind');
+    const many = findCharacter(idx, 'Melf');
+    expect(many.found).toBe(false);
+    expect(many.suggestions.sort()).toEqual(['Patty Melf', 'Tofu Melf']);
+  });
+
+  it('a character who is not in the roster still appears from a self export', () => {
+    const idx = buildIndex({ characterExports: { 'Elishan Lynrel': { name: 'Elishan Lynrel', level: 10, class: 'DRUID', race: 'Windshaper Skyborne', at: NOW - DAY, averageItemLevel: 8, items: { head: item(1, 8) } } }, now: NOW });
+    const c = findCharacter(idx, 'Elishan Lynrel').character;
+    expect(c).toMatchObject({ level: 10, class: 'DRUID', race: 'Windshaper Skyborne' });
+    expect(c.gear.source).toBe('self');
+    expect(c.gear.items.head.itemId).toBe(1);
+    expect(c.rank).toBeNull();
+  });
+
+  it('newer facts win: a self export after the roster export updates the level', () => {
+    const idx = buildIndex({
+      roster: rosterOf([rosterMember('Elishan Lynrel', { level: 10 })]),
+      characterExports: { 'Elishan Lynrel': { name: 'Elishan Lynrel', level: 14, class: 'DRUID', at: NOW, items: {} } },
+      now: NOW,
+    });
+    expect(findCharacter(idx, 'Elishan Lynrel').character.level).toBe(14);
+    const older = buildIndex({
+      roster: rosterOf([rosterMember('Elishan Lynrel', { level: 10 })]),
+      characterExports: { 'Elishan Lynrel': { name: 'Elishan Lynrel', level: 8, class: 'DRUID', at: NOW - 5 * DAY, items: {} } },
+      now: NOW,
+    });
+    expect(findCharacter(older, 'Elishan Lynrel').character.level).toBe(10);
+  });
+
+  it('gear comes from the newest of the self export, the raid snapshot and the API', () => {
+    const base = { characterExports: { 'A B': { name: 'A B', level: 60, class: 'MAGE', at: NOW - 3 * DAY, items: { head: item(1, 100) } } } };
+    const raid = [{ at: NOW - DAY, by: 'Officer One', members: [{ name: 'A B', level: 60, class: 'MAGE', items: { head: item(2, 110) } }], skipped: [] }];
+    let c = findCharacter(buildIndex({ ...base, raidSnapshots: raid, now: NOW }), 'A B').character;
+    expect(c.gear.source).toBe('raid');
+    expect(c.gear.items.head.itemId).toBe(2);
+    expect(c.gear.by).toBe('Officer One');
+    const api = { 'A B': { name: 'A B', level: 60, class: 'MAGE', at: NOW, items: { head: item(3, 120) } } };
+    c = findCharacter(buildIndex({ ...base, raidSnapshots: raid, api, now: NOW }), 'A B').character;
+    expect(c.gear.source).toBe('api');
+    expect(c.gear.items.head.itemId).toBe(3);
+    expect(Object.keys(c.sources).sort()).toEqual(['api', 'raid', 'self']);
+  });
+
+  it('uses the latest raid snapshot that actually saw the character', () => {
+    const raids = [
+      { at: NOW - 2 * DAY, by: 'O', members: [{ name: 'A B', level: 60, class: 'MAGE', items: { head: item(1, 100) } }], skipped: [] },
+      { at: NOW - DAY, by: 'O', members: [{ name: 'C D', level: 60, class: 'MAGE', items: {} }], skipped: [{ name: 'A B', reason: 'out of range' }] },
+    ];
+    const c = findCharacter(buildIndex({ raidSnapshots: raids, now: NOW }), 'A B').character;
+    expect(c.gear.items.head.itemId).toBe(1);
+    expect(c.gear.asOf).toBe(NOW - 2 * DAY);
+  });
+
+  it('works out the average item level and flags gear older than a week as stale', () => {
+    const idx = buildIndex({ characterExports: { 'A B': { name: 'A B', level: 60, class: 'MAGE', at: NOW - 9 * DAY, items: { head: item(1, 100), chest: item(2, 120) } } }, now: NOW });
+    const c = findCharacter(idx, 'A B').character;
+    expect(c.gear.averageItemLevel).toBe(110);
+    expect(c.gear.ageDays).toBe(9);
+    expect(c.gear.stale).toBe(true);
+  });
+
+  it('lists the slots with no enchant (not every slot can take one, so this is a list to look at, not a verdict)', () => {
+    const idx = buildIndex({ characterExports: { 'A B': { name: 'A B', level: 60, class: 'MAGE', at: NOW, items: { head: item(1, 100), chest: item(2, 100, { enchantId: 55, gemIds: [7] }) } } }, now: NOW });
+    const g = findCharacter(idx, 'A B').character.gear;
+    expect(g.unenchanted).toEqual(['head']);
+    expect(g.itemCount).toBe(2);
+  });
+
+  it('never carries an officer note or any unknown field through', () => {
+    const idx = buildIndex({ roster: rosterOf([rosterMember('A B', { officerNote: 'SECRET' })]), now: NOW });
+    expect(JSON.stringify(findCharacter(idx, 'A B'))).not.toContain('SECRET');
+  });
+
+  it('is a pure module: no store, proxy or network', () => {
+    const src = require('node:fs').readFileSync(new URL('./foreverLookup.cjs', import.meta.url), 'utf8');
+    expect(src).not.toMatch(/guildRosterStore|writeFile|saveMembers|proxyClient|fetch\(/);
+  });
+});
