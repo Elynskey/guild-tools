@@ -1340,6 +1340,16 @@ end
 local GAME_CAPTURE_KEEP = 6
 local GAME_CAPTURE_LOOT_PER_BOSS = 60
 local GAME_CAPTURE_MAX_LIST = 200
+-- The raids WoW: Forever opens on 2026-12-09 (Blizzard's raid overview). Their loot is listed whichever tier the journal files them
+-- under, since on a client that shares the retail journal they may not be in the newest tier. Matched case-insensitively by name.
+local GAME_CAPTURE_LOOT_RAID_NAMES = { "barrow deeps", "hyjal summit", "onyxia" }
+local function wantsRaidLoot(name)
+  local lower = tostring(name or ""):lower()
+  for _, wanted in ipairs(GAME_CAPTURE_LOOT_RAID_NAMES) do
+    if lower:find(wanted, 1, true) then return true end
+  end
+  return false
+end
 
 local function resolveGlobalPath(path)
   local v = _G
@@ -1456,7 +1466,7 @@ local function captureSectionJournal()
                 local bossName, _, encounterID = EJ_GetEncounterInfoByIndex(j)
                 if not bossName then break end
                 local boss = { id = encounterID, name = bossName }
-                if newest and EJ_SelectEncounter and EJ_GetNumLoot and C_EncounterJournal and C_EncounterJournal.GetLootInfoByIndex then
+                if (newest or wantsRaidLoot(name)) and EJ_SelectEncounter and EJ_GetNumLoot and C_EncounterJournal and C_EncounterJournal.GetLootInfoByIndex then
                   EJ_SelectEncounter(encounterID)
                   boss.loot = {}
                   for k = 1, math.min(EJ_GetNumLoot() or 0, GAME_CAPTURE_LOOT_PER_BOSS) do

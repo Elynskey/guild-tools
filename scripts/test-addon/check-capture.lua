@@ -81,11 +81,14 @@ GetNumSavedWorldBosses = function() return 0 end
 GetLootMethod = function() return "group", nil, nil end
 GetLootThreshold = function() return 2 end
 GetNumGroupMembers = function() return 1 end
-EJ_GetNumTiers = function() return 1 end
-EJ_SelectTier = function() end
-local ejRaids = { { 1001, "Hyjal Summit" } }
+-- Two tiers: the older one holds a Forever raid name and an unrelated old raid; the newest holds Hyjal Summit.
+EJ_GetNumTiers = function() return 2 end
+local currentTier = 1
+EJ_SelectTier = function(t) currentTier = t end
+local ejRaids = { [1] = { { 1002, "Onyxia's Lair" }, { 1003, "Old Raid" } }, [2] = { { 1001, "Hyjal Summit" } } }
 EJ_GetInstanceByIndex = function(i, isRaid)
-  if isRaid and ejRaids[i] then return ejRaids[i][1], ejRaids[i][2] end
+  local r = isRaid and ejRaids[currentTier][i]
+  if r then return r[1], r[2] end
 end
 EJ_SelectInstance = function() end
 local encounters = { { "Rage Winterchill", "d", 618, 1, "link", 1001 }, { "Anetheron", "d", 619, 2, "link", 1001 } }
@@ -127,9 +130,16 @@ check("difficulties: every id the game names, and only those", c and c.difficult
 check("settings: the chosen dungeon/raid/legacy difficulty ids", c and c.settings.raid == 14 and c.settings.legacyRaid == 3 and c.settings.dungeon == 1)
 check("lockouts: saved raid instances with their reset and progress", c and c.lockouts.instances and c.lockouts.instances[1].name == "Hyjal Summit" and c.lockouts.instances[1].maxPlayers == 20 and c.lockouts.instances[1].numEncounters == 13)
 check("loot: method and threshold", c and c.loot.method == "group" and c.loot.threshold == 2)
-local raid = c and c.journal.raids and c.journal.raids[1]
-check("journal: the raid, its bosses with ids", raid and raid.name == "Hyjal Summit" and #raid.encounters == 2 and raid.encounters[2].id == 619 and raid.encounters[2].name == "Anetheron")
-check("journal: the loot each boss lists", raid and raid.encounters[1].loot and raid.encounters[1].loot[1].itemID == 5 and raid.encounters[1].loot[1].slot == "Head")
+local function findRaid(cap, name)
+  for _, r in ipairs(cap.journal.raids or {}) do if r.name == name then return r end end
+end
+local raid = c and findRaid(c, "Hyjal Summit")
+check("journal: the raid, its bosses with ids", raid and #raid.encounters == 2 and raid.encounters[2].id == 619 and raid.encounters[2].name == "Anetheron")
+check("journal: the loot each boss lists (newest tier)", raid and raid.encounters[1].loot and raid.encounters[1].loot[1].itemID == 5 and raid.encounters[1].loot[1].slot == "Head")
+local onyxia, oldRaid = c and findRaid(c, "Onyxia's Lair"), c and findRaid(c, "Old Raid")
+check("journal: every tier's raids are listed", onyxia and oldRaid and #c.journal.raids == 3, c and tostring(#c.journal.raids))
+check("journal: a Forever raid name gets its loot listed even in an older tier", onyxia and onyxia.encounters[1].loot and onyxia.encounters[1].loot[1].itemID == 5)
+check("journal: an unrelated older raid lists its bosses but not their loot", oldRaid and #oldRaid.encounters == 2 and oldRaid.encounters[1].loot == nil)
 check("api: which functions this client has", c and c.api["EJ_GetInstanceByIndex"] == true and c.api["C_LootHistory"] == false)
 check("guild: name and rank", c and c.guild.name == "Casual Raid Days" and c.guild.rankName == "Officer")
 check("only plain data is saved (no functions)", c and onlyPlain(c))
@@ -141,7 +151,7 @@ SlashCmdList["GUILDTOOLSLOOTTEST"]("capture after error")
 caps = GuildToolsLootTestDB.gameCaptures
 c = caps[#caps]
 check("a failing API is recorded as an error for that section only", type(c.lockouts) == "string" and c.lockouts:find("boom", 1, true) ~= nil, tostring(c.lockouts))
-check("...and every other section is still captured", c.client.interface == 16001 and c.journal.raids[1].name == "Hyjal Summit" and c.loot.method == "group")
+check("...and every other section is still captured", c.client.interface == 16001 and findRaid(c, "Hyjal Summit") ~= nil and c.loot.method == "group")
 check("...and the message counts the error", last():find("1 error", 1, true) ~= nil, last())
 
 -- No label, and the list is capped.
