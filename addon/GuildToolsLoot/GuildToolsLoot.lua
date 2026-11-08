@@ -353,10 +353,26 @@ local TRACKED_LAIR_ZONE_NAMES = {
 -- matched by encounter id, which is what the game fires whatever the zone is called.
 local TRACKED_LAIR_ENCOUNTER_IDS = { [3379] = true, [3513] = true }
 
+-- World of Warcraft: Forever runs on the modern client with its own interface number, 16xxx (16001 at launch, read from the addons
+-- installed in its game folder 2026-11-07), so it is told apart from retail (12xxxx) by that. Its three raids (Barrow Deeps 10,
+-- Hyjal Summit 20, Onyxia's Lair 40) open 2026-12-09 and the guild runs all of them, so on a Forever client every raid instance
+-- counts, except Raid Finder. Their in-game names and difficulty ids are not confirmed yet, which is why this is not a name list.
+-- Unknown difficulty ids are labelled "Normal" so the app's per-difficulty 2-win cap still has a bucket to count them in.
+local function isForeverClient()
+  if not GetBuildInfo then return false end
+  local interface = select(4, GetBuildInfo())
+  return type(interface) == "number" and interface >= 16000 and interface < 17000
+end
+local RAID_FINDER_DIFFICULTY_IDS = { [7] = true, [17] = true }
+
 local function currentRaidDifficultyLabel()
   local inInstance, instanceType = IsInInstance()
   if not inInstance or instanceType ~= "raid" then return nil end
   local name, _, difficultyID = GetInstanceInfo()
+  if isForeverClient() then
+    if RAID_FINDER_DIFFICULTY_IDS[difficultyID] then return nil end
+    return DIFFICULTY_LABEL[difficultyID] or "Normal"
+  end
   if name ~= TRACKED_RAID_NAME and not TRACKED_LAIR_ZONE_NAMES[name] and not TRACKED_LAIR_ENCOUNTER_IDS[currentEncounterID] then return nil end
   return DIFFICULTY_LABEL[difficultyID]
 end

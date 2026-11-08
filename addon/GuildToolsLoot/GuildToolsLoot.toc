@@ -1,8 +1,8 @@
-## Interface: 120105
+## Interface: 120105, 16001
 ## Title: Guild Tools Loot
 ## Notes: Logs Need-roll loot wins (and item trades you're part of) for Casual Raid Days' Guild Tools desktop app. Installed/updated automatically from Guild Tools -- edits here get overwritten on the next update.
 ## Author: Casual Raid Days
-## Version: 1.17
+## Version: 1.18
 ## SavedVariables: GuildToolsLootDB
 ## IconTexture: Interface\AddOns\GuildToolsLoot\crd-logo
 

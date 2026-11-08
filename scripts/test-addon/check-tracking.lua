@@ -787,5 +787,38 @@ LoggingChat = function(on) state = on end
 out = say("GUILDTOOLSLOOTTEST", "help")
 check("help lists sync and flushtest", out:find("sync") and out:find("flushtest"), "")
 
+-- =========================== WoW: Forever (interface 16xxx) ===========================
+-- Forever runs on the modern client with interface 16001 (read from the addons installed in its own game folder, 2026-11-07).
+-- Its raids (Barrow Deeps 10, Hyjal Summit 20, Onyxia's Lair 40) open 2026-12-09, so the real in-game names and difficulty ids are
+-- not confirmed: on a Forever client every raid instance counts, except Raid Finder, and the retail raid-name gate does not apply.
+local realBuildInfo = GetBuildInfo
+GetBuildInfo = function() return "1.60.1", "70399", "Nov 4 2026", 16001 end
+GuildToolsLootDB.records = {}
+for _, raidName in ipairs({ "Barrow Deeps", "Hyjal Summit", "Onyxia's Lair" }) do
+  local before = #GuildToolsLootDB.records
+  zone(true, "raid", raidName, 14)
+  realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 9000 + n, raidName .. " Boss")
+  win(realFrame, "Alpha")
+  check("Forever: REAL addon records " .. raidName, #GuildToolsLootDB.records == before + 1, tostring(#GuildToolsLootDB.records - before))
+end
+local foreverRec = GuildToolsLootDB.records[#GuildToolsLootDB.records]
+check("...with a Normal/Heroic label the app understands", foreverRec.difficulty == "Normal", tostring(foreverRec.difficulty))
+local beforeOdd = #GuildToolsLootDB.records
+zone(true, "raid", "Hyjal Summit", 3) -- an older-style raid difficulty id the retail list does not know
+win(realFrame, "Alpha")
+check("Forever: a raid difficulty id we do not know still records", #GuildToolsLootDB.records == beforeOdd + 1, tostring(#GuildToolsLootDB.records - beforeOdd))
+zone(true, "raid", "Hyjal Summit", 17)
+win(realFrame, "Alpha")
+check("Forever: Raid Finder still does not record", #GuildToolsLootDB.records == beforeOdd + 1, tostring(#GuildToolsLootDB.records - beforeOdd))
+GuildToolsLootDB.encounterContext = {} -- a remembered raid pull would otherwise vouch for a win resolved after leaving the raid (by design, addon 1.16)
+zone(true, "party", "Some Forever Dungeon", 1)
+win(realFrame, "Alpha")
+check("Forever: a dungeon does not record", #GuildToolsLootDB.records == beforeOdd + 1, tostring(#GuildToolsLootDB.records - beforeOdd))
+GetBuildInfo = function() return "12.1.5", "70688", "Oct 2026", 120105 end
+zone(true, "raid", "Hyjal Summit", 14)
+win(realFrame, "Alpha")
+check("Retail client: the same raid name is still ignored (the retail gate is unchanged)", #GuildToolsLootDB.records == beforeOdd + 1, tostring(#GuildToolsLootDB.records - beforeOdd))
+GetBuildInfo = realBuildInfo
+
 print(string.format("\n%d checks, %d failed", checks, failed))
 os.exit(failed == 0 and 0 or 1)
