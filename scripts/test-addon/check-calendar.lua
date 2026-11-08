@@ -44,6 +44,11 @@ IsInInstance = function() return env.inInstance, env.instanceType end
 GetInstanceInfo = function() return env.name, env.instanceType, env.difficultyID, "", 5, 0, false, 999 end
 local DIFFICULTY_NAMES = { [14] = "Normal", [15] = "Heroic", [16] = "Mythic", [17] = "Raid Finder", [23] = "Mythic", [208] = "Delves" }
 GetDifficultyInfo = function(id) return DIFFICULTY_NAMES[id] end
+-- what "Save my character" reads (it runs when every test button is pressed)
+GetInventoryItemLink = function() return nil end
+UnitClass = UnitClass or function() return "Warrior", "WARRIOR" end
+UnitRace = UnitRace or function() return "Human", "Human" end
+UnitLevel = UnitLevel or function() return 60 end
 GetItemInfoInstant = function() return 25, "Weapon", "One-Handed Swords", "INVTYPE_WEAPON", 0, 2, 7 end
 GetItemInfo = function() return "Worn Shortsword", nil, 1, 1, 1, "Weapon", "Swords", 1, "INVTYPE_WEAPON" end
 INVTYPE_WEAPON = "One-Hand"
@@ -237,7 +242,7 @@ local panel = nil
 for i = before + 1, #frames do
   if rawget(frames[i], "testButtons") then panel = frames[i] end
 end
-check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 16, panel and tostring(#panel.testButtons) or "no window")
+check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 17, panel and tostring(#panel.testButtons) or "no window")
 local broken = {}
 for _, b in ipairs((panel and panel.testButtons) or {}) do
   local onClick = b.scripts.OnClick

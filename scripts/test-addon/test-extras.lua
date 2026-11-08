@@ -17,6 +17,7 @@
 --   /gtloottest raid                 capture who's in your raid/party now (also automatic when it changes), for M+ Comp
 --   /gtloottest roster               export the guild roster (ranks, public notes, last online) for Guild Roster
 --   /gtloottest capture [label]      save what this client says: build, difficulties, lockouts, loot method, journal raids/bosses, APIs
+--   /gtloottest character            save this character's gear, level and race under its whole name (Forever player lookup)
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -1564,6 +1565,83 @@ local function captureGameData(msg)
   announce(string.format("captured %d sections as \"%s\" (%d error%s). /reload to write it to disk, then tell Claude. Lockouts can fill in a moment after the first capture -- run it twice if they look empty.", capture.sections, label, capture.errors, capture.errors == 1 and "" or "s"))
 end
 
+-- /gtloottest character: save this character's own gear, level, race and guild under its whole name, for the Forever player lookup
+-- (scripts/forever-lookup.cjs reads GuildToolsLootTestDB.characterExports). On WoW: Forever there are no realms: a character is a unique
+-- two-word name and UnitFullName hands back the two words as name and "realm", so the key is "First Last"; on retail it is Name-Realm.
+-- Only the character you are logged in as can be read this way; /gtloottest raidgear inspects other people in the raid.
+-- Slots that hold nothing are skipped, the cosmetic shirt and tabard are not saved, and a missing item-level API leaves ilvl empty.
+local CHARACTER_SLOTS = {
+  head = 1, neck = 2, shoulder = 3, chest = 5, waist = 6, legs = 7, feet = 8, wrist = 9, hands = 10,
+  finger1 = 11, finger2 = 12, trinket1 = 13, trinket2 = 14, back = 15, mainhand = 16, offhand = 17, ranged = 18,
+}
+
+local function unitFullCharacterName(unit)
+  local name, second = UnitFullName(unit)
+  if not name then return nil end
+  if second and second ~= "" then
+    return name .. (isForeverClient() and " " or "-") .. second
+  end
+  return name
+end
+
+local function readEquippedItem(unit, slotId)
+  local link = GetInventoryItemLink(unit, slotId)
+  if not link then return nil end
+  local itemId, enchant, gem1, gem2, gem3, gem4 = link:match("item:(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*)")
+  itemId = tonumber(itemId)
+  if not itemId then return nil end
+  local gems = {}
+  for _, g in ipairs({ gem1, gem2, gem3, gem4 }) do
+    if g and g ~= "" and tonumber(g) and tonumber(g) > 0 then gems[#gems + 1] = tonumber(g) end
+  end
+  local ilvl
+  local detailed = (C_Item and C_Item.GetDetailedItemLevelInfo) or GetDetailedItemLevelInfo
+  if detailed then
+    local ok, value = pcall(detailed, link)
+    if ok and type(value) == "number" then ilvl = value end
+  end
+  local enchantId = tonumber(enchant)
+  return {
+    itemId = itemId, name = link:match("%[(.-)%]"), ilvl = ilvl,
+    enchantId = (enchantId and enchantId > 0) and enchantId or nil, gemIds = gems, link = link,
+  }
+end
+
+--- Reads the gear a unit is wearing as { slotName = item }. Used for yourself here and for inspected raid members later.
+local function readEquipment(unit)
+  local items, count = {}, 0
+  for slotName, slotId in pairs(CHARACTER_SLOTS) do
+    local item = readEquippedItem(unit, slotId)
+    if item then items[slotName] = item; count = count + 1 end
+  end
+  return items, count
+end
+
+local function characterExportCommand()
+  local key = unitFullCharacterName("player")
+  if not key then
+    announce("could not read this character's name -- nothing saved.")
+    return
+  end
+  local items, count = readEquipment("player")
+  local specName
+  if GetSpecialization and GetSpecializationInfo then
+    local okSpec, index = pcall(GetSpecialization)
+    if okSpec and index then
+      local okInfo, _, name = pcall(GetSpecializationInfo, index)
+      if okInfo then specName = name end
+    end
+  end
+  local _, classFile = UnitClass("player")
+  local guildName = IsInGuild and IsInGuild() and (GetGuildInfo("player")) or nil
+  GuildToolsLootTestDB.characterExports = GuildToolsLootTestDB.characterExports or {}
+  GuildToolsLootTestDB.characterExports[key] = {
+    name = key, level = UnitLevel("player"), class = classFile, race = (UnitRace("player")), spec = specName,
+    guild = guildName, at = time(), averageItemLevel = GetAverageItemLevel and (GetAverageItemLevel()) or nil, items = items,
+  }
+  announce(string.format("saved %s: %d items, level %s. /reload to write it to disk; then Claude can look this character up.", key, count, tostring(UnitLevel("player"))))
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1583,6 +1661,7 @@ local function testHelp()
   announce("  /gtloottest raid                        -- capture who's in your raid/party now (also automatic when it changes), for M+ Comp")
   announce("  /gtloottest roster                      -- export the guild roster (ranks, public notes, last online) for Guild Roster")
   announce("  /gtloottest capture [label]             -- save what this client says: build, difficulties, lockouts, loot method, journal raids and bosses, APIs")
+  announce("  /gtloottest character                   -- save this character's gear, level and race under its whole name (for the Forever player lookup)")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1626,6 +1705,8 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     rosterExportCommand()
   elseif arg == "capture" then
     captureGameData(msg) -- the original text, so the label keeps its capitals
+  elseif arg == "character" then
+    characterExportCommand()
   elseif arg == "help" then
     testHelp()
   else
@@ -1661,6 +1742,7 @@ do
     } },
     { title = "Game data", buttons = {
       { "Capture game data", function() captureGameData("capture") end },
+      { "Save my character", function() characterExportCommand() end },
     } },
     { title = "Sync with Guild Tools", buttons = {
       { "Sync now (/reload)", function() syncNow() end },
