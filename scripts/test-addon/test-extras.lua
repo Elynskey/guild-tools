@@ -1618,6 +1618,34 @@ local function readEquipment(unit)
   return items, count
 end
 
+-- Items a raid needs every player to carry. Onyxia's Lair needs the Drakefire Amulet in each raider's bags (Blizzard's raid overview,
+-- 2026-11-07); the others have attunement too, so add their item names here when they are known. The export records what it checked and
+-- whether it could look at all, so "does not have it" is never confused with "could not scan".
+local ATTUNEMENT_ITEM_NAMES = { "Drakefire Amulet" }
+
+local function scanAttunement()
+  local out = { scanned = false, checked = {}, found = {} }
+  for _, wanted in ipairs(ATTUNEMENT_ITEM_NAMES) do out.checked[#out.checked + 1] = wanted end
+  if not (C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo) then return out end
+  out.scanned = true
+  for bag = 0, (NUM_BAG_SLOTS or 4) + 1 do -- the backpack, the bag slots, and the reagent bag
+    for slot = 1, (C_Container.GetContainerNumSlots(bag) or 0) do
+      local info = C_Container.GetContainerItemInfo(bag, slot)
+      local name = info and ((info.hyperlink and info.hyperlink:match("%[(.-)%]")) or info.itemName)
+      if name then
+        for _, wanted in ipairs(ATTUNEMENT_ITEM_NAMES) do
+          if name:lower() == wanted:lower() then
+            local entry = out.found[wanted] or { itemId = info.itemID, count = 0 }
+            entry.count = entry.count + (info.stackCount or 1)
+            out.found[wanted] = entry
+          end
+        end
+      end
+    end
+  end
+  return out
+end
+
 local function characterExportCommand()
   local key = unitFullCharacterName("player")
   if not key then
@@ -1635,12 +1663,17 @@ local function characterExportCommand()
   end
   local _, classFile = UnitClass("player")
   local guildName = IsInGuild and IsInGuild() and (GetGuildInfo("player")) or nil
+  local attunement = scanAttunement()
   GuildToolsLootTestDB.characterExports = GuildToolsLootTestDB.characterExports or {}
   GuildToolsLootTestDB.characterExports[key] = {
     name = key, level = UnitLevel("player"), class = classFile, race = (UnitRace("player")), spec = specName,
-    guild = guildName, at = time(), averageItemLevel = GetAverageItemLevel and (GetAverageItemLevel()) or nil, items = items,
+    guild = guildName, at = time(), averageItemLevel = GetAverageItemLevel and (GetAverageItemLevel()) or nil, items = items, attunement = attunement,
   }
-  announce(string.format("saved %s: %d items, level %s. /reload to write it to disk; then Claude can look this character up.", key, count, tostring(UnitLevel("player"))))
+  local attuneText = ""
+  for _, wanted in ipairs(attunement.checked) do
+    attuneText = attuneText .. string.format(" %s: %s.", wanted, not attunement.scanned and "could not check the bags" or attunement.found[wanted] and "in your bags" or "NOT in your bags")
+  end
+  announce(string.format("saved %s: %d items, level %s.%s /reload to write it to disk; then Claude can look this character up.", key, count, tostring(UnitLevel("player")), attuneText))
 end
 
 -- /gtloottest raidgear: save the gear of everyone in your party or raid who is in inspect range, for the Forever player lookup. Inspects

@@ -61,6 +61,32 @@ function normalizeAddonData({ characterExports, raidSnapshots }) {
 }
 
 /**
+ * What the latest self export says about the items a raid needs every player to carry (the Drakefire Amulet for Onyxia's Lair).
+ * checks[item] is true (found in the bags), false (looked, not there) or null (the addon could not look at the bags).
+ * null overall when the character has no self export that carries the check.
+ */
+function summariseAttunement(latest, now) {
+  if (!latest?.data) return null;
+  const data = latest.data;
+  const found = data.found ?? {};
+  const checks = {};
+  for (const item of Array.isArray(data.checked) ? data.checked : Object.values(data.checked ?? {})) checks[item] = data.scanned ? !!found[item] : null;
+  const ageDays = Math.floor((now - latest.asOf) / DAY_MS);
+  return { asOf: latest.asOf, ageDays, stale: ageDays > STALE_AFTER_DAYS, checks };
+}
+
+/** Who has the item, who does not, and who is unknown (no self export, an older one, or a failed bag scan). Sorted by name. */
+function attunementReport(index, item) {
+  const out = { item, yes: [], no: [], unknown: [] };
+  for (const c of index.values()) {
+    const answer = c.attunement?.checks?.[item];
+    (answer === true ? out.yes : answer === false ? out.no : out.unknown).push(c.name);
+  }
+  for (const list of [out.yes, out.no, out.unknown]) list.sort((a, b) => a.localeCompare(b));
+  return out;
+}
+
+/**
  * @param {{ roster?: object, characterExports?: Record<string, object>, raidSnapshots?: object[], api?: Record<string, object>, now?: number }} src
  *   roster: the output of foreverRoster.buildForeverRoster. characterExports / api: name -> { name, level, class, race?, at, averageItemLevel?, items }.
  *   raidSnapshots: [{ at, by, members: [{ name, level, class, items }], skipped: [{ name, reason }] }].
@@ -69,7 +95,7 @@ function buildIndex({ roster, characterExports, raidSnapshots, api, now = Date.n
   const byKey = new Map();
   const entry = (name) => {
     const k = keyOf(name);
-    if (!byKey.has(k)) byKey.set(k, { name: String(name).trim().replace(/\s+/g, ' '), facts: [], gear: [], roster: null });
+    if (!byKey.has(k)) byKey.set(k, { name: String(name).trim().replace(/\s+/g, ' '), facts: [], gear: [], attune: [], roster: null });
     return byKey.get(k);
   };
 
@@ -86,6 +112,7 @@ function buildIndex({ roster, characterExports, raidSnapshots, api, now = Date.n
       e.facts.push({ source, asOf: c.at ?? 0, level: c.level, class: c.class, race: c.race ?? null });
       const gear = summariseGear(c.items, c.at ?? 0, source, null, now);
       if (gear) e.gear.push(gear);
+      if (source === 'self' && c.attunement) e.attune.push({ asOf: c.at ?? 0, data: c.attunement });
     }
   };
   addExport('self', characterExports);
@@ -111,6 +138,7 @@ function buildIndex({ roster, characterExports, raidSnapshots, api, now = Date.n
     for (const g of e.gear) if (g.by) sources[g.source] = { ...sources[g.source], by: g.by };
     const ordered = Object.fromEntries(Object.entries(sources).sort((a, b) => rank(a[0]) - rank(b[0])).map(([s, v]) => [s, v]));
     const gear = [...e.gear].sort(newest)[0] ?? null;
+    const attunement = summariseAttunement([...e.attune].sort((x, y) => y.asOf - x.asOf)[0], now);
     const r = e.roster;
     index.set(k, {
       name: e.name,
@@ -124,6 +152,7 @@ function buildIndex({ roster, characterExports, raidSnapshots, api, now = Date.n
       lastOnlineAt: r?.lastOnlineAt ?? null,
       sources: ordered,
       gear,
+      attunement,
     });
   }
   return index;
@@ -149,4 +178,4 @@ function findCharacter(index, query) {
   return { found: false, suggestions: close.slice(0, MAX_SUGGESTIONS).map((x) => x.n) };
 }
 
-module.exports = { buildIndex, findCharacter, normalizeAddonData, STALE_AFTER_DAYS };
+module.exports = { buildIndex, findCharacter, normalizeAddonData, attunementReport, STALE_AFTER_DAYS };

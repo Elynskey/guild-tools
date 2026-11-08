@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { buildIndex, findCharacter, normalizeAddonData } = require('./foreverLookup.cjs');
+const { buildIndex, findCharacter, normalizeAddonData, attunementReport } = require('./foreverLookup.cjs');
 const { loadIndex } = require('../../scripts/forever-lookup.cjs');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -128,6 +128,39 @@ describe('foreverLookup', () => {
     expect(counts).toMatchObject({ self: 1, raid: 1 });
     expect(c.gear.ageDays).toBe(0);
     expect(c.gear.stale).toBe(false);
+  });
+
+  describe('attunement (Onyxia needs the Drakefire Amulet in the bags of every raider)', () => {
+    const att = (found, scanned = true) => ({ scanned, checked: ['Drakefire Amulet'], found });
+    const self = (name, attunement) => [name, { name, level: 60, class: 'MAGE', at: NOW - DAY, items: {}, ...(attunement ? { attunement } : {}) }];
+    const exportsOf = (...pairs) => Object.fromEntries(pairs);
+
+    it('says yes, no or unknown from the latest self export', () => {
+      const idx = buildIndex({
+        characterExports: exportsOf(self('A B', att({ 'Drakefire Amulet': { itemId: 16309, count: 1 } })), self('C D', att({})), self('E F', att({}, false)), self('G H', null)),
+        now: NOW,
+      });
+      expect(findCharacter(idx, 'A B').character.attunement.checks['Drakefire Amulet']).toBe(true);
+      expect(findCharacter(idx, 'C D').character.attunement.checks['Drakefire Amulet']).toBe(false);
+      expect(findCharacter(idx, 'E F').character.attunement.checks['Drakefire Amulet']).toBeNull(); // the addon could not look at the bags
+      expect(findCharacter(idx, 'G H').character.attunement).toBeNull(); // an older export without the check
+    });
+
+    it('carries how old the answer is', () => {
+      const idx = buildIndex({ characterExports: { 'A B': { name: 'A B', level: 60, class: 'MAGE', at: NOW - 9 * DAY, items: {}, attunement: att({}) } }, now: NOW });
+      const a = findCharacter(idx, 'A B').character.attunement;
+      expect(a.ageDays).toBe(9);
+      expect(a.stale).toBe(true);
+    });
+
+    it('reports who has the item, who does not, and who is unknown (guildmates with no self export are unknown)', () => {
+      const idx = buildIndex({
+        roster: rosterOf([rosterMember('A B'), rosterMember('C D'), rosterMember('E F'), rosterMember('Z Z')]),
+        characterExports: exportsOf(self('A B', att({ 'Drakefire Amulet': { itemId: 16309, count: 1 } })), self('C D', att({})), self('E F', att({}, false))),
+        now: NOW,
+      });
+      expect(attunementReport(idx, 'Drakefire Amulet')).toEqual({ item: 'Drakefire Amulet', yes: ['A B'], no: ['C D'], unknown: ['E F', 'Z Z'] });
+    });
   });
 
   it('is a pure module: no store, proxy or network', () => {

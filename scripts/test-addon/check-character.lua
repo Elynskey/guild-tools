@@ -109,6 +109,24 @@ check("weapon slots use plain names", c and c.items.mainhand and c.items.mainhan
 check("only plain data is saved", c and onlyPlain(c))
 check("says what it saved and to /reload", last():find("3 items", 1, true) ~= nil and last():find("/reload", 1, true) ~= nil, last())
 
+-- Attunement: Onyxia's Lair needs the Drakefire Amulet in the bags of every raider. The export says whether it is there, and whether it could look.
+check("without a bag API the export says it could not scan (not 'does not have it')", c and c.attunement and c.attunement.scanned == false and c.attunement.checked[1] == "Drakefire Amulet" and next(c.attunement.found) == nil)
+local bags = { [0] = { [1] = { itemID = 4540, hyperlink = itemLink(4540), stackCount = 5 } } }
+C_Container = {
+  GetContainerNumSlots = function(bag) return bags[bag] and 4 or 0 end,
+  GetContainerItemInfo = function(bag, slot) return bags[bag] and bags[bag][slot] end,
+}
+SlashCmdList["GUILDTOOLSLOOTTEST"]("character")
+local att = GuildToolsLootTestDB.characterExports["Elishan Lynrel"].attunement
+check("with a bag API and no amulet it scanned and found nothing", att.scanned == true and next(att.found) == nil)
+bags[0][2] = { itemID = 16309, hyperlink = "|cffa335ee|Hitem:16309::::::::60:0::::::|h[Drakefire Amulet]|h|r", stackCount = 1 }
+bags[1] = { [3] = { itemID = 16309, hyperlink = "|cffa335ee|Hitem:16309::::::::60:0::::::|h[Drakefire Amulet]|h|r", stackCount = 1 } }
+SlashCmdList["GUILDTOOLSLOOTTEST"]("character")
+att = GuildToolsLootTestDB.characterExports["Elishan Lynrel"].attunement
+check("it finds the Drakefire Amulet in the bags, with its item id and how many", att.scanned == true and att.found["Drakefire Amulet"] and att.found["Drakefire Amulet"].itemId == 16309 and att.found["Drakefire Amulet"].count == 2)
+check("the attunement data is plain data", onlyPlain(att))
+C_Container = nil
+
 -- Running it again replaces the same character's entry; it does not stack.
 worn[5] = itemLink(2005, 77)
 ILVL[2005] = 20

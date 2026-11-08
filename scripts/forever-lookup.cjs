@@ -2,6 +2,7 @@
 //
 //   node scripts/forever-lookup.cjs "Zarnok Darkfear"      one character (any capitals; a lone first or last name works if unique)
 //   node scripts/forever-lookup.cjs --list                  what the lookup knows: counts per source
+//   node scripts/forever-lookup.cjs --attunement [item]     who has the Drakefire Amulet (or another item) in their bags, who does not, who is unknown
 //   options: --file <GuildToolsLootTest.lua>   (default: the newest one under the Forever game folder)
 //
 // Sources, all read from the Test addon's saved variables on the Forever client:
@@ -13,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { readLuaVariable } = require('../electron/dataSources/luaTableReader.cjs');
 const { parseForeverRoster, buildForeverRoster } = require('../electron/dataSources/foreverRoster.cjs');
-const { buildIndex, findCharacter, normalizeAddonData } = require('../electron/dataSources/foreverLookup.cjs');
+const { buildIndex, findCharacter, normalizeAddonData, attunementReport } = require('../electron/dataSources/foreverLookup.cjs');
 
 const FOREVER_DIR = process.env.WOW_FOREVER_DIR || 'C:\\Program Files (x86)\\World of Warcraft\\_forever_';
 
@@ -64,6 +65,12 @@ function describe(c, now = Date.now()) {
   } else {
     lines.push('  Gear: not known (no self export or raid snapshot yet)');
   }
+  if (c.attunement) {
+    const parts = Object.entries(c.attunement.checks).map(([item, v]) => `${item} ${v === true ? 'YES' : v === false ? 'NO' : 'unknown (could not scan the bags)'}`);
+    lines.push(`  Attunement: ${parts.join(', ')} (${ago(c.attunement.asOf, now)}${c.attunement.stale ? ', STALE' : ''})`);
+  } else {
+    lines.push('  Attunement: unknown (run /gtloottest character on this character)');
+  }
   lines.push(`  Sources: ${Object.entries(c.sources).map(([s, v]) => `${s} (${ago(v.asOf, now)})`).join(', ')}`);
   return lines.join('\n');
 }
@@ -79,6 +86,15 @@ function main() {
   const { index, counts } = loadIndex(fs.readFileSync(file, 'utf8'));
   if (argv.includes('--list')) {
     console.log(`${index.size} characters known. Roster ${counts.roster}, self exports ${counts.self}, raid snapshots ${counts.raid}.`);
+    return;
+  }
+  if (argv.includes('--attunement')) {
+    const i = argv.indexOf('--attunement');
+    const item = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : 'Drakefire Amulet';
+    const r = attunementReport(index, item);
+    console.log(`${r.item}: ${r.yes.length} have it, ${r.no.length} do not, ${r.unknown.length} unknown (no recent self export or the bags could not be read).`);
+    if (r.yes.length) console.log(`  Have it: ${r.yes.join(', ')}`);
+    if (r.no.length) console.log(`  Do not: ${r.no.join(', ')}`);
     return;
   }
   const query = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--file').join(' ');
