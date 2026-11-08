@@ -1377,6 +1377,10 @@ local function captureSectionClient()
     version = version, build = build, buildDate = buildDate, interface = interface,
     locale = GetLocale and GetLocale() or nil, projectId = WOW_PROJECT_ID,
     name = name, realm = (realm and realm ~= "") and realm or (GetRealmName and GetRealmName() or nil),
+    -- The same facts, unmixed: on WoW: Forever there are no realms, a character is "First Last", and UnitFullName's second value is
+    -- the last name, not a realm. The real ruleset/realm string is what GetRealmName reports.
+    unitName = UnitName("player"), fullNameSecondPart = realm, displayName = GetUnitName and GetUnitName("player", true) or nil,
+    realmName = GetRealmName and GetRealmName() or nil, normalizedRealm = GetNormalizedRealmName and GetNormalizedRealmName() or nil,
     class = classFile, race = (UnitRace("player")), level = UnitLevel("player"), faction = (UnitFactionGroup("player")),
   }
 end

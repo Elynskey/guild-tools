@@ -1,9 +1,14 @@
-const { parseExport, estimateLastOnline, splitFullName } = require('./guildRosterImport.cjs');
+const { parseExport, estimateLastOnline } = require('./guildRosterImport.cjs');
 
 // The Forever roster: who in the guild plays World of Warcraft: Forever, from the Test addon's guild export
 // (/gtloottest roster, then /reload, run on the Forever client). Deliberately separate from the retail Guild Roster:
 // that store is keyed by Blizzard character id and holds the retail guild, and a Forever character list has no
 // place in it (see scripts/forever-roster.cjs, which writes its own file). Pure: no store, proxy or file access here.
+//
+// Forever has NO realms: players choose a ruleset (one big shared space per region) and a character is a unique two-word name,
+// "First Last" (found 2026-11-07 from its guild roster; the retail Name-Realm split would mislabel the last name as a realm). So a
+// member is identified by the full name alone, and nothing here carries a realm. The addon writes the exporter as "First-Last"
+// (it joins UnitFullName's two values with a hyphen), which is turned back into a space.
 //
 // Raid sizes are from Blizzard's own raid overview (the raids open 2026-12-09). The level cap is 60.
 // The public note is kept raw. A main/alt parser is not built for Forever: the retail one is still awaiting the
@@ -24,16 +29,17 @@ function parseForeverRoster(source) {
  */
 function buildForeverRoster(exp, { now = Date.now(), activeDays = 30 } = {}) {
   const exportedAtMs = exp.exportedAt * 1000;
-  const exporterRealm = splitFullName(String(exp.exportedBy ?? ''), '').realm;
   const members = exp.members
     .filter((e) => e?.name)
     .map((e) => {
-      const { name, realm } = splitFullName(String(e.name), exporterRealm);
+      const name = String(e.name).trim();
+      const [givenName, ...rest] = name.split(/\s+/);
       const lastOnlineAt = estimateLastOnline(e, exportedAtMs);
       const level = Number.isFinite(e.level) ? e.level : null;
       return {
         name,
-        realm,
+        givenName,
+        surname: rest.join(' '),
         rankIndex: Number.isInteger(e.rankIndex) ? e.rankIndex : null,
         rank: e.rankName ?? null,
         level,
@@ -57,7 +63,7 @@ function buildForeverRoster(exp, { now = Date.now(), activeDays = 30 } = {}) {
   return {
     game: 'forever',
     exportedAt: exportedAtMs,
-    exportedBy: exp.exportedBy ?? null,
+    exportedBy: exp.exportedBy ? String(exp.exportedBy).replace(/-/g, ' ') : null,
     activeDays,
     members,
     summary: { total: members.length, atCap: members.filter((m) => m.atCap).length, ready: ready.length, readyByClass, raids },

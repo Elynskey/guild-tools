@@ -61,7 +61,11 @@ UnitClass = function() return "Warrior", "WARRIOR" end
 UnitRace = function() return "Human", "Human" end
 UnitLevel = function() return 60 end
 UnitFactionGroup = function() return "Alliance", "Alliance" end
-UnitFullName = function() return "Elishan", "Lynrel" end
+UnitFullName = function() return "Elishan", "Lynrel" end -- Forever: the character is "Elishan Lynrel"; there are no realms
+UnitName = function() return "Elishan" end
+GetUnitName = function() return "Elishan Lynrel" end
+GetRealmName = function() return "CAMWOWUS2Realm5PvE" end
+GetNormalizedRealmName = function() return "CAMWOWUS2Realm5PvE" end
 IsInGuild = function() return true end
 GetGuildInfo = function() return "Casual Raid Days", "Officer", 1, "Lynrel" end
 GetZoneText = function() return "Mount Hyjal" end
@@ -124,6 +128,7 @@ local c = caps and caps[#caps]
 check("saves a capture with the label and a time", c and c.label == "first look" and c.at, c and tostring(c.label))
 check("has every section", c and c.client and c.location and c.difficulties and c.settings and c.lockouts and c.loot and c.journal and c.api and c.guild and c.group)
 check("client: the interface number and build the game reports", c and c.client.interface == 16001 and c.client.build == "70399" and c.client.version == "1.60.1")
+check("client: the name parts, the display name and the real realm string, each on its own", c and c.client.unitName == "Elishan" and c.client.fullNameSecondPart == "Lynrel" and c.client.displayName == "Elishan Lynrel" and c.client.realmName == "CAMWOWUS2Realm5PvE" and c.client.normalizedRealm == "CAMWOWUS2Realm5PvE")
 check("client: who and what the player is", c and c.client.class == "WARRIOR" and c.client.level == 60 and c.client.realm == "Lynrel")
 check("location: the instance as the game names it", c and c.location.name == "Hyjal Summit" and c.location.difficultyID == 9 and c.location.maxPlayers == 40 and c.location.instanceID == 534)
 check("difficulties: every id the game names, and only those", c and c.difficulties["14"] and c.difficulties["14"].name == "Normal" and c.difficulties["9"].name == "40 Player" and c.difficulties["2"] == nil)

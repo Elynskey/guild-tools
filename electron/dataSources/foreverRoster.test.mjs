@@ -41,8 +41,8 @@ describe('foreverRoster', () => {
   });
 
   it('parses the addon export from the saved variables', () => {
-    const exp = parseForeverRoster(exportSource([member('Elishan-Lynrel', { online: true })]));
-    expect(exp.exportedBy).toBe('Elishan-Lynrel');
+    const exp = parseForeverRoster(exportSource([member('Elishan Lynrel', { online: true })]));
+    expect(exp.exportedBy).toBe('Elishan-Lynrel'); // the addon joins the two halves of the name with a hyphen
     expect(exp.members).toHaveLength(1);
   });
 
@@ -51,19 +51,21 @@ describe('foreverRoster', () => {
   });
 
   it('builds members with name, realm, rank, level, class and the raw public note', () => {
-    const r = buildForeverRoster(parseForeverRoster(exportSource([member('Elishan-Lynrel', { rank: 1, cls: 'MAGE', note: 'Main', online: true })])), { now: NOW });
+    const r = buildForeverRoster(parseForeverRoster(exportSource([member('Elishan Lynrel', { rank: 1, cls: 'MAGE', note: 'Main', online: true })])), { now: NOW });
     expect(r.game).toBe('forever');
-    expect(r.members[0]).toMatchObject({ name: 'Elishan', realm: 'Lynrel', rankIndex: 1, level: 60, class: 'MAGE', note: 'Main', online: true });
+    expect(r.members[0].realm).toBeUndefined(); // Forever has no realms
+    expect(r.exportedBy).toBe('Elishan Lynrel');
+    expect(r.members[0]).toMatchObject({ name: 'Elishan Lynrel', givenName: 'Elishan', surname: 'Lynrel', rankIndex: 1, level: 60, class: 'MAGE', note: 'Main', online: true });
   });
 
   it('marks who is at the level cap and who was active recently (online counts as active)', () => {
     const r = buildForeverRoster(parseForeverRoster(exportSource([
-      member('A-Lynrel', { online: true }),
-      member('B-Lynrel', { lastOnline: { days: 5 } }),
-      member('C-Lynrel', { lastOnline: { months: 3 } }),
-      member('D-Lynrel', { level: 41, lastOnline: { days: 1 } }),
+      member('A Lynrel', { online: true }),
+      member('B Lynrel', { lastOnline: { days: 5 } }),
+      member('C Lynrel', { lastOnline: { months: 3 } }),
+      member('D Lynrel', { level: 41, lastOnline: { days: 1 } }),
     ])), { now: NOW, activeDays: 30 });
-    const by = Object.fromEntries(r.members.map((m) => [m.name, m]));
+    const by = Object.fromEntries(r.members.map((m) => [m.givenName, m]));
     expect(by.A).toMatchObject({ atCap: true, activeRecently: true });
     expect(by.B).toMatchObject({ atCap: true, activeRecently: true });
     expect(by.C).toMatchObject({ atCap: true, activeRecently: false });
@@ -72,17 +74,17 @@ describe('foreverRoster', () => {
   });
 
   it('a member with no last-online information is not counted as active', () => {
-    const r = buildForeverRoster(parseForeverRoster(exportSource([member('E-Lynrel', {})])), { now: NOW });
+    const r = buildForeverRoster(parseForeverRoster(exportSource([member('E Lynrel', {})])), { now: NOW });
     expect(r.members[0].lastOnlineAt).toBeNull();
     expect(r.members[0].activeRecently).toBe(false);
   });
 
   it('summarises the pool that could raid now and how many of each class it has', () => {
     const list = [];
-    for (let i = 0; i < 12; i++) list.push(member(`W${i}-Lynrel`, { cls: 'WARRIOR', online: true }));
-    list.push(member('P0-Lynrel', { cls: 'PRIEST', lastOnline: { days: 2 } }));
-    list.push(member('Low-Lynrel', { level: 30, online: true }));
-    list.push(member('Gone-Lynrel', { lastOnline: { months: 6 } }));
+    for (let i = 0; i < 12; i++) list.push(member(`W${i} Lynrel`, { cls: 'WARRIOR', online: true }));
+    list.push(member('P0 Lynrel', { cls: 'PRIEST', lastOnline: { days: 2 } }));
+    list.push(member('Low Lynrel', { level: 30, online: true }));
+    list.push(member('Gone Lynrel', { lastOnline: { months: 6 } }));
     const r = buildForeverRoster(parseForeverRoster(exportSource(list)), { now: NOW });
     expect(r.summary.total).toBe(15);
     expect(r.summary.atCap).toBe(14);
@@ -92,7 +94,7 @@ describe('foreverRoster', () => {
 
   it('says which raids the ready pool could fill, by headcount only', () => {
     const list = [];
-    for (let i = 0; i < 13; i++) list.push(member(`W${i}-Lynrel`, { online: true }));
+    for (let i = 0; i < 13; i++) list.push(member(`W${i} Lynrel`, { online: true }));
     const r = buildForeverRoster(parseForeverRoster(exportSource(list)), { now: NOW });
     expect(r.summary.raids['Barrow Deeps']).toEqual({ size: 10, ready: 13, canFill: true, short: 0 });
     expect(r.summary.raids['Hyjal Summit']).toEqual({ size: 20, ready: 13, canFill: false, short: 7 });
@@ -100,7 +102,7 @@ describe('foreverRoster', () => {
   });
 
   it('never carries an officer note, even if the export had one', () => {
-    const r = buildForeverRoster(parseForeverRoster(exportSource([member('F-Lynrel', { online: true, officer: 'SECRET' })])), { now: NOW });
+    const r = buildForeverRoster(parseForeverRoster(exportSource([member('F Lynrel', { online: true, officer: 'SECRET' })])), { now: NOW });
     expect(JSON.stringify(r)).not.toContain('SECRET');
   });
 

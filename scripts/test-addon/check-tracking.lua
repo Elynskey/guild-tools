@@ -823,6 +823,27 @@ GetBuildInfo = function() return "12.1.5", "70688", "Oct 2026", 120105 end
 zone(true, "raid", "Hyjal Summit", 14)
 win(realFrame, "Alpha")
 check("Retail client: the same raid name is still ignored (the retail gate is unchanged)", #GuildToolsLootDB.records == beforeOdd, tostring(#GuildToolsLootDB.records - beforeOdd))
+-- Forever has no realms: a character is "First Last" (two words), and UnitFullName hands the two halves back as name and "realm".
+-- Loot messages carry the whole two-word name, so "You" has to become that, not just the first word.
+GetBuildInfo = function() return "1.60.1", "70862", "Nov 6 2026", 16001 end
+local savedUnitName, savedUnitFullName = UnitName, UnitFullName
+UnitName = function() return "Elishan" end
+UnitFullName = function() return "Elishan", "Lynrel" end
+GuildToolsLootDB.records = {}
+GuildToolsLootDB.encounterContext = {}
+zone(true, "raid", "Hyjal Summit", 14)
+realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 9100, "Boss")
+local sameItem = link(777777)
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: You (Need - 77, Main-Spec) Won: " .. sameItem)
+local mine = GuildToolsLootDB.records[1]
+check("Forever: a win by You is recorded under the full two-word name", mine and mine.winner == "Elishan Lynrel", mine and tostring(mine.winner))
+check("...and flagged as this character's own", mine and mine.self == true)
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: Elishan Lynrel (Need - 77, Main-Spec) Won: " .. sameItem)
+check("...and the same win reported by name is not recorded twice", #GuildToolsLootDB.records == 1, tostring(#GuildToolsLootDB.records))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: Zarnok Darkfear (Need - 80, Main-Spec) Won: " .. link(777778))
+local other = GuildToolsLootDB.records[2]
+check("Forever: another player's two-word name is captured whole, and is not flagged as yours", other and other.winner == "Zarnok Darkfear" and not other.self, other and tostring(other.winner))
+UnitName, UnitFullName = savedUnitName, savedUnitFullName
 GetBuildInfo = realBuildInfo
 
 print(string.format("\n%d checks, %d failed", checks, failed))

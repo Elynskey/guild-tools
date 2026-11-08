@@ -212,9 +212,27 @@ end
 -- True when the winner is this very character. The app pairs the chat log's anonymous
 -- "You" win (which can't say WHO) with this addon's own record of it by matching on
 -- this flag -- exact even if the app guessed the wrong character name before a reload.
+local function isForeverClient()
+  if not GetBuildInfo then return false end
+  local interface = select(4, GetBuildInfo())
+  return type(interface) == "number" and interface >= 16000 and interface < 17000
+end
+
+-- This character's name the way the game writes it in loot messages. On retail that is UnitName. Forever has no realms: a character
+-- is "First Last" (two words, confirmed from its guild roster and its Name-Realm split, 2026-11-07), UnitFullName hands the two halves
+-- back as name and "realm", and loot messages carry the whole two-word name -- so "You" has to become that, not just the first word.
+local function selfName()
+  local name = UnitName("player")
+  if name and isForeverClient() then
+    local _, surname = UnitFullName("player")
+    if surname and surname ~= "" then return name .. " " .. surname end
+  end
+  return name
+end
+
 local function isSelf(winnerName)
-  local me = UnitName("player")
-  return me ~= nil and winnerName ~= nil and winnerName:match("^[^-]+") == me
+  local me = selfName()
+  return me ~= nil and winnerName ~= nil and (winnerName == me or winnerName:match("^[^-]+") == me)
 end
 
 -- "[Loot]: <name> (<roll type> - <roll value>) Won: " -- captures (1) the winner's name
@@ -359,11 +377,6 @@ local TRACKED_LAIR_ENCOUNTER_IDS = { [3379] = true, [3513] = true }
 -- counts. Forever has no Raid Finder (Ethan, 2026-11-07), so no difficulty id is excluded: one that retail uses for Raid Finder might be a
 -- real raid mode there. Their in-game names and difficulty ids are not confirmed yet, which is why this is not a name list.
 -- Unknown difficulty ids are labelled "Normal" so the app's per-difficulty 2-win cap still has a bucket to count them in.
-local function isForeverClient()
-  if not GetBuildInfo then return false end
-  local interface = select(4, GetBuildInfo())
-  return type(interface) == "number" and interface >= 16000 and interface < 17000
-end
 
 local function currentRaidDifficultyLabel()
   local inInstance, instanceType = IsInInstance()
@@ -1071,7 +1084,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
     if issecretvalue and issecretvalue(message) then return end
     local winner, rollType = plainLootText(message):match(WON_ROLL_PATTERN)
     if winner and rollType and rollType:lower():find("need") then
-      if winner == "You" then winner = UnitName("player") or winner end
+      if winner == "You" then winner = selfName() or winner end
       local link = extractItemLink(message)
       -- The link around the word "Loot" carries the encounter ID: |HlootHistory:3470|h[Loot]|h
       local linkedEncounterID = tonumber(message:match("|HlootHistory:(%d+)|h"))
