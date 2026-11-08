@@ -13,7 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { readLuaVariable } = require('../electron/dataSources/luaTableReader.cjs');
 const { parseForeverRoster, buildForeverRoster } = require('../electron/dataSources/foreverRoster.cjs');
-const { buildIndex, findCharacter } = require('../electron/dataSources/foreverLookup.cjs');
+const { buildIndex, findCharacter, normalizeAddonData } = require('../electron/dataSources/foreverLookup.cjs');
 
 const FOREVER_DIR = process.env.WOW_FOREVER_DIR || 'C:\\Program Files (x86)\\World of Warcraft\\_forever_';
 
@@ -39,8 +39,10 @@ function loadIndex(source, now = Date.now()) {
   } catch {
     // no roster export yet: the lookup still works from the other sources
   }
-  const raidSnapshots = asList(db.raidGear).map((s) => ({ ...s, members: asList(s.members), skipped: asList(s.skipped) }));
-  const characterExports = db.characterExports ?? {};
+  const { characterExports, raidSnapshots } = normalizeAddonData({
+    characterExports: db.characterExports ?? {},
+    raidSnapshots: asList(db.raidGear).map((s) => ({ ...s, members: asList(s.members), skipped: asList(s.skipped) })),
+  });
   return { index: buildIndex({ roster, characterExports, raidSnapshots, now }), counts: { roster: roster?.members.length ?? 0, self: Object.keys(characterExports).length, raid: raidSnapshots.length } };
 }
 

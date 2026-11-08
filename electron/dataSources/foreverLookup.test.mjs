@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { buildIndex, findCharacter } = require('./foreverLookup.cjs');
+const { buildIndex, findCharacter, normalizeAddonData } = require('./foreverLookup.cjs');
+const { loadIndex } = require('../../scripts/forever-lookup.cjs');
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.parse('2026-12-10T00:00:00Z');
@@ -103,6 +104,30 @@ describe('foreverLookup', () => {
   it('never carries an officer note or any unknown field through', () => {
     const idx = buildIndex({ roster: rosterOf([rosterMember('A B', { officerNote: 'SECRET' })]), now: NOW });
     expect(JSON.stringify(findCharacter(idx, 'A B'))).not.toContain('SECRET');
+  });
+
+  it("converts the addon's timestamps (seconds, from time()) to milliseconds, and leaves milliseconds alone", () => {
+    const out = normalizeAddonData({
+      characterExports: { 'A B': { name: 'A B', at: 1793000000, items: {} }, 'C D': { name: 'C D', at: 1793000000000, items: {} } },
+      raidSnapshots: [{ at: 1793000100, members: [] }],
+    });
+    expect(out.characterExports['A B'].at).toBe(1793000000 * 1000);
+    expect(out.characterExports['C D'].at).toBe(1793000000000);
+    expect(out.raidSnapshots[0].at).toBe(1793000100 * 1000);
+  });
+
+  it('loads the addon saved variables with correct ages (the first real run said 20744 days ago)', () => {
+    const exportedAt = Math.floor(Date.now() / 1000) - 3600; // an hour ago, in seconds, as the addon writes it
+    const source = `GuildToolsLootTestDB = {
+      ["characterExports"] = { ["A B"] = { ["name"] = "A B", ["level"] = 10, ["class"] = "DRUID", ["at"] = ${exportedAt},
+        ["items"] = { ["head"] = { ["itemId"] = 1, ["ilvl"] = 9 } } } },
+      ["raidGear"] = { { ["at"] = ${exportedAt}, ["by"] = "A B", ["members"] = { { ["name"] = "A B", ["level"] = 10, ["class"] = "DRUID", ["items"] = { ["head"] = { ["itemId"] = 1, ["ilvl"] = 9 } } } }, ["skipped"] = {} } },
+    }`;
+    const { index, counts } = loadIndex(source);
+    const c = findCharacter(index, 'A B').character;
+    expect(counts).toMatchObject({ self: 1, raid: 1 });
+    expect(c.gear.ageDays).toBe(0);
+    expect(c.gear.stale).toBe(false);
   });
 
   it('is a pure module: no store, proxy or network', () => {

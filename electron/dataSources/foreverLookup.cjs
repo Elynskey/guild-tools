@@ -49,6 +49,18 @@ function summariseGear(items, asOf, source, by, now) {
 }
 
 /**
+ * The addon writes its timestamps with time(), which is SECONDS; everything in this module is milliseconds. Converts the character
+ * exports and raid snapshots (anything already past 1e11 is taken to be milliseconds and left alone, as the loot records code does).
+ * The first real run skipped this and showed gear as 20744 days old.
+ */
+const toMs = (t) => (Number.isFinite(t) ? (t > 1e11 ? t : t * 1000) : 0);
+function normalizeAddonData({ characterExports, raidSnapshots }) {
+  const exportsOut = {};
+  for (const [k, c] of Object.entries(characterExports ?? {})) exportsOut[k] = { ...c, at: toMs(c?.at) };
+  return { characterExports: exportsOut, raidSnapshots: (raidSnapshots ?? []).map((snap) => ({ ...snap, at: toMs(snap?.at) })) };
+}
+
+/**
  * @param {{ roster?: object, characterExports?: Record<string, object>, raidSnapshots?: object[], api?: Record<string, object>, now?: number }} src
  *   roster: the output of foreverRoster.buildForeverRoster. characterExports / api: name -> { name, level, class, race?, at, averageItemLevel?, items }.
  *   raidSnapshots: [{ at, by, members: [{ name, level, class, items }], skipped: [{ name, reason }] }].
@@ -137,4 +149,4 @@ function findCharacter(index, query) {
   return { found: false, suggestions: close.slice(0, MAX_SUGGESTIONS).map((x) => x.n) };
 }
 
-module.exports = { buildIndex, findCharacter, STALE_AFTER_DAYS };
+module.exports = { buildIndex, findCharacter, normalizeAddonData, STALE_AFTER_DAYS };
