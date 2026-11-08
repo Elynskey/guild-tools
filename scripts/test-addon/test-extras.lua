@@ -18,6 +18,7 @@
 --   /gtloottest roster               export the guild roster (ranks, public notes, last online) for Guild Roster
 --   /gtloottest capture [label]      save what this client says: build, difficulties, lockouts, loot method, journal raids/bosses, APIs
 --   /gtloottest character            save this character's gear, level and race under its whole name (Forever player lookup)
+--   /gtloottest raidgear             inspect everyone in range in your group and save their gear (Forever player lookup)
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -1642,6 +1643,100 @@ local function characterExportCommand()
   announce(string.format("saved %s: %d items, level %s. /reload to write it to disk; then Claude can look this character up.", key, count, tostring(UnitLevel("player"))))
 end
 
+-- /gtloottest raidgear: save the gear of everyone in your party or raid who is in inspect range, for the Forever player lookup. Inspects
+-- one person at a time (NotifyInspect, then INSPECT_READY, then ClearInspectPlayer), gives each 4 seconds to answer, and records plainly who
+-- it could not read and why (offline, out of range, cannot be inspected, no response). You are read directly. Saved to
+-- GuildToolsLootTestDB.raidGear (latest 6 snapshots). Inspect range is about 28 yards, so run it with the group gathered. Whether Forever
+-- answers inspects the way retail does is not confirmed: the first real group run is the test.
+local RAIDGEAR_KEEP = 6
+local RAIDGEAR_TIMEOUT_SECONDS = 4
+local raidGearJob = nil
+local raidGearFrame = CreateFrame("Frame")
+
+local function raidGearSkip(job, name, reason)
+  job.skipped[#job.skipped + 1] = { name = name, reason = reason }
+end
+
+local function raidGearFinish(job)
+  raidGearJob = nil
+  raidGearFrame:UnregisterEvent("INSPECT_READY")
+  GuildToolsLootTestDB.raidGear = GuildToolsLootTestDB.raidGear or {}
+  local list = GuildToolsLootTestDB.raidGear
+  list[#list + 1] = { at = time(), by = job.by, members = job.members, skipped = job.skipped }
+  while #list > RAIDGEAR_KEEP do table.remove(list, 1) end
+  local why = {}
+  for _, sk in ipairs(job.skipped) do why[sk.reason] = (why[sk.reason] or 0) + 1 end
+  local parts = {}
+  for reason, count in pairs(why) do parts[#parts + 1] = count .. " " .. reason end
+  table.sort(parts)
+  announce(string.format("read the gear of %d of %d in your group, %d skipped%s. /reload to write it to disk; then Claude can look them up.",
+    #job.members, job.total, #job.skipped, #parts > 0 and (" (" .. table.concat(parts, ", ") .. ")") or ""))
+end
+
+local raidGearNext
+raidGearNext = function(job)
+  job.index = job.index + 1
+  local unit = job.units[job.index]
+  if not unit then return raidGearFinish(job) end
+  if not UnitExists(unit) or UnitIsUnit(unit, "player") then return raidGearNext(job) end
+  local name = unitFullCharacterName(unit)
+  if not name then return raidGearNext(job) end
+  if UnitIsConnected and not UnitIsConnected(unit) then raidGearSkip(job, name, "offline"); return raidGearNext(job) end
+  if CanInspect and not CanInspect(unit) then raidGearSkip(job, name, "cannot be inspected"); return raidGearNext(job) end
+  if CheckInteractDistance and not CheckInteractDistance(unit, 1) then raidGearSkip(job, name, "out of range"); return raidGearNext(job) end
+  local token = job.index
+  job.pending = { unit = unit, name = name, token = token }
+  NotifyInspect(unit)
+  C_Timer.After(RAIDGEAR_TIMEOUT_SECONDS, function()
+    if raidGearJob == job and job.pending and job.pending.token == token then
+      job.pending = nil
+      raidGearSkip(job, name, "no response")
+      if ClearInspectPlayer then ClearInspectPlayer() end
+      raidGearNext(job)
+    end
+  end)
+end
+
+raidGearFrame:SetScript("OnEvent", function(_, event, guid)
+  local job = raidGearJob
+  if event ~= "INSPECT_READY" or not job or not job.pending then return end
+  local pending = job.pending
+  local expected = UnitGUID and UnitGUID(pending.unit)
+  if guid and expected and expected ~= guid then return end -- someone else's inspect finished; keep waiting for ours
+  job.pending = nil
+  local items = readEquipment(pending.unit)
+  local _, classFile = UnitClass(pending.unit)
+  job.members[#job.members + 1] = { name = pending.name, level = UnitLevel(pending.unit), class = classFile, items = items }
+  if ClearInspectPlayer then ClearInspectPlayer() end
+  raidGearNext(job)
+end)
+
+local function raidGearCommand()
+  if raidGearJob then
+    announce("a raid gear snapshot is already running -- wait for it to finish.")
+    return
+  end
+  local by = unitFullCharacterName("player")
+  if not by then
+    announce("could not read this character's name -- nothing saved.")
+    return
+  end
+  local _, classFile = UnitClass("player")
+  local me = { name = by, level = UnitLevel("player"), class = classFile, items = (readEquipment("player")) }
+  local units = {}
+  local groupSize = GetNumGroupMembers and GetNumGroupMembers() or 0
+  if IsInRaid and IsInRaid() then
+    for i = 1, groupSize do units[#units + 1] = "raid" .. i end
+  elseif IsInGroup and IsInGroup() then
+    for i = 1, math.max(groupSize - 1, 0) do units[#units + 1] = "party" .. i end
+  end
+  local job = { by = by, members = { me }, skipped = {}, units = units, index = 0, total = math.max(groupSize, 1) }
+  raidGearJob = job
+  raidGearFrame:RegisterEvent("INSPECT_READY")
+  announce(#units > 0 and string.format("inspecting your group (%d people), one at a time...", #units) or "not in a group -- saving just your own gear.")
+  raidGearNext(job)
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1662,6 +1757,7 @@ local function testHelp()
   announce("  /gtloottest roster                      -- export the guild roster (ranks, public notes, last online) for Guild Roster")
   announce("  /gtloottest capture [label]             -- save what this client says: build, difficulties, lockouts, loot method, journal raids and bosses, APIs")
   announce("  /gtloottest character                   -- save this character's gear, level and race under its whole name (for the Forever player lookup)")
+  announce("  /gtloottest raidgear                    -- inspect everyone in range in your group and save their gear (for the Forever player lookup)")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1707,6 +1803,8 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     captureGameData(msg) -- the original text, so the label keeps its capitals
   elseif arg == "character" then
     characterExportCommand()
+  elseif arg == "raidgear" then
+    raidGearCommand()
   elseif arg == "help" then
     testHelp()
   else
@@ -1743,6 +1841,7 @@ do
     { title = "Game data", buttons = {
       { "Capture game data", function() captureGameData("capture") end },
       { "Save my character", function() characterExportCommand() end },
+      { "Raid gear snapshot", function() raidGearCommand() end },
     } },
     { title = "Sync with Guild Tools", buttons = {
       { "Sync now (/reload)", function() syncNow() end },
