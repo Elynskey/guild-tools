@@ -237,7 +237,7 @@ local panel = nil
 for i = before + 1, #frames do
   if rawget(frames[i], "testButtons") then panel = frames[i] end
 end
-check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 15, panel and tostring(#panel.testButtons) or "no window")
+check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 16, panel and tostring(#panel.testButtons) or "no window")
 local broken = {}
 for _, b in ipairs((panel and panel.testButtons) or {}) do
   local onClick = b.scripts.OnClick

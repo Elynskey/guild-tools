@@ -16,6 +16,7 @@
 --   /gtloottest calendar             read the next 14 days of calendar events and who's coming (saved for Guild Tools)
 --   /gtloottest raid                 capture who's in your raid/party now (also automatic when it changes), for M+ Comp
 --   /gtloottest roster               export the guild roster (ranks, public notes, last online) for Guild Roster
+--   /gtloottest capture [label]      save what this client says: build, difficulties, lockouts, loot method, journal raids/bosses, APIs
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -1328,6 +1329,227 @@ do
   end
 end
 
+-- /gtloottest capture [label]: save what this client says about itself -- build and interface number, where you are and
+-- how the game names that place, every difficulty id it knows, lockouts, loot method, the Encounter Journal's raids with their
+-- bosses (and, for the newest tier, each boss's loot), which APIs exist, and your guild and group. Built for new content and
+-- new clients (WoW: Forever) where the real names and ids are not published anywhere yet. Saved to
+-- GuildToolsLootTestDB.gameCaptures (latest 6), which Claude reads from SavedVariables\GuildToolsLootTest.lua after a /reload.
+-- Every section is captured on its own: one API that throws is recorded as an error for that section and nothing else is lost.
+-- Only plain values are saved. Officer notes and chat are never read. The journal part moves the Encounter Journal's own
+-- selection (it has to select an instance to list its bosses); that is harmless and resets when you open the journal.
+local GAME_CAPTURE_KEEP = 6
+local GAME_CAPTURE_LOOT_PER_BOSS = 60
+local GAME_CAPTURE_MAX_LIST = 200
+
+local function resolveGlobalPath(path)
+  local v = _G
+  for part in path:gmatch("[^.]+") do
+    if type(v) ~= "table" then return nil end
+    v = v[part]
+  end
+  return v
+end
+
+local GAME_CAPTURE_API_NAMES = {
+  "C_LootHistory", "C_LootHistory.GetItem", "C_Item.GetItemInfoInstant", "C_Item.GetItemInfo", "GetItemInfoInstant", "GetItemInfo",
+  "C_EncounterJournal", "C_EncounterJournal.GetLootInfoByIndex", "EJ_GetInstanceByIndex", "EJ_GetEncounterInfoByIndex",
+  "C_PartyInfo.GetLootMethod", "GetLootMethod", "GetLootThreshold", "RequestRaidInfo", "GetSavedInstanceInfo",
+  "C_GuildInfo.GuildRoster", "GetGuildRosterInfo", "C_Calendar", "C_ToyBox.GetToyInfo", "C_ChatInfo.IsLoggingChat", "LoggingChat",
+  "LoggingCombat", "C_Map.GetBestMapForUnit", "GetRaidRosterInfo", "UnitGroupRolesAssigned", "C_Container", "GetDifficultyInfo",
+  "GetLegacyRaidDifficultyID", "C_PlayerInfo", "COMBAT_LOG_MESSAGE",
+}
+
+local function captureSectionClient()
+  local version, build, buildDate, interface = GetBuildInfo()
+  local name, realm = UnitFullName("player")
+  local _, classFile = UnitClass("player")
+  return {
+    version = version, build = build, buildDate = buildDate, interface = interface,
+    locale = GetLocale and GetLocale() or nil, projectId = WOW_PROJECT_ID,
+    name = name, realm = (realm and realm ~= "") and realm or (GetRealmName and GetRealmName() or nil),
+    class = classFile, race = (UnitRace("player")), level = UnitLevel("player"), faction = (UnitFactionGroup("player")),
+  }
+end
+
+local function captureSectionLocation()
+  local inInstance, instanceType = IsInInstance()
+  local name, itype, difficultyID, difficultyName, maxPlayers, dynamicDifficulty, isDynamic, instanceID, instanceGroupSize, lfgDungeonID = GetInstanceInfo()
+  local out = {
+    inInstance = inInstance and true or false, instanceType = instanceType, name = name, type = itype,
+    difficultyID = difficultyID, difficultyName = difficultyName, maxPlayers = maxPlayers, dynamicDifficulty = dynamicDifficulty,
+    isDynamic = isDynamic, instanceID = instanceID, instanceGroupSize = instanceGroupSize, lfgDungeonID = lfgDungeonID,
+    zone = GetZoneText and GetZoneText() or nil, realZone = GetRealZoneText and GetRealZoneText() or nil,
+  }
+  if C_Map and C_Map.GetBestMapForUnit then out.mapID = C_Map.GetBestMapForUnit("player") end
+  return out
+end
+
+local function captureSectionDifficulties()
+  local out = {}
+  if not GetDifficultyInfo then return out end
+  for id = 1, 300 do
+    local name, groupType, isHeroic, isChallengeMode, displayHeroic, displayMythic, toggleDifficultyID = GetDifficultyInfo(id)
+    if name then
+      out[tostring(id)] = { name = name, groupType = groupType, isHeroic = isHeroic, isChallengeMode = isChallengeMode, displayHeroic = displayHeroic, displayMythic = displayMythic, toggleDifficultyID = toggleDifficultyID }
+    end
+  end
+  return out
+end
+
+local function captureSectionSettings()
+  return {
+    dungeon = GetDungeonDifficultyID and GetDungeonDifficultyID() or nil,
+    raid = GetRaidDifficultyID and GetRaidDifficultyID() or nil,
+    legacyRaid = GetLegacyRaidDifficultyID and GetLegacyRaidDifficultyID() or nil,
+  }
+end
+
+local function captureSectionLockouts()
+  -- RequestRaidInfo asks the server; the answer lands a moment later, so a second capture can show more than the first.
+  if RequestRaidInfo then RequestRaidInfo() end
+  local out = { instances = {} }
+  for i = 1, (GetNumSavedInstances and GetNumSavedInstances() or 0) do
+    local name, id, reset, difficulty, locked, extended, _, isRaid, maxPlayers, difficultyName, numEncounters, encounterProgress = GetSavedInstanceInfo(i)
+    local entry = { name = name, id = id, reset = reset, difficulty = difficulty, locked = locked, extended = extended, isRaid = isRaid, maxPlayers = maxPlayers, difficultyName = difficultyName, numEncounters = numEncounters, encounterProgress = encounterProgress, encounters = {} }
+    if GetSavedInstanceEncounterInfo then
+      for j = 1, (numEncounters or 0) do
+        local bossName, _, isKilled = GetSavedInstanceEncounterInfo(i, j)
+        entry.encounters[#entry.encounters + 1] = { name = bossName, killed = isKilled and true or false }
+      end
+    end
+    out.instances[#out.instances + 1] = entry
+  end
+  out.worldBosses = GetNumSavedWorldBosses and GetNumSavedWorldBosses() or nil
+  return out
+end
+
+local function captureSectionLoot()
+  local method
+  if C_PartyInfo and C_PartyInfo.GetLootMethod then method = C_PartyInfo.GetLootMethod()
+  elseif GetLootMethod then method = (GetLootMethod()) end
+  return {
+    method = method, threshold = GetLootThreshold and GetLootThreshold() or nil,
+    inGroup = IsInGroup and IsInGroup() and true or false, inRaid = IsInRaid and IsInRaid() and true or false,
+    groupSize = GetNumGroupMembers and GetNumGroupMembers() or nil,
+  }
+end
+
+local function captureSectionJournal()
+  local out = { raids = {}, dungeons = {} }
+  if not (EJ_GetNumTiers and EJ_SelectTier and EJ_GetInstanceByIndex) then return out end
+  local tiers = EJ_GetNumTiers()
+  for tier = 1, tiers do
+    EJ_SelectTier(tier)
+    local newest = tier == tiers
+    for _, isRaid in ipairs({ true, false }) do
+      if isRaid or newest then
+        for idx = 1, GAME_CAPTURE_MAX_LIST do
+          local instanceID, name = EJ_GetInstanceByIndex(idx, isRaid)
+          if not instanceID then break end
+          if not isRaid then
+            out.dungeons[#out.dungeons + 1] = { id = instanceID, name = name, tier = tier }
+          else
+            local raid = { id = instanceID, name = name, tier = tier, encounters = {} }
+            if EJ_SelectInstance and EJ_GetEncounterInfoByIndex then
+              EJ_SelectInstance(instanceID)
+              for j = 1, GAME_CAPTURE_MAX_LIST do
+                local bossName, _, encounterID = EJ_GetEncounterInfoByIndex(j)
+                if not bossName then break end
+                local boss = { id = encounterID, name = bossName }
+                if newest and EJ_SelectEncounter and EJ_GetNumLoot and C_EncounterJournal and C_EncounterJournal.GetLootInfoByIndex then
+                  EJ_SelectEncounter(encounterID)
+                  boss.loot = {}
+                  for k = 1, math.min(EJ_GetNumLoot() or 0, GAME_CAPTURE_LOOT_PER_BOSS) do
+                    local info = C_EncounterJournal.GetLootInfoByIndex(k)
+                    if info then boss.loot[#boss.loot + 1] = { itemID = info.itemID, name = info.name, slot = info.slot, armorType = info.armorType } end
+                  end
+                end
+                raid.encounters[#raid.encounters + 1] = boss
+              end
+            end
+            out.raids[#out.raids + 1] = raid
+          end
+        end
+      end
+    end
+  end
+  return out
+end
+
+local function captureSectionApi()
+  local out = {}
+  for _, path in ipairs(GAME_CAPTURE_API_NAMES) do out[path] = resolveGlobalPath(path) ~= nil end
+  return out
+end
+
+local function captureSectionGuild()
+  if not (IsInGuild and IsInGuild()) then return { inGuild = false } end
+  local name, rankName, rankIndex, realm = GetGuildInfo("player")
+  return { inGuild = true, name = name, rankName = rankName, rankIndex = rankIndex, realm = realm }
+end
+
+local function captureSectionGroup()
+  local out = { size = GetNumGroupMembers and GetNumGroupMembers() or nil, members = {} }
+  if IsInRaid and IsInRaid() and GetRaidRosterInfo then
+    for i = 1, math.min(out.size or 0, 40) do
+      local name, _, subgroup, level, _, classFile = GetRaidRosterInfo(i)
+      if name then out.members[#out.members + 1] = { name = name, subgroup = subgroup, level = level, class = classFile } end
+    end
+  elseif IsInGroup and IsInGroup() then
+    for _, unit in ipairs({ "player", "party1", "party2", "party3", "party4" }) do
+      if UnitExists and UnitExists(unit) then
+        local _, classFile = UnitClass(unit)
+        out.members[#out.members + 1] = { name = GetUnitName and GetUnitName(unit, true) or UnitName(unit), class = classFile, level = UnitLevel(unit), role = UnitGroupRolesAssigned and UnitGroupRolesAssigned(unit) or nil }
+      end
+    end
+  end
+  return out
+end
+
+local GAME_CAPTURE_SECTIONS = {
+  { "client", captureSectionClient }, { "location", captureSectionLocation }, { "difficulties", captureSectionDifficulties },
+  { "settings", captureSectionSettings }, { "lockouts", captureSectionLockouts }, { "loot", captureSectionLoot },
+  { "journal", captureSectionJournal }, { "api", captureSectionApi }, { "guild", captureSectionGuild }, { "group", captureSectionGroup },
+}
+
+-- Keeps only strings, numbers, booleans and tables of those, so nothing odd (a function, a frame) ever reaches SavedVariables.
+local function plainCopy(v, depth)
+  local tv = type(v)
+  if tv == "string" or tv == "number" or tv == "boolean" then return v end
+  if tv ~= "table" or (depth or 0) > 8 then return nil end
+  local out = {}
+  for k, x in pairs(v) do
+    local tk = type(k)
+    if tk == "string" or tk == "number" then out[k] = plainCopy(x, (depth or 0) + 1) end
+  end
+  return out
+end
+
+local function captureGameData(msg)
+  local label = (msg or ""):match("^%s*%S+%s*(.-)%s*$") or ""
+  local capture = { at = time(), sections = 0, errors = 0 }
+  for _, section in ipairs(GAME_CAPTURE_SECTIONS) do
+    local ok, result = pcall(section[2])
+    capture.sections = capture.sections + 1
+    if ok then
+      capture[section[1]] = plainCopy(result)
+    else
+      capture.errors = capture.errors + 1
+      capture[section[1]] = "error: " .. tostring(result)
+    end
+  end
+  if label == "" then
+    local loc = type(capture.location) == "table" and capture.location or {}
+    label = tostring(loc.name or loc.zone or "somewhere") .. " d" .. tostring(loc.difficultyID or "?")
+  end
+  capture.label = label
+  GuildToolsLootTestDB.gameCaptures = GuildToolsLootTestDB.gameCaptures or {}
+  local list = GuildToolsLootTestDB.gameCaptures
+  list[#list + 1] = capture
+  while #list > GAME_CAPTURE_KEEP do table.remove(list, 1) end
+  announce(string.format("captured %d sections as \"%s\" (%d error%s). /reload to write it to disk, then tell Claude. Lockouts can fill in a moment after the first capture -- run it twice if they look empty.", capture.sections, label, capture.errors, capture.errors == 1 and "" or "s"))
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1346,6 +1568,7 @@ local function testHelp()
   announce("  /gtloottest calendar                    -- read the next 14 days of calendar events and who's coming (saved for Guild Tools)")
   announce("  /gtloottest raid                        -- capture who's in your raid/party now (also automatic when it changes), for M+ Comp")
   announce("  /gtloottest roster                      -- export the guild roster (ranks, public notes, last online) for Guild Roster")
+  announce("  /gtloottest capture [label]             -- save what this client says: build, difficulties, lockouts, loot method, journal raids and bosses, APIs")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1387,6 +1610,8 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     captureRaidGroup(true)
   elseif arg == "roster" then
     rosterExportCommand()
+  elseif arg == "capture" then
+    captureGameData(msg) -- the original text, so the label keeps its capitals
   elseif arg == "help" then
     testHelp()
   else
@@ -1419,6 +1644,9 @@ do
     } },
     { title = "Guild Roster", buttons = {
       { "Export guild roster", function() rosterExportCommand() end },
+    } },
+    { title = "Game data", buttons = {
+      { "Capture game data", function() captureGameData("capture") end },
     } },
     { title = "Sync with Guild Tools", buttons = {
       { "Sync now (/reload)", function() syncNow() end },
