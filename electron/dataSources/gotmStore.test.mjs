@@ -142,3 +142,24 @@ describe('officer tie-break', () => {
     await expect(store.sendReminder(id, 'Vote!', 'test')).rejects.toThrow(/closed/);
   });
 });
+
+describe('create when Discord refuses the post', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete process.env.DISCORD_BOT_TOKEN;
+  });
+
+  it('leaves no record behind and explains a missing-permission refusal', async () => {
+    process.env.DISCORD_BOT_TOKEN = 'test-token';
+    const settingsStore = await import('./settingsStore.cjs');
+    settingsStore.save({ ...settingsStore.load(), testGotmChannelId: '999' });
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, statusText: 'Forbidden', headers: { get: () => null }, json: async () => ({ code: 50013, message: 'Missing Permissions' }) })));
+    const before = store.load('test').length;
+
+    const err = await store.create('Officer', 'November vote', 'test').catch((e) => e);
+
+    expect(err.code).toBe('discord_post_failed');
+    expect(err.userMessage).toMatch(/permission to send messages/);
+    expect(store.load('test')).toHaveLength(before);
+  });
+});
