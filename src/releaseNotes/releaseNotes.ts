@@ -23,6 +23,17 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.1.17',
+    date: '2026-12-01',
+    title: 'Guildie of the Month tells you when Discord refuses a vote',
+    highlights: [
+      {
+        heading: 'A failed vote post now says why',
+        body: "If Discord won't take the Guildie of the Month post (for example, the Guild Tools bot isn't allowed to post in that channel), the New vote window stays open and tells you what to fix. Before, the window closed as if it had worked, nothing appeared in Discord, and an empty vote was left in the Month list.",
+      },
+    ],
+  },
+  {
     version: '1.1.16',
     date: '2026-10-30',
     title: 'Hearthstones no longer show up as Need wins',
