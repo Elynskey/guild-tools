@@ -85,3 +85,14 @@ describe('rate limits', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('postMessage failure detail', () => {
+  it('a 403 carries Discord code and an officer-readable reason', async () => {
+    process.env.DISCORD_BOT_TOKEN = process.env.DISCORD_BOT_TOKEN || 'test-token';
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, statusText: 'Forbidden', headers: { get: () => null }, json: async () => ({ code: 50013 }) })));
+    const err = await postMessage('123', { content: 'hi' }).catch((e) => e);
+    expect(err.message).toMatch(/403 Forbidden \(code 50013\)/);
+    expect(err.status).toBe(403);
+    expect(err.userMessage).toMatch(/Guild Tools role/);
+  });
+});

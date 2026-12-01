@@ -118,7 +118,9 @@ export function GuildieOfTheMonth() {
               <p style={{ margin: '0 0 8px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{g.selected.introText}</p>
               {!g.selected.discordMessageId && (
                 <p style={{ margin: 0, fontSize: 'var(--text-micro)', color: 'var(--status-danger)' }}>
-                  Not posted to Discord -- set a Guildie of the Month channel in Settings, then create a new post.
+                  {g.selected.discordChannelId
+                    ? 'Not posted to Discord -- create a new post; if it fails, the error explains why.'
+                    : 'Not posted to Discord -- set a Guildie of the Month channel in Settings, then create a new post.'}
                 </p>
               )}
               {g.selected.closedAt && g.selected.winnerUsername && (

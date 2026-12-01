@@ -94,6 +94,14 @@ async function create(openedBy, introText, mode = 'prod') {
       }
     } catch (err) {
       console.error('[gotm] Discord post failed:', err);
+      // A vote nobody can see is worse than no vote: it shows up in the Month picker
+      // and officers retry, leaving one orphan per attempt (six on 2026-11-29). Take the
+      // record back out and let the caller show why Discord refused.
+      save(load(mode).filter((p) => p.id !== entry.id), mode);
+      const failed = new Error(err.userMessage ?? `Couldn't post the vote to Discord: ${err.message}`);
+      failed.code = 'discord_post_failed';
+      failed.userMessage = failed.message;
+      throw failed;
     }
   }
 
