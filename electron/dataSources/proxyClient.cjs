@@ -26,7 +26,11 @@ async function proxyFetch(pathname, options = {}) {
       ...(options.headers ?? {}),
     },
   });
-  if (!res.ok) throw new Error(`Proxy request to ${pathname} failed: ${res.status} ${res.statusText}`);
+  if (!res.ok) {
+    // Only routes that set userMessage (a sentence meant for officers) change what the app shows; everything else keeps the old text.
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.userMessage ?? `Proxy request to ${pathname} failed: ${res.status} ${res.statusText}`);
+  }
   return res;
 }
 

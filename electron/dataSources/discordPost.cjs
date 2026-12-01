@@ -55,8 +55,25 @@ async function postMessage(channelId, body) {
       await sleep(Math.min(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1000, MAX_RATE_LIMIT_WAIT_MS));
       continue;
     }
-    throw new Error(`Discord message post failed: ${res.status} ${res.statusText}`);
+    throw await postFailedError(res, channelId);
   }
+}
+
+/** Keeps Discord's own status/code on the error and adds a sentence an officer can act on, since the app shows it as-is. */
+async function postFailedError(res, channelId) {
+  const detail = await res.json().catch(() => ({}));
+  const err = new Error(`Discord message post failed: ${res.status} ${res.statusText}${detail.code ? ` (code ${detail.code})` : ''}`);
+  err.status = res.status;
+  err.discordCode = detail.code ?? null;
+  err.channelId = channelId;
+  if (res.status === 403) {
+    err.userMessage = "Discord refused the post: the Guild Tools bot doesn't have permission to send messages in that channel. In Discord, edit the channel's permissions and allow the Guild Tools role to View Channel, Send Messages and Embed Links, then try again.";
+  } else if (res.status === 404) {
+    err.userMessage = "Discord couldn't find that channel -- it may have been deleted. Pick the channel again in Settings, then try again.";
+  } else {
+    err.userMessage = `Discord didn't accept the post (${res.status} ${res.statusText}). Try again in a minute; if it keeps failing, ask Ethan to check the proxy logs.`;
+  }
+  return err;
 }
 
 /**
