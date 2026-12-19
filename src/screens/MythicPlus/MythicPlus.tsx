@@ -67,7 +67,7 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
           }}
         />
         <span style={{ display: 'block', minWidth: 0 }}>
-          <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+          <span style={{ display: 'block', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', fontWeight: 600, color: 'var(--text-strong)' }}>
             {raider.name}
           </span>
           <span style={{ display: 'block', marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
@@ -181,11 +181,11 @@ export function MythicPlus() {
         ) : (
           <div className="crd-card" style={{ padding: 0, overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, padding: '8px 18px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-hairline)' }}>
-              <div className="crd-eyebrow">Raider</div>
-              <div className="crd-eyebrow" style={{ textAlign: 'right' }}>
-                RIO Score
+              <div className="crd-th">Raider</div>
+              <div className="crd-th" style={{ textAlign: 'right' }}>
+                RIO score
               </div>
-              <div className="crd-eyebrow">Most recent run</div>
+              <div className="crd-th">Most recent run</div>
               <div />
             </div>
 

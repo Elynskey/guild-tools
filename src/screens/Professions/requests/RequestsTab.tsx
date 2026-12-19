@@ -82,7 +82,7 @@ export function RequestsTab({ onRequestsChange }: RequestsTabProps) {
                 {r.fulfilled && r.fulfilledBy ? ` · fulfilled by ${r.fulfilledBy}` : ''}
               </span>
             </div>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{r.requester}</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{r.requester}</span>
             <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <img src={professionIconUrl(r.profession)} alt="" style={{ width: 18, height: 18, borderRadius: 3, border: '1px solid var(--border-iron)', flex: 'none', objectFit: 'cover' }} />
               {r.profession}

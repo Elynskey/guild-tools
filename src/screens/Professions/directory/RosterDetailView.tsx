@@ -86,9 +86,8 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
               <span
                 style={{
                   flex: 1,
-                  fontFamily: 'var(--font-display)',
+                  fontFamily: 'var(--font-ui)',
                   fontWeight: 600,
-                  letterSpacing: '.03em',
                   fontSize: 'var(--text-title-s)',
                   color: selected ? 'var(--text-gold)' : 'var(--text-strong)',
                   whiteSpace: 'nowrap',
@@ -122,7 +121,7 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
         {detailCharacters.map((c) => (
           <div key={c.id} style={{ padding: '16px 22px', borderBottom: '1px solid var(--border-hairline)' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.04em', fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{c.characterName}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{c.characterName}</span>
               <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{c.isMain ? 'Main' : 'Alt'}</span>
             </div>
             {c.profs.length === 0 && <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-faint)', fontStyle: 'italic' }}>No professions on this character.</div>}

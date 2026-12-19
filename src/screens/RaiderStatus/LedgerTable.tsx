@@ -12,7 +12,7 @@ const PERF_HEADER_TIP: Record<string, string> = {
 
 const TREND_HEADER_TIP: Record<string, string> = {
   Trend: "Slope of this metric across the whole tier -- rising, flat, or slipping. Flat scores the midpoint; each point of slope shifts the trend score by 6.",
-  'That Night': 'This metric from the selected raid night only, not the tier-to-date average.',
+  'That night': 'This metric from the selected raid night only, not the tier-to-date average.',
 };
 
 function HeaderTip({ label, tip }: { label: string; tip: string }) {
@@ -60,20 +60,20 @@ export function LedgerTable({ perfHeader, trendHeader, rows, toggleRow, rioGateT
         }}
       >
         <div />
-        <div className="crd-eyebrow">Raider</div>
-        <div className="crd-eyebrow">
+        <div className="crd-th">Raider</div>
+        <div className="crd-th">
           <HeaderTip label={perfHeader} tip={PERF_HEADER_TIP[perfHeader] ?? perfHeader} />
         </div>
-        <div className="crd-eyebrow">
+        <div className="crd-th">
           <HeaderTip label={trendHeader} tip={TREND_HEADER_TIP[trendHeader] ?? trendHeader} />
         </div>
-        <div className="crd-eyebrow" style={{ textAlign: 'right' }}>
+        <div className="crd-th" style={{ textAlign: 'right' }}>
           <HeaderTip label="Deaths" tip="Deaths / pulls, not a raw count. Over 15% of pulls caps Green to Yellow; over 30% forces Red regardless of score. Hover a row's death count for the exact rate." />
         </div>
-        <div className="crd-eyebrow" style={{ textAlign: 'right' }}>
+        <div className="crd-th" style={{ textAlign: 'right' }}>
           <HeaderTip label="Score" tip="Weighted 0-100: performance 50% + gems & enchants 30% + trend 20%, then the death cap can hold the band down (but never the number itself)." />
         </div>
-        <div className="crd-eyebrow">
+        <div className="crd-th">
           <HeaderTip
             label="Band"
             tip="Green >= 75, Yellow >= 55, else Red -- from the score above, then the death cap can hold it lower. Ineligible means the Raider.IO or item level gate isn't met; no score is computed."

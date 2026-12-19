@@ -70,7 +70,7 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
         }}
       >
         <span style={{ alignSelf: 'stretch', background: color }} />
-        <span style={{ padding: '9px 0', minWidth: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+        <span style={{ padding: '9px 0', minWidth: 0, fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', fontWeight: 600, color: 'var(--text-strong)' }}>
           {r.name}
         </span>
         <span>

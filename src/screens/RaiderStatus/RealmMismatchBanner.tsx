@@ -25,7 +25,7 @@ export function RealmMismatchBanner({ mismatches }: RealmMismatchBannerProps) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {mismatches.map((m) => (
           <div key={m.name} style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-strong)' }}>{m.name}</span>{' '}
+            <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: 'var(--text-strong)' }}>{m.name}</span>{' '}
             — wowaudit says {m.wowauditRealm}, the log says {m.observedRealms.join(' / ')}. Stats on this row may belong to a different character. Fix the realm in wowaudit.
           </div>
         ))}

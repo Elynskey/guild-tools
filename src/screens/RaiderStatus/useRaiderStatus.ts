@@ -283,7 +283,7 @@ export function useRaiderStatus() {
     open: state.open,
     toggleRow: (name: string) => setState((s) => ({ ...s, open: s.open === name ? null : name })),
     toggleGearRow: (name: string) => setState((s) => ({ ...s, openGear: s.openGear === name ? null : name })),
-    trendHeader: win === 'night' ? 'That Night' : 'Trend',
+    trendHeader: win === 'night' ? 'That night' : 'Trend',
     avgLine: summary.headline,
     guildWell: summary.goingWell,
     guildStop: summary.stoppingUs,

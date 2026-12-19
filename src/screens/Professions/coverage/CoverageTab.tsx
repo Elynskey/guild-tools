@@ -90,7 +90,7 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '180px 96px 96px 1fr 200px 96px', gap: 14, padding: '8px 18px', borderBottom: '1px solid var(--border-hairline)' }}>
           {COV_COLS.map((c) => (
-            <div key={c.label || 'state'} style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-eyebrow)', textTransform: 'uppercase', color: 'var(--text-faint)', textAlign: c.align }}>
+            <div key={c.label || 'state'} className="crd-th" style={{ textAlign: c.align }}>
               {c.label}
             </div>
           ))}
@@ -164,7 +164,7 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
           </div>
           {nearMax.map((n) => (
             <div key={`${n.characterName}-${n.profession}`} style={{ display: 'grid', gridTemplateColumns: '1fr 140px 90px 62px', gap: 12, padding: '7px 18px', borderBottom: '1px solid var(--border-hairline)', alignItems: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-s)', color: 'var(--text-strong)' }}>{n.characterName}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-strong)' }}>{n.characterName}</span>
               <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{n.profession}</span>
               <span style={{ height: 5, borderRadius: 99, background: 'var(--stone-950)', boxShadow: 'var(--inset-well)', overflow: 'hidden', display: 'block' }}>
                 <span style={{ display: 'block', height: '100%', width: `${n.skill}%`, background: 'var(--grad-gold)' }} />
@@ -181,7 +181,7 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
           </div>
           {stalled.map((n) => (
             <div key={`${n.characterName}-${n.profession}`} style={{ display: 'grid', gridTemplateColumns: '1fr 140px 90px 62px', gap: 12, padding: '7px 18px', borderBottom: '1px solid var(--border-hairline)', alignItems: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{n.characterName}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-body)' }}>{n.characterName}</span>
               <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{n.profession}</span>
               <span style={{ height: 5, borderRadius: 99, background: 'var(--stone-950)', boxShadow: 'var(--inset-well)', overflow: 'hidden', display: 'block' }}>
                 <span style={{ display: 'block', height: '100%', width: `${n.skill}%`, background: 'var(--accent-ember)' }} />
@@ -208,15 +208,15 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
           </div>
           <div style={{ display: 'flex', borderBottom: '1px solid var(--border-hairline)' }}>
             <div style={{ flex: 1, padding: '14px 18px', borderRight: '1px solid var(--border-hairline)' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 26, color: 'var(--text-gold)', lineHeight: 1 }}>{requestSummary.open}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-display-m)', color: 'var(--text-gold)', lineHeight: 1 }}>{requestSummary.open}</div>
               <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>Open</div>
             </div>
             <div style={{ flex: 1, padding: '14px 18px', borderRight: '1px solid var(--border-hairline)' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 26, color: 'var(--accent-verdant)', lineHeight: 1 }}>{requestSummary.fulfilled}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-display-m)', color: 'var(--accent-verdant)', lineHeight: 1 }}>{requestSummary.fulfilled}</div>
               <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>Fulfilled</div>
             </div>
             <div style={{ flex: 1, padding: '14px 18px' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 26, color: 'var(--text-strong)', lineHeight: 1 }}>{requestSummary.oldestOpenDays}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-display-m)', color: 'var(--text-strong)', lineHeight: 1 }}>{requestSummary.oldestOpenDays}</div>
               <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>Oldest open (days)</div>
             </div>
           </div>

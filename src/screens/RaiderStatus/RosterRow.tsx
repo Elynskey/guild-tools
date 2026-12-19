@@ -50,7 +50,7 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
             }}
           />
           <span style={{ display: 'block', minWidth: 0 }}>
-            <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+            <span style={{ display: 'block', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', fontWeight: 600, color: 'var(--text-strong)' }}>
               {r.name}
             </span>
             <span style={{ display: 'block', marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

@@ -21,7 +21,7 @@ interface ProfessionsHeaderProps {
 function StatCell({ value, label, gold = false, last = false }: { value: number; label: string; gold?: boolean; last?: boolean }) {
   return (
     <div style={{ padding: '8px 16px', display: 'flex', flexDirection: 'column', gap: 1, borderRight: last ? 'none' : '1px solid var(--border-hairline)' }}>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 19, color: gold ? 'var(--text-gold)' : 'var(--text-strong)', lineHeight: 1 }}>{value}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-m)', color: gold ? 'var(--text-gold)' : 'var(--text-strong)', lineHeight: 1 }}>{value}</div>
       <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{label}</div>
     </div>
   );
@@ -51,7 +51,7 @@ export function ProfessionsHeader({ members, freshness, freshnessJustSynced, ref
           </Link>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div className="crd-eyebrow">Casual Raid Days · The Scryers · Officer Tools</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.06em', fontSize: 26, color: 'var(--text-gold)', lineHeight: 1.1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.06em', fontSize: 'var(--text-title-l)', color: 'var(--text-gold)', lineHeight: 1.1 }}>
               <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
                 Professions
               </Link>

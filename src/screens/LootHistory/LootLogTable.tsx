@@ -30,12 +30,12 @@ export function LootLogTable({ entries, itemIcons, itemIdByName, onEdit }: LootL
   return (
     <div className="crd-card" style={{ padding: 0, overflow: 'hidden' }}>
       <div style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, padding: '8px 20px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-hairline)' }}>
-        <div className="crd-eyebrow">Time</div>
-        <div className="crd-eyebrow">Boss</div>
-        <div className="crd-eyebrow">Item</div>
-        <div className="crd-eyebrow">Slot</div>
-        <div className="crd-eyebrow">Won by</div>
-        <div className="crd-eyebrow">Traded to</div>
+        <div className="crd-th">Time</div>
+        <div className="crd-th">Boss</div>
+        <div className="crd-th">Item</div>
+        <div className="crd-th">Slot</div>
+        <div className="crd-th">Won by</div>
+        <div className="crd-th">Traded to</div>
         <div />
       </div>
       {entries.map((e, i) => {

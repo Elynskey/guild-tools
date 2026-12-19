@@ -34,7 +34,7 @@ export function UpdateBanner() {
           onClick={dismiss}
           aria-label="Dismiss update notice"
           title="Dismiss"
-          style={{ background: 'none', border: 'none', color: 'var(--text-faint)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--text-faint)', cursor: 'pointer', fontSize: 'var(--text-body-l)', lineHeight: 1, padding: 0 }}
         >
           ×
         </button>

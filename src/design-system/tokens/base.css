@@ -12,4 +12,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 code,kbd{font-family:var(--font-mono);font-size:.92em}
 ::selection{background:rgba(192,144,47,.32);color:var(--parchment-100)}
 .crd-eyebrow{font-family:var(--font-ui);font-size:var(--text-micro);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-gold)}
+/* Table column headers: sentence case at the label size, no tracking. Easier to read than the
+   tracked capitals of .crd-eyebrow, which stays for section labels. */
+.crd-th{font-family:var(--font-ui);font-size:var(--text-label);font-weight:var(--weight-medium);letter-spacing:0;text-transform:none;color:var(--text-muted)}
 .crd-rule{height:1px;border:0;background:var(--rule-gold)}

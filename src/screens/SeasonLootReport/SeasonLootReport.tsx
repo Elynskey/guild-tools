@@ -23,7 +23,7 @@ function SortHeader({ label, sortKey, active, dir, onClick, align }: { label: st
     <button
       type="button"
       onClick={() => onClick(sortKey)}
-      className="crd-eyebrow"
+      className="crd-th"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -33,14 +33,11 @@ function SortHeader({ label, sortKey, active, dir, onClick, align }: { label: st
         border: 0,
         padding: 0,
         cursor: 'pointer',
-        color: active ? 'var(--text-gold)' : 'var(--text-faint)',
-        font: 'inherit',
-        letterSpacing: 'inherit',
-        textTransform: 'inherit',
+        color: active ? 'var(--text-gold)' : 'var(--text-muted)',
       }}
     >
       {label}
-      {active && <Icon name={dir === 'asc' ? 'chevron-up' : 'chevron-down'} size={11} />}
+      {active && <Icon name={dir === 'asc' ? 'chevron-up' : 'chevron-down'} size={12} />}
     </button>
   );
 }
@@ -137,7 +134,7 @@ export function SeasonLootReport() {
                     className="raider-row crd-row-btn"
                     style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                   >
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
                       {r.name}
                       {r.isGuest && <Badge tone="neutral">Guest</Badge>}
                     </span>

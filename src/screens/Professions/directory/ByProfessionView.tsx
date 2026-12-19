@@ -43,9 +43,8 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
               >
                 <span
                   style={{
-                    fontFamily: 'var(--font-display)',
+                    fontFamily: 'var(--font-ui)',
                     fontWeight: 600,
-                    letterSpacing: '.03em',
                     fontSize: 'var(--text-title-s)',
                     color: c.isMain ? 'var(--text-strong)' : 'var(--text-body)',
                     whiteSpace: 'nowrap',

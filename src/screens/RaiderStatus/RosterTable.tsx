@@ -23,8 +23,8 @@ export function RosterTable({ rows, toggleGearRow }: RosterTableProps) {
           borderBottom: '1px solid var(--border-hairline)',
         }}
       >
-        <div className="crd-eyebrow">Raider</div>
-        <div className="crd-eyebrow">Gear</div>
+        <div className="crd-th">Raider</div>
+        <div className="crd-th">Gear</div>
       </div>
       {rows.map((r) => (
         <RosterRow key={r.name} raider={r} onToggleGear={() => toggleGearRow(r.name)} />

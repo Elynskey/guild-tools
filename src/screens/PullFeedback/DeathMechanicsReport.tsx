@@ -61,7 +61,7 @@ export function DeathMechanicsReport({ entries }: DeathMechanicsReportProps) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {offenders.map((o) => (
               <div key={o.name} style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-strong)' }}>{o.name}</span>{' '}
+                <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: 'var(--text-strong)' }}>{o.name}</span>{' '}
                 <span style={{ color: 'var(--text-faint)' }}>
                   — {o.mechanics.map((m) => `${m.ability} on ${m.boss} (${m.count}x)`).join(', ')}
                 </span>

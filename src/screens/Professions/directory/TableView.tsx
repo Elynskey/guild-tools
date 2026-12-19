@@ -55,10 +55,9 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
       <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 14, padding: '9px 16px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)' }}>
         {COLUMNS.map((c) => {
           const headStyle = {
-            fontSize: 'var(--text-micro)',
-            letterSpacing: 'var(--tracking-eyebrow)',
-            textTransform: 'uppercase' as const,
-            color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-faint)',
+            fontSize: 'var(--text-label)',
+            fontWeight: 'var(--weight-medium)',
+            color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-muted)',
             textAlign: c.align,
           };
           if (!c.key) return <div key={c.label || 'caret'} style={headStyle} />;
@@ -99,9 +98,8 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                   <span style={{ width: 6, height: 6, borderRadius: 99, flex: 'none', background: dotColor(c.days) }} />
                   <span
                     style={{
-                      fontFamily: 'var(--font-display)',
+                      fontFamily: 'var(--font-ui)',
                       fontWeight: 600,
-                      letterSpacing: '.03em',
                       fontSize: 'var(--text-title-s)',
                       color: c.isMain ? 'var(--text-strong)' : 'var(--text-body)',
                       whiteSpace: 'nowrap',
