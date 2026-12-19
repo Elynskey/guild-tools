@@ -14,7 +14,7 @@ This started as a design handoff for one screen (Raider Status) and has since sh
 
 The files below (`Raider Status.dc.html`, `support.js`, `_ds/`) are the **original design references** the Raider Status screen was built from — a prototype showing intended look and behavior, kept here as the authoritative source for colors, spacing, and interaction states, not as something still to be ported. The real implementation is `src/screens/RaiderStatus/` (and the rest of `src/`), built against the same `_ds/` design system.
 
-All roster data in the prototype below is **hardcoded sample data** (30 fabricated raiders using real officer names) — the same shape `src/data/sampleRoster.ts` uses for the web build's fallback. The real (Electron) pipeline is described in "Data Model" below.
+All roster data in the prototype below is **hardcoded sample data** (30 fabricated raiders with invented names; to preview it with your own names, see `sample-names.local.example.json`) — the same shape `src/data/sampleRoster.ts` uses for the web build's fallback. The real (Electron) pipeline is described in "Data Model" below.
 
 ## Fidelity
 
@@ -223,6 +223,14 @@ All local in this bundle — nothing hot-links.
 - `assets/site/hero-banner.jpg`, `midnight-logo.avif`, `kill-sentinels.png`, `kill-vashnik.png`, `kill-rotmire.png`, `footer-banner.png` — the guild's own site images (from casualraiddaysthescryers.com).
 - `assets/icons/*.jpg` — 30 WoW spec icons plus `inv_misc_questionmark.jpg` as the fallback, from the standard WoW icon CDN. Mapped `'<Spec> <Class>' → filename` in the logic class. These are Blizzard's art: fine for an internal guild tool, but do not redistribute or ship them in anything public-facing.
 - UI icons are **Lucide v0.539.0** masked to `currentColor` (`shield`, `heart-handshake`, `swords`, `skull`, `users`, `scroll-text`, `database`, `check`). Never inline ad-hoc SVGs, never emoji.
+
+## Local-only details
+
+This repo is public, so a few details live in gitignored files on your own PC instead of in the code:
+
+- `deploy.local.json` holds the ssh host and tailnet host used by `npm run dist:win:test:publish`. Copy `deploy.local.example.json` to start. The `GUILD_TOOLS_SSH_HOST` and `GUILD_TOOLS_TAILNET_HOST` environment variables work too.
+- The nginx confs in `web/deploy/` hold `__TAILNET_HOST__`. `deploy.sh` and `test-downloads.sh` fill it from `TAILNET_HOST` on the server and refuse to install a conf that still holds the placeholder.
+- `sample-names.local.json` (optional) swaps the sample roster's invented names for names of your choosing in the browser preview. Copy `sample-names.local.example.json` to start.
 
 ## Files
 

@@ -93,7 +93,7 @@ describe('evaluateRaidVerification (one chat line verifies every officer at once
     { officerName: 'Quixhea', lastWriteSeenAt: START + 4_000 },
     { officerName: 'LordHeretic', lastWriteSeenAt: START + 7_000 },
     { officerName: 'Shrty', lastWriteSeenAt: null },
-    { officerName: 'Perseffonee', lastWriteSeenAt: START - 60_000 }, // wrote earlier, not because of this check
+    { officerName: 'Oakenshade', lastWriteSeenAt: START - 60_000 }, // wrote earlier, not because of this check
   ];
 
   it('marks officers whose log changed after the check began as verified and the rest as waiting', () => {
@@ -102,7 +102,7 @@ describe('evaluateRaidVerification (one chat line verifies every officer at once
       ['Quixhea', 'verified'],
       ['LordHeretic', 'verified'],
       ['Shrty', 'waiting'],
-      ['Perseffonee', 'waiting'],
+      ['Oakenshade', 'waiting'],
     ]);
     expect(r.allVerified).toBe(false);
     expect(r.expired).toBe(false);
@@ -111,7 +111,7 @@ describe('evaluateRaidVerification (one chat line verifies every officer at once
   it('when the window ends, everyone who never wrote is failed', () => {
     const r = evaluateRaidVerification(START, officers, RAID_VERIFY_WINDOW_MS);
     expect(r.expired).toBe(true);
-    expect(r.officers.filter((o) => o.status === 'failed').map((o) => o.name)).toEqual(['Shrty', 'Perseffonee']);
+    expect(r.officers.filter((o) => o.status === 'failed').map((o) => o.name)).toEqual(['Shrty', 'Oakenshade']);
   });
 
   it('reports allVerified once every officer has written', () => {

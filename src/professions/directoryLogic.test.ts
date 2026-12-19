@@ -20,10 +20,10 @@ import type { MemberProfessions } from './types';
 
 const MEMBERS: MemberProfessions[] = [
   {
-    mainName: 'Harima',
+    mainName: 'Hollowpine',
     characters: [
       {
-        characterName: 'Harima',
+        characterName: 'Hollowpine',
         realm: 'The Scryers',
         class: 'Mage',
         lastLoginDaysAgo: 0,
@@ -38,7 +38,7 @@ const MEMBERS: MemberProfessions[] = [
         ],
       },
       {
-        characterName: 'Harimalt',
+        characterName: 'Hollowpinelt',
         realm: 'The Scryers',
         class: 'Priest',
         lastLoginDaysAgo: 5,
@@ -47,10 +47,10 @@ const MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Quixxie',
+    mainName: 'Quillfeather',
     characters: [
       {
-        characterName: 'Quixxie',
+        characterName: 'Quillfeather',
         realm: 'The Scryers',
         class: 'Shaman',
         lastLoginDaysAgo: 20,
@@ -65,24 +65,24 @@ const flat = flattenCharacters(MEMBERS);
 describe('flattenCharacters', () => {
   it('flattens one row per character, tagging isMain and siblingCount', () => {
     expect(flat).toHaveLength(3);
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    expect(harima.isMain).toBe(true);
-    expect(harima.siblingCount).toBe(2);
-    const alt = flat.find((c) => c.characterName === 'Harimalt')!;
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    expect(hollowpine.isMain).toBe(true);
+    expect(hollowpine.siblingCount).toBe(2);
+    const alt = flat.find((c) => c.characterName === 'Hollowpinelt')!;
     expect(alt.isMain).toBe(false);
   });
 
   it('computes skill from the most recent tier by real chronology, not tiers[0] or highest skillPoints', () => {
     // Khaz Algar (90/100) is chronologically newer than Dragon Isles (100/100) per
     // EXPANSION_ORDER, so it should win even though its skillPoints value is lower.
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    const alchemy = harima.profs.find((p) => p.profession === 'Alchemy')!;
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    const alchemy = hollowpine.profs.find((p) => p.profession === 'Alchemy')!;
     expect(alchemy.skill).toBe(90);
   });
 
   it('tags each known recipe with the expansion its tier came from', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    const alchemy = harima.profs.find((p) => p.profession === 'Alchemy')!;
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    const alchemy = hollowpine.profs.find((p) => p.profession === 'Alchemy')!;
     const flask = alchemy.recipes.find((r) => r.name === 'Flask of Alchemical Chaos');
     expect(flask?.expansion).toBe('Khaz Algar');
     const phial = alchemy.recipes.find((r) => r.name === 'Phial of Tepid Versatility');
@@ -92,38 +92,38 @@ describe('flattenCharacters', () => {
 
 describe('expRecipes', () => {
   it('scopes to one expansion', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    expect(expRecipes(harima, 'Khaz Algar').map((r) => r.name)).toEqual(['Flask of Alchemical Chaos', 'Tempered Potion']);
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    expect(expRecipes(hollowpine, 'Khaz Algar').map((r) => r.name)).toEqual(['Flask of Alchemical Chaos', 'Tempered Potion']);
   });
 
   it('returns everything for "All expansions"', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    expect(expRecipes(harima, ALL_EXPANSIONS_FILTER)).toHaveLength(3);
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    expect(expRecipes(hollowpine, ALL_EXPANSIONS_FILTER)).toHaveLength(3);
   });
 });
 
 describe('matchesFilters / filterCharacters', () => {
   it('scope filters mains/alts', () => {
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Mains only' }).map((c) => c.characterName).sort()).toEqual(['Harima', 'Quixxie']);
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Alts only' }).map((c) => c.characterName)).toEqual(['Harimalt']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Mains only' }).map((c) => c.characterName).sort()).toEqual(['Hollowpine', 'Quillfeather']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Alts only' }).map((c) => c.characterName)).toEqual(['Hollowpinelt']);
   });
 
   it('seenWithinDays excludes characters last seen further back', () => {
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, seenWithinDays: 7 }).map((c) => c.characterName).sort()).toEqual(['Harima', 'Harimalt']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, seenWithinDays: 7 }).map((c) => c.characterName).sort()).toEqual(['Hollowpine', 'Hollowpinelt']);
   });
 
   it('profession facet filters to characters with any selected profession', () => {
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, professions: ['Tailoring'] }).map((c) => c.characterName)).toEqual(['Harimalt']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, professions: ['Tailoring'] }).map((c) => c.characterName)).toEqual(['Hollowpinelt']);
   });
 
   it('recipeFilter narrows to characters who know that exact recipe', () => {
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, recipeFilter: 'Phial of Tepid Versatility' }).map((c) => c.characterName)).toEqual(['Harima']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, recipeFilter: 'Phial of Tepid Versatility' }).map((c) => c.characterName)).toEqual(['Hollowpine']);
   });
 
   it('query matches character name, main name, profession name, or a recipe in the selected expansion', () => {
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'harimalt' }).map((c) => c.characterName)).toEqual(['Harimalt']);
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'tailoring' }).map((c) => c.characterName)).toEqual(['Harimalt']);
-    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'tempered' }).map((c) => c.characterName).sort()).toEqual(['Harima', 'Quixxie']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'hollowpinelt' }).map((c) => c.characterName)).toEqual(['Hollowpinelt']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'tailoring' }).map((c) => c.characterName)).toEqual(['Hollowpinelt']);
+    expect(filterCharacters(flat, { ...DEFAULT_FILTERS, query: 'tempered' }).map((c) => c.characterName).sort()).toEqual(['Hollowpine', 'Quillfeather']);
   });
 
   it('an empty query matches everything (subject to other filters)', () => {
@@ -134,19 +134,19 @@ describe('matchesFilters / filterCharacters', () => {
 describe('sortCharacters', () => {
   it('sorts by name ascending/descending', () => {
     const asc = sortCharacters(flat, 'name', 1, ALL_EXPANSIONS_FILTER).map((c) => c.characterName);
-    expect(asc).toEqual(['Harima', 'Harimalt', 'Quixxie']);
+    expect(asc).toEqual(['Hollowpine', 'Hollowpinelt', 'Quillfeather']);
     const desc = sortCharacters(flat, 'name', -1, ALL_EXPANSIONS_FILTER).map((c) => c.characterName);
-    expect(desc).toEqual(['Quixxie', 'Harimalt', 'Harima']);
+    expect(desc).toEqual(['Quillfeather', 'Hollowpinelt', 'Hollowpine']);
   });
 
   it('sorts by best skill descending when dir=1', () => {
     const sorted = sortCharacters(flat, 'skill', 1, ALL_EXPANSIONS_FILTER).map((c) => c.characterName);
-    expect(sorted[0]).toBe('Harima'); // skill 100
+    expect(sorted[0]).toBe('Hollowpine'); // skill 100
   });
 
   it('sorts by last-seen (days) ascending when dir=1', () => {
     const sorted = sortCharacters(flat, 'seen', 1, ALL_EXPANSIONS_FILTER).map((c) => c.characterName);
-    expect(sorted[0]).toBe('Harima'); // days=0, online
+    expect(sorted[0]).toBe('Hollowpine'); // days=0, online
   });
 });
 
@@ -187,7 +187,7 @@ describe('buildProfessionGroups', () => {
   it('one group per tracked profession, members sorted by skill descending', () => {
     const groups = buildProfessionGroups(flat, []);
     const alchemy = groups.find((g) => g.profession === 'Alchemy')!;
-    expect(alchemy.members.map((m) => m.character.characterName)).toEqual(['Harima', 'Quixxie']); // Harima's 90 skill beats Quixxie's 60
+    expect(alchemy.members.map((m) => m.character.characterName)).toEqual(['Hollowpine', 'Quillfeather']); // Hollowpine's 90 skill beats Quillfeather's 60
     expect(alchemy.maxedCount).toBe(0); // nobody's at 100 once skill correctly comes from the most recent (Khaz Algar) tier
   });
 
@@ -200,35 +200,35 @@ describe('buildProfessionGroups', () => {
 describe('buildMainsList / charactersForMain', () => {
   it('one entry per distinct main among the given characters', () => {
     const mains = buildMainsList(flat);
-    expect(mains.map((m) => m.mainName).sort()).toEqual(['Harima', 'Quixxie']);
-    expect(mains.find((m) => m.mainName === 'Harima')?.characterCount).toBe(2);
+    expect(mains.map((m) => m.mainName).sort()).toEqual(['Hollowpine', 'Quillfeather']);
+    expect(mains.find((m) => m.mainName === 'Hollowpine')?.characterCount).toBe(2);
   });
 
   it('charactersForMain returns every character for that main from the full list, ignoring filters', () => {
-    const filtered = filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Mains only' }); // would exclude Harimalt
-    const chars = charactersForMain(flat, 'Harima');
-    expect(chars.map((c) => c.characterName).sort()).toEqual(['Harima', 'Harimalt']);
-    expect(filtered.some((c) => c.characterName === 'Harimalt')).toBe(false); // sanity: filter really did exclude it
+    const filtered = filterCharacters(flat, { ...DEFAULT_FILTERS, scope: 'Mains only' }); // would exclude Hollowpinelt
+    const chars = charactersForMain(flat, 'Hollowpine');
+    expect(chars.map((c) => c.characterName).sort()).toEqual(['Hollowpine', 'Hollowpinelt']);
+    expect(filtered.some((c) => c.characterName === 'Hollowpinelt')).toBe(false); // sanity: filter really did exclude it
   });
 });
 
 describe('recipeTone / groupRecipesByExpansion', () => {
   it('a search match takes priority over current/legacy', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    const recipe = harima.profs[0].recipes[0];
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    const recipe = hollowpine.profs[0].recipes[0];
     expect(recipeTone(recipe, recipe.name, 'Dragon Isles')).toBe('match');
   });
 
   it('current expansion vs legacy', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    const recipe = harima.profs[0].recipes.find((r) => r.expansion === 'Khaz Algar')!;
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    const recipe = hollowpine.profs[0].recipes.find((r) => r.expansion === 'Khaz Algar')!;
     expect(recipeTone(recipe, '', 'Khaz Algar')).toBe('current');
     expect(recipeTone(recipe, '', 'Dragon Isles')).toBe('legacy');
   });
 
   it('groups recipes by expansion', () => {
-    const harima = flat.find((c) => c.characterName === 'Harima')!;
-    const groups = groupRecipesByExpansion(harima.profs[0].recipes);
+    const hollowpine = flat.find((c) => c.characterName === 'Hollowpine')!;
+    const groups = groupRecipesByExpansion(hollowpine.profs[0].recipes);
     expect(groups.map((g) => g.expansion).sort()).toEqual(['Dragon Isles', 'Khaz Algar']);
   });
 });

@@ -1,5 +1,7 @@
 // Publishes the latest Guild Tools TEST installer and the test addon to the VPS, on a page only the tailnet can open:
-//   https://mct-vps.__TAILNET__.ts.net/guild/test/
+//   https://<your tailnet host>/guild/test/
+// The ssh host and tailnet host come from deploy.local.json (gitignored; copy deploy.local.example.json) or from the
+// GUILD_TOOLS_SSH_HOST and GUILD_TOOLS_TAILNET_HOST environment variables, so they never sit in this public repo.
 // Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, copies it to the server and runs
 // web/deploy/test-downloads.sh there (backup first, nginx -t, automatic rollback, reload not restart).
 //   node scripts/publish-test-build.mjs             build the site, upload it, publish it
@@ -11,7 +13,11 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const HOST = 'mct-vps';
+const localConfigPath = path.join(ROOT, 'deploy.local.json');
+const localConfig = existsSync(localConfigPath) ? JSON.parse(readFileSync(localConfigPath, 'utf8')) : {};
+const HOST = process.env.GUILD_TOOLS_SSH_HOST ?? localConfig.sshHost;
+const TAILNET_HOST = process.env.GUILD_TOOLS_TAILNET_HOST ?? localConfig.tailnetHost;
+if (!HOST || !TAILNET_HOST) throw new Error('set sshHost and tailnetHost in deploy.local.json (copy deploy.local.example.json), or GUILD_TOOLS_SSH_HOST and GUILD_TOOLS_TAILNET_HOST');
 const dryRun = process.argv.includes('--dry-run');
 
 const version = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
@@ -122,11 +128,11 @@ const deployDir = path.join(ROOT, 'web', 'deploy');
 // the server script must have Unix line endings whatever the working copy has
 const scriptText = readFileSync(path.join(deployDir, 'test-downloads.sh'), 'utf8').replace(/\r\n/g, '\n');
 writeFileSync(path.join(stage, 'test-downloads.sh'), scriptText);
-const confText = readFileSync(path.join(deployDir, 'guild-tools-test-downloads.conf'), 'utf8').replace(/\r\n/g, '\n');
+const confText = readFileSync(path.join(deployDir, 'guild-tools-test-downloads.conf'), 'utf8').replace(/\r\n/g, '\n').replaceAll('__TAILNET_HOST__', TAILNET_HOST);
 writeFileSync(path.join(stage, 'guild-tools-test-downloads.conf'), confText);
 
 execFileSync('ssh', [HOST, `rm -rf ${remote} && mkdir -p ${remote}`], { stdio: 'inherit' });
 execFileSync('scp', ['-r', site, path.join(stage, 'test-downloads.sh'), path.join(stage, 'guild-tools-test-downloads.conf'), `${HOST}:${remote}/`], { stdio: 'inherit' });
 execFileSync('ssh', [HOST, `bash ${remote}/test-downloads.sh && rm -rf ${remote}`], { stdio: 'inherit' });
 rmSync(stage, { recursive: true, force: true });
-console.log('\npublished: https://mct-vps.__TAILNET__.ts.net/guild/test/');
+console.log(`\npublished: https://${TAILNET_HOST}/guild/test/`);

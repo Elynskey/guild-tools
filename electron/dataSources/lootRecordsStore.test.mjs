@@ -86,9 +86,9 @@ describe('sync duplicate detection (two capture paths/clients observing the same
     expect(differentItem.addedRecords).toHaveLength(1);
   });
 
-  it('dedupes an addon-captured record against an earlier manual placeholder for the same win, using the wider window (confirmed live: Perseffonee, 55 seconds apart)', () => {
-    store.manualAdd({ winner: 'Perseffonee', itemName: 'Bubblefin Splash Guard', time: 1788570613 });
-    const synced = store.sync([{ itemId: 268262, itemLink: '|cnIQ4:|Hitem:268262::::::::90:254::3:3:...|h[Bubblefin Splash Guard]|h|r', winner: 'Perseffonee', time: 1788570668 }], [], []);
+  it('dedupes an addon-captured record against an earlier manual placeholder for the same win, using the wider window (confirmed live: Oakenshade, 55 seconds apart)', () => {
+    store.manualAdd({ winner: 'Oakenshade', itemName: 'Bubblefin Splash Guard', time: 1788570613 });
+    const synced = store.sync([{ itemId: 268262, itemLink: '|cnIQ4:|Hitem:268262::::::::90:254::3:3:...|h[Bubblefin Splash Guard]|h|r', winner: 'Oakenshade', time: 1788570668 }], [], []);
     expect(synced.addedRecords).toHaveLength(0);
     expect(synced.records).toHaveLength(1);
   });

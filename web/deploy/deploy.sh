@@ -53,6 +53,17 @@ unset KEY
 umask 022
 
 # --- the locations, and the one include line in the default site
+# The conf in the repo holds __TAILNET_HOST__ in place of the real tailnet host (the repo is public).
+# Fill it from TAILNET_HOST (for example: sudo TAILNET_HOST=machine.tailnet.ts.net bash deploy.sh), and refuse to
+# install a conf that still holds the placeholder.
+fill_host() {
+  local f=$1
+  if grep -q '__TAILNET_HOST__' "$f"; then
+    [ -n "${TAILNET_HOST:-}" ] || { echo "$f still holds __TAILNET_HOST__: set TAILNET_HOST"; return 1; }
+    sed -i "s/__TAILNET_HOST__/${TAILNET_HOST}/g" "$f"
+  fi
+}
+fill_host "$SRC/guild-tools-web.conf"
 install -m 644 "$SRC/guild-tools-web.conf" "$SNIP/guild-tools-web.conf"
 if ! grep -q 'snippets/guild-tools-web.conf' "$SITE"; then
   python3 - "$SITE" <<'PY'

@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { annotateWithTrades, buildSeasonLootReport, filterByRaider, formatNightForDiscord, groupLootByNight, needWinCount, needWinTally, countRaidNights, type RawLootRecord, type RawNeedLossRecord, type RawTradeRecord } from './lootLogic';
 
 function record(overrides: Partial<RawLootRecord> & Pick<RawLootRecord, 'time'>): RawLootRecord {
-  return { itemId: 1, itemLink: '[Item]', winner: 'Grimsyl', boss: 'Vashnik the Malignant', ...overrides };
+  return { itemId: 1, itemLink: '[Item]', winner: 'Frostwyn', boss: 'Vashnik the Malignant', ...overrides };
 }
 
 describe('annotateWithTrades', () => {
   it('matches a trade to its loot record within the trade window', () => {
-    const records = [record({ time: 1000, itemId: 5, winner: 'Grimsyl' })];
-    const trades: RawTradeRecord[] = [{ itemId: 5, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1500 }];
+    const records = [record({ time: 1000, itemId: 5, winner: 'Frostwyn' })];
+    const trades: RawTradeRecord[] = [{ itemId: 5, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1500 }];
     const entries = annotateWithTrades(records, trades);
     expect(entries).toHaveLength(1);
-    expect(entries[0].tradedTo).toBe('Zalanto');
+    expect(entries[0].tradedTo).toBe('Zephyrine');
     expect(entries[0].standaloneTrade).toBe(false);
   });
 
@@ -22,26 +22,26 @@ describe('annotateWithTrades', () => {
   });
 
   it('does not match a trade outside the 2-hour BoP window', () => {
-    const records = [record({ time: 1000, itemId: 5, winner: 'Grimsyl' })];
-    const trades: RawTradeRecord[] = [{ itemId: 5, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1000 + 3 * 60 * 60 }];
+    const records = [record({ time: 1000, itemId: 5, winner: 'Frostwyn' })];
+    const trades: RawTradeRecord[] = [{ itemId: 5, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1000 + 3 * 60 * 60 }];
     const entries = annotateWithTrades(records, trades);
     expect(entries).toHaveLength(2);
     expect(entries.find((e) => e.standaloneTrade)).toBeTruthy();
   });
 
   it('creates a standalone entry for a trade with no matching win record', () => {
-    const entries = annotateWithTrades([], [{ itemId: 9, itemLink: '[Item]', from: 'Harima', to: 'Thornwick', time: 2000 }]);
+    const entries = annotateWithTrades([], [{ itemId: 9, itemLink: '[Item]', from: 'Hollowpine', to: 'Vellichor', time: 2000 }]);
     expect(entries).toHaveLength(1);
     expect(entries[0].standaloneTrade).toBe(true);
-    expect(entries[0].winner).toBe('Harima');
-    expect(entries[0].tradedTo).toBe('Thornwick');
+    expect(entries[0].winner).toBe('Hollowpine');
+    expect(entries[0].tradedTo).toBe('Vellichor');
   });
 
   it('does not double-match the same record to two trades', () => {
-    const records = [record({ time: 1000, itemId: 5, winner: 'Grimsyl' })];
+    const records = [record({ time: 1000, itemId: 5, winner: 'Frostwyn' })];
     const trades: RawTradeRecord[] = [
-      { itemId: 5, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1100 },
-      { itemId: 5, itemLink: '[Item]', from: 'Grimsyl', to: 'Harima', time: 1200 },
+      { itemId: 5, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1100 },
+      { itemId: 5, itemLink: '[Item]', from: 'Frostwyn', to: 'Hollowpine', time: 1200 },
     ];
     const entries = annotateWithTrades(records, trades);
     // Only one record existed -- the first trade consumes it, the second becomes standalone.
@@ -62,7 +62,7 @@ describe('slot', () => {
   });
 
   it('is null for a standalone trade -- trades never carry slot', () => {
-    const entries = annotateWithTrades([], [{ itemId: 9, itemLink: '[Item]', from: 'Harima', to: 'Thornwick', time: 2000 }]);
+    const entries = annotateWithTrades([], [{ itemId: 9, itemLink: '[Item]', from: 'Hollowpine', to: 'Vellichor', time: 2000 }]);
     expect(entries[0].slot).toBeNull();
   });
 });
@@ -100,34 +100,34 @@ describe('groupLootByNight', () => {
 describe('filterByRaider', () => {
   it('includes entries the raider won and entries traded to the raider', () => {
     const entries = annotateWithTrades(
-      [record({ time: 1000, itemId: 1, winner: 'Grimsyl' })],
-      [{ itemId: 1, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1100 }],
+      [record({ time: 1000, itemId: 1, winner: 'Frostwyn' })],
+      [{ itemId: 1, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1100 }],
     );
-    expect(filterByRaider(entries, 'Grimsyl')).toHaveLength(1);
-    expect(filterByRaider(entries, 'Zalanto')).toHaveLength(1);
-    expect(filterByRaider(entries, 'Harima')).toHaveLength(0);
+    expect(filterByRaider(entries, 'Frostwyn')).toHaveLength(1);
+    expect(filterByRaider(entries, 'Zephyrine')).toHaveLength(1);
+    expect(filterByRaider(entries, 'Hollowpine')).toHaveLength(0);
   });
 });
 
 describe('needWinCount', () => {
   it('no longer counts a win against the original winner once traded away', () => {
     const entries = annotateWithTrades(
-      [record({ time: 1000, itemId: 1, winner: 'Grimsyl' })],
-      [{ itemId: 1, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1100 }],
+      [record({ time: 1000, itemId: 1, winner: 'Frostwyn' })],
+      [{ itemId: 1, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1100 }],
     );
-    expect(needWinCount(entries, 'Grimsyl')).toBe(0);
-    expect(needWinCount(entries, 'Zalanto')).toBe(0);
+    expect(needWinCount(entries, 'Frostwyn')).toBe(0);
+    expect(needWinCount(entries, 'Zephyrine')).toBe(0);
   });
 
   it('still counts a win the original winner kept (no trade)', () => {
-    const entries = annotateWithTrades([record({ time: 1000, itemId: 1, winner: 'Grimsyl' })], []);
-    expect(needWinCount(entries, 'Grimsyl')).toBe(1);
+    const entries = annotateWithTrades([record({ time: 1000, itemId: 1, winner: 'Frostwyn' })], []);
+    expect(needWinCount(entries, 'Frostwyn')).toBe(1);
   });
 
   it('does not count a standalone trade as a win for the recipient', () => {
-    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Item]', from: 'Grimsyl', to: 'Zalanto', time: 1000 }]);
-    expect(needWinCount(entries, 'Zalanto')).toBe(0);
-    expect(needWinCount(entries, 'Grimsyl')).toBe(0);
+    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Item]', from: 'Frostwyn', to: 'Zephyrine', time: 1000 }]);
+    expect(needWinCount(entries, 'Zephyrine')).toBe(0);
+    expect(needWinCount(entries, 'Frostwyn')).toBe(0);
   });
 });
 
@@ -183,36 +183,36 @@ describe('formatNightForDiscord', () => {
   it('groups entries into one message per boss', () => {
     const entries = annotateWithTrades(
       [
-        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Grimsyl', boss: 'Vashnik the Malignant', slot: 'Main Hand' }),
-        record({ time: 1100, itemId: 2, itemLink: '[Shield]', winner: 'Thornwick', boss: 'Sszorak', slot: 'Off Hand' }),
-        record({ time: 1200, itemId: 3, itemLink: '[Helm]', winner: 'Zalanto', boss: 'Vashnik the Malignant', slot: 'Head' }),
+        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Frostwyn', boss: 'Vashnik the Malignant', slot: 'Main Hand' }),
+        record({ time: 1100, itemId: 2, itemLink: '[Shield]', winner: 'Vellichor', boss: 'Sszorak', slot: 'Off Hand' }),
+        record({ time: 1200, itemId: 3, itemLink: '[Helm]', winner: 'Zephyrine', boss: 'Vashnik the Malignant', slot: 'Head' }),
       ],
       [],
     );
     const messages = formatNightForDiscord(entries);
     expect(messages).toHaveLength(2);
     const vashnikMsg = messages.find((m) => m.startsWith('**Vashnik the Malignant**'))!;
-    expect(vashnikMsg).toContain('Grimsyl won Sword (Main Hand)');
-    expect(vashnikMsg).toContain('Zalanto won Helm (Head)');
-    expect(messages.find((m) => m.startsWith('**Sszorak**'))).toContain('Thornwick won Shield (Off Hand)');
+    expect(vashnikMsg).toContain('Frostwyn won Sword (Main Hand)');
+    expect(vashnikMsg).toContain('Zephyrine won Helm (Head)');
+    expect(messages.find((m) => m.startsWith('**Sszorak**'))).toContain('Vellichor won Shield (Off Hand)');
   });
 
   it('notes where a traded item ended up', () => {
     const entries = annotateWithTrades(
-      [record({ time: 1000, itemId: 1, itemLink: '[Ring]', winner: 'Grimsyl', boss: 'Sszorak' })],
-      [{ itemId: 1, itemLink: '[Ring]', from: 'Grimsyl', to: 'Zalanto', time: 1100 }],
+      [record({ time: 1000, itemId: 1, itemLink: '[Ring]', winner: 'Frostwyn', boss: 'Sszorak' })],
+      [{ itemId: 1, itemLink: '[Ring]', from: 'Frostwyn', to: 'Zephyrine', time: 1100 }],
     );
     const [message] = formatNightForDiscord(entries);
-    expect(message).toContain('Grimsyl won Ring');
-    expect(message).toContain('traded to Zalanto');
+    expect(message).toContain('Frostwyn won Ring');
+    expect(message).toContain('traded to Zephyrine');
   });
 
   it('groups a standalone trade under the no-boss heading', () => {
-    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Ring]', from: 'Harima', to: 'Thornwick', time: 1000 }]);
+    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Ring]', from: 'Hollowpine', to: 'Vellichor', time: 1000 }]);
     const [message] = formatNightForDiscord(entries);
     expect(message).toContain('No boss recorded');
-    expect(message).toContain("Harima's Ring");
-    expect(message).toContain('traded to Thornwick');
+    expect(message).toContain("Hollowpine's Ring");
+    expect(message).toContain('traded to Vellichor');
   });
 
   it('returns one message per boss, none empty, for an empty night', () => {
@@ -222,33 +222,33 @@ describe('formatNightForDiscord', () => {
   it('splits the same boss into separate messages per difficulty and labels the heading', () => {
     const entries = annotateWithTrades(
       [
-        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Grimsyl', boss: 'Sszorak', difficulty: 'Normal' }),
-        record({ time: 2000, itemId: 2, itemLink: '[Shield]', winner: 'Thornwick', boss: 'Sszorak', difficulty: 'Heroic' }),
+        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Frostwyn', boss: 'Sszorak', difficulty: 'Normal' }),
+        record({ time: 2000, itemId: 2, itemLink: '[Shield]', winner: 'Vellichor', boss: 'Sszorak', difficulty: 'Heroic' }),
       ],
       [],
     );
     const messages = formatNightForDiscord(entries);
     expect(messages).toHaveLength(2);
-    expect(messages.find((m) => m.startsWith('**Sszorak (Normal)**'))).toContain('Grimsyl won Sword');
-    expect(messages.find((m) => m.startsWith('**Sszorak (Heroic)**'))).toContain('Thornwick won Shield');
+    expect(messages.find((m) => m.startsWith('**Sszorak (Normal)**'))).toContain('Frostwyn won Sword');
+    expect(messages.find((m) => m.startsWith('**Sszorak (Heroic)**'))).toContain('Vellichor won Shield');
   });
 });
 
 describe('buildSeasonLootReport', () => {
   it('includes a roster member with zero wins', () => {
-    const rows = buildSeasonLootReport([], ['Grimsyl']);
-    expect(rows).toEqual([{ name: 'Grimsyl', needWinCount: 0, totalWon: 0, items: [], lastWonAt: null, maxNeedWinsInNight: 0, lossCount: 0, lostItems: [], isGuest: false }]);
+    const rows = buildSeasonLootReport([], ['Frostwyn']);
+    expect(rows).toEqual([{ name: 'Frostwyn', needWinCount: 0, totalWon: 0, items: [], lastWonAt: null, maxNeedWinsInNight: 0, lossCount: 0, lostItems: [], isGuest: false }]);
   });
 
   it('counts every win toward totalWon but excludes a traded-away item from needWinCount', () => {
     const entries = annotateWithTrades(
       [
-        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Grimsyl' }),
-        record({ time: 2000, itemId: 2, itemLink: '[Shield]', winner: 'Grimsyl' }),
+        record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Frostwyn' }),
+        record({ time: 2000, itemId: 2, itemLink: '[Shield]', winner: 'Frostwyn' }),
       ],
-      [{ itemId: 1, itemLink: '[Sword]', from: 'Grimsyl', to: 'Zalanto', time: 1100 }],
+      [{ itemId: 1, itemLink: '[Sword]', from: 'Frostwyn', to: 'Zephyrine', time: 1100 }],
     );
-    const [row] = buildSeasonLootReport(entries, ['Grimsyl']);
+    const [row] = buildSeasonLootReport(entries, ['Frostwyn']);
     expect(row.totalWon).toBe(2); // both wins count, regardless of the trade
     expect(row.needWinCount).toBe(1); // only the kept item counts against the cap
     expect(row.items).toHaveLength(2);
@@ -257,16 +257,16 @@ describe('buildSeasonLootReport', () => {
 
   it('includes someone with wins even if they are not on the current roster list', () => {
     const entries = annotateWithTrades([record({ time: 1000, winner: 'FormerMember' })], []);
-    const rows = buildSeasonLootReport(entries, ['Grimsyl']);
+    const rows = buildSeasonLootReport(entries, ['Frostwyn']);
     expect(rows.map((r) => r.name)).toContain('FormerMember');
   });
 
   it('does not attribute a standalone trade to a winner', () => {
-    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Ring]', from: 'Harima', to: 'Thornwick', time: 1000 }]);
-    const rows = buildSeasonLootReport(entries, ['Harima']);
-    const harima = rows.find((r) => r.name === 'Harima')!;
-    expect(harima.totalWon).toBe(0);
-    expect(harima.items).toHaveLength(0);
+    const entries = annotateWithTrades([], [{ itemId: 1, itemLink: '[Ring]', from: 'Hollowpine', to: 'Vellichor', time: 1000 }]);
+    const rows = buildSeasonLootReport(entries, ['Hollowpine']);
+    const hollowpine = rows.find((r) => r.name === 'Hollowpine')!;
+    expect(hollowpine.totalWon).toBe(0);
+    expect(hollowpine.items).toHaveLength(0);
   });
 
   it('does not flag maxNeedWinsInNight when a season total over 2 is spread across nights (never over the cap on any one night)', () => {
@@ -287,23 +287,23 @@ describe('buildSeasonLootReport', () => {
   it('flags maxNeedWinsInNight when a raider actually exceeds the cap on one night', () => {
     const entries = annotateWithTrades(
       [
-        record({ time: 1000, itemId: 1, itemLink: '[A]', winner: 'Grimsyl' }),
-        record({ time: 2000, itemId: 2, itemLink: '[B]', winner: 'Grimsyl' }),
-        record({ time: 3000, itemId: 3, itemLink: '[C]', winner: 'Grimsyl' }),
+        record({ time: 1000, itemId: 1, itemLink: '[A]', winner: 'Frostwyn' }),
+        record({ time: 2000, itemId: 2, itemLink: '[B]', winner: 'Frostwyn' }),
+        record({ time: 3000, itemId: 3, itemLink: '[C]', winner: 'Frostwyn' }),
       ],
       [],
     );
-    const [row] = buildSeasonLootReport(entries, ['Grimsyl']);
+    const [row] = buildSeasonLootReport(entries, ['Frostwyn']);
     expect(row.maxNeedWinsInNight).toBe(3);
   });
 
   it('counts losing Need rolls independently of wins', () => {
-    const entries = annotateWithTrades([record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Grimsyl' })], []);
+    const entries = annotateWithTrades([record({ time: 1000, itemId: 1, itemLink: '[Sword]', winner: 'Frostwyn' })], []);
     const losses: RawNeedLossRecord[] = [
-      { itemId: 2, itemLink: '[Shield]', name: 'Grimsyl', boss: 'Sszorak', time: 2000 },
-      { itemId: 3, itemLink: '[Helm]', name: 'Grimsyl', boss: 'Sszorak', time: 3000 },
+      { itemId: 2, itemLink: '[Shield]', name: 'Frostwyn', boss: 'Sszorak', time: 2000 },
+      { itemId: 3, itemLink: '[Helm]', name: 'Frostwyn', boss: 'Sszorak', time: 3000 },
     ];
-    const [row] = buildSeasonLootReport(entries, ['Grimsyl'], losses);
+    const [row] = buildSeasonLootReport(entries, ['Frostwyn'], losses);
     expect(row.totalWon).toBe(1);
     expect(row.lossCount).toBe(2);
     expect(row.lostItems).toHaveLength(2);
@@ -311,18 +311,18 @@ describe('buildSeasonLootReport', () => {
   });
 
   it('gives a roster member with zero losses a lossCount of 0', () => {
-    const [row] = buildSeasonLootReport([], ['Grimsyl'], []);
+    const [row] = buildSeasonLootReport([], ['Frostwyn'], []);
     expect(row.lossCount).toBe(0);
     expect(row.lostItems).toEqual([]);
   });
 
   it('includes a raider who only ever lost rolls, never won', () => {
-    const losses: RawNeedLossRecord[] = [{ itemId: 1, itemLink: '[Ring]', name: 'Harima', boss: 'Sszorak', time: 1000 }];
-    const rows = buildSeasonLootReport([], ['Grimsyl'], losses);
-    const harima = rows.find((r) => r.name === 'Harima')!;
-    expect(harima).toBeTruthy();
-    expect(harima.totalWon).toBe(0);
-    expect(harima.lossCount).toBe(1);
+    const losses: RawNeedLossRecord[] = [{ itemId: 1, itemLink: '[Ring]', name: 'Hollowpine', boss: 'Sszorak', time: 1000 }];
+    const rows = buildSeasonLootReport([], ['Frostwyn'], losses);
+    const hollowpine = rows.find((r) => r.name === 'Hollowpine')!;
+    expect(hollowpine).toBeTruthy();
+    expect(hollowpine.totalWon).toBe(0);
+    expect(hollowpine.lossCount).toBe(1);
   });
 
   it('sets lastWonAt to the most recent win', () => {
@@ -330,14 +330,14 @@ describe('buildSeasonLootReport', () => {
       [record({ time: 1000, itemId: 1 }), record({ time: 5000, itemId: 2 })],
       [],
     );
-    const [row] = buildSeasonLootReport(entries, ['Grimsyl']);
+    const [row] = buildSeasonLootReport(entries, ['Frostwyn']);
     expect(row.lastWonAt).toBe(5000);
   });
 
   it('carries difficulty through to both won and lost items', () => {
     const entries = annotateWithTrades([record({ time: 1000, itemId: 1, difficulty: 'Heroic' })], []);
-    const losses: RawNeedLossRecord[] = [{ itemId: 2, itemLink: '[Shield]', name: 'Grimsyl', boss: 'Sszorak', time: 2000, difficulty: 'Normal' }];
-    const [row] = buildSeasonLootReport(entries, ['Grimsyl'], losses);
+    const losses: RawNeedLossRecord[] = [{ itemId: 2, itemLink: '[Shield]', name: 'Frostwyn', boss: 'Sszorak', time: 2000, difficulty: 'Normal' }];
+    const [row] = buildSeasonLootReport(entries, ['Frostwyn'], losses);
     expect(row.items[0].difficulty).toBe('Heroic');
     expect(row.lostItems[0].difficulty).toBe('Normal');
   });

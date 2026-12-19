@@ -12,3 +12,7 @@ electron/dataSources/proxyConfig.generated.cjs
 addon-test/
 
 web-dist/
+
+# Local-only details kept out of this public repo
+sample-names.local.json
+deploy.local.json

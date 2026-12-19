@@ -1,4 +1,4 @@
-// Thin HTTP client for the API proxy (electron/dataSources on this app's mct-vps
+// Thin HTTP client for the API proxy (electron/dataSources on this app's VPS
 // deployment, see ROADMAP notes) -- the packaged app's only path to real
 // WCL/wowaudit/Blizzard data, since a distributed installer never carries the real
 // API keys (see .env.proxy / proxyConfig.cjs). Each function mirrors the return shape

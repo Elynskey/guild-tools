@@ -22,11 +22,11 @@ describe('lootCaptureHeartbeats', () => {
 
   it('tracks multiple officers independently', () => {
     heartbeats.recordHeartbeat('Vitaezra', true);
-    heartbeats.recordHeartbeat('Grimsyl', false);
+    heartbeats.recordHeartbeat('Frostwyn', false);
     const list = heartbeats.listActiveHeartbeats();
     expect(list).toHaveLength(2);
     expect(list.find((h) => h.officerName === 'Vitaezra').chatLogActive).toBe(true);
-    expect(list.find((h) => h.officerName === 'Grimsyl').chatLogActive).toBe(false);
+    expect(list.find((h) => h.officerName === 'Frostwyn').chatLogActive).toBe(false);
   });
 
   it('a later heartbeat from the same officer overwrites the earlier one', () => {

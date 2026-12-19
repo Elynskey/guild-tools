@@ -16,7 +16,7 @@ GuildToolsLootDB = {
 		{
 			["itemId"] = 999,
 			["itemLink"] = "|cffa335ee|Hitem:999::::::::80:::::|h[Belt]|h|r",
-			["winner"] = "Zalanto",
+			["winner"] = "Zephyrine",
 			["boss"] = nil,
 			["time"] = 1735689700,
 		},
@@ -25,8 +25,8 @@ GuildToolsLootDB = {
 		{
 			["itemId"] = 999,
 			["itemLink"] = "|cffa335ee|Hitem:999::::::::80:::::|h[Belt]|h|r",
-			["from"] = "Zalanto",
-			["to"] = "Harima",
+			["from"] = "Zephyrine",
+			["to"] = "Hollowpine",
 			["time"] = 1735690000,
 		},
 	},
@@ -43,8 +43,8 @@ GuildToolsLootDB = {
     });
     expect(db.records[1].boss).toBeNull();
     expect(db.trades).toHaveLength(1);
-    expect(db.trades[0].from).toBe('Zalanto');
-    expect(db.trades[0].to).toBe('Harima');
+    expect(db.trades[0].from).toBe('Zephyrine');
+    expect(db.trades[0].to).toBe('Hollowpine');
   });
 
   it('returns an empty records/trades table for a fresh install', () => {

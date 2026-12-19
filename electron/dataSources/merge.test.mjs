@@ -20,10 +20,10 @@ const baseWcl = (overrides) => ({
 
 describe('mergeSources', () => {
   it('merges a single raider normally', () => {
-    const wowauditRoster = [{ name: 'Thornwick', realm: 'The Scryers', role: 'tank', rank: 'Main' }];
-    const rio = [{ key: charKey('Thornwick', 'The Scryers'), name: 'Thornwick', realm: 'The Scryers', class: 'Paladin', spec: 'Protection', rioCurrent: 1500, rioHighestThisSeason: 1500, ilvlEquipped: 700, ilvlHighestThisSeason: 700 }];
-    const gearCompletion = { [charKey('Thornwick', 'The Scryers')]: { score: 90, missingEnchants: ['Legs'], emptySockets: 1, totalSockets: 2 } };
-    const wcl = { Thornwick: baseWcl({ role: 'tank' }) };
+    const wowauditRoster = [{ name: 'Vellichor', realm: 'The Scryers', role: 'tank', rank: 'Main' }];
+    const rio = [{ key: charKey('Vellichor', 'The Scryers'), name: 'Vellichor', realm: 'The Scryers', class: 'Paladin', spec: 'Protection', rioCurrent: 1500, rioHighestThisSeason: 1500, ilvlEquipped: 700, ilvlHighestThisSeason: 700 }];
+    const gearCompletion = { [charKey('Vellichor', 'The Scryers')]: { score: 90, missingEnchants: ['Legs'], emptySockets: 1, totalSockets: 2 } };
+    const wcl = { Vellichor: baseWcl({ role: 'tank' }) };
 
     const result = mergeSources({ wowauditRoster, rio, gearCompletion, wcl });
     expect(result).toHaveLength(1);
