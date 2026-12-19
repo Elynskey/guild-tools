@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useEffect, type MouseEvent, type ReactNode } from 'react';
 import { IconButton } from './IconButton';
 
 /** Ported from _ds_bundle.js's Dialog.jsx. */
@@ -15,6 +15,16 @@ export interface DialogProps {
 }
 
 export function Dialog({ open = true, title, eyebrow, children, footer, onClose, width = 480, className = '' }: DialogProps) {
+  // Escape closes, matching the scrim click and the Close button.
+  useEffect(() => {
+    if (!open || !onClose) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented) onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const stop = (e: MouseEvent<HTMLDivElement>) => e.stopPropagation();

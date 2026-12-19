@@ -202,9 +202,9 @@ function AutoPostRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
           Change in Settings
         </Link>
       </div>
-      {combat && <div style={{ fontSize: 'var(--text-micro)', color: combat.ok ? 'var(--text-faint)' : 'var(--status-warning)', lineHeight: 1.5 }}>{combat.text}</div>}
+      {combat && <div style={{ fontSize: 'var(--text-micro)', color: combat.ok ? 'var(--text-faint)' : 'var(--text-warning)', lineHeight: 1.5 }}>{combat.text}</div>}
       {on && !lh.autoPostChannelSet && (
-        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)' }}>No loot channel is set yet -- add one in Settings or nothing will be posted.</div>
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-warning)' }}>No loot channel is set yet -- add one in Settings or nothing will be posted.</div>
       )}
     </div>
   );
@@ -226,7 +226,7 @@ function VerifyRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
         borderRadius: 999,
         border: `1px solid ${status === 'verified' ? 'rgba(95,158,74,.6)' : status === 'failed' ? 'rgba(192,144,47,.6)' : status === 'buffered' ? 'rgba(201,169,97,.5)' : 'var(--border-hairline)'}`,
         fontSize: 'var(--text-micro)',
-        color: status === 'verified' ? 'var(--status-success)' : status === 'failed' ? 'var(--status-warning)' : status === 'buffered' ? 'var(--text-gold)' : 'var(--text-muted)',
+        color: status === 'verified' ? 'var(--status-success)' : status === 'failed' ? 'var(--text-warning)' : status === 'buffered' ? 'var(--text-gold)' : 'var(--text-muted)',
       }}
     >
       {status === 'verified' ? '✓' : status === 'failed' ? '✕' : status === 'buffered' ? '●' : '…'} {label}
@@ -257,7 +257,7 @@ function VerifyRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
         </div>
       )}
       {v.phase === 'done' && failedNames.length > 0 && (
-        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--status-warning)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-warning)', lineHeight: 1.5 }}>
           Chat logging is not confirmed on for: <b>{failedNames.join(', ')}</b>. In game, open <b>/gtloot</b> and press <b>Restart chat logging</b> (or type <b>/chatlog</b>), and make sure the addon is version 1.7 or newer so the game can report its state. Officers who aren't in this raid group can show here too.
         </div>
       )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Icon } from '../../design-system/Icon';
 import { Badge } from '../../design-system/Badge';
 import { BossIcon } from '../../raid/BossIcon';
@@ -30,9 +30,9 @@ function metricLabel(raider: PullRaider): string {
 const ROLE_LETTER: Record<string, string> = { tank: 'T', healer: 'H', dps: 'D' };
 const ROLE_COLOR: Record<string, string> = { tank: 'var(--gold-300)', healer: '#7fb0d8', dps: 'var(--text-faint)' };
 
-function PullDetail({ pull }: { pull: Pull }) {
+function PullDetail({ pull, id }: { pull: Pull; id: string }) {
   return (
-    <div style={{ background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)', padding: '14px 20px' }}>
+    <div id={id} style={{ background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)', padding: '14px 20px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '4px 16px', marginBottom: pull.deaths.length || pull.mechanicMisses.length ? 12 : 0 }}>
         {pull.raiders.map((r) => (
           <div key={r.name} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-body-s)' }}>
@@ -75,8 +75,8 @@ function PullDetail({ pull }: { pull: Pull }) {
       {pull.mechanicMisses.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-            <Icon name="alert-triangle" size={12} color="var(--accent-ember)" />
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--accent-ember)' }}>
+            <Icon name="alert-triangle" size={12} color="var(--text-warning)" />
+            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-warning)' }}>
               Mechanics missed
             </span>
           </div>
@@ -100,11 +100,12 @@ function PullDetail({ pull }: { pull: Pull }) {
 
 export function PullLog({ groups }: PullLogProps) {
   const [open, setOpen] = useState<number | null>(null);
+  const baseId = useId();
 
   return (
     <div>
       <p style={{ margin: '0 0 20px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 640 }}>
-        Every attempt on each boss below, in order — a red edge means it was a wipe, green means the kill. Click any pull for the full breakdown.
+        Every attempt on each boss below, in order — a red edge means it was a wipe, green means the kill. Select any pull for the full breakdown.
       </p>
       <div
         style={{
@@ -149,13 +150,18 @@ export function PullLog({ groups }: PullLogProps) {
             <div className="crd-card" style={{ padding: 0, overflow: 'hidden' }}>
               {group.pulls.map((pull) => {
                 const isOpen = open === pull.fightId;
+                const detailId = `${baseId}-pull-${pull.fightId}`;
                 return (
                   <div
                     key={pull.fightId}
                     style={{ borderLeft: `3px solid ${pull.kill ? 'var(--status-success)' : 'var(--status-danger)'}`, background: pull.kill ? 'rgba(95,158,74,.05)' : 'rgba(168,50,50,.05)' }}
                   >
-                    <div
+                    <button
+                      type="button"
                       onClick={() => setOpen(isOpen ? null : pull.fightId)}
+                      aria-expanded={isOpen}
+                      aria-controls={isOpen ? detailId : undefined}
+                      className="crd-row-btn"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -175,7 +181,7 @@ export function PullLog({ groups }: PullLogProps) {
                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{pull.bossPercentage.toFixed(1)}% left</span>
                       )}
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{formatPullDuration(pull.durationMs)}</span>
-                      <div style={{ flex: 1 }} />
+                      <span style={{ flex: 1 }} />
                       {pull.deaths.length > 0 && (
                         <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>
                           <Icon name="skull" size={12} />
@@ -183,14 +189,14 @@ export function PullLog({ groups }: PullLogProps) {
                         </span>
                       )}
                       {pull.mechanicMisses.length > 0 && (
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--accent-ember)' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-warning)' }}>
                           <Icon name="alert-triangle" size={12} />
                           {pull.mechanicMisses.length}
                         </span>
                       )}
                       <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={14} color="var(--text-faint)" />
-                    </div>
-                    {isOpen && <PullDetail pull={pull} />}
+                    </button>
+                    {isOpen && <PullDetail pull={pull} id={detailId} />}
                   </div>
                 );
               })}

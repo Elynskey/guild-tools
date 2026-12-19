@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { professionIconUrl } from '../../../professions/professionCatalog';
 import { ALL_EXPANSIONS_FILTER, expRecipes, groupRecipesByExpansion, recipeTone, type FlatCharacter, type SortDir, type SortKey } from '../../../professions/directoryLogic';
 
@@ -48,41 +49,53 @@ interface TableViewProps {
 }
 
 export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, openRows, onToggleRow }: TableViewProps) {
+  const baseId = useId();
   return (
     <div style={{ border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--shadow-2)', overflow: 'hidden' }}>
       <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 14, padding: '9px 16px', background: 'var(--grad-header)', borderBottom: '1px solid var(--border-soft)' }}>
-        {COLUMNS.map((c) => (
-          <div
-            key={c.label || 'caret'}
-            onClick={() => c.key && onSort(c.key)}
-            style={{
-              fontSize: 'var(--text-micro)',
-              letterSpacing: 'var(--tracking-eyebrow)',
-              textTransform: 'uppercase',
-              color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-faint)',
-              cursor: c.key ? 'pointer' : 'default',
-              userSelect: 'none',
-              textAlign: c.align,
-            }}
-          >
-            {c.label}
-            {c.key && sortKey === c.key ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}
-          </div>
-        ))}
+        {COLUMNS.map((c) => {
+          const headStyle = {
+            fontSize: 'var(--text-micro)',
+            letterSpacing: 'var(--tracking-eyebrow)',
+            textTransform: 'uppercase' as const,
+            color: c.key && sortKey === c.key ? 'var(--text-gold)' : 'var(--text-faint)',
+            textAlign: c.align,
+          };
+          if (!c.key) return <div key={c.label || 'caret'} style={headStyle} />;
+          const key = c.key;
+          const active = sortKey === key;
+          return (
+            <button
+              key={c.label}
+              type="button"
+              onClick={() => onSort(key)}
+              className="crd-row-btn"
+              aria-label={active ? `${c.label}, sorted ${sortDir > 0 ? 'ascending' : 'descending'}` : `Sort by ${c.label}`}
+              style={{ ...headStyle, cursor: 'pointer', userSelect: 'none', padding: 0 }}
+            >
+              {c.label}
+              {active ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}
+            </button>
+          );
+        })}
       </div>
 
-      {rows.map((c) => {
+      {rows.map((c, rowIndex) => {
         const expanded = openRows.has(c.id);
         const recipeCount = expRecipes(c, expansion).length;
+        const panelId = `${baseId}-row-${rowIndex}`; // index, not c.id: ids can hold spaces, which break an IDREF
         return (
           <div key={c.id} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
-            <div
+            <button
+              type="button"
               onClick={() => onToggleRow(c.id)}
-              className="crd-table-row"
+              aria-expanded={expanded}
+              aria-controls={expanded ? panelId : undefined}
+              className="crd-table-row crd-row-btn"
               style={{ display: 'grid', gridTemplateColumns: GRID, gap: 14, padding: '8px 16px', alignItems: 'center', cursor: 'pointer' }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                   <span style={{ width: 6, height: 6, borderRadius: 99, flex: 'none', background: dotColor(c.days) }} />
                   <span
                     style={{
@@ -98,18 +111,18 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                   >
                     {c.characterName}
                   </span>
-                </div>
-                <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em', paddingLeft: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                </span>
+                <span style={{ display: 'block', fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em', paddingLeft: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {c.isMain ? `${c.siblingCount} character${c.siblingCount === 1 ? '' : 's'}` : `alt of ${c.mainName}`}
-                </div>
-              </div>
+                </span>
+              </span>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
                 {c.profs.length === 0 ? (
                   <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-faint)', fontStyle: 'italic' }}>No professions recorded</span>
                 ) : (
                   c.profs.map((p) => (
-                    <div key={p.profession} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 58px', gap: 10, alignItems: 'center' }}>
+                    <span key={p.profession} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 58px', gap: 10, alignItems: 'center' }}>
                       <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'flex', alignItems: 'center', gap: 7 }}>
                         <img src={professionIconUrl(p.profession)} alt="" style={{ width: 16, height: 16, borderRadius: 2, border: '1px solid var(--border-iron)', flex: 'none', objectFit: 'cover' }} />
                         {p.profession}
@@ -118,20 +131,20 @@ export function TableView({ rows, expansion, query, sortKey, sortDir, onSort, op
                         <span style={{ display: 'block', height: '100%', width: `${p.skill}%`, background: barColor(p.skill) }} />
                       </span>
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: skillColor(p.skill), textAlign: 'right' }}>{p.skill}</span>
-                    </div>
+                    </span>
                   ))
                 )}
-              </div>
+              </span>
 
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: recipeCount ? 'var(--text-body)' : 'var(--text-faint)', textAlign: 'right' }}>
+              <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: recipeCount ? 'var(--text-body)' : 'var(--text-faint)', textAlign: 'right' }}>
                 {recipeCount || '—'}
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: seenColor(c.days), textAlign: 'right' }}>{seenLabel(c.days)}</div>
-              <div style={{ textAlign: 'right', color: 'var(--text-faint)', fontSize: 'var(--text-label)' }}>{expanded ? '▾' : '▸'}</div>
-            </div>
+              </span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: seenColor(c.days), textAlign: 'right' }}>{seenLabel(c.days)}</span>
+              <span aria-hidden="true" style={{ display: 'block', textAlign: 'right', color: 'var(--text-faint)', fontSize: 'var(--text-label)' }}>{expanded ? '▾' : '▸'}</span>
+            </button>
 
             {expanded && (
-              <div style={{ padding: '4px 16px 18px 30px', background: 'var(--surface-sunken)', borderTop: '1px solid var(--border-hairline)' }}>
+              <div id={panelId} style={{ padding: '4px 16px 18px 30px', background: 'var(--surface-sunken)', borderTop: '1px solid var(--border-hairline)' }}>
                 {c.profs.length === 0 && <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-faint)', fontStyle: 'italic' }}>No professions on this character.</div>}
                 {c.profs.map((p) => {
                   const scopedRecipes = expansion === ALL_EXPANSIONS_FILTER ? p.recipes : p.recipes.filter((r) => r.expansion === expansion);

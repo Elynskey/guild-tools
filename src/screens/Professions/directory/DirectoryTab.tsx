@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Input } from '../../../design-system/Input';
 import { Select } from '../../../design-system/Select';
 import { Tag } from '../../../design-system/Tag';
 import { Button } from '../../../design-system/Button';
+import { useActiveOption } from '../../../design-system/useActiveOption';
 import { professionIconUrl, ALL_PROFESSIONS } from '../../../professions/professionCatalog';
 import {
   flattenCharacters,
@@ -76,6 +77,43 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
   const profGroups = useMemo(() => buildProfessionGroups(filtered, professions), [filtered, professions]);
   const suggestionGroups = useMemo(() => buildSuggestions(allFlat, query, expansion), [allFlat, query, expansion]);
 
+  const suggestListId = useId();
+  const suggestOptionId = (i: number) => `${suggestListId}-opt-${i}`;
+  const suggestItems = useMemo(() => suggestionGroups.flatMap((g) => g.items), [suggestionGroups]);
+  const suggestOpen = searchFocused && !!query.trim() && !suppressSuggest;
+  const pickCharacter = (name: string) => {
+    setQuery(name);
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    resetPage();
+  };
+  const pickProfession = (name: string) => {
+    setQuery('');
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    setProfessions([name]);
+    resetPage();
+  };
+  const pickRecipe = (name: string) => {
+    setQuery('');
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    setRecipeFilter(name);
+    resetPage();
+  };
+  const suggest = useActiveOption({
+    count: suggestItems.length,
+    open: suggestOpen,
+    resetKey: query,
+    onPick: (i) => {
+      const it = suggestItems[i];
+      if (it.kind === 'character') pickCharacter(it.value);
+      else if (it.kind === 'profession') pickProfession(it.value);
+      else pickRecipe(it.value);
+    },
+    onClose: () => setSuppressSuggest(true),
+  });
+
   const isDetail = view === 'detail';
   const { slice: mainsSlice, page: mPage, pages: mPages } = paginate(mainsF, page, PAGE_SIZE);
   const { slice: charSlice, page: cPage, pages: cPages } = paginate(sorted, page, PAGE_SIZE);
@@ -135,9 +173,17 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
             icon="search"
             placeholder='Character, profession or recipe — e.g. "flask", "Enchant Ring", "Xandrel"'
             value={query}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={suggestOpen}
+            aria-controls={suggestOpen ? suggestListId : undefined}
+            aria-activedescendant={suggestOpen && suggest.active >= 0 ? suggestOptionId(suggest.active) : undefined}
+            onKeyDown={suggest.onKeyDown}
             onChange={(e) => {
               setQuery(e.target.value);
               setSuppressSuggest(false);
+              // Typing means the field has focus, even straight after a pick (which keeps focus here).
+              setSearchFocused(true);
               resetPage();
             }}
             onFocus={() => setSearchFocused(true)}
@@ -145,27 +191,13 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
           />
           <SearchSuggestions
             groups={suggestionGroups}
-            visible={searchFocused && !!query.trim() && !suppressSuggest}
-            onPickCharacter={(name) => {
-              setQuery(name);
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              resetPage();
-            }}
-            onPickProfession={(name) => {
-              setQuery('');
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              setProfessions([name]);
-              resetPage();
-            }}
-            onPickRecipe={(name) => {
-              setQuery('');
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              setRecipeFilter(name);
-              resetPage();
-            }}
+            visible={suggestOpen}
+            id={suggestListId}
+            activeIndex={suggest.active}
+            optionId={suggestOptionId}
+            onPickCharacter={pickCharacter}
+            onPickProfession={pickProfession}
+            onPickRecipe={pickRecipe}
           />
         </div>
         <div style={{ width: 210 }}>
@@ -243,12 +275,17 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
             </span>
           )}
         </div>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 2, padding: 3, border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)' }}>
+        <div role="group" aria-label="View" style={{ marginLeft: 'auto', display: 'flex', gap: 2, padding: 3, border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)' }}>
           {VIEW_OPTIONS.map((v) => (
-            <div
+            <button
               key={v.key}
+              type="button"
               onClick={() => setView(v.key)}
+              aria-pressed={view === v.key}
               style={{
+                margin: 0,
+                border: 0,
+                font: 'inherit',
                 padding: '6px 13px',
                 borderRadius: 3,
                 cursor: 'pointer',
@@ -260,7 +297,7 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
               }}
             >
               {v.label}
-            </div>
+            </button>
           ))}
         </div>
       </div>

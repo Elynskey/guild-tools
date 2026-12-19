@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
+import { useActiveOption } from './useActiveOption';
 
 /**
  * A dropdown that shows an icon next to each option -- native `<select>` (see
@@ -29,7 +30,21 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const fieldId = useId();
+  const listId = `${fieldId}-list`;
   const selected = options.find((o) => o.value === value) ?? null;
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  const { active, setActive, onKeyDown } = useActiveOption({
+    count: options.length,
+    open,
+    initialIndex: selectedIndex >= 0 ? selectedIndex : 0,
+    onPick: (i) => {
+      onChange(options[i].value);
+      setOpen(false);
+    },
+    onClose: () => setOpen(false),
+    onOpen: () => setOpen(true),
+  });
+  const optionId = (i: number) => `${fieldId}-opt-${i}`;
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +65,7 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
   return (
     <div className="crd-field" ref={rootRef}>
       {label && (
-        <label className="crd-label" htmlFor={fieldId}>
+        <label className="crd-label" htmlFor={fieldId} id={`${fieldId}-label`}>
           {label}
         </label>
       )}
@@ -60,7 +75,13 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
           type="button"
           className="crd-select"
           disabled={disabled}
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          aria-activedescendant={open && active >= 0 && options.length > 0 ? optionId(active) : undefined}
           onClick={() => setOpen((o) => !o)}
+          onKeyDown={onKeyDown}
           style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left', color: selected ? 'var(--text-strong)' : 'var(--text-faint)' }}
         >
           {selected?.icon}
@@ -69,7 +90,9 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
         <Icon name="chevron-down" size={15} />
         {open && (
           <div
+            id={listId}
             role="listbox"
+            aria-labelledby={label ? `${fieldId}-label` : undefined}
             style={{
               position: 'absolute',
               top: 'calc(100% + 4px)',
@@ -87,15 +110,19 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
             {options.length === 0 ? (
               <div style={{ padding: '10px 12px', fontSize: 'var(--text-body-s)', color: 'var(--text-faint)' }}>No options</div>
             ) : (
-              options.map((o) => (
+              options.map((o, i) => (
                 <div
                   key={o.value}
+                  id={optionId(i)}
                   role="option"
                   aria-selected={o.value === value}
+                  // Pointer-only: keyboard users pick from the combobox button (Arrow keys + Enter).
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => {
                     onChange(o.value);
                     setOpen(false);
                   }}
+                  onMouseEnter={() => setActive(i)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -104,13 +131,8 @@ export function IconSelect({ label, hint, placeholder = 'Select…', options, va
                     cursor: 'pointer',
                     fontSize: 'var(--text-body-s)',
                     color: o.value === value ? 'var(--text-gold)' : 'var(--text-body)',
-                    background: o.value === value ? 'var(--action-secondary)' : 'transparent',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (o.value !== value) e.currentTarget.style.background = 'var(--surface-sunken)';
-                  }}
-                  onMouseLeave={(e) => {
-                    if (o.value !== value) e.currentTarget.style.background = 'transparent';
+                    background: o.value === value ? 'var(--action-secondary)' : i === active ? 'var(--surface-sunken)' : 'transparent',
+                    boxShadow: i === active ? 'inset 2px 0 0 var(--focus-ring)' : undefined,
                   }}
                 >
                   {o.icon}

@@ -196,7 +196,7 @@ export function useRaiderStatus() {
         pct: `${all.length ? (summary.counts[t.key] / all.length) * 100 : 0}%`,
         edge: state.band === t.key ? 'var(--border-strong)' : 'var(--border-hairline)',
         labelColor: state.band === t.key ? 'var(--text-strong)' : 'var(--text-muted)',
-        countColor: state.band === t.key ? (t.key === 'red' ? 'var(--text-danger)' : TILE_COLOR[t.key]) : 'var(--text-body)',
+        countColor: state.band === t.key ? (t.key === 'red' ? 'var(--text-danger)' : t.key === 'yellow' ? 'var(--text-warning)' : TILE_COLOR[t.key]) : 'var(--text-body)',
         title: state.band === t.key ? `${t.label}: filtering — click to clear` : `${t.label}: ${t.note}`,
       })),
     [summary.counts, all.length, state.band],
@@ -251,6 +251,8 @@ export function useRaiderStatus() {
 
   return {
     loading: roster === null && !loadError,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData: roster !== null,
     loadError,
     loadErrorDetail,
     refreshing,

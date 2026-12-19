@@ -6,6 +6,7 @@ import { CoverageTab } from './coverage/CoverageTab';
 import { RequestsTab } from './requests/RequestsTab';
 import { useProfessions } from './useProfessions';
 import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { computeExpansionOptions } from '../../professions/expansions';
 import type { CraftRequest } from '../../professions/types';
 
@@ -45,7 +46,9 @@ export function Professions() {
   );
   const shellStyle = { minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', paddingBottom: 80 } as const;
 
-  if (p.loadError) {
+  // Only a failed first load replaces the page. A failed refresh keeps the loaded data and
+  // shows RefreshError above it instead.
+  if (p.loadError && !p.hasData) {
     return (
       <div style={shellStyle}>
         {header}
@@ -74,6 +77,7 @@ export function Professions() {
       {header}
 
       <div style={{ maxWidth: 1560, margin: '0 auto', padding: '24px 32px' }}>
+        {p.loadError && <RefreshError message="Couldn't refresh professions." detail={p.loadErrorDetail} onRetry={p.refresh} retrying={p.refreshing} />}
         {tab === 'directory' && <DirectoryTab members={p.members} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} />}
         {tab === 'coverage' && (
           <CoverageTab members={p.members} catalogue={p.catalogue} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} requests={requests} />

@@ -17,7 +17,13 @@ export interface TooltipProps {
 type DescribableProps = { 'aria-describedby'?: string; 'aria-label'?: string };
 
 export function Tooltip({ label, placement = 'top', children, className = '', wrap = false }: TooltipProps) {
-  const [open, setOpen] = useState(false);
+  // Hover and focus are tracked apart so moving the pointer away doesn't close a tooltip
+  // that keyboard focus is still holding open (and the other way round). Escape dismisses
+  // until the next hover or focus.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const open = (hovered || focused) && !dismissed;
   const tipId = useId();
 
   // Link the trigger to the tooltip so screen readers announce it on focus. Skipped when the
@@ -30,17 +36,26 @@ export function Tooltip({ label, placement = 'top', children, className = '', wr
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape' && open) {
       e.stopPropagation(); // close the tooltip only, not a dialog it sits in
-      setOpen(false);
+      e.preventDefault(); // Dialog's document-level Escape listener skips handled events
+      setDismissed(true);
     }
   };
 
   return (
     <span
       className={`crd-tip-anchor ${className}`}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      // The tooltip is a child of this anchor (and bridges the gap to the trigger with a
+      // ::before strip), so moving the pointer onto it keeps it open for reading.
+      onMouseEnter={() => {
+        setHovered(true);
+        setDismissed(false);
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => {
+        setFocused(true);
+        setDismissed(false);
+      }}
+      onBlur={() => setFocused(false)}
       onKeyDown={onKeyDown}
     >
       {trigger}

@@ -103,6 +103,8 @@ export function useProfessions() {
 
   return {
     loading: members === null && !loadError,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData: members !== null,
     loadError,
     loadErrorDetail,
     refreshing,

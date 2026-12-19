@@ -29,6 +29,8 @@
 --text-muted:#948d7d;
 --text-faint:#8d877b;   /* >=4.5:1 on page, card and card-hover surfaces */
 --text-danger:#d67373;  /* text-safe crimson: errors, Red scores, over-cap counts. Keep --accent-crimson for fills and borders */
+--text-warning:#d8703f; /* text-safe ember: warnings, Yellow scores, missed mechanics. Keep --accent-ember / --status-warning for fills, bars and borders */
+--text-arcane:#a57fc8;  /* text-safe arcane: mythic / prestige labels. Keep --accent-arcane for fills */
 --text-gold:var(--gold-300);
 --text-on-gold:#1a1409;
 --text-on-parchment:#2c2418;
@@ -69,6 +71,8 @@
 --text-muted:#6f6250;
 --text-faint:#6a6459;
 --text-danger:var(--accent-crimson);
+--text-warning:#9a4a1f;
+--text-arcane:#6f4596;
 --text-gold:var(--gold-700);
 --border-hairline:rgba(93,62,26,.18);
 --border-soft:rgba(93,62,26,.32);

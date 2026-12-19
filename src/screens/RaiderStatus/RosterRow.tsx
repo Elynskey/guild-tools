@@ -94,7 +94,7 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
                           border: '1px solid var(--border-soft)',
                           borderRadius: 'var(--radius-sm)',
                           fontSize: 'var(--text-body-s)',
-                          color: 'var(--status-warning)',
+                          color: 'var(--text-warning)',
                         }}
                       >
                         {slot}
@@ -104,7 +104,7 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
                 </div>
               )}
               {detail.emptySockets > 0 && (
-                <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--status-warning)' }}>
+                <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-warning)' }}>
                   {detail.emptySockets} of {detail.totalSockets} gem socket{detail.totalSockets === 1 ? '' : 's'} empty.
                 </div>
               )}

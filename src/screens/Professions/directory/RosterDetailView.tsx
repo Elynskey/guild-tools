@@ -65,10 +65,12 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
         {railMains.map((m) => {
           const selected = m.mainName === selectedMain;
           return (
-            <div
+            <button
+              type="button"
               key={m.mainName}
               onClick={() => onSelectMain(m.mainName)}
-              className="crd-rail-row"
+              aria-current={selected ? 'true' : undefined}
+              className="crd-rail-row crd-row-btn"
               style={{
                 padding: '8px 14px',
                 borderBottom: '1px solid var(--border-hairline)',
@@ -97,7 +99,7 @@ export function RosterDetailView({ railMains, railLabel, selectedMain, onSelectM
                 {m.mainName}
               </span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{m.characterCount}c</span>
-            </div>
+            </button>
           );
         })}
       </div>

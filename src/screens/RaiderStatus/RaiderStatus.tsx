@@ -12,6 +12,7 @@ import { KillsStrip } from './KillsStrip';
 import { RealmMismatchBanner } from './RealmMismatchBanner';
 import { DpsCheckDialog } from './DpsCheckDialog';
 import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { useRaiderStatus } from './useRaiderStatus';
 
 export function RaiderStatus() {
@@ -31,7 +32,9 @@ export function RaiderStatus() {
   );
   const shellStyle = { minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 } as const;
 
-  if (rs.loadError) {
+  // Only a failed first load replaces the page. A failed refresh keeps the loaded roster
+  // and shows RefreshError above it instead.
+  if (rs.loadError && !rs.hasData) {
     return (
       <div style={shellStyle}>
         {header}
@@ -51,6 +54,7 @@ export function RaiderStatus() {
       {header}
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+        {rs.loadError && <RefreshError message="Couldn't refresh the roster." detail={rs.loadErrorDetail} onRetry={rs.refresh} retrying={rs.refreshing} />}
         <RealmMismatchBanner mismatches={rs.realmMismatches} />
 
         <StatusRibbon

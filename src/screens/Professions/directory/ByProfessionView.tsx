@@ -34,10 +34,11 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
             </div>
 
             {shown.map(({ character: c, skill }) => (
-              <div
+              <button
+                type="button"
                 key={c.id}
                 onClick={() => onOpenMember(c.mainName)}
-                className="crd-profgroup-row"
+                className="crd-profgroup-row crd-row-btn"
                 style={{ display: 'grid', gridTemplateColumns: '1fr 92px 1fr 56px', gap: 12, alignItems: 'center', padding: '7px 16px', borderBottom: '1px solid var(--border-hairline)', cursor: 'pointer' }}
               >
                 <span
@@ -54,24 +55,25 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
                 >
                   {c.characterName}
                 </span>
-                <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ display: 'block', fontSize: 'var(--text-micro)', color: 'var(--text-faint)', letterSpacing: '.04em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {c.isMain ? 'main' : `alt · ${c.mainName}`}
                 </span>
                 <span style={{ height: 5, borderRadius: 99, background: 'var(--stone-950)', boxShadow: 'var(--inset-well)', overflow: 'hidden', display: 'block' }}>
                   <span style={{ display: 'block', height: '100%', width: `${skill}%`, background: barColor(skill) }} />
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: skillColor(skill), textAlign: 'right' }}>{skill}/100</span>
-              </div>
+              </button>
             ))}
 
             {capped && g.members.length > SHOW_CAP && (
-              <div
+              <button
+                type="button"
                 onClick={() => onShowAll(g.profession)}
-                className="crd-showall-row"
-                style={{ padding: '9px 16px', textAlign: 'center', fontSize: 'var(--text-label)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text-gold)', cursor: 'pointer' }}
+                className="crd-showall-row crd-row-btn"
+                style={{ display: 'block', padding: '9px 16px', textAlign: 'center', fontSize: 'var(--text-label)', letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text-gold)', cursor: 'pointer' }}
               >
                 Show all {g.members.length}
-              </div>
+              </button>
             )}
 
             {g.members.length === 0 && (

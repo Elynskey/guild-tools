@@ -65,7 +65,7 @@ export function StatusRibbon({ avgLine, freshness, tiles, toggleBand, guildWell,
           {guildWell}
         </p>
         <p style={{ margin: 0, fontSize: 'var(--text-body-m)', lineHeight: 1.5, color: 'var(--text-body)' }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', letterSpacing: '.06em', color: 'var(--status-warning)' }}>Stopping us. </span>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', letterSpacing: '.06em', color: 'var(--text-warning)' }}>Stopping us. </span>
           {guildStop}
         </p>
         <p style={{ margin: 0, fontSize: 'var(--text-body-s)', lineHeight: 1.5, color: 'var(--text-muted)' }}>{guildGate}</p>

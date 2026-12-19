@@ -19,7 +19,7 @@ function rolesLabel(m: CompMember): string {
 function rateColor(timed: number, runs: number): string {
   const rate = timed / runs;
   if (rate >= 0.75) return 'var(--status-success)';
-  if (rate >= 0.5) return 'var(--status-warning)';
+  if (rate >= 0.5) return 'var(--text-warning)';
   return 'var(--text-danger)';
 }
 
@@ -50,7 +50,7 @@ function MemberLine({ p, slot }: { p: Placed; slot: Role }) {
         <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
           {ROLE_LABEL[slot]} · {p.spec} {m.class}
           {p.offRole && (
-            <span style={{ color: 'var(--status-warning)' }} title={`Has played ${ROLE_LABEL[slot]} in ${m.roles.find((r) => r.role === slot)?.keys ?? 0} of their keys this season`}>
+            <span style={{ color: 'var(--text-warning)' }} title={`Has played ${ROLE_LABEL[slot]} in ${m.roles.find((r) => r.role === slot)?.keys ?? 0} of their keys this season`}>
               {' '}· usually {ROLE_LABEL[m.roles[0].role]}
             </span>
           )}
@@ -136,7 +136,7 @@ function RoleRiskPanel({ risk }: { risk: RoleRisk }) {
     findings.push({ tone: 'warning', text: `Can't do without: ${names(risk.critical)} -- if any one of them is out, you lose a group.` });
   }
 
-  const toneColor = { danger: 'var(--text-danger)', warning: 'var(--status-warning)', muted: 'var(--text-muted)' };
+  const toneColor = { danger: 'var(--text-danger)', warning: 'var(--text-warning)', muted: 'var(--text-muted)' };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
@@ -444,7 +444,7 @@ function EventPicker({
         </span>
       </div>
       {selected && !selected.invites && (
-        <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--status-warning)' }}>No sign-up list for this event ({selected.note ?? 'none saved'}), so everyone is shown.</div>
+        <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-warning)' }}>No sign-up list for this event ({selected.note ?? 'none saved'}), so everyone is shown.</div>
       )}
       {result && (
         <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -452,7 +452,7 @@ function EventPicker({
           {result.maybe.length > 0 && (
             <>
               {' · '}
-              <span style={{ color: 'var(--status-warning)' }}>
+              <span style={{ color: 'var(--text-warning)' }}>
                 tentative: {result.maybe.join(', ')}
                 {includeMaybe ? ' (counted)' : ' (not counted)'}
               </span>
@@ -513,7 +513,7 @@ function AddCharacter({ onAdd, poolNote }: { onAdd: (input: string) => Promise<s
       <button type="button" onClick={() => void submit()} disabled={busy || !text.trim()} className="crd-btn" style={{ ...selectStyle, cursor: busy ? 'wait' : 'pointer', color: 'var(--text-gold)' }}>
         {busy ? 'Looking up… (a few seconds)' : 'Add'}
       </button>
-      {message && <span style={{ color: message.startsWith('Added') ? 'var(--status-success)' : 'var(--status-warning)' }}>{message}</span>}
+      {message && <span style={{ color: message.startsWith('Added') ? 'var(--status-success)' : 'var(--text-warning)' }}>{message}</span>}
       <span style={{ marginLeft: 'auto', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{poolNote}</span>
     </div>
   );
@@ -705,43 +705,56 @@ export function MythicPlusComp() {
               {members.map((m) => {
                 const out = away.has(m.name);
                 return (
-                  <button
+                  // The chip frame is a span so the remove control can be a sibling button, not one
+                  // nested inside the toggle (a button can't contain a button). aria-pressed reads
+                  // as "in the pool".
+                  <span
                     key={m.name}
-                    type="button"
-                    onClick={() => toggle(m.name)}
-                    title={out ? 'Left out -- click to add back' : 'Click to leave out'}
                     style={{
-                      display: 'flex',
+                      display: 'inline-flex',
                       alignItems: 'center',
-                      gap: 6,
-                      padding: '5px 10px',
                       border: '1px solid var(--border-hairline)',
                       borderRadius: 'var(--radius-sm)',
                       background: out ? 'transparent' : 'var(--surface-raised)',
-                      color: out ? 'var(--text-faint)' : 'var(--text-body)',
-                      textDecoration: out ? 'line-through' : 'none',
-                      cursor: 'pointer',
-                      font: 'inherit',
                       fontSize: 'var(--text-body-s)',
                     }}
                   >
-                    <img src={specIcon(m.roles[0].spec, m.class)} alt="" style={{ width: 16, height: 16, borderRadius: 2, opacity: out ? 0.4 : 1 }} />
-                    {m.name}
-                    <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{rolesLabel(m)}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggle(m.name)}
+                      aria-pressed={!out}
+                      title={out ? 'Left out -- click to add back' : 'Click to leave out'}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        padding: typedNames.has(m.name) ? '5px 4px 5px 10px' : '5px 10px',
+                        margin: 0,
+                        border: 0,
+                        borderRadius: 'var(--radius-sm)',
+                        background: 'transparent',
+                        color: out ? 'var(--text-faint)' : 'var(--text-body)',
+                        textDecoration: out ? 'line-through' : 'none',
+                        cursor: 'pointer',
+                        font: 'inherit',
+                      }}
+                    >
+                      <img src={specIcon(m.roles[0].spec, m.class)} alt="" style={{ width: 16, height: 16, borderRadius: 2, opacity: out ? 0.4 : 1 }} />
+                      {m.name}
+                      <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{rolesLabel(m)}</span>
+                    </button>
                     {typedNames.has(m.name) && (
-                      <span
-                        role="button"
+                      <button
+                        type="button"
+                        aria-label={`Remove ${m.name}`}
                         title="Remove -- added by name"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setAdded((prev) => prev.filter((a) => a.name !== m.name));
-                        }}
-                        style={{ marginLeft: 2, color: 'var(--text-gold)' }}
+                        onClick={() => setAdded((prev) => prev.filter((a) => a.name !== m.name))}
+                        style={{ margin: 0, padding: '5px 10px 5px 4px', border: 0, borderRadius: 'var(--radius-sm)', background: 'transparent', color: 'var(--text-gold)', cursor: 'pointer', font: 'inherit' }}
                       >
                         ×
-                      </span>
+                      </button>
                     )}
-                  </button>
+                  </span>
                 );
               })}
             </div>

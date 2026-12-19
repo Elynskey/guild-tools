@@ -134,7 +134,7 @@ export function LootMonitor() {
             </>
           )}
         </div>
-        {m.error && <div className="crd-card" style={{ padding: '16px 20px', color: 'var(--status-warning)' }}>{m.error}</div>}
+        {m.error && <div className="crd-card" style={{ padding: '16px 20px', color: 'var(--text-warning)' }}>{m.error}</div>}
         {!m.snapshot || !m.health ? (
           !m.error && <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Reading the pipeline…</div>
         ) : (

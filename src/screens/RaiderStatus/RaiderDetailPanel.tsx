@@ -94,7 +94,7 @@ export function RaiderDetailPanel({ raider: r, rioGateText, ilvlGateText }: Raid
           <div style={{ marginTop: 2, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
             Died on {Math.round(r.deathRate * 100)}% of pulls — guild average {Math.round(r.deathRateAvg * 100)}%
             {Math.abs(r.deathRateZ) >= 0.05 && (
-              <span style={{ marginLeft: 6, fontFamily: 'var(--font-mono)', fontWeight: 700, color: r.deathRateZ > 0 ? 'var(--status-warning)' : 'var(--status-success)' }}>
+              <span style={{ marginLeft: 6, fontFamily: 'var(--font-mono)', fontWeight: 700, color: r.deathRateZ > 0 ? 'var(--text-warning)' : 'var(--status-success)' }}>
                 ({r.deathRateZ > 0 ? '+' : ''}
                 {r.deathRateZ.toFixed(1)}σ {r.deathRateZ > 0 ? 'above' : 'below'} average)
               </span>
@@ -110,9 +110,9 @@ export function RaiderDetailPanel({ raider: r, rioGateText, ilvlGateText }: Raid
               {deathLog.map((d) => {
                 const flagged = d.count >= REPEAT_MECHANIC_THRESHOLD;
                 return (
-                  <div key={`${d.boss}::${d.ability}`} style={{ fontSize: 'var(--text-body-s)', color: flagged ? 'var(--accent-ember)' : 'var(--text-body)', fontWeight: flagged ? 700 : 400 }}>
-                    {flagged && <Icon name="alert-triangle" size={11} style={{ verticalAlign: -1, marginRight: 3 }} color="var(--accent-ember)" />}
-                    <span style={{ fontFamily: 'var(--font-mono)', color: flagged ? 'var(--accent-ember)' : 'var(--text-faint)' }}>{d.count}x</span> {d.ability}{' '}
+                  <div key={`${d.boss}::${d.ability}`} style={{ fontSize: 'var(--text-body-s)', color: flagged ? 'var(--text-warning)' : 'var(--text-body)', fontWeight: flagged ? 700 : 400 }}>
+                    {flagged && <Icon name="alert-triangle" size={11} style={{ verticalAlign: -1, marginRight: 3 }} color="var(--text-warning)" />}
+                    <span style={{ fontFamily: 'var(--font-mono)', color: flagged ? 'var(--text-warning)' : 'var(--text-faint)' }}>{d.count}x</span> {d.ability}{' '}
                     <span style={{ color: flagged ? undefined : 'var(--text-faint)' }}>— {d.boss}</span>
                   </div>
                 );

@@ -45,7 +45,7 @@ function Note({ note }: { note: ReleaseNote }) {
       </div>
       {note.headsUp && (
         <div style={{ marginTop: 12, padding: '8px 12px', border: '1px solid var(--border-hairline)', borderLeft: '2px solid var(--status-warning)', borderRadius: 3, fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-          <b style={{ color: 'var(--status-warning)' }}>Heads up: </b>
+          <b style={{ color: 'var(--text-warning)' }}>Heads up: </b>
           {note.headsUp}
         </div>
       )}

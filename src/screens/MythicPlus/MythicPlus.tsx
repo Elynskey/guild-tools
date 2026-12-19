@@ -23,7 +23,7 @@ function ageLabel(iso: string): string {
 
 function upgradeColor(upgrades: number): string {
   if (upgrades >= 3) return 'var(--status-success)';
-  if (upgrades >= 1) return 'var(--status-warning)';
+  if (upgrades >= 1) return 'var(--text-warning)';
   return 'var(--text-faint)';
 }
 

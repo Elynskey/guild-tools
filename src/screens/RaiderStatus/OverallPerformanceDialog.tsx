@@ -60,7 +60,7 @@ export function OverallPerformanceDialog({ raider: r, onClose, rioGateText, ilvl
               <div style={{ height: '100%', background: VERDICT_COLOR[item.verdict], width: `${item.score}%` }} />
             </div>
             <div style={{ marginTop: 4, fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-              <span style={{ color: item.verdict === 'weak' ? 'var(--text-danger)' : VERDICT_COLOR[item.verdict] }}>{VERDICT_LABEL[item.verdict]}. </span>
+              <span style={{ color: item.verdict === 'weak' ? 'var(--text-danger)' : item.verdict === 'mid' ? 'var(--text-warning)' : VERDICT_COLOR[item.verdict] }}>{VERDICT_LABEL[item.verdict]}. </span>
               {item.text}
             </div>
           </div>

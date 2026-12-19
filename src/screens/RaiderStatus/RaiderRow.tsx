@@ -33,9 +33,9 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
       : r.parseTrend > 0
         ? `+${r.parseTrend}`
         : `${r.parseTrend}`;
-  const trendColor = (dps ? (night ? r.nightParse >= 100 : r.parseTrend >= 0) : night ? r.nightParse >= 50 : r.parseTrend >= 0) ? 'var(--status-success)' : 'var(--status-warning)';
+  const trendColor = (dps ? (night ? r.nightParse >= 100 : r.parseTrend >= 0) : night ? r.nightParse >= 50 : r.parseTrend >= 0) ? 'var(--status-success)' : 'var(--text-warning)';
   const deathColor =
-    r.deathRateZ > DEATH_RATE_RED_SIGMA ? 'var(--text-danger)' : r.deathRateZ > DEATH_RATE_YELLOW_SIGMA ? 'var(--status-warning)' : 'var(--text-faint)';
+    r.deathRateZ > DEATH_RATE_RED_SIGMA ? 'var(--text-danger)' : r.deathRateZ > DEATH_RATE_YELLOW_SIGMA ? 'var(--text-warning)' : 'var(--text-faint)';
   const deathPct = Math.round(r.deathRate * 100);
   const deathAvgPct = Math.round(r.deathRateAvg * 100);
   const capTitle = r.deathCapped
@@ -45,8 +45,8 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
       : '';
   const scoreText = r.scored ? `${r.score}` : '—';
   const dim = r.band === 'ineligible' ? 0.72 : 1;
-  // Score number is text: Red uses the text-safe crimson, the spine and bar keep the fill colour.
-  const scoreColor = r.band === 'red' ? 'var(--text-danger)' : color;
+  // Score number is text: Red and Yellow use the text-safe crimson and ember, the spine and bar keep the fill colour.
+  const scoreColor = r.band === 'red' ? 'var(--text-danger)' : r.band === 'yellow' ? 'var(--text-warning)' : color;
   const panelId = useId();
 
   return (

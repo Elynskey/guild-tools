@@ -12,3 +12,10 @@
 .crd-scrollbar-thin {
   scrollbar-width: thin;
 }
+
+/* Keyboard-highlighted suggestion (aria-activedescendant): the hover fill plus a gold edge,
+   so the highlight reads without a pointer over it. */
+.crd-suggest-row--active {
+  background: var(--surface-card-hover);
+  box-shadow: inset 2px 0 0 var(--focus-ring);
+}
