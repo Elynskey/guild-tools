@@ -470,17 +470,17 @@ function createWindow() {
 app.whenReady().then(() => {
   // Production only -- dev mode loads Vite's own server (HMR client, etc.) which has
   // different script/style needs and already runs on the developer's own trusted machine.
-  // Fonts come from Google Fonts (design-system/tokens/fonts.css), item icons from
-  // Blizzard's render CDN (fetchItemIcons.cjs) -- the renderer only ever talks to those two
-  // third parties directly (everything else goes through the IPC bridge to this process),
+  // Fonts are bundled with the app (src/assets/fonts, declared in design-system/tokens/fonts.css).
+  // Item icons come from Blizzard's render CDN (fetchItemIcons.cjs) -- the renderer's only
+  // direct third party (everything else goes through the IPC bridge to this process),
   // so connect-src stays 'self'. session.defaultSession is only available once the app is
   // ready, so this has to live in here rather than at module scope.
   if (!process.env.ELECTRON_START_URL) {
     const CSP = [
       "default-src 'self'",
       "script-src 'self'",
-      "style-src 'self' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
+      "style-src 'self'",
+      "font-src 'self'",
       "img-src 'self' data: https://*.worldofwarcraft.com",
       "connect-src 'self'",
       "object-src 'none'",
