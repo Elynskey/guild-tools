@@ -62,7 +62,7 @@ describe('syncAddonDataIfChanged: a /reload reaches the store without opening Lo
   });
 
   it('pushes the addon data the first time it sees the file, then stays quiet until the file changes', async () => {
-    writeSaved(['Thundoor', 'Devkra']);
+    writeSaved(['Thurlowe', 'Devorn']);
     const first = await fetchLog.syncAddonDataIfChanged();
     expect(first).toEqual({ synced: true, records: 2 });
     expect(calls).toEqual([{ records: 2, trades: 0, needLosses: 0 }]);
@@ -73,9 +73,9 @@ describe('syncAddonDataIfChanged: a /reload reaches the store without opening Lo
   });
 
   it('a /reload (the file is rewritten) is picked up on the next call', async () => {
-    writeSaved(['Thundoor']);
+    writeSaved(['Thurlowe']);
     await fetchLog.syncAddonDataIfChanged();
-    writeSaved(['Thundoor', 'Devkra', 'Odasa']);
+    writeSaved(['Thurlowe', 'Devorn', 'Odarn']);
     bump(5000);
     const again = await fetchLog.syncAddonDataIfChanged();
     expect(again).toEqual({ synced: true, records: 3 });
@@ -83,7 +83,7 @@ describe('syncAddonDataIfChanged: a /reload reaches the store without opening Lo
   });
 
   it('a failed push is retried on the next call instead of being remembered as done', async () => {
-    writeSaved(['Thundoor']);
+    writeSaved(['Thurlowe']);
     const proxy = require('./proxyClient.cjs');
     const ok = proxy.syncLootRecords;
     proxy.syncLootRecords = async () => {
@@ -96,11 +96,11 @@ describe('syncAddonDataIfChanged: a /reload reaches the store without opening Lo
 
   it('without a proxy it reconciles into the local store instead', async () => {
     proxyAvailable = false;
-    writeSaved(['Thundoor']);
+    writeSaved(['Thurlowe']);
     expect(await fetchLog.syncAddonDataIfChanged()).toEqual({ synced: true, records: 1 });
     expect(calls).toHaveLength(0);
     const local = JSON.parse(fs.readFileSync(path.join(dataDir, 'loot-records.json'), 'utf8'));
-    expect(local.records.map((r) => r.winner)).toEqual(['Thundoor']);
+    expect(local.records.map((r) => r.winner)).toEqual(['Thurlowe']);
   });
 
   it('an empty addon file is not "synced" (nothing to offer)', async () => {

@@ -3,10 +3,10 @@ import { findRealmMismatches } from './realmCheck.cjs';
 
 describe('findRealmMismatches', () => {
   it('flags a character whose wowaudit realm was never observed in the combat log', () => {
-    const roster = [{ name: 'Dunbarke', realm: 'Area 52' }];
-    const observed = { Dunbarke: ['Scarlet Crusade'] };
+    const roster = [{ name: 'Dunmerry', realm: 'Area 52' }];
+    const observed = { Dunmerry: ['Scarlet Crusade'] };
     const result = findRealmMismatches(roster, observed);
-    expect(result).toEqual([{ name: 'Dunbarke', wowauditRealm: 'Area 52', observedRealms: ['Scarlet Crusade'] }]);
+    expect(result).toEqual([{ name: 'Dunmerry', wowauditRealm: 'Area 52', observedRealms: ['Scarlet Crusade'] }]);
   });
 
   it('does not flag a matching realm', () => {
@@ -34,10 +34,10 @@ describe('findRealmMismatches', () => {
 
   it('only flags the mismatched character in a mixed roster', () => {
     const roster = [
-      { name: 'Dunbarke', realm: 'Area 52' },
+      { name: 'Dunmerry', realm: 'Area 52' },
       { name: 'Vellichor', realm: 'The Scryers' },
     ];
-    const observed = { Dunbarke: ['Scarlet Crusade'], Vellichor: ['The Scryers'] };
-    expect(findRealmMismatches(roster, observed)).toEqual([{ name: 'Dunbarke', wowauditRealm: 'Area 52', observedRealms: ['Scarlet Crusade'] }]);
+    const observed = { Dunmerry: ['Scarlet Crusade'], Vellichor: ['The Scryers'] };
+    expect(findRealmMismatches(roster, observed)).toEqual([{ name: 'Dunmerry', wowauditRealm: 'Area 52', observedRealms: ['Scarlet Crusade'] }]);
   });
 });

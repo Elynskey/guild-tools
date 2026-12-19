@@ -243,22 +243,22 @@ describe('filterGuildGroups', () => {
 describe('eventAvailability', () => {
   const invites = [
     { name: 'narima', answer: 'coming' as const },
-    { name: 'Odasa', answer: 'maybe' as const },
-    { name: 'Silverhorn', answer: 'no' as const },
+    { name: 'Odarn', answer: 'maybe' as const },
+    { name: 'Silkmeadow', answer: 'no' as const },
     { name: 'Altchar', answer: 'coming' as const },
   ];
-  const list = ['Narima', 'Odasa', 'Silverhorn', 'Zakainu'];
+  const list = ['Narima', 'Odarn', 'Silkmeadow', 'Zakainu'];
 
   it('marks everyone not coming as away, matching names without regard to case', () => {
     const a = eventAvailability(list, invites, false);
-    expect([...a.away].sort()).toEqual(['Odasa', 'Silverhorn', 'Zakainu']);
+    expect([...a.away].sort()).toEqual(['Odarn', 'Silkmeadow', 'Zakainu']);
     expect(a.coming).toEqual(['Narima']);
-    expect(a.maybe).toEqual(['Odasa']);
+    expect(a.maybe).toEqual(['Odarn']);
     expect(a.extra).toEqual(['Altchar']);
   });
 
   it('counts tentative when asked to', () => {
-    expect([...eventAvailability(list, invites, true).away].sort()).toEqual(['Silverhorn', 'Zakainu']);
+    expect([...eventAvailability(list, invites, true).away].sort()).toEqual(['Silkmeadow', 'Zakainu']);
   });
 });
 

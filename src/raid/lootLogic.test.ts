@@ -132,11 +132,11 @@ describe('needWinCount', () => {
 });
 
 describe('the 2-win Need cap is per difficulty', () => {
-  const win = (time: number, itemId: number, difficulty: string | null, winner = 'Thundoor') => record({ time, itemId, itemLink: `[Item ${itemId}]`, winner, difficulty });
+  const win = (time: number, itemId: number, difficulty: string | null, winner = 'Thurlowe') => record({ time, itemId, itemLink: `[Item ${itemId}]`, winner, difficulty });
   const entriesFor = (records: RawLootRecord[]) => annotateWithTrades(records, []);
 
-  it('2 Normal + 1 Heroic in one night is 3 wins but within the cap (the real Thundoor case)', () => {
-    const tally = needWinTally(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Heroic')]), 'Thundoor');
+  it('2 Normal + 1 Heroic in one night is 3 wins but within the cap (the real Thurlowe case)', () => {
+    const tally = needWinTally(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Heroic')]), 'Thurlowe');
     expect(tally.total).toBe(3);
     expect(tally.capCount).toBe(2);
     expect(tally.byDifficulty).toEqual([
@@ -146,35 +146,35 @@ describe('the 2-win Need cap is per difficulty', () => {
   });
 
   it('3 wins at the same difficulty is over the cap', () => {
-    expect(needWinTally(entriesFor([win(1000, 1, 'Heroic'), win(2000, 2, 'Heroic'), win(3000, 3, 'Heroic')]), 'Thundoor').capCount).toBe(3);
+    expect(needWinTally(entriesFor([win(1000, 1, 'Heroic'), win(2000, 2, 'Heroic'), win(3000, 3, 'Heroic')]), 'Thurlowe').capCount).toBe(3);
   });
 
   it('a win with no recorded difficulty counts against the busiest known difficulty, so a possible breach is never hidden', () => {
-    const tally = needWinTally(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, null)]), 'Thundoor');
+    const tally = needWinTally(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, null)]), 'Thurlowe');
     expect(tally.capCount).toBe(3);
     expect(tally.byDifficulty[tally.byDifficulty.length - 1]).toEqual({ difficulty: null, count: 1 });
   });
 
   it('old nights with no difficulty at all keep the plain per-night count', () => {
-    expect(needWinTally(entriesFor([win(1000, 1, null), win(2000, 2, null), win(3000, 3, null)]), 'Thundoor').capCount).toBe(3);
-    expect(needWinTally(entriesFor([win(1000, 1, null), win(2000, 2, null)]), 'Thundoor').capCount).toBe(2);
+    expect(needWinTally(entriesFor([win(1000, 1, null), win(2000, 2, null), win(3000, 3, null)]), 'Thurlowe').capCount).toBe(3);
+    expect(needWinTally(entriesFor([win(1000, 1, null), win(2000, 2, null)]), 'Thurlowe').capCount).toBe(2);
   });
 
   it('still leaves out traded-away items and other raiders', () => {
     const entries = annotateWithTrades(
-      [win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(2500, 9, 'Normal', 'Ranikina')],
-      [{ itemId: 2, itemLink: '[Item 2]', from: 'Thundoor', to: 'Ranikina', time: 2600 }],
+      [win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(2500, 9, 'Normal', 'Ranvelle')],
+      [{ itemId: 2, itemLink: '[Item 2]', from: 'Thurlowe', to: 'Ranvelle', time: 2600 }],
     );
-    const tally = needWinTally(entries, 'Thundoor');
+    const tally = needWinTally(entries, 'Thurlowe');
     expect(tally.total).toBe(1);
     expect(tally.capCount).toBe(1);
   });
 
   it('the season report does not flag 2 Normal + 1 Heroic on one night, but does flag 3 Normal', () => {
-    const fine = buildSeasonLootReport(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Heroic')]), ['Thundoor']);
+    const fine = buildSeasonLootReport(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Heroic')]), ['Thurlowe']);
     expect(fine[0].needWinCount).toBe(3);
     expect(fine[0].maxNeedWinsInNight).toBe(2);
-    const breach = buildSeasonLootReport(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Normal')]), ['Thundoor']);
+    const breach = buildSeasonLootReport(entriesFor([win(1000, 1, 'Normal'), win(2000, 2, 'Normal'), win(3000, 3, 'Normal')]), ['Thurlowe']);
     expect(breach[0].maxNeedWinsInNight).toBe(3);
   });
 });
@@ -273,13 +273,13 @@ describe('buildSeasonLootReport', () => {
     const sevenHours = 7 * 60 * 60;
     const entries = annotateWithTrades(
       [
-        record({ time: 1000, itemId: 1, itemLink: '[A]', winner: 'Ranikina' }),
-        record({ time: 2000, itemId: 2, itemLink: '[B]', winner: 'Ranikina' }),
-        record({ time: 1000 + sevenHours, itemId: 3, itemLink: '[C]', winner: 'Ranikina' }),
+        record({ time: 1000, itemId: 1, itemLink: '[A]', winner: 'Ranvelle' }),
+        record({ time: 2000, itemId: 2, itemLink: '[B]', winner: 'Ranvelle' }),
+        record({ time: 1000 + sevenHours, itemId: 3, itemLink: '[C]', winner: 'Ranvelle' }),
       ],
       [],
     );
-    const [row] = buildSeasonLootReport(entries, ['Ranikina']);
+    const [row] = buildSeasonLootReport(entries, ['Ranvelle']);
     expect(row.needWinCount).toBe(3); // season total, over 2 -- but not a cap breach
     expect(row.maxNeedWinsInNight).toBe(2); // 2 on the first night, 1 on the second -- cap held both nights
   });
@@ -347,7 +347,7 @@ describe('one-night guests are kept out of the season report', () => {
   const DAY = 24 * 60 * 60;
   const win = (time: number, itemId: number, winner: string) => record({ time, itemId, itemLink: `[Item ${itemId}]`, winner });
   const loss = (time: number, name: string): RawNeedLossRecord => ({ itemId: 99, itemLink: '[Shield]', name, boss: 'Sszorak', time });
-  const guild = new Set(['Ranikina', 'Dkmagetsu']);
+  const guild = new Set(['Ranvelle', 'Dkmagetsu']);
 
   it('counts separate raid nights, not separate timestamps', () => {
     expect(countRaidNights([])).toBe(0);
@@ -357,21 +357,21 @@ describe('one-night guests are kept out of the season report', () => {
 
   it('marks a non-roster, non-guild name seen on one night as a guest -- wins or just lost rolls', () => {
     const entries = annotateWithTrades([win(1000, 1, 'Pugger'), win(2000, 2, 'Pugger')], []);
-    const rows = buildSeasonLootReport(entries, ['Ranikina'], [loss(1500, 'LostOnly')], guild);
+    const rows = buildSeasonLootReport(entries, ['Ranvelle'], [loss(1500, 'LostOnly')], guild);
     expect(rows.find((r) => r.name === 'Pugger')!.isGuest).toBe(true);
     expect(rows.find((r) => r.name === 'LostOnly')!.isGuest).toBe(true);
   });
 
   it('keeps roster members and guild characters, even with one night or no loot at all', () => {
     const entries = annotateWithTrades([win(1000, 1, 'Dkmagetsu')], []);
-    const rows = buildSeasonLootReport(entries, ['Ranikina'], [], guild);
-    expect(rows.find((r) => r.name === 'Ranikina')!.isGuest).toBe(false); // roster, zero loot
+    const rows = buildSeasonLootReport(entries, ['Ranvelle'], [], guild);
+    expect(rows.find((r) => r.name === 'Ranvelle')!.isGuest).toBe(false); // roster, zero loot
     expect(rows.find((r) => r.name === 'Dkmagetsu')!.isGuest).toBe(false); // guild character, one night
   });
 
   it('keeps someone who raided on two or more nights even if they are on neither list (a raider who left)', () => {
-    const entries = annotateWithTrades([win(1000, 1, 'Thundoor'), win(1000 + 7 * DAY, 2, 'Thundoor')], []);
-    expect(buildSeasonLootReport(entries, ['Ranikina'], [], guild).find((r) => r.name === 'Thundoor')!.isGuest).toBe(false);
+    const entries = annotateWithTrades([win(1000, 1, 'Thurlowe'), win(1000 + 7 * DAY, 2, 'Thurlowe')], []);
+    expect(buildSeasonLootReport(entries, ['Ranvelle'], [], guild).find((r) => r.name === 'Thurlowe')!.isGuest).toBe(false);
   });
 
   it('a win and a lost roll on different nights count as two nights', () => {

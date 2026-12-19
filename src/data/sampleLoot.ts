@@ -5,7 +5,7 @@ const NOW = Math.floor(Date.now() / 1000);
 const NIGHT_AGO = NOW - 2 * 24 * 60 * 60;
 
 export const sampleLootRecords: RawLootRecord[] = [
-  { itemId: 219853, itemLink: '[Malignant Cuirass]', winner: 'Devkra', boss: 'Vashnik the Malignant', time: NIGHT_AGO },
+  { itemId: 219853, itemLink: '[Malignant Cuirass]', winner: 'Devorn', boss: 'Vashnik the Malignant', time: NIGHT_AGO },
   { itemId: 219860, itemLink: '[Soulcoiled Grasp]', winner: 'Anesidora', boss: "Nek'zali the Soulcoiler", time: NIGHT_AGO + 1_800 },
   { itemId: 219871, itemLink: '[Venomcarved Legguards]', winner: 'Frostwyn', boss: 'Entombed Sentinels', time: NIGHT_AGO + 3_600 },
   { itemId: 219871, itemLink: '[Venomcarved Legguards]', winner: 'Draventh', boss: 'Entombed Sentinels', time: NIGHT_AGO + 5_400 },
@@ -19,6 +19,6 @@ export const sampleLootTrades: RawTradeRecord[] = [
 
 export const sampleNeedLosses: RawNeedLossRecord[] = [
   { itemId: 219853, itemLink: '[Malignant Cuirass]', name: 'Anesidora', boss: 'Vashnik the Malignant', slot: 'Chest', time: NIGHT_AGO },
-  { itemId: 219902, itemLink: '[Twinfang Signet]', name: 'Devkra', boss: 'The Twin Fangs', slot: 'Finger', time: NOW - 60 * 60 },
+  { itemId: 219902, itemLink: '[Twinfang Signet]', name: 'Devorn', boss: 'The Twin Fangs', slot: 'Finger', time: NOW - 60 * 60 },
   { itemId: 219902, itemLink: '[Twinfang Signet]', name: 'Anesidora', boss: 'The Twin Fangs', slot: 'Finger', time: NOW - 60 * 60 },
 ];

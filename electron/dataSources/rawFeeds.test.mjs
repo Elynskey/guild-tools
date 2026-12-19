@@ -17,22 +17,22 @@ afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 describe('classifyLootLine', () => {
   it('sorts real chat-log loot lines by what they are', () => {
     expect(classifyLootLine('9/18 21:49:26.420  Loot: You (Need - 94, Main-Spec) Won: Tomb-Creeper\'s Claw').kind).toBe('need-win');
-    expect(classifyLootLine('9/18 21:49:26.420  Loot: Thundoor (Greed - 41) Won: Old Boots').kind).toBe('other-roll-won');
-    expect(classifyLootLine('9/18 21:49:20.000  Loot: Devkra has selected Need for: [Crown]').kind).toBe('need-selected');
-    expect(classifyLootLine('9/18 21:49:21.000  Loot: Odasa passed on: [Crown]').kind).toBe('passed');
-    expect(classifyLootLine('9/18 21:49:22.000  Ranikina receives loot: [Ring].').kind).toBe('personal-loot');
+    expect(classifyLootLine('9/18 21:49:26.420  Loot: Thurlowe (Greed - 41) Won: Old Boots').kind).toBe('other-roll-won');
+    expect(classifyLootLine('9/18 21:49:20.000  Loot: Devorn has selected Need for: [Crown]').kind).toBe('need-selected');
+    expect(classifyLootLine('9/18 21:49:21.000  Loot: Odarn passed on: [Crown]').kind).toBe('passed');
+    expect(classifyLootLine('9/18 21:49:22.000  Ranvelle receives loot: [Ring].').kind).toBe('personal-loot');
     expect(classifyLootLine('9/18 21:49:22.000  You receive loot: [Ring].').kind).toBe('personal-loot');
   });
   it('ignores lines that are not about loot', () => {
     expect(classifyLootLine('9/18 21:49:22.000  Tearali creates Harandar Celebration.')).toBeNull();
-    expect(classifyLootLine('9/18 21:49:22.000  [Guild] Devkra: lets go')).toBeNull();
+    expect(classifyLootLine('9/18 21:49:22.000  [Guild] Devorn: lets go')).toBeNull();
   });
 });
 
 describe('recentLootLines', () => {
   it('returns only loot lines, newest first, with the game\'s own timestamps', () => {
     const file = path.join(dir, 'WoWChatLog.txt');
-    fs.writeFileSync(file, ['9/18 21:00:00.000  Hello there', '9/18 21:00:01.000  Loot: Devkra has selected Need for: [Crown]', '9/18 21:00:02.000  Loot: Devkra (Need - 90, Main-Spec) Won: Crown', '9/18 21:00:03.000  Someone creates Tea.', ''].join('\n'));
+    fs.writeFileSync(file, ['9/18 21:00:00.000  Hello there', '9/18 21:00:01.000  Loot: Devorn has selected Need for: [Crown]', '9/18 21:00:02.000  Loot: Devorn (Need - 90, Main-Spec) Won: Crown', '9/18 21:00:03.000  Someone creates Tea.', ''].join('\n'));
     const { available, lines } = recentLootLines(10, file);
     expect(available).toBe(true);
     expect(lines.map((l) => l.kind)).toEqual(['need-win', 'need-selected']);
@@ -48,7 +48,7 @@ describe('recentLootLines', () => {
   it('reads only the tail of a big file and never returns a half line', () => {
     const file = path.join(dir, 'big.txt');
     const filler = 'x'.repeat(200) + '\n';
-    fs.writeFileSync(file, filler.repeat(2000) + '9/18 21:00:00.000  Loot: Devkra (Need - 90) Won: Crown\n');
+    fs.writeFileSync(file, filler.repeat(2000) + '9/18 21:00:00.000  Loot: Devorn (Need - 90) Won: Crown\n');
     const { lines } = recentLootLines(5, file);
     expect(lines).toHaveLength(1);
     expect(lines[0].kind).toBe('need-win');
@@ -83,7 +83,7 @@ describe('the pipeline diary on disk', () => {
     const file = path.join(dir, 'pipeline-events.jsonl');
     enablePersistence(file);
     record('boss-kill', "Boss killed: Ula'tek", { difficultyId: 15 });
-    record('chat-win', 'Thundoor won Crown (Need)');
+    record('chat-win', 'Thurlowe won Crown (Need)');
     const lines = fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
     expect(lines.map((l) => l.kind)).toEqual(['boss-kill', 'chat-win']);
     expect(lines[0].iso).toMatch(/^\d{4}-\d{2}-\d{2}T/);

@@ -107,9 +107,9 @@ local realKept = GuildToolsLootDB.records
 GuildToolsLootDB.records = {}
 zone(true, "raid", "The Tidebound Grotto", 14)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3379, "Nymrissa Wavecaller")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3379|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: |cnIQ4:|Hitem:270167::::::::90:581::3:3:6652:13333:12833::::::|h[Wavecaller's Seastone]|h|r")
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3379|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: |cnIQ4:|Hitem:270167::::::::90:581::3:3:6652:13333:12833::::::|h[Wavecaller's Seastone]|h|r")
 local lair = GuildToolsLootDB.records[1]
-check("REAL addon records the Lair when the game calls it a Normal raid (The Tidebound Grotto)", lair ~= nil and lair.winner == "Sylvara" and lair.difficulty == "Normal" and lair.boss == "Nymrissa Wavecaller", lair and (tostring(lair.winner) .. " / " .. tostring(lair.difficulty) .. " / " .. tostring(lair.boss)) or "no record")
+check("REAL addon records the Lair when the game calls it a Normal raid (The Tidebound Grotto)", lair ~= nil and lair.winner == "Sylquen" and lair.difficulty == "Normal" and lair.boss == "Nymrissa Wavecaller", lair and (tostring(lair.winner) .. " / " .. tostring(lair.difficulty) .. " / " .. tostring(lair.boss)) or "no record")
 zone(true, "raid", "The Tidebound Grotto", 17)
 win(realFrame, "Alpha")
 check("...but not the Lair on Raid Finder", #GuildToolsLootDB.records == 1, tostring(#GuildToolsLootDB.records))
@@ -118,25 +118,25 @@ check("...but not the Lair on Raid Finder", #GuildToolsLootDB.records == 1, tost
 GuildToolsLootDB.records = {}
 zone(true, "raid", "The Unbinding of Kith'ix", 15)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 4000, "Kith'ix")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:4000|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281029))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:4000|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281029))
 check("REAL addon records The Unbinding of Kith'ix on Heroic", #GuildToolsLootDB.records == 1 and GuildToolsLootDB.records[1].difficulty == "Heroic", tostring(#GuildToolsLootDB.records))
 zone(true, "raid", "The Unbinding of Kith'ix", 17)
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:4000|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281235))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:4000|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281235))
 check("...but not on Raid Finder", #GuildToolsLootDB.records == 1, tostring(#GuildToolsLootDB.records))
 -- Live 2026-10-23: Kith'ix (encounter 3513) fired ENCOUNTER_START but nothing was logged, so the zone name the game reports is not the
 -- Journal name. Matching by encounter id must work whatever the name is -- raid or scenario -- and still skip Raid Finder.
 GuildToolsLootDB.records = {}
 zone(true, "raid", "Some Other Zone Name", 15)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281029))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281029))
 check("REAL addon records Kith'ix by encounter id under an unrecognised zone name", #GuildToolsLootDB.records == 1 and GuildToolsLootDB.records[1].difficulty == "Heroic", tostring(#GuildToolsLootDB.records))
 zone(true, "scenario", "Some Other Zone Name", 208)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281235))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281235))
 check("...and when the game calls it a scenario", #GuildToolsLootDB.records == 2, tostring(#GuildToolsLootDB.records))
 zone(true, "raid", "Some Other Zone Name", 17)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281236))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281236))
 check("...but not on Raid Finder", #GuildToolsLootDB.records == 2, tostring(#GuildToolsLootDB.records))
 -- After a /reload no ENCOUNTER_START has fired yet, but the win still has to carry its difficulty (Discord auto-post needs it).
 zone(true, "raid", "The Venomous Abyss", 15)
@@ -146,7 +146,7 @@ win(reloadedFrame, "Alpha")
 check("REAL addon: a win after a /reload still gets the instance's difficulty", #GuildToolsLootDB.records == 1 and GuildToolsLootDB.records[1].difficulty == "Heroic", GuildToolsLootDB.records[1] and tostring(GuildToolsLootDB.records[1].difficulty) or "no record")
 zone(true, "scenario", "The Tidebound Grotto", 208)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3379, "Nymrissa Wavecaller")
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3379|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(270168))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3379|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(270168))
 check("...and still records it the old way (a scenario, encounter 3379)", #GuildToolsLootDB.records == 2, tostring(#GuildToolsLootDB.records))
 zone(true, "scenario", "A Delve", 208)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 9999, "Delve Boss")
@@ -158,14 +158,14 @@ GuildToolsLootDB.records = {}
 zone(true, "raid", "The Unbinding of Kith'ix", 15)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
 zone(false, "none", "Eversong Woods", 0)
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281029))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281029))
 check("REAL addon records a tracked kill's win after leaving the raid, with the pull's difficulty", #GuildToolsLootDB.records == 1 and GuildToolsLootDB.records[1].difficulty == "Heroic" and GuildToolsLootDB.records[1].boss == "Kith'ix", GuildToolsLootDB.records[1] and (tostring(GuildToolsLootDB.records[1].difficulty) .. " / " .. tostring(GuildToolsLootDB.records[1].boss)) or "no record")
 -- ...but a Raid Finder pull of the same boss wipes that memory, so its wins stay out.
 GuildToolsLootDB.records = {}
 zone(true, "raid", "The Unbinding of Kith'ix", 17)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
 zone(false, "none", "Eversong Woods", 0)
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281235))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281235))
 check("...but not after a Raid Finder pull of the same boss", #GuildToolsLootDB.records == 0, tostring(#GuildToolsLootDB.records))
 -- ...and an old pull stops vouching after the window (12 hours).
 GuildToolsLootDB.records = {}
@@ -173,7 +173,7 @@ zone(true, "raid", "The Unbinding of Kith'ix", 15)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 3513, "Kith'ix")
 GuildToolsLootDB.encounterContext["3513"].time = os.time() - 13 * 3600
 zone(false, "none", "Eversong Woods", 0)
-realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylvara (Need - 88, Main-Spec) Won: " .. link(281029))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:3513|h[Loot]|h: Sylquen (Need - 88, Main-Spec) Won: " .. link(281029))
 check("...and not a day later (the memory expires)", #GuildToolsLootDB.records == 0, tostring(#GuildToolsLootDB.records))
 zone(true, "raid", "The Venomous Abyss", 15)
 
@@ -214,7 +214,7 @@ check("...so a second path reporting the same win under the real name does not r
 -- the game's CURRENT wording (live 2026-09-20, WoW 12.1.0): "Loot" is a hyperlink and the item link opens with a named colour
 local RAW_YOU = "|HlootHistory:3470|h[Loot]|h: You (Need - 51, Main-Spec) Won: |cnIQ4:|Hitem:270930::::::::90:577::4:3:6652:13332:12825::::::|h[Tomb-Creeper's Claw]|h|r"
 local RAW_OTHER = "|HlootHistory:3470|h[Loot]|h: Meteos (Need - 89, Main-Spec) Won: |cnIQ4:|Hitem:268203::::::::90:577::4:3:6652:13332:12825::::::|h[Hexing Spiritrender]|h|r"
-local RAW_GREED = "|HlootHistory:3470|h[Loot]|h: Odasa (Greed - 12) Won: |cnIQ2:|Hitem:268204::::::::90:577::4:3:6652:13332:12825::::::|h[Some Cloak]|h|r"
+local RAW_GREED = "|HlootHistory:3470|h[Loot]|h: Odarn (Greed - 12) Won: |cnIQ2:|Hitem:268204::::::::90:577::4:3:6652:13332:12825::::::|h[Some Cloak]|h|r"
 GuildToolsLootDB.records = {}
 zone(true, "raid", "The Venomous Abyss", 15)
 realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 222, "Raid Boss")
@@ -428,8 +428,8 @@ check("a dedicated frame listens for CHAT_MSG_LOOT to keep the raw lines", lootL
 GuildToolsLootTestDB.lootLines = nil
 GuildToolsLootTestDB.lootLineStats = nil
 zone(true, "raid", "The Venomous Abyss", 15)
-local needLine = "[Loot]: Thundoor (Need - 88) Won: " .. link(4001)
-local greedLine = "[Loot]: Devkra (Greed - 12) Won: " .. link(4002)
+local needLine = "[Loot]: Thurlowe (Need - 88) Won: " .. link(4001)
+local greedLine = "[Loot]: Devorn (Greed - 12) Won: " .. link(4002)
 local oddLine = "Loot: Someone has a completely different shape " .. link(4003)
 lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", needLine)
 lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", greedLine)
@@ -443,12 +443,12 @@ lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", "|HlootHistory:347
 check("the game's CURRENT wording (hyperlinked [Loot]) is recognised as a Need win by the raw-line tagger too", GuildToolsLootTestDB.lootLines[#GuildToolsLootTestDB.lootLines].matches == true)
 GuildToolsLootTestDB.lootLines[#GuildToolsLootTestDB.lootLines] = nil
 GuildToolsLootTestDB.lootLineStats.seen = GuildToolsLootTestDB.lootLineStats.seen - 1
-lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", "[Loot]: Mooingshots (Need - 75, Main-Spec) Won: " .. link(4004))
+lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", "[Loot]: Moonbramble (Need - 75, Main-Spec) Won: " .. link(4004))
 check("the game's newer ', Main-Spec' wording is recognised as a Need win", GuildToolsLootTestDB.lootLines[#GuildToolsLootTestDB.lootLines].matches == true)
 GuildToolsLootTestDB.lootLines[#GuildToolsLootTestDB.lootLines] = nil
 GuildToolsLootTestDB.lootLineStats.seen = GuildToolsLootTestDB.lootLineStats.seen - 1
 out = say("GUILDTOOLSLOOTTEST", "lootlines 5")
-check("lootlines shows them newest first with the verdict", out:find("3 loot line") and out:find("%[NEED WIN%]") and out:find("%[not a need win%]") and out:find("Thundoor"), out:sub(1, 300))
+check("lootlines shows them newest first with the verdict", out:find("3 loot line") and out:find("%[NEED WIN%]") and out:find("%[not a need win%]") and out:find("Thurlowe"), out:sub(1, 300))
 
 -- the buffer is capped
 for i = 1, 100 do lootLineFrame.scripts.OnEvent(lootLineFrame, "CHAT_MSG_LOOT", "[Loot]: P" .. i .. " (Need - 1) Won: " .. link(5000 + i)) end
@@ -647,7 +647,7 @@ C_ChatInfo.SendAddonMessage = function(prefix, msg, channel)
 end
 local lockdown = false
 C_ChatInfo.InChatMessagingLockdown = function() return lockdown end
-local function peer(text, channel, sender) peerFrame.scripts.OnEvent(peerFrame, "CHAT_MSG_ADDON", "GTLSYNC", text, channel or "PARTY", sender or "Odasa-ArgentDawn") end
+local function peer(text, channel, sender) peerFrame.scripts.OnEvent(peerFrame, "CHAT_MSG_ADDON", "GTLSYNC", text, channel or "PARTY", sender or "Odarn-ArgentDawn") end
 local function freshBatch(records, losses)
   GuildToolsLootTestDB.records = {}
   GuildToolsLootTestDB.needLosses = {}
@@ -671,7 +671,7 @@ printed = {}
 peer("S1;3470")
 tick()
 check("another officer's sync of that encounter closes our button", not buttonShown())
-check("...and chat says who already logged it and that our own copy is still saved", table.concat(printed, " "):find("Odasa already logged this loot") and table.concat(printed, " "):find("still saved"), table.concat(printed, " "):sub(1, 200))
+check("...and chat says who already logged it and that our own copy is still saved", table.concat(printed, " "):find("Odarn already logged this loot") and table.concat(printed, " "):find("still saved"), table.concat(printed, " "):sub(1, 200))
 check("...and ticks 'synccover' on the checklist", GuildToolsLootTestDB.checklist.synccover == "pass")
 GuildToolsLootTestDB.records[#GuildToolsLootTestDB.records + 1] = { itemId = 9, winner = "Later", time = time() + 100, encounterId = 3470 }
 clock = clock + 5

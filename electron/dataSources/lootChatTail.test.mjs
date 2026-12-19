@@ -42,7 +42,7 @@ const stampAgo = (secondsAgo) => {
   const p = (n) => String(n).padStart(2, '0');
   return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3, '0')}`;
 };
-const WON_LINE = `${stampAgo(4)}  Loot: Dharma (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto`;
+const WON_LINE = `${stampAgo(4)}  Loot: Dhavel (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto`;
 const WON_LINE_SELF = `${stampAgo(3)}  Loot: You (Need - 94, Main-Spec) Won: Tomb-Creeper's Claw`;
 
 describe('pollChatLog', () => {
@@ -61,7 +61,7 @@ describe('pollChatLog', () => {
     expect(newRecords).toHaveLength(1);
     expect(newRecords[0]).toMatchObject({
       itemId: null,
-      winner: 'Dharma',
+      winner: 'Dhavel',
       boss: null,
       slot: null,
       difficulty: null,
@@ -98,7 +98,7 @@ describe('pollChatLog', () => {
 
     const { newRecords } = tail.pollChatLog();
     expect(newRecords).toHaveLength(1);
-    expect(newRecords[0].winner).toBe('Dharma');
+    expect(newRecords[0].winner).toBe('Dhavel');
   });
 
   it('ignores chat lines with no Loot: shape', () => {
@@ -161,7 +161,7 @@ describe('a chat log flush (a buffered dump) is not live capture', () => {
   it('ignores a win older than 10 minutes when read, and says how many it skipped', () => {
     writeFileSync(chatLogFile, 'old\n');
     tail.pollChatLog();
-    appendFileSync(chatLogFile, `${stampAgo(15 * 60 * 60)}  Loot: Mooingshots (Need - 75, Main-Spec) Won: Amani Summoning Shawl\n${stampAgo(11 * 60)}  Loot: Dharma (Need - 92, Main-Spec) Won: Crown\n`);
+    appendFileSync(chatLogFile, `${stampAgo(15 * 60 * 60)}  Loot: Moonbramble (Need - 75, Main-Spec) Won: Amani Summoning Shawl\n${stampAgo(11 * 60)}  Loot: Dhavel (Need - 92, Main-Spec) Won: Crown\n`);
     const r = tail.pollChatLog();
     expect(r.newRecords).toHaveLength(0);
     expect(r.staleSkipped).toBe(2);
@@ -208,7 +208,7 @@ describe('lineTimeSeconds: a win takes the time written on its own log line', ()
     const flushedAt = Date.now();
     const d = new Date(flushedAt - 5 * 60 * 1000);
     const stamp = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}.100`;
-    appendFileSync(chatLogFile, `${stamp}  Loot: Dharma (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto\n`);
+    appendFileSync(chatLogFile, `${stamp}  Loot: Dhavel (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto\n`);
     const { newRecords } = tail.pollChatLog();
     expect(newRecords).toHaveLength(1);
     const ageSeconds = flushedAt / 1000 - newRecords[0].time;
@@ -227,12 +227,12 @@ describe('lineTimeSeconds: a win takes the time written on its own log line', ()
   });
 
   it('a line with no readable stamp gives null and the record falls back to the read time', () => {
-    expect(tail.lineTimeSeconds('Loot: Dharma (Need - 92) Won: X', Date.now())).toBeNull();
+    expect(tail.lineTimeSeconds('Loot: Dhavel (Need - 92) Won: X', Date.now())).toBeNull();
     expect(tail.lineTimeSeconds('13/45 25:99:99  Loot: x', Date.now())).toBeNull();
     writeFileSync(chatLogFile, 'old\n');
     tail.pollChatLog();
     const before = Math.floor(Date.now() / 1000);
-    appendFileSync(chatLogFile, 'Loot: Dharma (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto\n');
+    appendFileSync(chatLogFile, 'Loot: Dhavel (Need - 92, Main-Spec) Won: Cincture of the Abyssal Grotto\n');
     const { newRecords } = tail.pollChatLog();
     expect(newRecords[0].time).toBeGreaterThanOrEqual(before);
   });

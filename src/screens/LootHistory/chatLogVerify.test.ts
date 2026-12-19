@@ -67,7 +67,7 @@ describe('evaluateRaidVerification: officers whose logging is on but whose file 
       START,
       [
         { officerName: 'Quixhea', lastWriteSeenAt: START + 4_000, chatLogActive: true },
-        { officerName: 'Odasa', lastWriteSeenAt: null, chatLogActive: true },
+        { officerName: 'Odarn', lastWriteSeenAt: null, chatLogActive: true },
         { officerName: 'Shrty', lastWriteSeenAt: null, chatLogActive: false },
         { officerName: 'Old', lastWriteSeenAt: null },
       ],
@@ -75,14 +75,14 @@ describe('evaluateRaidVerification: officers whose logging is on but whose file 
     );
     expect(r.officers.map((o) => [o.name, o.status])).toEqual([
       ['Quixhea', 'verified'],
-      ['Odasa', 'buffered'],
+      ['Odarn', 'buffered'],
       ['Shrty', 'failed'],
       ['Old', 'failed'],
     ]);
   });
 
   it('while the window is open nobody is buffered or failed yet', () => {
-    const r = evaluateRaidVerification(START, [{ officerName: 'Odasa', lastWriteSeenAt: null, chatLogActive: true }], 5_000);
+    const r = evaluateRaidVerification(START, [{ officerName: 'Odarn', lastWriteSeenAt: null, chatLogActive: true }], 5_000);
     expect(r.officers[0].status).toBe('waiting');
   });
 });

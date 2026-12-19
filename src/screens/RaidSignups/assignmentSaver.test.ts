@@ -44,13 +44,13 @@ describe('createAssignmentSaver', () => {
   it('builds each edit on the latest intended state, not a stale server copy (the lost-click bug)', () => {
     const { saver } = setup();
     const server: A = [];
-    const a = saver.edit('p1', server, (cur) => [...cur, 'Devkra']);
+    const a = saver.edit('p1', server, (cur) => [...cur, 'Devorn']);
     // The screen passes a stale `server` again -- e.g. an old response just overwrote it.
-    const b = saver.edit('p1', server, (cur) => [...cur, 'Elishaunt']);
+    const b = saver.edit('p1', server, (cur) => [...cur, 'Elifarrow']);
     const c = saver.edit('p1', server, (cur) => [...cur, 'Narima']);
-    expect(a).toEqual(['Devkra']);
-    expect(b).toEqual(['Devkra', 'Elishaunt']);
-    expect(c).toEqual(['Devkra', 'Elishaunt', 'Narima']);
+    expect(a).toEqual(['Devorn']);
+    expect(b).toEqual(['Devorn', 'Elifarrow']);
+    expect(c).toEqual(['Devorn', 'Elifarrow', 'Narima']);
   });
 
   it('sends one save at a time, in order, and the last one carries every edit', async () => {

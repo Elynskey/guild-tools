@@ -5,7 +5,7 @@ import type { HeartbeatRow, StoredLootRecord } from './api';
 const NOW = 1_800_000_000_000;
 const ago = (ms: number) => Math.floor((NOW - ms) / 1000);
 const MIN = 60_000;
-const win = (over: Partial<StoredLootRecord> = {}): StoredLootRecord => ({ itemId: 1, itemLink: '[Thing]', winner: 'Odasa', boss: "Ula'tek", time: ago(30 * MIN), difficulty: 'Heroic', discordPostedAt: '2026-01-01T00:00:00Z', ...over });
+const win = (over: Partial<StoredLootRecord> = {}): StoredLootRecord => ({ itemId: 1, itemLink: '[Thing]', winner: 'Odarn', boss: "Ula'tek", time: ago(30 * MIN), difficulty: 'Heroic', discordPostedAt: '2026-01-01T00:00:00Z', ...over });
 const beat = (over: Partial<HeartbeatRow> = {}): HeartbeatRow => ({ officerName: 'Quixhea#1204', chatLogActive: true, lastSeenAt: NOW - 5000, ...over });
 
 describe('buildCaptureView', () => {

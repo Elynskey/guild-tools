@@ -81,22 +81,22 @@ end
 frame.scripts.OnEvent(frame, "ENCOUNTER_START", 3470, "Nek'zali the Soulcoiler")
 local db = GuildToolsLootTestDB
 
-drop(3470, 1, SHAWL, "Mooingshots", { "Victorix", "Beep" })
+drop(3470, 1, SHAWL, "Moonbramble", { "Vicarden", "Beep" })
 check("a win records the encounter and the game's ID for the drop", #db.records == 1 and db.records[1].encounterId == 3470 and db.records[1].lootListId == 1, tostring(db.records[1] and db.records[1].lootListId))
 check("...and so does every lost roll", #db.needLosses == 2 and db.needLosses[1].encounterId == 3470 and db.needLosses[1].lootListId == 1 and db.needLosses[2].lootListId == 1)
 
-drop(3470, 1, SHAWL, "Mooingshots", { "Victorix", "Beep" })
+drop(3470, 1, SHAWL, "Moonbramble", { "Vicarden", "Beep" })
 check("seeing the SAME drop again (a rescan, a second event) adds nothing", #db.records == 1 and #db.needLosses == 2, #db.records .. "/" .. #db.needLosses)
 
 -- two copies of one item drop: the same person can lose both rolls
-drop(3470, 2, SHAWL, "Dorian", { "Victorix" })
-drop(3470, 3, SHAWL, "Ellis", { "Victorix", "Beep" })
+drop(3470, 2, SHAWL, "Dorian", { "Vicarden" })
+drop(3470, 3, SHAWL, "Ellis", { "Vicarden", "Beep" })
 check("two copies of an item are two drops: both wins are recorded", #db.records == 3, tostring(#db.records))
-check("...and someone who lost BOTH rolls has two lost-roll entries, one per drop", count(db.needLosses, function(r) return r.name == "Victorix" end) == 3 and count(db.needLosses, function(r) return r.name == "Victorix" and r.lootListId == 2 end) == 1 and count(db.needLosses, function(r) return r.name == "Victorix" and r.lootListId == 3 end) == 1)
+check("...and someone who lost BOTH rolls has two lost-roll entries, one per drop", count(db.needLosses, function(r) return r.name == "Vicarden" end) == 3 and count(db.needLosses, function(r) return r.name == "Vicarden" and r.lootListId == 2 end) == 1 and count(db.needLosses, function(r) return r.name == "Vicarden" and r.lootListId == 3 end) == 1)
 
-drop(3470, 2, SHAWL, "Dorian", { "Victorix" })
-drop(3470, 3, SHAWL, "Ellis", { "Victorix", "Beep" })
-check("re-seeing either copy still adds nothing", #db.records == 3 and count(db.needLosses, function(r) return r.name == "Victorix" end) == 3, #db.records .. "/" .. #db.needLosses)
+drop(3470, 2, SHAWL, "Dorian", { "Vicarden" })
+drop(3470, 3, SHAWL, "Ellis", { "Vicarden", "Beep" })
+check("re-seeing either copy still adds nothing", #db.records == 3 and count(db.needLosses, function(r) return r.name == "Vicarden" end) == 3, #db.records .. "/" .. #db.needLosses)
 
 -- the same person winning both copies
 drop(3470, 4, SHAWL, "Greedy", {})
@@ -105,14 +105,14 @@ check("one person winning both copies is two wins, not one", count(db.records, f
 
 -- the chat-text path (no drop ID) sighting the same win afterwards is the same win
 local before = #db.records
-frame.scripts.OnEvent(frame, "CHAT_MSG_LOOT", "|HlootHistory:3470|h[Loot]|h: Mooingshots (Need - 75, Main-Spec) Won: " .. SHAWL)
+frame.scripts.OnEvent(frame, "CHAT_MSG_LOOT", "|HlootHistory:3470|h[Loot]|h: Moonbramble (Need - 75, Main-Spec) Won: " .. SHAWL)
 check("the chat-text path (no drop ID) seeing an already-recorded win adds nothing", #db.records == before, tostring(#db.records))
 
 -- a different encounter's drop of the same item to the same loser is a different roll
 frame.scripts.OnEvent(frame, "ENCOUNTER_START", 3471, "Another Boss")
-drop(3471, 1, SHAWL, "Mooingshots", { "Victorix" })
-check("the same item and loser on a DIFFERENT boss is a different roll and is recorded", count(db.needLosses, function(r) return r.name == "Victorix" and r.encounterId == 3471 end) == 1)
-check("...and the win too", count(db.records, function(r) return r.winner == "Mooingshots" and r.encounterId == 3471 end) == 1)
+drop(3471, 1, SHAWL, "Moonbramble", { "Vicarden" })
+check("the same item and loser on a DIFFERENT boss is a different roll and is recorded", count(db.needLosses, function(r) return r.name == "Vicarden" and r.encounterId == 3471 end) == 1)
+check("...and the win too", count(db.records, function(r) return r.winner == "Moonbramble" and r.encounterId == 3471 end) == 1)
 
 -- /gtloottest drops: asks the game's loot history what it knows and saves the answer
 C_LootHistory.GetSortedDropsForEncounter = function(id) if id == 3471 then return { { lootListID = 1, itemHyperlink = "x" } } end return {} end

@@ -35,7 +35,7 @@ describe('mention safety: @everyone and @here never ping', () => {
   });
 
   it('embeds and components are passed through unchanged', async () => {
-    const embeds = [{ title: 'Roster', description: 'Devkra, @everyone' }];
+    const embeds = [{ title: 'Roster', description: 'Devorn, @everyone' }];
     const components = [{ type: 1, components: [] }];
     await postMessage('123', { embeds, components });
     expect(calls[0].body.embeds).toEqual(embeds);

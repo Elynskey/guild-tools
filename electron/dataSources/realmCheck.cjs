@@ -1,6 +1,6 @@
 // Cross-checks wowaudit's roster realm against Warcraft Logs' combat-log actor data
 // (see warcraftlogs.cjs's fetchReportActorServers / observedRealms) -- catches the
-// "Dunbarke" class of bug automatically: wowaudit had the wrong realm for a
+// "Dunmerry" class of bug automatically: wowaudit had the wrong realm for a
 // character, so every downstream fetch (Raider.IO, gear) silently pulled a
 // different real person's data under the right name. WCL's actors come straight
 // off the combat log, so they're independent of what any tracker claims.

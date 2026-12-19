@@ -7,7 +7,7 @@ const NOW = 1_800_000_000_000;
 
 const snapshot: LootMonitorSnapshot = {
   now: NOW,
-  wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elishaunt', characterSource: 'addon', characterOverride: null },
+  wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elifarrow', characterSource: 'addon', characterOverride: null },
   addon: { bundled: '1.6-test', installed: '1.6-test', status: 'current' },
   chatLog: { path: 'C:/secret/path/WoWChatLog.txt', exists: true, active: true, lastWriteAt: NOW - 10_000, sizeBytes: 5000 },
   combatLog: { exists: true, active: true, lastKill: null },
@@ -16,12 +16,12 @@ const snapshot: LootMonitorSnapshot = {
   kills: [{ boss: "Ula'tek", difficultyId: 15, endedAt: NOW - 300_000 }],
   addonData: { status: 'ok', wins: 3, losses: 1, trades: 0, lastWinAt: null, recentWins: [] },
   events: [
-    { id: 1, at: NOW - 290_000, kind: 'chat-win', text: 'Thundoor won Crown (Need)', meta: null },
+    { id: 1, at: NOW - 290_000, kind: 'chat-win', text: 'Thurlowe won Crown (Need)', meta: null },
     { id: 2, at: NOW - 100_000, kind: 'store-sync', text: 'Pushed 1 live win(s) to the loot store', meta: null },
   ],
 };
 const feeds: LootRawFeeds = {
-  lootLines: { available: true, lines: [{ time: '9/20 19:28:35.055', kind: 'need-win', text: "Loot: Thundoor (Need - 88, Main-Spec) Won: Crown of the Eternal Fang" }, { time: '9/20 19:28:30.000', kind: 'personal-loot', text: 'Devkra receives loot: [Ring].' }] },
+  lootLines: { available: true, lines: [{ time: '9/20 19:28:35.055', kind: 'need-win', text: "Loot: Thurlowe (Need - 88, Main-Spec) Won: Crown of the Eternal Fang" }, { time: '9/20 19:28:30.000', kind: 'personal-loot', text: 'Devorn receives loot: [Ring].' }] },
   pulls: { available: true, pulls: [{ boss: "Ula'tek", encounterId: 3492, difficultyId: 15, kill: true, at: NOW - 300_000 }, { boss: "Ula'tek", encounterId: 3492, difficultyId: 15, kill: false, at: NOW - 900_000 }] },
 };
 const config = { autoPostLoot: true, channelId: '1548097098921025617' };
@@ -40,13 +40,13 @@ describe('buildDebugReport', () => {
   });
 
   it('carries the facts you would want when something went wrong', () => {
-    expect(report).toContain('Elishaunt');
+    expect(report).toContain('Elifarrow');
     expect(report).toContain("Ula'tek (Heroic)");
     expect(report).toContain('KILL');
     expect(report).toContain('wipe');
     expect(report).toContain('{need-win}');
     expect(report).toContain('{personal-loot}');
-    expect(report).toContain('[chat-win] Thundoor won Crown (Need)');
+    expect(report).toContain('[chat-win] Thurlowe won Crown (Need)');
     expect(report).toMatch(/Test store: 1 record\(s\), 1 unconfirmed, 0 posted/);
     expect(report).toContain('Settings: auto-post on; test loot channel set');
   });
@@ -68,7 +68,7 @@ describe('buildDebugReport', () => {
 
 describe('the Live view report', () => {
   const health = evaluateLootPipeline(snapshot, store, null);
-  const live = buildDebugReport({ appVersion: '1.1.6', snapshot, health, feeds, store, config, view: 'live', officers: [{ officerName: 'Quixhea', chatLogActive: true }, { officerName: 'Odasa', chatLogActive: false }] });
+  const live = buildDebugReport({ appVersion: '1.1.6', snapshot, health, feeds, store, config, view: 'live', officers: [{ officerName: 'Quixhea', chatLogActive: true }, { officerName: 'Odarn', chatLogActive: false }] });
 
   it('says it is the live, read-only view and calls the store the live one', () => {
     expect(live.split('\n')[0]).toContain('LIVE loot pipeline report (real guild, read-only)');
@@ -79,7 +79,7 @@ describe('the Live view report', () => {
   });
 
   it('lists the officer apps and does not pretend the test diary is the live timeline', () => {
-    expect(live).toContain('Officer apps reporting: Quixhea (chat logging on), Odasa (chat logging not confirmed on)');
+    expect(live).toContain('Officer apps reporting: Quixhea (chat logging on), Odarn (chat logging not confirmed on)');
     expect(live).toContain('not applicable in the Live view');
     expect(live).not.toContain('[chat-win]');
   });

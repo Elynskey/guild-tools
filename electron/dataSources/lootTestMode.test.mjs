@@ -7,7 +7,7 @@ let dir;
 let store;
 let autoPost;
 
-const rec = (over = {}) => ({ itemId: 100, itemLink: '[Worn Shortsword]', winner: 'Thundoor', boss: "Ula'tek", slot: 'One-Hand', time: 1_800_000_000, difficulty: 'Heroic', ...over });
+const rec = (over = {}) => ({ itemId: 100, itemLink: '[Worn Shortsword]', winner: 'Thurlowe', boss: "Ula'tek", slot: 'One-Hand', time: 1_800_000_000, difficulty: 'Heroic', ...over });
 
 beforeEach(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-loot-'));
@@ -33,7 +33,7 @@ describe('test-mode loot is a completely separate store', () => {
   });
 
   it('a real sync never shows up in the test store', () => {
-    store.sync([rec({ winner: 'Ranikina' })], [], []);
+    store.sync([rec({ winner: 'Ranvelle' })], [], []);
     expect(store.load().records).toHaveLength(1);
     expect(store.load('test').records).toHaveLength(0);
   });
@@ -78,7 +78,7 @@ describe('test-mode loot is a completely separate store', () => {
 describe('test-mode auto-post goes to the TEST channel only', () => {
   const NOW = 1_800_000_060;
   const settings = { autoPostLoot: true, lootLogChannelId: 'REAL', testLootLogChannelId: 'TEST' };
-  const verified = () => [{ id: 'r1', winner: 'Thundoor', itemLink: '[Worn Shortsword]', boss: "Ula'tek", difficulty: 'Heroic', slot: 'One-Hand', time: NOW - 30, source: undefined }];
+  const verified = () => [{ id: 'r1', winner: 'Thurlowe', itemLink: '[Worn Shortsword]', boss: "Ula'tek", difficulty: 'Heroic', slot: 'One-Hand', time: NOW - 30, source: undefined }];
 
   it('a test-mode win posts to the test channel, and is marked in the test store', async () => {
     const post = vi.fn(async () => ({}));

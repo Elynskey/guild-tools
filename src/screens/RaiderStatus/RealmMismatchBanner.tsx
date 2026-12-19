@@ -8,7 +8,7 @@ interface RealmMismatchBannerProps {
 /**
  * Flags when wowaudit's realm for a character disagrees with what Warcraft Logs'
  * combat log actually shows -- the exact bug class that let a different real
- * person's stats get pulled in under "Dunbarke"'s name. Every stat on that row is
+ * person's stats get pulled in under "Dunmerry"'s name. Every stat on that row is
  * suspect until wowaudit's roster entry is corrected, so this sits above the ribbon.
  */
 export function RealmMismatchBanner({ mismatches }: RealmMismatchBannerProps) {

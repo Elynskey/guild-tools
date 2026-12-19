@@ -9,7 +9,7 @@ GuildToolsLootDB = {
 		{
 			["itemId"] = 12345,
 			["itemLink"] = "|cffa335ee|Hitem:12345::::::::80:::::|h[Fancy Sword]|h|r",
-			["winner"] = "Devkra",
+			["winner"] = "Devorn",
 			["boss"] = "Vashnik the Malignant",
 			["time"] = 1735689600,
 		},
@@ -37,7 +37,7 @@ GuildToolsLootDB = {
     expect(db.records[0]).toEqual({
       itemId: 12345,
       itemLink: '|cffa335ee|Hitem:12345::::::::80:::::|h[Fancy Sword]|h|r',
-      winner: 'Devkra',
+      winner: 'Devorn',
       boss: 'Vashnik the Malignant',
       time: 1735689600,
     });
@@ -90,7 +90,7 @@ GuildToolsLootDB = {
 ["records"] = {
 {
 ["itemId"] = 25,
-["winner"] = "Thundoor",
+["winner"] = "Thurlowe",
 ["difficulty"] = "Mythic Keystone",
 ["zone"] = "Some Dungeon",
 ["contentType"] = "party",

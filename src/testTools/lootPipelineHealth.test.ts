@@ -11,7 +11,7 @@ const event = (kind: PipelineEvent['kind'], secondsAgo: number, text: string = k
 function snapshot(over: Partial<LootMonitorSnapshot> = {}): LootMonitorSnapshot {
   return {
     now: NOW,
-    wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elishaunt', characterSource: 'addon', characterOverride: null },
+    wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elifarrow', characterSource: 'addon', characterOverride: null },
     addon: { bundled: '1.6-test', installed: '1.6-test', status: 'current' },
     chatLog: { path: 'C:/WoW/Logs/WoWChatLog.txt', exists: true, active: true, lastWriteAt: NOW - 20 * SEC, sizeBytes: 1000 },
     combatLog: { exists: true, active: true, lastKill: null },

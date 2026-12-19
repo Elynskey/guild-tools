@@ -898,7 +898,7 @@ const APPS = [{
   tz: 'CET',
   nights: ['Normal Alt Raid (Fri)'],
   tags: ['Delves', 'PvP', 'Contests & silliness'],
-  why: 'Friend of Odasa. Mostly here for Sablemoor’s Shenanigans and the keys, happy to fill in on the alt raid when you are short.'
+  why: 'Friend of Odarn. Mostly here for Sablemoor’s Shenanigans and the keys, happy to fill in on the alt raid when you are short.'
 }];
 function ApplicationsScreen({
   onDecision
@@ -1688,7 +1688,7 @@ const ROWS = [{
   on: false,
   tone: 'gold'
 }, {
-  name: 'Odasa',
+  name: 'Odarn',
   cls: 'Warrior',
   rank: 'Veteran Member',
   role: 'Melee',
@@ -2367,7 +2367,7 @@ const NEWS = [{
   head: 'LIGHT UP THE FIREWORKS!! July’s Guildie of the Month — Congratulations, Melfinnaa!',
   intro: 'Not every guild hero is measured by raid parses or Mythic+ scores. Some make a guild feel like home — and that’s exactly what Melfinnaa does.',
   acrostic: [['M', 'Magnetic — people naturally enjoy talking with her.'], ['E', 'Engaging — keeps guild chat lively and inclusive.'], ['L', 'Lively — brings energy and laughter.'], ['F', 'Friendly — always kind and welcoming.']],
-  outro: 'Big congratulations as well to our other nominees and vote-getters: Ambervale, Foxxy, Odasa, Oakenshade and Snow!'
+  outro: 'Big congratulations as well to our other nominees and vote-getters: Ambervale, Foxxy, Odarn, Oakenshade and Snow!'
 }];
 function HomeScreen({
   go
