@@ -59,6 +59,7 @@
 --border-strong:rgba(212,179,88,.5);
 --border-gold:var(--gold-400);
 --border-iron:#3a362e;
+--border-control:#7a7466;  /* edges of inputs, checkboxes, radios, switches: >=3:1 on every surface they sit on (WCAG 1.4.11). --border-iron stays for decorative frames */
 
 /* --- Interactive --- */
 --action-primary:var(--accent);

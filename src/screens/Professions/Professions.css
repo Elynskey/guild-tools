@@ -9,6 +9,12 @@
   background: var(--surface-card-hover);
 }
 
+/* The suggestion the keyboard highlight is on (the field keeps focus, so this stands in for a focus ring). */
+.crd-suggest-row--active {
+  background: var(--surface-card-hover);
+  box-shadow: inset 2px 0 0 var(--focus-ring);
+}
+
 .crd-scrollbar-thin {
   scrollbar-width: thin;
 }

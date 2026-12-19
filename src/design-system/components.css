@@ -56,7 +56,7 @@
 .crd-label{font-family:var(--font-ui);font-size:var(--text-label);font-weight:var(--weight-bold);color:var(--text-muted)}
 .crd-hint{font-size:var(--text-body-s);color:var(--text-faint)}
 .crd-hint--error{color:var(--status-danger)}
-.crd-input,.crd-select,.crd-textarea{width:100%;font-family:var(--font-body);font-size:var(--text-body-m);color:var(--text-strong);background:var(--surface-sunken);border:1px solid var(--border-iron);border-radius:var(--radius-sm);padding:0 var(--space-3);height:var(--control-h-md);transition:var(--transition-control)}
+.crd-input,.crd-select,.crd-textarea{width:100%;font-family:var(--font-body);font-size:var(--text-body-m);color:var(--text-strong);background:var(--surface-sunken);border:1px solid var(--border-control);border-radius:var(--radius-sm);padding:0 var(--space-3);height:var(--control-h-md);transition:var(--transition-control)}
 .crd-textarea{height:auto;padding:var(--space-3);line-height:var(--leading-normal);resize:vertical}
 .crd-input::placeholder,.crd-textarea::placeholder{color:var(--text-secondary);opacity:.8}
 /* Anything a person reads or types exactly: IDs, keys, codes. */
@@ -74,7 +74,7 @@
 
 .crd-choice{display:inline-flex;align-items:flex-start;gap:var(--space-3);cursor:pointer;font-size:var(--text-body-m);color:var(--text-body);min-height:var(--tap-min);align-items:center}
 .crd-choice[data-disabled="true"]{opacity:.45;cursor:not-allowed}
-.crd-choice__box{flex:none;width:18px;height:18px;border:1px solid var(--border-iron);background:var(--surface-sunken);display:grid;place-items:center;color:var(--text-on-gold);transition:var(--transition-control)}
+.crd-choice__box{flex:none;width:18px;height:18px;border:1px solid var(--border-control);background:var(--surface-sunken);display:grid;place-items:center;color:var(--text-on-gold);transition:var(--transition-control)}
 .crd-choice__box--check{border-radius:var(--radius-xs)}
 .crd-choice__box--radio{border-radius:var(--radius-pill)}
 .crd-choice:hover .crd-choice__box{border-color:var(--border-soft)}
@@ -83,7 +83,7 @@
 .crd-choice__box--radio[data-checked="true"]::after{content:"";width:8px;height:8px;border-radius:var(--radius-pill);background:var(--gold-300)}
 
 .crd-switch{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;min-height:var(--tap-min)}
-.crd-switch__track{position:relative;width:40px;height:20px;border-radius:var(--radius-pill);background:var(--surface-sunken);border:1px solid var(--border-iron);transition:var(--transition-control)}
+.crd-switch__track{position:relative;width:40px;height:20px;border-radius:var(--radius-pill);background:var(--surface-sunken);border:1px solid var(--border-control);transition:var(--transition-control)}
 .crd-switch__knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--radius-pill);background:var(--iron-200);transition:left var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
 .crd-switch__track[data-checked="true"]{border-color:var(--gold-600);background:rgba(192,144,47,.22)}
 .crd-switch__track[data-checked="true"] .crd-switch__knob{left:22px;background:var(--gold-300)}
@@ -110,6 +110,12 @@
 /* ---------- Dialog ---------- */
 .crd-scrim{position:fixed;inset:0;background:var(--surface-overlay);backdrop-filter:var(--blur-panel);display:grid;place-items:center;padding:var(--space-6);z-index:60;animation:crd-fade var(--dur-base) var(--ease-out)}
 .crd-dialog{width:100%;max-width:480px;background:var(--surface-raised);border:1px solid var(--border-soft);border-radius:var(--radius-md);box-shadow:var(--shadow-4);animation:crd-rise var(--dur-base) var(--ease-out)}
+/* Exit: the dialog leaves the way it came, quicker than it arrived. Dialog.tsx waits for this
+   before calling onClose. */
+.crd-scrim[data-closing="true"]{animation:crd-fade-out var(--dur-fast) var(--ease-in) forwards;pointer-events:none}
+.crd-scrim[data-closing="true"] .crd-dialog{animation:crd-sink var(--dur-fast) var(--ease-in) forwards}
+@keyframes crd-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes crd-sink{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6px)}}
 .crd-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-5) var(--space-6);border-bottom:1px solid var(--border-hairline);background:transparent}
 .crd-dialog__body{padding:var(--space-6);color:var(--text-body)}
 .crd-dialog__foot{display:flex;justify-content:flex-end;gap:var(--space-3);padding:var(--space-4) var(--space-6) var(--space-6)}
@@ -134,7 +140,25 @@
 
 /* ---------- Tooltip ---------- */
 .crd-tip-anchor{position:relative;display:inline-flex}
-.crd-tip{position:absolute;z-index:70;padding:6px 10px;background:var(--stone-950);color:var(--parchment-100);border:1px solid var(--border-soft);border-radius:var(--radius-xs);font-size:var(--text-label);line-height:1.35;box-shadow:var(--shadow-3);white-space:nowrap;pointer-events:none;animation:crd-fade var(--dur-fast) var(--ease-out)}
+.crd-tip{position:absolute;z-index:70;padding:6px 10px;background:var(--stone-950);color:var(--parchment-100);border:1px solid var(--border-soft);border-radius:var(--radius-xs);font-size:var(--text-label);line-height:1.35;box-shadow:var(--shadow-3);white-space:nowrap;animation:crd-fade var(--dur-fast) var(--ease-out)}
 .crd-tip--top{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .crd-tip--bottom{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .crd-tip--right{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+/* Hoverable (WCAG 1.4.13): an invisible strip covers the 8px gap to the trigger, so the pointer can
+   travel onto the tooltip without leaving the anchor. */
+.crd-tip::before{content:'';position:absolute}
+.crd-tip--top::before{left:0;right:0;top:100%;height:9px}
+.crd-tip--bottom::before{left:0;right:0;bottom:100%;height:9px}
+.crd-tip--right::before{top:0;bottom:0;right:100%;width:9px}
+/* A tooltip's trigger is a real button so keyboard users can reach it. */
+.crd-tip-trigger{appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:help;border-radius:var(--radius-xs)}
+/* The (?) glyph stays 18px in the text, but its tap area is the standard's 44px. */
+.crd-tip-trigger--icon{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px;color:var(--text-secondary);line-height:0;vertical-align:middle}
+.crd-tip-trigger--icon::after{content:'';position:absolute;inset:-13px}
+
+/* ---------- Reduced motion ---------- */
+/* Every component transition and entrance reads its duration from these tokens, so zeroing
+   them turns slides and fades into instant changes. Colour feedback still happens. */
+@media (prefers-reduced-motion:reduce){
+:root{--dur-instant:0ms;--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms;--dur-banner:0ms}
+}

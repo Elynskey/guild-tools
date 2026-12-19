@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Input } from '../../../design-system/Input';
+import { useActiveOption } from '../../../design-system/useActiveOption';
 import { Select } from '../../../design-system/Select';
 import { Tag } from '../../../design-system/Tag';
 import { Button } from '../../../design-system/Button';
@@ -125,6 +126,45 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
     setSelectedMain(mainName);
   };
 
+  // The search field's suggestion list follows the combobox pattern: focus stays in the field,
+  // Up/Down move a highlight, Enter picks it, Escape closes the list.
+  const suggestListId = useId();
+  const suggestOptionId = (i: number) => `${suggestListId}-opt-${i}`;
+  const suggestItems = useMemo(() => suggestionGroups.flatMap((g) => g.items), [suggestionGroups]);
+  const suggestOpen = searchFocused && !!query.trim() && !suppressSuggest;
+  const pickCharacter = (name: string) => {
+    setQuery(name);
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    resetPage();
+  };
+  const pickProfession = (name: string) => {
+    setQuery('');
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    setProfessions([name]);
+    resetPage();
+  };
+  const pickRecipe = (name: string) => {
+    setQuery('');
+    setSuppressSuggest(true);
+    setSearchFocused(false);
+    setRecipeFilter(name);
+    resetPage();
+  };
+  const suggest = useActiveOption({
+    count: suggestItems.length,
+    open: suggestOpen,
+    resetKey: query,
+    onPick: (i) => {
+      const it = suggestItems[i];
+      if (it.kind === 'character') pickCharacter(it.value);
+      else if (it.kind === 'profession') pickProfession(it.value);
+      else pickRecipe(it.value);
+    },
+    onClose: () => setSuppressSuggest(true),
+  });
+
   const detailCharacters = selectedMain ? charactersForMain(allFlat, selectedMain) : [];
 
   return (
@@ -136,9 +176,17 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
             icon="search"
             placeholder='Character, profession or recipe — e.g. "flask", "Enchant Ring", "Xandrel"'
             value={query}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={suggestOpen}
+            aria-controls={suggestOpen ? suggestListId : undefined}
+            aria-activedescendant={suggestOpen && suggest.active >= 0 ? suggestOptionId(suggest.active) : undefined}
+            onKeyDown={suggest.onKeyDown}
             onChange={(e) => {
               setQuery(e.target.value);
               setSuppressSuggest(false);
+              // Typing means the field has focus, even straight after a pick (which keeps focus here).
+              setSearchFocused(true);
               resetPage();
             }}
             onFocus={() => setSearchFocused(true)}
@@ -146,27 +194,13 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
           />
           <SearchSuggestions
             groups={suggestionGroups}
-            visible={searchFocused && !!query.trim() && !suppressSuggest}
-            onPickCharacter={(name) => {
-              setQuery(name);
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              resetPage();
-            }}
-            onPickProfession={(name) => {
-              setQuery('');
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              setProfessions([name]);
-              resetPage();
-            }}
-            onPickRecipe={(name) => {
-              setQuery('');
-              setSuppressSuggest(true);
-              setSearchFocused(false);
-              setRecipeFilter(name);
-              resetPage();
-            }}
+            visible={suggestOpen}
+            id={suggestListId}
+            activeIndex={suggest.active}
+            optionId={suggestOptionId}
+            onPickCharacter={pickCharacter}
+            onPickProfession={pickProfession}
+            onPickRecipe={pickRecipe}
           />
         </div>
         <div style={{ width: 210 }}>
