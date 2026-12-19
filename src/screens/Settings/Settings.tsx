@@ -23,7 +23,7 @@ export function Settings() {
   }, [settings, dirty]);
 
   useEffect(() => {
-    if (window.electronAPI) void window.electronAPI.getDiscordInviteUrl().then(setInviteUrl);
+    if (window.electronAPI) void window.electronAPI.getDiscordInviteUrl().then(setInviteUrl).catch(() => {}); // optional: no link shown
   }, []);
 
   const copyInvite = () => {

@@ -121,7 +121,7 @@ export function MythicPlus() {
 
         {mp.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
-        ) : mp.empty ? (
+        ) : mp.error && mp.empty ? null : mp.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No roster data available.
           </div>

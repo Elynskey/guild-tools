@@ -21,7 +21,9 @@ function HeaderTip({ label, tip }: { label: string; tip: string }) {
   // that sits right at the card's top edge. Below stays inside the card's bounds.
   return (
     <Tooltip label={tip} wrap placement="bottom">
-      <span style={{ cursor: 'help', borderBottom: '1px dotted currentColor' }}>{label}</span>
+      <button type="button" className="crd-tip-trigger" style={{ borderBottom: '1px dotted currentColor', borderRadius: 0 }}>
+        {label}
+      </button>
     </Tooltip>
   );
 }

@@ -716,8 +716,8 @@ export function MythicPlusComp() {
   const [includeMaybe, setIncludeMaybe] = useState(false);
   const [raidGroup, setRaidGroup] = useState<AddonRaidGroup | null>(null);
   useEffect(() => {
-    void window.electronAPI?.getAddonCalendar?.().then(setCalendar);
-    void window.electronAPI?.getAddonRaidGroup?.().then(setRaidGroup);
+    void window.electronAPI?.getAddonCalendar?.().then(setCalendar).catch(() => {}); // optional extras: the page works without them
+    void window.electronAPI?.getAddonRaidGroup?.().then(setRaidGroup).catch(() => {});
   }, []);
   // The captured group reads like an event everyone in it has accepted.
   const raidEvent: CalendarEvent | null = useMemo(
@@ -746,7 +746,7 @@ export function MythicPlusComp() {
   const [guild, setGuild] = useState<MplusGuild | null>(null);
   const [added, setAdded] = useState<MplusCharacter[]>(loadAdded);
   useEffect(() => {
-    void window.electronAPI?.getMplusGuild?.().then(setGuild);
+    void window.electronAPI?.getMplusGuild?.().then(setGuild).catch(() => {});
   }, []);
   useEffect(() => saveAdded(added), [added]);
   const source: SourceChar[] = useMemo(() => {

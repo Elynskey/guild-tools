@@ -36,7 +36,7 @@ export function PullFeedback() {
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No raid nights logged for this tier yet.
           </div>
-        ) : pf.empty ? (
+        ) : pf.error && pf.totalPulls === 0 && !pf.empty ? null : pf.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No pulls found in this report.
           </div>

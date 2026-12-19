@@ -29,19 +29,37 @@ export function useLootHistory() {
   const [saving, setSaving] = useState(false);
   const [settingsFailed, setSettingsFailed] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  // True once a load has succeeded, so a failed first load isn't shown as "no loot yet".
+  const [loaded, setLoaded] = useState(false);
   const [bossLootTable, setBossLootTable] = useState<BossLootTable | null>(null);
   const [classByName, setClassByName] = useState<Record<string, string>>({});
 
+  // One load at a time. A save or the refresh button that asks while a load is running waits
+  // for it and then loads again, so it shows the change just made; the 30s poll skips its tick.
+  const inFlight = useRef<Promise<void> | null>(null);
+  const queued = useRef<Promise<void> | null>(null);
+  const loadRef = useRef<() => Promise<void>>(() => Promise.resolve());
+
   const load = useCallback((): Promise<void> => {
+    if (inFlight.current) {
+      if (!queued.current) {
+        queued.current = inFlight.current.then(() => {
+          queued.current = null;
+          return loadRef.current();
+        });
+      }
+      return queued.current;
+    }
     if (!electron) {
       // Browser/dev-preview mode: no addon, no filesystem -- show sample data so the screen is reviewable.
       const entries = annotateWithTrades(sampleLootRecords, sampleLootTrades);
       setNights(groupLootByNight(entries));
       setStatus('ok');
+      setLoaded(true);
       return Promise.resolve();
     }
     setRefreshing(true);
-    return Promise.all([
+    const run = Promise.all([
       electron.getLootLog().then((result) => {
         const entries = annotateWithTrades(result.records, result.trades);
         setNights(groupLootByNight(entries));
@@ -49,10 +67,19 @@ export function useLootHistory() {
       }),
       electron.getWowPathConfig().then(setWowPathState),
     ])
-      .then(() => setLoadError(false))
+      .then(() => {
+        setLoadError(false);
+        setLoaded(true);
+      })
       .catch(() => setLoadError(true))
-      .finally(() => setRefreshing(false));
+      .finally(() => {
+        setRefreshing(false);
+        inFlight.current = null;
+      });
+    inFlight.current = run;
+    return run;
   }, [electron]);
+  loadRef.current = load;
 
   useEffect(() => {
     load();
@@ -62,7 +89,7 @@ export function useLootHistory() {
   // fresh on mount and after every "Update addon", not on the 30s poll (it only changes
   // when an officer updates the app or the addon).
   const loadAddonVersion = useCallback(() => {
-    if (electron) electron.getAddonVersionInfo().then(setAddonVersion);
+    if (electron) electron.getAddonVersionInfo().then(setAddonVersion).catch(() => {}); // optional: no version banner
   }, [electron]);
 
   useEffect(() => {
@@ -79,7 +106,9 @@ export function useLootHistory() {
   // than requiring a manual reopen -- 30s keeps it feeling live without hammering the
   // proxy. Stops the moment the screen unmounts.
   useEffect(() => {
-    const interval = setInterval(load, 30_000);
+    const interval = setInterval(() => {
+      if (!inFlight.current) void load();
+    }, 30_000);
     return () => clearInterval(interval);
   }, [load]);
 
@@ -87,9 +116,18 @@ export function useLootHistory() {
   // working right now" an observable, self-refreshing fact in the app instead of
   // something an officer has to trust silently. Matches main.cjs's own 10s poll
   // cadence so this never looks stale relative to what it's reporting on.
+  // Skips a tick while the previous read is still running; a failed read keeps the last value.
+  const chatTailBusy = useRef(false);
   const loadChatTailStatus = useCallback(() => {
-    if (!electron) return;
-    electron.getChatTailStatus().then(setChatTailStatus);
+    if (!electron || chatTailBusy.current) return;
+    chatTailBusy.current = true;
+    electron
+      .getChatTailStatus()
+      .then(setChatTailStatus)
+      .catch(() => {})
+      .finally(() => {
+        chatTailBusy.current = false;
+      });
   }, [electron]);
 
   useEffect(() => {
@@ -152,9 +190,17 @@ export function useLootHistory() {
   // question, which is "is the RAID covered by at least one officer's app right now."
   // Only meaningful with a shared proxy (see lootCaptureHeartbeats.cjs); resolves to an
   // empty list with no electron/no proxy, same graceful-degradation as everywhere else.
+  const heartbeatsBusy = useRef(false);
   const loadCaptureHeartbeats = useCallback(() => {
-    if (!electron) return;
-    electron.getLootCaptureHeartbeats().then((result) => setCaptureHeartbeats(result.heartbeats));
+    if (!electron || heartbeatsBusy.current) return;
+    heartbeatsBusy.current = true;
+    electron
+      .getLootCaptureHeartbeats()
+      .then((result) => setCaptureHeartbeats(result.heartbeats))
+      .catch(() => {})
+      .finally(() => {
+        heartbeatsBusy.current = false;
+      });
   }, [electron]);
 
   useEffect(() => {
@@ -199,7 +245,7 @@ export function useLootHistory() {
   // proxy, or a failed live fetch with nothing cached) just means the dialog falls back
   // to plain text fields, same graceful-degradation pattern as everywhere else here.
   useEffect(() => {
-    if (electron) electron.getBossLootTable().then(setBossLootTable);
+    if (electron) electron.getBossLootTable().then(setBossLootTable).catch(() => {}); // optional: item names fall back to the log
     getRoster().then((result) => {
       setClassByName(Object.fromEntries(result.raiders.map((r) => [r.name, r.class])));
     });
@@ -423,6 +469,8 @@ export function useLootHistory() {
     sample: !electron,
     settingsFailed,
     loadError,
+    loading: !loaded && !loadError,
+    firstLoadFailed: !loaded && loadError,
     winCounts,
     query,
     setQuery,

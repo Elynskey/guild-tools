@@ -23,7 +23,8 @@ export interface ToastProps {
 
 export function Toast({ title, message, tone = 'neutral', onDismiss, className = '' }: ToastProps) {
   return (
-    <div className={`crd-toast crd-toast--${tone} ${className}`} role="status">
+    // Errors interrupt (alert); everything else waits for a pause (status).
+    <div className={`crd-toast crd-toast--${tone} ${className}`} role={tone === 'danger' ? 'alert' : 'status'}>
       <Icon name={GLYPH[tone] ?? GLYPH.neutral} size={16} color={HUE[tone]} style={{ marginTop: 2 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="crd-toast__title">{title}</div>
