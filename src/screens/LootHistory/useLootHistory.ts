@@ -27,6 +27,8 @@ export function useLootHistory() {
   const [refreshing, setRefreshing] = useState(false);
   const [itemIcons, setItemIcons] = useState<Record<number, string | null>>({});
   const [saving, setSaving] = useState(false);
+  const [settingsFailed, setSettingsFailed] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [bossLootTable, setBossLootTable] = useState<BossLootTable | null>(null);
   const [classByName, setClassByName] = useState<Record<string, string>>({});
 
@@ -47,7 +49,8 @@ export function useLootHistory() {
       }),
       electron.getWowPathConfig().then(setWowPathState),
     ])
-      .then(() => undefined)
+      .then(() => setLoadError(false))
+      .catch(() => setLoadError(true))
       .finally(() => setRefreshing(false));
   }, [electron]);
 
@@ -69,7 +72,7 @@ export function useLootHistory() {
   // Officer-wide settings -- read here only to show whether auto-post is on (it is changed in
   // Settings) and to warn when no loot channel is set.
   useEffect(() => {
-    if (electron) electron.getSettings().then(setSettings).catch(() => {});
+    if (electron) electron.getSettings().then(setSettings).catch(() => setSettingsFailed(true));
   }, [electron]);
 
   // Loot syncs in from whoever's raiding right now, so this screen polls for it rather
@@ -270,6 +273,7 @@ export function useLootHistory() {
           loadAddonVersion();
         }
       })
+      .catch((err: Error) => setInstallMessage(err.message || "Couldn't install the addon."))
       .finally(() => setInstalling(false));
   }, [electron, load, loadAddonVersion]);
 
@@ -323,12 +327,18 @@ export function useLootHistory() {
   );
 
   const removeRecord = useCallback(
-    (id: string) => {
-      if (!electron) return;
+    (id: string): Promise<boolean> => {
+      if (!electron) return Promise.resolve(false);
       setSaving(true);
-      electron
+      setSaveError(null);
+      return electron
         .removeLootRecord(id)
         .then(() => load())
+        .then(() => true)
+        .catch((err: Error) => {
+          setSaveError(err.message || "Couldn't remove that win. Nothing was removed.");
+          return false;
+        })
         .finally(() => setSaving(false));
     },
     [electron, load],
@@ -361,12 +371,18 @@ export function useLootHistory() {
   }, [electron, selectedNight, load]);
 
   const removeTrade = useCallback(
-    (id: string) => {
-      if (!electron) return;
+    (id: string): Promise<boolean> => {
+      if (!electron) return Promise.resolve(false);
       setSaving(true);
-      electron
+      setSaveError(null);
+      return electron
         .removeLootTrade(id)
         .then(() => load())
+        .then(() => true)
+        .catch((err: Error) => {
+          setSaveError(err.message || "Couldn't remove that trade. Nothing was removed.");
+          return false;
+        })
         .finally(() => setSaving(false));
     },
     [electron, load],
@@ -403,6 +419,10 @@ export function useLootHistory() {
     selectedNightKey: selectedNight?.key ?? null,
     setSelectedNightKey,
     visibleEntries,
+    nightEntryCount: selectedNight?.entries.length ?? 0,
+    sample: !electron,
+    settingsFailed,
+    loadError,
     winCounts,
     query,
     setQuery,

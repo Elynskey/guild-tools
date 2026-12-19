@@ -29,10 +29,18 @@ function saveLocal(requests: CraftRequest[]) {
 export function useCraftRequests() {
   const electron = window.electronAPI;
   const [requests, setRequests] = useState<CraftRequest[]>(() => (electron ? [] : loadLocal()));
+  // Set when the officer-wide list couldn't be read or a change couldn't be saved, so the screen can say so
+  // instead of looking like nothing happened.
+  const [error, setError] = useState<string | null>(null);
+  const applied = (list: CraftRequest[]) => {
+    setRequests(list);
+    setError(null);
+  };
+  const failed = (what: string) => () => setError(`Couldn't ${what}. Nothing was changed, so try again in a moment.`);
 
   useEffect(() => {
     if (!electron) return;
-    electron.listCraftRequests().then(setRequests);
+    electron.listCraftRequests().then(applied).catch(failed('load the crafting requests'));
   }, [electron]);
 
   useEffect(() => {
@@ -43,7 +51,7 @@ export function useCraftRequests() {
   const addRequest = useCallback(
     (requester: string, profession: string, description: string) => {
       if (electron) {
-        void electron.addCraftRequest(requester, profession, description).then(setRequests);
+        void electron.addCraftRequest(requester, profession, description).then(applied).catch(failed('save that request'));
         return;
       }
       const entry: CraftRequest = {
@@ -64,7 +72,7 @@ export function useCraftRequests() {
   const fulfillRequest = useCallback(
     (id: string, fulfilledBy: string) => {
       if (electron) {
-        void electron.fulfillCraftRequest(id, fulfilledBy).then(setRequests);
+        void electron.fulfillCraftRequest(id, fulfilledBy).then(applied).catch(failed('update that request'));
         return;
       }
       setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, fulfilled: !r.fulfilled, fulfilledBy: !r.fulfilled ? fulfilledBy : null } : r)));
@@ -75,7 +83,7 @@ export function useCraftRequests() {
   const removeRequest = useCallback(
     (id: string) => {
       if (electron) {
-        void electron.removeCraftRequest(id).then(setRequests);
+        void electron.removeCraftRequest(id).then(applied).catch(failed('remove that request'));
         return;
       }
       setRequests((prev) => prev.filter((r) => r.id !== id));
@@ -83,5 +91,5 @@ export function useCraftRequests() {
     [electron],
   );
 
-  return { requests, addRequest, fulfillRequest, removeRequest };
+  return { requests, error, addRequest, fulfillRequest, removeRequest };
 }

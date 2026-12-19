@@ -26,16 +26,18 @@ export function useSettings() {
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!electron) {
       setLoading(false);
       return;
     }
-    electron.getSettings().then((s) => {
-      setSettings(s);
-      setLoading(false);
-    });
+    electron
+      .getSettings()
+      .then((s) => setSettings(s))
+      .catch((err: Error) => setLoadError(err.message || "Couldn't load the settings."))
+      .finally(() => setLoading(false));
   }, [electron]);
 
   // Waits for the proxy round-trip before touching `settings`/`savedAt` -- an earlier
@@ -64,5 +66,5 @@ export function useSettings() {
     [electron],
   );
 
-  return { settings, loading, saving, savedAt, saveError, save, available: !!electron };
+  return { settings, loading, loadError, saving, savedAt, saveError, save, available: !!electron };
 }

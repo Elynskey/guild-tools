@@ -16,7 +16,7 @@ interface LootRecordDialogProps {
   onClose: () => void;
   /** keepOpen: true for "Save & add another" (dialog stays open for the next item on the same night) -- only ever true from the add flow, never from edit. Resolves false on failure (e.g. a duplicate-win rejection) so the dialog knows to stay open and show saveError instead of clearing its fields as if it had succeeded. */
   onSave: (fields: { winner: string; itemName: string; boss: string; slot: string; time?: number; itemId?: number | null; difficulty: string | null }, keepOpen: boolean) => Promise<boolean>;
-  onDelete?: () => void;
+  onDelete?: () => void | Promise<unknown>;
   saving: boolean;
   /** Set when the most recent save attempt failed (e.g. manualAdd's duplicate-win check) -- cleared automatically on the next attempt. */
   saveError?: string | null;
@@ -159,6 +159,29 @@ function SmartAddFields({
 }
 
 /** Manual correction tool -- for whatever neither the addon's chat parser nor its C_LootHistory capture caught (or caught wrong). */
+/** Two-step remove: the first click says exactly what will go, the second does it. */
+function RemoveButton({ label, what, saving, onConfirm }: { label: string; what: string; saving: boolean; onConfirm: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) {
+    return (
+      <Button variant="danger" onClick={() => setAsking(true)} disabled={saving}>
+        {label}
+      </Button>
+    );
+  }
+  return (
+    <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+      <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>{what}</span>
+      <Button variant="danger" onClick={onConfirm} disabled={saving}>
+        {saving ? 'Removing…' : 'Yes, remove it'}
+      </Button>
+      <Button variant="ghost" onClick={() => setAsking(false)} disabled={saving}>
+        Keep it
+      </Button>
+    </span>
+  );
+}
+
 export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bossLootTable, classByName = {}, itemIcons = {}, saveError }: LootRecordDialogProps) {
   const [winner, setWinner] = useState(entry?.winner ?? '');
   const [itemName, setItemName] = useState(entry ? itemLabel(entry.itemLink) : '');
@@ -188,15 +211,16 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
         eyebrow="Manual correction"
         onClose={onClose}
         footer={
-          <Button variant="danger" onClick={onDelete} disabled={saving || !onDelete}>
-            {saving ? 'Removing…' : 'Remove'}
-          </Button>
+          onDelete ? (
+            <RemoveButton label="Remove trade record" what={`Remove the record of ${itemLabel(entry.itemLink)} traded from ${entry.winner} to ${entry.tradedTo}?`} saving={saving} onConfirm={onDelete} />
+          ) : null
         }
       >
         <p style={{ margin: 0, fontSize: 'var(--text-body-s)', lineHeight: 1.6, color: 'var(--text-body)' }}>
           {itemLabel(entry.itemLink)} -- traded from <b>{entry.winner}</b> to <b>{entry.tradedTo}</b>. This isn't a tracked Need win, only a
           trade record -- there's nothing to edit, just remove it if it shouldn't be here.
         </p>
+        {saveError && <p role="alert" style={{ margin: '12px 0 0', fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{saveError}</p>}
       </Dialog>
     );
   }
@@ -237,9 +261,7 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
       footer={
         <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: 8 }}>
           {entry && onDelete ? (
-            <Button variant="danger" onClick={onDelete} disabled={saving}>
-              Remove
-            </Button>
+            <RemoveButton label="Remove this win" what={`Remove ${itemLabel(entry.itemLink)} won by ${entry.winner}? This deletes the record.`} saving={saving} onConfirm={onDelete} />
           ) : (
             <span />
           )}

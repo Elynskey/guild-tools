@@ -11,6 +11,8 @@ import { EmptyState } from './EmptyState';
 import { KillsStrip } from './KillsStrip';
 import { RealmMismatchBanner } from './RealmMismatchBanner';
 import { DpsCheckDialog } from './DpsCheckDialog';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
 import { useRaiderStatus } from './useRaiderStatus';
 
 export function RaiderStatus() {
@@ -19,7 +21,9 @@ export function RaiderStatus() {
 
   if (rs.loadError) {
     return (
-      <div style={{ padding: 48, textAlign: 'center', color: 'var(--status-danger)' }}>{rs.loadError}</div>
+      <div className="crd-page">
+        <Notice kind="error" title="Couldn't load Raider status.">{rs.loadError} Reopen this page to try again.</Notice>
+      </div>
     );
   }
 
@@ -31,6 +35,7 @@ export function RaiderStatus() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <SiteHeader
         windowTabs={rs.windowTabs}
         windowValue={rs.window}
@@ -40,8 +45,10 @@ export function RaiderStatus() {
         selectedNightCode={rs.selectedNightCode}
         setSelectedNightCode={rs.setSelectedNightCode}
       />
-
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+        {rs.dataSource === 'sample' && <SampleDataNotice />}
+        {rs.warnings.map((w) => (
+          <Notice key={w} kind="warn" title="Heads up.">{w}</Notice>
+        ))}
         <RealmMismatchBanner mismatches={rs.realmMismatches} />
 
         <StatusRibbon

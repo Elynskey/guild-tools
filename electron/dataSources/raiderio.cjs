@@ -63,6 +63,35 @@ function mapRun(run) {
   return { id: runKey(mapped), ...mapped };
 }
 
+// Raider.IO's per-spec scores (spec_0..spec_3) follow each class's in-game spec order --
+// confirmed live 2026-09-27 (Monk spec_2 = Windwalker, Druid spec_3 = Restoration, Demon
+// Hunter spec_2 = Devourer, Paladin spec_1 = Protection, Shaman spec_2 = Restoration).
+const CLASS_SPECS = {
+  'Death Knight': ['Blood', 'Frost', 'Unholy'],
+  'Demon Hunter': ['Havoc', 'Vengeance', 'Devourer'],
+  Druid: ['Balance', 'Feral', 'Guardian', 'Restoration'],
+  Evoker: ['Devastation', 'Preservation', 'Augmentation'],
+  Hunter: ['Beast Mastery', 'Marksmanship', 'Survival'],
+  Mage: ['Arcane', 'Fire', 'Frost'],
+  Monk: ['Brewmaster', 'Mistweaver', 'Windwalker'],
+  Paladin: ['Holy', 'Protection', 'Retribution'],
+  Priest: ['Discipline', 'Holy', 'Shadow'],
+  Rogue: ['Assassination', 'Outlaw', 'Subtlety'],
+  Shaman: ['Elemental', 'Enhancement', 'Restoration'],
+  Warlock: ['Affliction', 'Demonology', 'Destruction'],
+  Warrior: ['Arms', 'Fury', 'Protection'],
+};
+
+/** This season's score in each role, and in each spec they have one for (best first). */
+function scoresByRoleAndSpec(className, scores) {
+  const roleScores = { tank: scores?.tank ?? 0, healer: scores?.healer ?? 0, dps: scores?.dps ?? 0 };
+  const specScores = (CLASS_SPECS[className] ?? [])
+    .map((spec, i) => ({ spec, score: scores?.[`spec_${i}`] ?? 0 }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  return { roleScores, specScores };
+}
+
 // Every run list a profile offers, so a key shows up if it's recent, a dungeon best or
 // alternate, among the highest, or among this/last week's highest -- one request either
 // way. Still not every key (see mplusRunArchive.cjs); run counts gives the true total.
@@ -113,6 +142,9 @@ async function fetchCharacterProfile(region, realm, name) {
     spec: data.active_spec_name,
     role: ROLE_MAP[data.active_spec_role] ?? 'dps',
     rioCurrent: data.mythic_plus_scores_by_season?.[0]?.scores?.all ?? 0,
+    // So an officer can see who could switch role or spec, and the group builder can score
+    // someone by their IO in the role they'd actually play.
+    ...scoresByRoleAndSpec(data.class, data.mythic_plus_scores_by_season?.[0]?.scores),
     ilvlEquipped: data.gear?.item_level_equipped ?? 0,
     mythicPlusRuns: (data.mythic_plus_recent_runs ?? []).map(mapRun),
     mythicPlusSeasonRuns: [...seasonRuns.values()],
@@ -141,4 +173,4 @@ async function fetchRaiderIO(guild, characters) {
   }));
 }
 
-module.exports = { fetchRaiderIO, fetchCharacterProfile, slugifyRealm, charKey };
+module.exports = { fetchRaiderIO, fetchCharacterProfile, slugifyRealm, charKey, scoresByRoleAndSpec };

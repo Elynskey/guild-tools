@@ -20,10 +20,13 @@
     "dist:win:test:publish": "node scripts/publish-test-build.mjs",
     "addon:test": "node scripts/make-test-addon.mjs",
     "addon:test:install": "node scripts/make-test-addon.mjs --install",
-    "addon:test:check": "node scripts/make-test-addon.mjs && node scripts/run-lua.mjs scripts/test-addon/check-coexist.lua && node scripts/run-lua.mjs scripts/test-addon/check-tracking.lua && node scripts/run-lua.mjs scripts/test-addon/check-drops.lua && node scripts/run-lua.mjs scripts/test-addon/check-calendar.lua && node scripts/run-lua.mjs scripts/test-addon/check-panel.lua && node scripts/run-lua.mjs scripts/test-addon/check-reload.lua",
+    "addon:test:check": "node scripts/make-test-addon.mjs && node scripts/run-lua.mjs scripts/test-addon/check-coexist.lua && node scripts/run-lua.mjs scripts/test-addon/check-tracking.lua && node scripts/run-lua.mjs scripts/test-addon/check-drops.lua && node scripts/run-lua.mjs scripts/test-addon/check-calendar.lua && node scripts/run-lua.mjs scripts/test-addon/check-panel.lua && node scripts/run-lua.mjs scripts/test-addon/check-roster.lua && node scripts/run-lua.mjs scripts/test-addon/check-capture.lua && node scripts/run-lua.mjs scripts/test-addon/check-character.lua && node scripts/run-lua.mjs scripts/test-addon/check-raidgear.lua && node scripts/run-lua.mjs scripts/test-addon/check-reload.lua",
     "web:dev": "vite --config web/vite.config.ts",
     "web:build": "tsc -p web/tsconfig.json && vite build --config web/vite.config.ts",
-    "web:typecheck": "tsc -p web/tsconfig.json"
+    "web:typecheck": "tsc -p web/tsconfig.json",
+    "web:build:cf": "tsc -p web/tsconfig.json && vite build --config web/vite.config.ts --mode cloudflare",
+    "web:deploy:cf": "npm run web:build:cf && wrangler deploy --config web/cloudflare/wrangler.jsonc",
+    "web:cf:secret": "node scripts/put-web-cf-secret.mjs"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
@@ -43,10 +46,12 @@
     "sharp": "^0.35.4",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
-    "vitest": "^2.1.5"
+    "vitest": "^2.1.5",
+    "wrangler": "^4.147.0"
   },
   "allowScripts": {
-    "electron-winstaller@5.4.0": true
+    "electron-winstaller@5.4.0": true,
+    "workerd@1.20261001.1": true
   },
   "build": {
     "appId": "com.casualraiddays.guild-tools",

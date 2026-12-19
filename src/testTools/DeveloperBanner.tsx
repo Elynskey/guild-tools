@@ -13,10 +13,8 @@ export function DeveloperBanner() {
         fontFamily: 'var(--font-ui)',
         fontSize: 'var(--text-micro)',
         fontWeight: 700,
-        letterSpacing: '.14em',
-        textTransform: 'uppercase',
         color: '#1a1409',
-        background: 'linear-gradient(90deg, var(--gold-300), var(--gold-400))',
+        background: 'var(--gold-300)',
         userSelect: 'none',
       }}
     >
@@ -36,8 +34,6 @@ export function DeveloperTag() {
         fontFamily: 'var(--font-ui)',
         fontSize: 'var(--text-micro)',
         fontWeight: 700,
-        letterSpacing: '.12em',
-        textTransform: 'uppercase',
         color: '#1a1409',
         background: 'var(--gold-300)',
         userSelect: 'none',

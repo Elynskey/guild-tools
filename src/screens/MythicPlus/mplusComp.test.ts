@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MythicPlusRun, Role } from '../../scoring/types';
-import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, type CompMember } from './mplusComp';
+import { buildComps, findGuildGroups, isTimingGroup, keyRoles, pairRecords, roleRisk, filterGuildGroups, DEFAULT_GROUP_FILTERS, eventAvailability, addScoredRoles, scoreFor, improveTogether, teamScore, type CompMember } from './mplusComp';
 
 function run(id: number, level: number, upgrades: number, day = 1): MythicPlusRun {
   return {
@@ -92,7 +92,7 @@ describe('buildComps', () => {
     ];
     const { comps, bench } = buildComps(roster, []);
     expect(comps).toHaveLength(1);
-    expect(comps[0].tank.member.name).toBe('T1');
+    expect(comps[0].tank!.member.name).toBe('T1');
     expect(comps[0].dps.map((d) => d.member.name)).toEqual(['D1', 'D2', 'D3']);
     expect(bench.map((m) => m.name)).toEqual(['D4', 'T2']);
   });
@@ -158,7 +158,7 @@ describe('buildComps with raiders who key more than one role', () => {
     ];
     const { comps } = buildComps(roster, []);
     expect(comps).toHaveLength(2);
-    expect(comps[0].tank.member.name).toBe('Tank');
+    expect(comps[0].tank!.member.name).toBe('Tank');
     expect(comps[1].tank).toMatchObject({ member: { name: 'Flex' }, spec: 'tank-spec', offRole: true });
   });
 
@@ -172,7 +172,7 @@ describe('buildComps with raiders who key more than one role', () => {
       member('C', 'dps', 2500),
     ];
     const { comps } = buildComps(roster, []);
-    expect(comps[0].healer.member.name).toBe('Healer');
+    expect(comps[0].healer!.member.name).toBe('Healer');
     expect(comps[0].dps.map((d) => d.member.name)).toContain('FlexHealer');
   });
 
@@ -186,7 +186,7 @@ describe('buildComps with raiders who key more than one role', () => {
     ];
     const { comps } = buildComps(roster, []);
     expect(comps).toHaveLength(1);
-    expect(comps[0].healer.member.name).toBe('StarDps');
+    expect(comps[0].healer!.member.name).toBe('StarDps');
   });
 });
 
@@ -302,5 +302,249 @@ describe('alts', () => {
     expect(comps).toHaveLength(1);
     expect(roleRisk(roster).groups).toBe(1);
     expect(roleRisk(roster).short).toEqual([{ role: 'tank', need: 1 }]);
+  });
+});
+
+describe('officers per group (at most)', () => {
+  const off = (m: CompMember) => ({ ...m, officer: true });
+  // Two groups' worth; the three officers are the top DPS, so without a cap they'd bunch up.
+  const roster = () => [
+    member('T1', 'tank', 3000), member('T2', 'tank', 2900),
+    member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+    off(member('OffA', 'dps', 2990)), off(member('OffB', 'dps', 2980)), off(member('OffC', 'dps', 2970)),
+    ...['a', 'b', 'c'].map((n) => member(n, 'dps', 2500)),
+  ];
+
+  it('no limit: officers go wherever they fit best', () => {
+    const { comps } = buildComps(roster(), []);
+    expect(comps.map((c) => c.officers)).toEqual([3, 0]);
+  });
+
+  it('at most 2: spreads them out', () => {
+    const { comps, bench } = buildComps(roster(), [], { maxOfficers: 2 });
+    expect(comps.map((c) => c.officers).sort()).toEqual([1, 2]);
+    expect(bench).toHaveLength(0);
+    expect(comps.some((c) => c.officersOver)).toBe(false);
+  });
+
+  it("at most 1: an officer who doesn't fit sits out", () => {
+    const { comps, bench } = buildComps([...roster(), member('d', 'dps', 2400)], [], { maxOfficers: 1 });
+    expect(comps.map((c) => c.officers)).toEqual([1, 1]);
+    expect(bench.map((m) => m.name)).toEqual(['OffC']);
+  });
+
+  it("never puts an extra officer in a DPS slot -- fewer groups instead", () => {
+    // Only 3 non-officer DPS for two groups at most 1 officer each: one group can't be made.
+    const { comps } = buildComps(roster(), [], { maxOfficers: 1 });
+    expect(comps.every((c) => c.officers <= 1)).toBe(true);
+  });
+
+  it('none: officers sit out', () => {
+    const { comps, bench } = buildComps(roster(), [], { maxOfficers: 0 });
+    expect(comps.every((c) => c.officers === 0)).toBe(true);
+    expect(bench.filter((m) => m.officer)).toHaveLength(3);
+  });
+
+  it('goes over the cap only for a tank or healer nobody else can be, and flags it', () => {
+    // The only tank and the only healer are both officers.
+    const r = [off(member('OT', 'tank', 3000)), off(member('OH', 'healer', 2900)), ...['a', 'b', 'c'].map((n) => member(n, 'dps', 1))];
+    const { comps } = buildComps(r, [], { maxOfficers: 1 });
+    expect(comps).toHaveLength(1);
+    expect(comps[0]).toMatchObject({ officers: 2, officersOver: true });
+  });
+});
+
+describe('scores in other roles', () => {
+  it('adds a role they have a real score in, with their best spec there', () => {
+    // Silverhorn: DPS 2916, tank 1571 (54%) -- can tank.
+    const roles = addScoredRoles([{ role: 'dps', spec: 'Retribution', keys: 12 }], { tank: 1571, healer: 0, dps: 2916 }, [{ spec: 'Retribution', score: 2916 }, { spec: 'Protection', score: 1571 }]);
+    expect(roles).toEqual([{ role: 'dps', spec: 'Retribution', keys: 12 }, { role: 'tank', spec: 'Protection', keys: 0 }]);
+  });
+
+  it("doesn't count a role they barely tried", () => {
+    // Elishaunt: DPS 2663, tank 156.
+    expect(addScoredRoles([{ role: 'dps', spec: 'Havoc', keys: 10 }], { tank: 156, healer: 0, dps: 2663 }).map((r) => r.role)).toEqual(['dps']);
+  });
+
+  it('leads with their best-scored role when no key says what they play', () => {
+    const roles = addScoredRoles([{ role: 'dps', spec: 'Elemental', keys: 0 }], { tank: 0, healer: 2698, dps: 2308 }, [{ spec: 'Restoration', score: 2698 }, { spec: 'Elemental', score: 2002 }]);
+    expect(roles.map((r) => r.role)).toEqual(['healer', 'dps']);
+  });
+
+  it('scores someone by their IO in the role they would play', () => {
+    const m = { ...member('Silverhorn', 'dps', 2916), roleScores: { tank: 1571, healer: 0, dps: 2916 } };
+    expect(scoreFor(m, 'tank')).toBe(1571);
+    expect(scoreFor(m, 'healer')).toBe(2916); // no score there: overall
+  });
+
+  it('prefers a real tank over a DPS whose tank IO is much lower', () => {
+    const roster = [
+      { ...member('RealTank', 'tank', 2400), roleScores: { tank: 2400, healer: 0, dps: 0 } },
+      { ...member('FlexTank', 'dps', 2900, [], ['tank']), roleScores: { tank: 1500, healer: 0, dps: 2900 } },
+      member('H', 'healer', 2500),
+      ...['a', 'b'].map((n) => member(n, 'dps', 2000)),
+    ];
+    const { comps } = buildComps(roster, []);
+    expect(comps[0].tank!.member.name).toBe('RealTank');
+    expect(comps[0].dps.map((d) => d.member.name)).toContain('FlexTank');
+  });
+});
+
+describe('everyone plays', () => {
+  // 15 in the group, only 2 tanks and 2 healers -- still 3 groups of 5.
+  const group15 = () => [
+    member('T1', 'tank', 3000), member('T2', 'tank', 2900),
+    member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+    { ...member('Flex', 'dps', 2800), roleScores: { tank: 0, healer: 2000, dps: 2800 } },
+    ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((n, k) => member(n, 'dps', 2500 - k)),
+  ].map((m) => ({ ...m, roles: m.roleScores ? [{ role: 'dps' as const, spec: 'x', keys: 5 }, { role: 'healer' as const, spec: 'y', keys: 0 }] : m.roles }));
+
+  it('without it, only as many complete groups as the roles allow', () => {
+    const { comps, bench } = buildComps(group15(), []);
+    expect(comps).toHaveLength(2); // two tanks, so two complete groups
+    expect(bench).toHaveLength(5);
+    const all = buildComps(group15(), [], { leftovers: 'standIn' }).comps;
+    expect(all).toHaveLength(3);
+    expect(all[2].missingRoles).toEqual(['tank']); // Flex heals the third; nobody can tank it
+  });
+
+  it('puts everyone in a group of 5, and says which slot has nobody for its role', () => {
+    const r = group15().filter((m) => m.name !== 'Flex').concat([member('k', 'dps', 1)]);
+    expect(buildComps(r, []).comps).toHaveLength(2);
+    const { comps, bench } = buildComps(r, [], { leftovers: 'standIn' });
+    expect(comps).toHaveLength(3);
+    expect(bench).toHaveLength(0);
+    expect(comps.slice(0, 2).every((c) => c.missingRoles.length === 0)).toBe(true);
+    expect(comps[2].missingRoles).toEqual(['tank', 'healer']);
+  });
+
+  it('leaves a remainder under 5 unplaced', () => {
+    const r = group15().slice(0, 12);
+    const { comps, bench } = buildComps(r, [], { leftovers: 'standIn' });
+    expect(comps).toHaveLength(2);
+    expect(bench).toHaveLength(2);
+  });
+});
+
+describe('PUG the open spots', () => {
+  it('13 people: two full groups and a group of 3 with 2 PUG spots', () => {
+    const r = [
+      member('T1', 'tank', 3000), member('T2', 'tank', 2900), member('T3', 'tank', 2800),
+      member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+      ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((n, k) => member(n, 'dps', 2500 - k)),
+    ];
+    const { comps, bench } = buildComps(r, [], { leftovers: 'pug' });
+    expect(comps).toHaveLength(3);
+    expect(bench).toHaveLength(0);
+    expect(comps.slice(0, 2).every((c) => c.pugs.length === 0)).toBe(true);
+    expect(comps[2].tank!.member.name).toBe('T3');
+    expect(comps[2].healer).toBeNull();
+    expect(comps[2].pugs).toEqual(['healer', 'dps']);
+  });
+
+  it('a missing tank is a PUG spot, not a DPS standing in', () => {
+    const r = [member('H', 'healer', 1), ...['a', 'b', 'c'].map((n) => member(n, 'dps', 1))];
+    const pug = buildComps(r, [], { leftovers: 'pug' }).comps[0];
+    expect(pug.tank).toBeNull();
+    expect(pug.pugs).toEqual(['tank']);
+    expect(pug.missingRoles).toEqual([]);
+    const standIn = buildComps([...r, member('d', 'dps', 1)], [], { leftovers: 'standIn' }).comps[0];
+    expect(standIn.missingRoles).toEqual(['tank']);
+  });
+
+  it('with an officer cap, an officer who does not fit gets their own group instead of breaking it', () => {
+    const off = (m: CompMember) => ({ ...m, officer: true });
+    const r = [member('T', 'tank', 1), member('H', 'healer', 1), off(member('O1', 'dps', 3)), off(member('O2', 'dps', 2)), member('a', 'dps', 1)];
+    const { comps, bench } = buildComps(r, [], { leftovers: 'pug', maxOfficers: 1 });
+    expect(bench).toHaveLength(0);
+    expect(comps.every((c) => c.officers <= 1)).toBe(true);
+    expect(comps[0].pugs).toEqual(['dps']);
+  });
+});
+
+describe('improving all groups together', () => {
+  const ctx = (groups: ReturnType<typeof findGuildGroups> = []) => ({ pairs: pairRecords(groups), maxRio: 3000, maxOfficers: null, leftovers: 'out' as const });
+  const total = (teams: Array<Array<CompMember | null>>, c = ctx()) => teams.reduce((s, t) => s + teamScore(t, c), 0);
+
+  it('spreads two lusts that start in the same group', () => {
+    const t = (n: string) => member(n, 'tank', 2500, [], [], 'Warrior');
+    const h = (n: string) => member(n, 'healer', 2500, [], [], 'Priest');
+    const d = (n: string, cls = 'Rogue') => member(n, 'dps', 2500, [], [], cls);
+    const start = [
+      [t('T1'), h('H1'), d('Mage1', 'Mage'), d('Mage2', 'Mage'), d('R1')],
+      [t('T2'), h('H2'), d('R2'), d('R3'), d('R4')],
+    ];
+    const out = improveTogether(start, [], ctx());
+    const lusts = out.teams.map((team) => team.filter((m) => m?.class === 'Mage').length);
+    expect(lusts).toEqual([1, 1]);
+    expect(out.total).toBeGreaterThan(total(start));
+  });
+
+  it('brings a pair that times keys together into the same group', () => {
+    const together = [1, 2, 3, 4].map((i) => run(i, 12, 1));
+    const roster = [
+      member('T1', 'tank', 2500, together), member('T2', 'tank', 2500),
+      member('H1', 'healer', 2500), member('H2', 'healer', 2500),
+      member('Buddy', 'dps', 2500, together), ...['a', 'b', 'c', 'd', 'e'].map((n) => member(n, 'dps', 2500)),
+    ];
+    const byName = (n: string) => roster.find((m) => m.name === n)!;
+    const start = [
+      ['T1', 'H1', 'a', 'b', 'c'].map(byName),
+      ['T2', 'H2', 'Buddy', 'd', 'e'].map(byName),
+    ];
+    const out = improveTogether(start, [], ctx(findGuildGroups(roster)));
+    const withT1 = out.teams.find((team) => team.some((m) => m?.name === 'T1'))!;
+    expect(withT1.map((m) => m!.name)).toContain('Buddy');
+  });
+
+  it('gives the same groups every time for the same people', () => {
+    const roster = [
+      member('T1', 'tank', 3000), member('T2', 'tank', 2900), member('H1', 'healer', 3000), member('H2', 'healer', 2900),
+      ...['a', 'b', 'c', 'd', 'e', 'f'].map((n, k) => member(n, 'dps', 2500 - k * 10, [], [], k % 2 ? 'Mage' : 'Rogue')),
+    ];
+    const names = () => buildComps(roster, []).comps.map((c) => [c.tank!.member.name, c.healer!.member.name, ...c.dps.map((d) => d.member.name)].join(','));
+    expect(names()).toEqual(names());
+  });
+
+  it('never loses anyone: everyone ends up in a group or not placed', () => {
+    const roster = [member('T1', 'tank', 1), member('H1', 'healer', 1), ...['a', 'b', 'c', 'd', 'e'].map((n) => member(n, 'dps', 1))];
+    const { comps, bench } = buildComps(roster, []);
+    const placed = comps.flatMap((c) => [c.tank, c.healer, ...c.dps]).filter(Boolean).length;
+    expect(placed + bench.length).toBe(roster.length);
+  });
+});
+
+describe('group style', () => {
+  // Three groups' worth with a wide spread of scores.
+  const roster = () => [
+    member('T1', 'tank', 3200), member('T2', 'tank', 2600), member('T3', 'tank', 2000),
+    member('H1', 'healer', 3200), member('H2', 'healer', 2600), member('H3', 'healer', 2000),
+    ...[3300, 3200, 3100, 2700, 2600, 2500, 2100, 2000, 1900].map((rio, k) => member(`d${k}`, 'dps', rio)),
+  ];
+  const spread = (comps: ReturnType<typeof buildComps>['comps']) => Math.max(...comps.map((c) => c.avgRio)) - Math.min(...comps.map((c) => c.avgRio));
+
+  it('even: groups much closer in strength than best overall or push', () => {
+    const even = buildComps(roster(), [], { style: 'even' }).comps;
+    const push = buildComps(roster(), [], { style: 'push' }).comps;
+    expect(even).toHaveLength(3);
+    expect(spread(even)).toBeLessThan(150);
+    expect(spread(even)).toBeLessThan(spread(push));
+  });
+
+  it('push: the strongest players end up together in group 1', () => {
+    const push = buildComps(roster(), [], { style: 'push' }).comps;
+    const g1 = [push[0].tank!, push[0].healer!, ...push[0].dps].map((p) => p.member.name).sort();
+    expect(g1).toEqual(['H1', 'T1', 'd0', 'd1', 'd2']);
+    expect(push[0].avgRio).toBeGreaterThan(push[1].avgRio);
+    expect(push[1].avgRio).toBeGreaterThan(push[2].avgRio);
+  });
+
+  it('every style still places the same people and keeps roles right', () => {
+    for (const style of ['best', 'even', 'push'] as const) {
+      const { comps, bench } = buildComps(roster(), [], { style });
+      expect(comps).toHaveLength(3);
+      expect(bench).toHaveLength(0);
+      expect(comps.every((c) => c.tank!.member.name.startsWith('T') && c.healer!.member.name.startsWith('H'))).toBe(true);
+    }
   });
 });

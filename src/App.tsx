@@ -8,10 +8,12 @@ import { LootHistory } from './screens/LootHistory/LootHistory';
 import { SeasonLootReport } from './screens/SeasonLootReport/SeasonLootReport';
 import { MythicPlus } from './screens/MythicPlus/MythicPlus';
 import { MythicPlusComp } from './screens/MythicPlus/MythicPlusComp';
+import { GuildRoster } from './screens/GuildRoster/GuildRoster';
 import { Settings } from './screens/Settings/Settings';
 import { RaidSignups } from './screens/RaidSignups/RaidSignups';
 import { GuildieOfTheMonth } from './screens/GuildieOfTheMonth/GuildieOfTheMonth';
 import { Analytics } from './screens/Analytics/Analytics';
+import { GearUpgrades } from './screens/GearUpgrades/GearUpgrades';
 import { LootMonitor } from './testTools/LootMonitor';
 import { TestOnly } from './testTools/TestOnly';
 import { UpdateBanner } from './shared/UpdateBanner';
@@ -21,6 +23,7 @@ import { FeedbackButton } from './shared/FeedbackButton';
 import { ReleaseNotesDialog } from './shared/ReleaseNotesDialog';
 import { AnalyticsTracker } from './shared/AnalyticsTracker';
 import { LoginScreen } from './shared/LoginScreen';
+import { AppHeader } from './shared/AppHeader';
 import { useAuth } from './shared/useAuth';
 
 // HashRouter, not BrowserRouter: the Electron production build loads index.html
@@ -49,11 +52,12 @@ export function App() {
       <AnalyticsTracker />
       <TestModeBanner />
       <UpdateBanner />
+      <AppHeader displayName={auth.displayName} signOut={auth.signOut} />
       <VersionTag />
       <ReleaseNotesDialog />
       <FeedbackButton displayName={auth.displayName} />
       <Routes>
-        <Route path="/" element={<Landing displayName={auth.displayName} signOut={auth.signOut} />} />
+        <Route path="/" element={<Landing />} />
         <Route path="/raider-status" element={<RaiderStatus />} />
         <Route path="/professions" element={<Professions />} />
         <Route path="/pull-feedback" element={<PullFeedback />} />
@@ -65,6 +69,8 @@ export function App() {
         <Route path="/gotm" element={<GuildieOfTheMonth />} />
         <Route path="/analytics" element={<TestOnly><Analytics /></TestOnly>} />
         <Route path="/test-tools/mplus-comp" element={<TestOnly><MythicPlusComp /></TestOnly>} />
+        <Route path="/test-tools/guild-roster" element={<TestOnly><GuildRoster /></TestOnly>} />
+        <Route path="/test-tools/gear-upgrades" element={<TestOnly><GearUpgrades /></TestOnly>} />
         <Route path="/test-tools/loot-monitor" element={<TestOnly><LootMonitor /></TestOnly>} />
       </Routes>
     </HashRouter>
