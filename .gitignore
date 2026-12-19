@@ -17,3 +17,6 @@ web-dist/
 reports/gear-upgrades/season-dataset.json
 reports/gear-upgrades/refresh-status.json
 reports/gear-upgrades/refresh-history.json
+
+# Local-only details kept out of this public repo
+sample-names.local.json

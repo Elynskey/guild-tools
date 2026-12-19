@@ -9,7 +9,7 @@ const min = 60_000;
 
 const base: LootMonitorSnapshot = {
   now: NOW,
-  wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elishaunt', characterSource: 'addon', characterOverride: null },
+  wow: { configured: 'C:/WoW', resolved: 'C:/WoW', valid: true, characterName: 'Elifarrow', characterSource: 'addon', characterOverride: null },
   addon: { bundled: '1.1.5', installed: '1.1.5', status: 'current' },
   chatLog: { path: null, exists: true, active: true, lastWriteAt: NOW - 5000, sizeBytes: 100 },
   combatLog: { exists: true, active: true, lastKill: null },
@@ -20,7 +20,7 @@ const base: LootMonitorSnapshot = {
   events: [],
 };
 const config = { autoPostLoot: true, channelId: '123' };
-const officers = [{ officerName: 'Quixhea', chatLogActive: true }, { officerName: 'Odasa', chatLogActive: false }];
+const officers = [{ officerName: 'Quixhea', chatLogActive: true }, { officerName: 'Odarn', chatLogActive: false }];
 const posted = (msAgo: number): StoreRecordView => ({ time: sec(msAgo), boss: "Ula'tek", difficulty: 'Heroic', discordPostedAt: 'x' });
 const by = (h: ReturnType<typeof evaluateLiveLoot>, id: string) => h.checks.find((c) => c.id === id)!;
 
@@ -45,9 +45,9 @@ describe('evaluateLiveLoot (the Live view, real guild, read-only)', () => {
   });
 
   it('nobody covering chat logging is a warning, with who is open', () => {
-    const none = evaluateLiveLoot(base, [], [{ officerName: 'Odasa', chatLogActive: false }], config);
+    const none = evaluateLiveLoot(base, [], [{ officerName: 'Odarn', chatLogActive: false }], config);
     expect(by(none, 'coverage').status).toBe('warn');
-    expect(by(none, 'coverage').detail).toContain('Odasa');
+    expect(by(none, 'coverage').detail).toContain('Odarn');
     expect(by(evaluateLiveLoot(base, [], [], config), 'coverage').status).toBe('warn');
     expect(by(evaluateLiveLoot(base, [], null, config), 'coverage').status).toBe('idle');
   });

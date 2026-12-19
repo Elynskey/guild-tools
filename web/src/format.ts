@@ -19,5 +19,5 @@ export function clockLabel(unixSeconds: number): string {
   return new Date(unixSeconds * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 }
 
-/** "Odasa#1204" -> "Odasa". */
+/** "Odarn#1204" -> "Odarn". */
 export const shortName = (name: string) => name.split('#')[0];

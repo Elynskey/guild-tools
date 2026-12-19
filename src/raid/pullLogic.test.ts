@@ -61,8 +61,8 @@ describe('formatPullDuration', () => {
 describe('groupMechanicsNeedingWorkByBoss', () => {
   it('groups by boss in first-seen order, not one flat cross-boss list', () => {
     const pulls = [
-      pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Thornwick', ability: 'Plague Froth' }] }),
-      pull({ boss: 'Sszorak', pullNumber: 1, deaths: [{ name: 'Harima', ability: 'Tempest' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Vellichor', ability: 'Plague Froth' }] }),
+      pull({ boss: 'Sszorak', pullNumber: 1, deaths: [{ name: 'Hollowpine', ability: 'Tempest' }] }),
     ];
     const groups = groupMechanicsNeedingWorkByBoss(pulls);
     expect(groups.map((g) => g.boss)).toEqual(['Vashnik', 'Sszorak']);
@@ -75,15 +75,15 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
       pull({
         boss: 'Vashnik',
         pullNumber: 1,
-        deaths: [{ name: 'Thornwick', ability: 'Plague Froth' }],
+        deaths: [{ name: 'Vellichor', ability: 'Plague Froth' }],
       }),
       pull({
         boss: 'Vashnik',
         pullNumber: 2,
         mechanicMisses: [
-          { name: 'Grimsyl', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
-          { name: 'Zalanto', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
-          { name: 'Harima', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
+          { name: 'Frostwyn', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
+          { name: 'Zephyrine', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
+          { name: 'Hollowpine', ability: 'Stygian Infection', what: 'Void zones that burst underneath a marked player.', fix: 'Move away before it bursts.' },
         ],
       }),
     ];
@@ -96,8 +96,8 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
 
   it('keeps same-named abilities on different bosses separate', () => {
     const pulls = [
-      pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Thornwick', ability: 'Shared Name' }] }),
-      pull({ boss: 'Sszorak', pullNumber: 1, deaths: [{ name: 'Harima', ability: 'Shared Name' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Vellichor', ability: 'Shared Name' }] }),
+      pull({ boss: 'Sszorak', pullNumber: 1, deaths: [{ name: 'Hollowpine', ability: 'Shared Name' }] }),
     ];
     const groups = groupMechanicsNeedingWorkByBoss(pulls);
     expect(groups[0].mechanics[0].deathCount).toBe(1);
@@ -109,12 +109,12 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
       pull({
         boss: 'Vashnik',
         pullNumber: 1,
-        mechanicMisses: [{ name: 'Grimsyl', ability: 'Plague Froth', what: 'A poison wave.', fix: "Spread out and stand still so others can dodge it." }],
+        mechanicMisses: [{ name: 'Frostwyn', ability: 'Plague Froth', what: 'A poison wave.', fix: "Spread out and stand still so others can dodge it." }],
       }),
       pull({
         boss: 'Vashnik',
         pullNumber: 2,
-        deaths: [{ name: 'Thornwick', ability: 'Plague Froth' }],
+        deaths: [{ name: 'Vellichor', ability: 'Plague Froth' }],
       }),
     ];
     const froth = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics.find((m) => m.ability === 'Plague Froth');
@@ -125,7 +125,7 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
   });
 
   it('leaves what/fix empty for a death with no curated mechanic reference', () => {
-    const pulls = [pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Thornwick', ability: 'Some Untagged Ability' }] })];
+    const pulls = [pull({ boss: 'Vashnik', pullNumber: 1, deaths: [{ name: 'Vellichor', ability: 'Some Untagged Ability' }] })];
     const mechanics = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics;
     expect(mechanics[0].what).toBe('');
     expect(mechanics[0].fix).toBe('');
@@ -137,16 +137,16 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
         boss: 'Vashnik',
         pullNumber: 1,
         mechanicMisses: [
-          { name: 'Grimsyl', ability: 'Plague Froth', what: 'x', fix: 'x' },
-          { name: 'Grimsyl', ability: 'Plague Froth', what: 'x', fix: 'x' },
-          { name: 'Zalanto', ability: 'Plague Froth', what: 'x', fix: 'x' },
+          { name: 'Frostwyn', ability: 'Plague Froth', what: 'x', fix: 'x' },
+          { name: 'Frostwyn', ability: 'Plague Froth', what: 'x', fix: 'x' },
+          { name: 'Zephyrine', ability: 'Plague Froth', what: 'x', fix: 'x' },
         ],
       }),
     ];
     const mechanics = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics;
     expect(mechanics[0].raiders).toEqual([
-      { name: 'Grimsyl', count: 2 },
-      { name: 'Zalanto', count: 1 },
+      { name: 'Frostwyn', count: 2 },
+      { name: 'Zephyrine', count: 1 },
     ]);
   });
 
@@ -171,12 +171,12 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
 
   it('does not count deaths on a wipe -- only on a kill pull', () => {
     const pulls = [
-      pull({ boss: 'Vashnik', pullNumber: 1, kill: false, deaths: [{ name: 'Thornwick', ability: 'Plague Froth' }] }),
-      pull({ boss: 'Vashnik', pullNumber: 2, kill: true, deaths: [{ name: 'Grimsyl', ability: 'Plague Froth' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 1, kill: false, deaths: [{ name: 'Vellichor', ability: 'Plague Froth' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 2, kill: true, deaths: [{ name: 'Frostwyn', ability: 'Plague Froth' }] }),
     ];
     const mechanics = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics;
     expect(mechanics[0].deathCount).toBe(1);
-    expect(mechanics[0].raiders).toEqual([{ name: 'Grimsyl', count: 1 }]);
+    expect(mechanics[0].raiders).toEqual([{ name: 'Frostwyn', count: 1 }]);
   });
 
   it('still counts a miss on a wipe pull -- only death-counting is kill-only', () => {
@@ -185,7 +185,7 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
         boss: 'Vashnik',
         pullNumber: 1,
         kill: false,
-        mechanicMisses: [{ name: 'Grimsyl', ability: 'Plague Froth', what: 'x', fix: 'x' }],
+        mechanicMisses: [{ name: 'Frostwyn', ability: 'Plague Froth', what: 'x', fix: 'x' }],
       }),
     ];
     const mechanics = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics;
@@ -194,13 +194,13 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
 
   it('records which pull each occurrence happened on, sorted by pull number', () => {
     const pulls = [
-      pull({ boss: 'Vashnik', pullNumber: 1, kill: false, mechanicMisses: [{ name: 'Grimsyl', ability: 'Plague Froth', what: 'x', fix: 'x' }] }),
-      pull({ boss: 'Vashnik', pullNumber: 3, kill: true, deaths: [{ name: 'Grimsyl', ability: 'Plague Froth' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 1, kill: false, mechanicMisses: [{ name: 'Frostwyn', ability: 'Plague Froth', what: 'x', fix: 'x' }] }),
+      pull({ boss: 'Vashnik', pullNumber: 3, kill: true, deaths: [{ name: 'Frostwyn', ability: 'Plague Froth' }] }),
     ];
     const mechanics = groupMechanicsNeedingWorkByBoss(pulls)[0].mechanics;
     expect(mechanics[0].occurrences).toEqual([
-      { name: 'Grimsyl', pullNumber: 1, kind: 'miss' },
-      { name: 'Grimsyl', pullNumber: 3, kind: 'death' },
+      { name: 'Frostwyn', pullNumber: 1, kind: 'miss' },
+      { name: 'Frostwyn', pullNumber: 3, kind: 'death' },
     ]);
   });
 });
@@ -208,13 +208,13 @@ describe('groupMechanicsNeedingWorkByBoss', () => {
 describe('groupOccurrencesByRaider', () => {
   it('groups occurrences by raider, worst (most hits) first', () => {
     const grouped = groupOccurrencesByRaider([
-      { name: 'Grimsyl', pullNumber: 1, kind: 'miss' },
-      { name: 'Thornwick', pullNumber: 1, kind: 'miss' },
-      { name: 'Grimsyl', pullNumber: 2, kind: 'death' },
+      { name: 'Frostwyn', pullNumber: 1, kind: 'miss' },
+      { name: 'Vellichor', pullNumber: 1, kind: 'miss' },
+      { name: 'Frostwyn', pullNumber: 2, kind: 'death' },
     ]);
     expect(grouped).toEqual([
-      { name: 'Grimsyl', hits: [{ pullNumber: 1, kind: 'miss' }, { pullNumber: 2, kind: 'death' }] },
-      { name: 'Thornwick', hits: [{ pullNumber: 1, kind: 'miss' }] },
+      { name: 'Frostwyn', hits: [{ pullNumber: 1, kind: 'miss' }, { pullNumber: 2, kind: 'death' }] },
+      { name: 'Vellichor', hits: [{ pullNumber: 1, kind: 'miss' }] },
     ]);
   });
 

@@ -32,9 +32,9 @@ describe('resolveChannelId (posting channel is chosen per post)', () => {
 describe('final roster backup order', () => {
   const entry = (assignments) => ({
     signups: [
-      { discordUserId: 'u1', characterName: 'Devkra', class: 'Warrior', specs: ['Arms'] },
-      { discordUserId: 'u2', characterName: 'Odasa', class: 'Mage', specs: ['Fire'] },
-      { discordUserId: 'u3', characterName: 'Ranikina', class: 'Priest', specs: null },
+      { discordUserId: 'u1', characterName: 'Devorn', class: 'Warrior', specs: ['Arms'] },
+      { discordUserId: 'u2', characterName: 'Odarn', class: 'Mage', specs: ['Fire'] },
+      { discordUserId: 'u3', characterName: 'Ranvelle', class: 'Priest', specs: null },
     ],
     assignments: { tank: [], healer: [], dps: [], ...assignments },
   });
@@ -50,11 +50,11 @@ describe('final roster backup order', () => {
       }),
       'dps',
     );
-    expect(block).toBe('**DPS**\nPrimary: Devkra (Arms Warrior)\nBackup (call-up order): 1. Ranikina (Priest), 2. Odasa (Fire Mage)');
+    expect(block).toBe('**DPS**\nPrimary: Devorn (Arms Warrior)\nBackup (call-up order): 1. Ranvelle (Priest), 2. Odarn (Fire Mage)');
   });
 
   it('keeps a single backup, and no backups, in the plain form', () => {
-    expect(formatRoleBlock(entry({ dps: [{ discordUserId: 'u2', tier: 'backup' }] }), 'dps')).toBe('**DPS**\nPrimary: —\nBackup: Odasa (Fire Mage)');
+    expect(formatRoleBlock(entry({ dps: [{ discordUserId: 'u2', tier: 'backup' }] }), 'dps')).toBe('**DPS**\nPrimary: —\nBackup: Odarn (Fire Mage)');
     expect(formatRoleBlock(entry({}), 'tank')).toBe('**Tank**\nPrimary: —\nBackup: —');
   });
 });

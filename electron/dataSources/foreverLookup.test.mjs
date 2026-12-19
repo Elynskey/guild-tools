@@ -14,10 +14,10 @@ const item = (itemId, ilvl, extra = {}) => ({ itemId, name: `Item ${itemId}`, il
 
 describe('foreverLookup', () => {
   it('finds a guildmate from the roster alone, whatever the capitals', () => {
-    const idx = buildIndex({ roster: rosterOf([rosterMember('Zarnok Darkfear', { level: 31, class: 'WARRIOR', note: 'Odasa' })]), now: NOW });
+    const idx = buildIndex({ roster: rosterOf([rosterMember('Zarnok Darkfear', { level: 31, class: 'WARRIOR', note: 'Odarn' })]), now: NOW });
     const r = findCharacter(idx, 'zarnok DARKFEAR');
     expect(r.found).toBe(true);
-    expect(r.character).toMatchObject({ name: 'Zarnok Darkfear', level: 31, class: 'WARRIOR', rank: 'Member', note: 'Odasa' });
+    expect(r.character).toMatchObject({ name: 'Zarnok Darkfear', level: 31, class: 'WARRIOR', rank: 'Member', note: 'Odarn' });
     expect(Object.keys(r.character.sources)).toEqual(['roster']);
     expect(r.character.gear).toBeNull();
   });

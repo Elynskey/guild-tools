@@ -20,10 +20,10 @@ const baseWcl = (overrides) => ({
 
 describe('mergeSources', () => {
   it('merges a single raider normally', () => {
-    const wowauditRoster = [{ name: 'Thornwick', realm: 'The Scryers', role: 'tank', rank: 'Main' }];
-    const rio = [{ key: charKey('Thornwick', 'The Scryers'), name: 'Thornwick', realm: 'The Scryers', class: 'Paladin', spec: 'Protection', rioCurrent: 1500, rioHighestThisSeason: 1500, ilvlEquipped: 700, ilvlHighestThisSeason: 700 }];
-    const gearCompletion = { [charKey('Thornwick', 'The Scryers')]: { score: 90, missingEnchants: ['Legs'], emptySockets: 1, totalSockets: 2 } };
-    const wcl = { Thornwick: baseWcl({ role: 'tank' }) };
+    const wowauditRoster = [{ name: 'Vellichor', realm: 'The Scryers', role: 'tank', rank: 'Main' }];
+    const rio = [{ key: charKey('Vellichor', 'The Scryers'), name: 'Vellichor', realm: 'The Scryers', class: 'Paladin', spec: 'Protection', rioCurrent: 1500, rioHighestThisSeason: 1500, ilvlEquipped: 700, ilvlHighestThisSeason: 700 }];
+    const gearCompletion = { [charKey('Vellichor', 'The Scryers')]: { score: 90, missingEnchants: ['Legs'], emptySockets: 1, totalSockets: 2 } };
+    const wcl = { Vellichor: baseWcl({ role: 'tank' }) };
 
     const result = mergeSources({ wowauditRoster, rio, gearCompletion, wcl });
     expect(result).toHaveLength(1);
@@ -32,21 +32,21 @@ describe('mergeSources', () => {
     expect(result[0].gearDetail).toEqual({ score: 90, missingEnchants: ['Legs'], emptySockets: 1, totalSockets: 2 });
   });
 
-  // The "Dunbarke" bug class: two different real people, same character name,
+  // The "Dunmerry" bug class: two different real people, same character name,
   // different realms. Confirms each gets THEIR OWN RIO/gear data, not the other
   // person's -- the actual failure mode a bare-name join would produce.
   it('does not mix up RIO/gear data for two raiders sharing a name on different realms', () => {
     const wowauditRoster = [
-      { name: 'Dunbarke', realm: 'Area 52', role: 'dps', rank: 'Main' },
-      { name: 'Dunbarke', realm: 'Scarlet Crusade', role: 'healer', rank: 'Alt' },
+      { name: 'Dunmerry', realm: 'Area 52', role: 'dps', rank: 'Main' },
+      { name: 'Dunmerry', realm: 'Scarlet Crusade', role: 'healer', rank: 'Alt' },
     ];
     const rio = [
-      { key: charKey('Dunbarke', 'Area 52'), name: 'Dunbarke', realm: 'Area 52', class: 'Rogue', spec: 'Outlaw', rioCurrent: 100, rioHighestThisSeason: 100, ilvlEquipped: 400, ilvlHighestThisSeason: 400 },
-      { key: charKey('Dunbarke', 'Scarlet Crusade'), name: 'Dunbarke', realm: 'Scarlet Crusade', class: 'Warlock', spec: 'Destruction', rioCurrent: 1287, rioHighestThisSeason: 1287, ilvlEquipped: 696, ilvlHighestThisSeason: 696 },
+      { key: charKey('Dunmerry', 'Area 52'), name: 'Dunmerry', realm: 'Area 52', class: 'Rogue', spec: 'Outlaw', rioCurrent: 100, rioHighestThisSeason: 100, ilvlEquipped: 400, ilvlHighestThisSeason: 400 },
+      { key: charKey('Dunmerry', 'Scarlet Crusade'), name: 'Dunmerry', realm: 'Scarlet Crusade', class: 'Warlock', spec: 'Destruction', rioCurrent: 1287, rioHighestThisSeason: 1287, ilvlEquipped: 696, ilvlHighestThisSeason: 696 },
     ];
     const gearCompletion = {
-      [charKey('Dunbarke', 'Area 52')]: 20,
-      [charKey('Dunbarke', 'Scarlet Crusade')]: 95,
+      [charKey('Dunmerry', 'Area 52')]: 20,
+      [charKey('Dunmerry', 'Scarlet Crusade')]: 95,
     };
     // WCL can't disambiguate by name alone -- fetchRoster.cjs's collision guard
     // would exclude both from roleByName, so neither gets a `wcl` entry here.

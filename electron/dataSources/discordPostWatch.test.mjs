@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createWatcher, newlyPosted, statusLua, describe as describePosted } from './discordPostWatch.cjs';
 
 const NOW = Date.parse('2026-10-10T20:00:00Z');
-const rec = (over = {}) => ({ id: 'a', winner: 'Odasa', boss: 'Nymrissa Wavecaller', itemLink: '|cnIQ4:|Hitem:1::::|h[Wavecaller\'s Seastone]|h|r', discordPostedAt: '2026-10-10T19:59:00Z', ...over });
+const rec = (over = {}) => ({ id: 'a', winner: 'Odarn', boss: 'Nymrissa Wavecaller', itemLink: '|cnIQ4:|Hitem:1::::|h[Wavecaller\'s Seastone]|h|r', discordPostedAt: '2026-10-10T19:59:00Z', ...over });
 
 describe('newlyPosted', () => {
   it('returns recently posted wins once, and never twice', () => {
@@ -20,7 +20,7 @@ describe('messages', () => {
   it('names the boss and the winners, with no WoW colour escapes', () => {
     const { title, body } = describePosted([rec(), rec({ id: 'b', winner: 'Jes|marie', itemLink: '[Alluring Bubbleband]' })]);
     expect(title).toBe('Posted 2 wins to Discord (Nymrissa Wavecaller)');
-    expect(body).toContain("Odasa won Wavecaller's Seastone");
+    expect(body).toContain("Odarn won Wavecaller's Seastone");
     expect(body).not.toContain('|');
   });
   it('writes a Lua file the addon can load (escaped, one table)', () => {

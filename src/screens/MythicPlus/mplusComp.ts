@@ -25,7 +25,7 @@ export interface CompMember {
 }
 
 // A role counts as one they can play if their score in it is at least this share of their
-// best role's -- Silverhorn's 1571 tank next to 2916 DPS counts, a 156 tank from one try doesn't.
+// best role's -- Silkmeadow's 1571 tank next to 2916 DPS counts, a 156 tank from one try doesn't.
 const REAL_ROLE_SHARE = 0.5;
 const TANK_SPECS = new Set(['Blood', 'Vengeance', 'Guardian', 'Brewmaster', 'Protection']);
 const HEALER_SPECS = new Set(['Restoration', 'Holy', 'Discipline', 'Mistweaver', 'Preservation']);

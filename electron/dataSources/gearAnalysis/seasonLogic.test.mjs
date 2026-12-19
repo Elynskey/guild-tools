@@ -28,7 +28,7 @@ describe('toSnapshot (profile conversion)', () => {
     expect(s.talents).toEqual([{ nodeId: 9, entryId: 1, rank: 1 }]);
   });
   it('distinguishes same name on different servers', () => {
-    expect(L.charKey('Dunbarke', 'Area 52')).not.toBe(L.charKey('Dunbarke', 'Scarlet Crusade'));
+    expect(L.charKey('Dunmerry', 'Area 52')).not.toBe(L.charKey('Dunmerry', 'Scarlet Crusade'));
   });
   it('returns null without a named actor', () => {
     expect(L.toSnapshot({ event: event(), actor: undefined, report, fight })).toBeNull();

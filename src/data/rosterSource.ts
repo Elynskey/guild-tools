@@ -1,4 +1,5 @@
 import { SAMPLE_ROSTER } from './sampleRoster';
+import { withLocalNames } from './sampleNames';
 import type { Raider } from '../scoring/types';
 import type { NightSnapshotEntry, RealmMismatch } from '../electron';
 
@@ -29,7 +30,7 @@ export async function getRoster(): Promise<RosterResult> {
     const live = await window.electronAPI.getRoster();
     if (live) return { raiders: live.raiders, fetchedAt: live.fetchedAt, heroicBossesKilled: live.heroicBossesKilled, source: 'live', realmMismatches: live.realmMismatches };
   }
-  return { raiders: SAMPLE_ROSTER, fetchedAt: new Date().toISOString(), heroicBossesKilled: null, source: 'sample', realmMismatches: [] };
+  return { raiders: withLocalNames(SAMPLE_ROSTER), fetchedAt: new Date().toISOString(), heroicBossesKilled: null, source: 'sample', realmMismatches: [] };
 }
 
 /**

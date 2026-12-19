@@ -108,7 +108,7 @@ function CharacterRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
             <input
               aria-label="Your character name"
               type="text"
-              placeholder="e.g. Elishaunt"
+              placeholder="e.g. Elifarrow"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && draft.trim()) save(); }}

@@ -151,7 +151,7 @@ const MASTER_DATA_QUERY = `
 // masterData.actors' `server` comes straight off the combat log, not from any
 // officer-entered roster field -- confirmed live earlier as the way to establish a
 // character's REAL home realm when a third-party tracker (wowaudit) had it wrong
-// for one raider ("Dunbarke": wowaudit said "Area 52", the log said "Scarlet
+// for one raider ("Dunmerry": wowaudit said "Area 52", the log said "Scarlet
 // Crusade" -- two different real characters that happen to share a name). Used to
 // build an authoritative name -> observed-server(s) map so that class of data-entry
 // error gets caught automatically instead of by an officer noticing wrong stats.

@@ -23,7 +23,7 @@ function slugifyRealm(realm) {
 
 // A name alone isn't a safe key across this pipeline -- confirmed live this session
 // that two different real guild members can share a character name on different
-// realms (the "Dunbarke" incident: wowaudit had the wrong realm for one of them,
+// realms (the "Dunmerry" incident: wowaudit had the wrong realm for one of them,
 // and every name-only join downstream would have silently pulled the OTHER
 // person's RIO/gear data under the right name). This composite key is what
 // fetchRoster.cjs/merge.cjs use everywhere a character needs to be looked up

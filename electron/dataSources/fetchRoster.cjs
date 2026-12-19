@@ -64,7 +64,7 @@ async function fetchRoster() {
     const characters = wowauditRoster.map((m) => ({ name: m.name, realm: m.realm }));
 
     // Two different real people can share a character name across realms
-    // (confirmed live this session -- the "Dunbarke" incident: wowaudit had the
+    // (confirmed live this session -- the "Dunmerry" incident: wowaudit had the
     // wrong realm for one of them). RIO and Blizzard gear data are safe either way
     // -- merge.cjs looks those up by charKey(name, realm), realm and all. WCL is
     // the one source that can't be safely disambiguated here: its tables identify

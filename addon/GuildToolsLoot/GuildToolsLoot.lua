@@ -24,7 +24,7 @@
 --
 -- CHAT_MSG_LOOT matching, confirmed live from a real raid's chat log (2026-08-28):
 -- Blizzard's actual message is "[Loot]: <name> (<roll type> - <roll value>) Won:
--- <item link>", e.g. "[Loot]: Odasa (Transmogrification - 92) Won: [Spine of the
+-- <item link>", e.g. "[Loot]: Odarn (Transmogrification - 92) Won: [Spine of the
 -- Hissing Abyss]" -- NOT the "<name> wins: <item>" shape this was originally built
 -- against from global-string docs (LOOT_ROLL_WON_NEED_S etc.), which is why nothing
 -- got captured the first two raid nights. Matching the STRUCTURE (name, then a

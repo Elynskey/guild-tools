@@ -31,18 +31,18 @@ the website UI kit, so nothing was drawn or invented.
    Month) would look like in-brand. Treat it as a proposal.
 
 ## Real guild facts worth reusing
-- **Raid week:** Heroic progression every **Saturday** (Officer Perseffonee), Alt raid every
-  **Friday** (Officer Vadailla), Guild LFR every **Wednesday** (Officer Quixxie). Current tier:
+- **Raid week:** Heroic progression every **Saturday** (Officer Oakenshade), Alt raid every
+  **Friday** (Officer Xandrel), Guild LFR every **Wednesday** (Officer Quillfeather). Current tier:
   **The Venomous Abyss**, 3/8.
-- **Recurring events:** Harima's "Sunday Funday Keys" and "Monday Mayhem Keys", Zalanto's
-  "Adventurous Keys", Shortie's Shenanigans (delves), Hotchick's "Brunch" (farming & fishing),
-  Legacy Raids, Contests & Silliness, Harima's novel *Fall of Light*.
-- **Officers:** Perseffonee [GM], Vadailla [Co-GM], Harima, Hotchick, Quixxie, Shortie, Zalanto.
+- **Recurring events:** Hollowpine's "Sunday Funday Keys" and "Monday Mayhem Keys", Zephyrine's
+  "Adventurous Keys", Sablemoor's Shenanigans (delves), Ironvale's "Brunch" (farming & fishing),
+  Legacy Raids, Contests & Silliness, Hollowpine's novel *Fall of Light*.
+- **Officers:** Oakenshade [GM], Xandrel [Co-GM], Hollowpine, Ironvale, Quillfeather, Sablemoor, Zephyrine.
   Plus a long honorary/retired list, including a memorial page for Nenda.
 - **Ranks:** Initiate → Member → Veteran Member → Emeritus Officer → Officer Banker → Chief
   Officer & Officers. Each rank carries bank access and a gold repair allowance (200 / 600 / 400 /
   1000).
-- **Institutions:** Guildie of the Month (vote with Officer Shortie), Pay It Forward, 8 guild bank
+- **Institutions:** Guildie of the Month (vote with Officer Sablemoor), Pay It Forward, 8 guild bank
   tabs, Discord, YouTube channel, Facebook group, PayPal donations, a Classic-era CRD guild.
 
 ---
@@ -58,8 +58,8 @@ for all of our members."
 
 *Celebration register* (guild news, event posts, Guildie of the Month): loud and delighted.
 ALL-CAPS bursts, exclamation marks, direct address, and the guild's signature move — **acrostics
-on a member's name**. "MAKE SOME NOISE FOR ADDY — OUR AUGUST GUILDIE OF THE MONTH!" Posts are
-signed with the officer's name at the end (e.g. *Shortie*).
+on a member's name**. "MAKE SOME NOISE FOR AMBERVALE — OUR AUGUST GUILDIE OF THE MONTH!" Posts are
+signed with the officer's name at the end (e.g. *Sablemoor*).
 
 **We / you / he-she.** The guild is **we**; the reader is **you**; individual members are named
 outright and often praised by name. The site uses "he/she" and "his/her" rather than "they" —
@@ -77,7 +77,7 @@ Note the guild's own quotation marks around *"casual"*, *"serious"*, *"alt"* —
 
 **Punctuation habits.** Double hyphen `--` as a dash. Semicolons in lists of interests
 ("weekly guild challenges, PvP; and nostalgic and progressive raids"). Officer names are prefixed
-with their title in event copy ("Officer Harima's Sunday Funday Keys").
+with their title in event copy ("Officer Hollowpine's Sunday Funday Keys").
 
 **Emoji.** Not used on the site. Excitement is carried by capitals and exclamation marks instead.
 
@@ -90,7 +90,7 @@ with their title in event copy ("Officer Harima's Sunday Funday Keys").
 | "We are 'casual', but not without commitment." | "Semi-hardcore CE-focused roster." |
 | "Rank is awarded to the PERSON not the toon." | "Rank is earned through performance metrics." |
 | "Be polite, punctual and prepared for guild events." | "Attendance is mandatory. No excuses." |
-| "MAKE SOME NOISE FOR ADDY — OUR AUGUST GUILDIE OF THE MONTH!" | "Congratulations to this month's top performer." |
+| "MAKE SOME NOISE FOR AMBERVALE — OUR AUGUST GUILDIE OF THE MONTH!" | "Congratulations to this month's top performer." |
 | "Pay these gestures forward. Do not be a taker." | "Resource sharing is governed by guild policy." |
 
 **Words we avoid:** elite, sweaty, no-lifer, meta-check, parse requirement, "unleash", any
@@ -243,4 +243,4 @@ member initials are rendered inline, since no member portraits are available.
 ### Not built (deliberately)
 No slide template (no deck supplied). No data-viz, email or illustration system. The site's
 member-only areas (Members Lounge, Officer Quarters, Event Calendar detail, Raid Progression,
-Harima's novel pages) were not readable, so they are not recreated.
+Hollowpine's novel pages) were not readable, so they are not recreated.

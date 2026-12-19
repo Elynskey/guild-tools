@@ -58,7 +58,7 @@ Create `reports/gear-upgrades/healer-results.json` (it is not created automatica
 {
   "source": "QE Live Upgrade Finder",
   "healers": {
-    "Perseffonee": {
+    "Oakenshade": {
       "runDate": "2026-10-12",
       "settings": "what content/settings were selected in QE Live",
       "unit": "percent",

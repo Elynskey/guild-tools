@@ -6,7 +6,7 @@ beforeEach(() => resetForTests());
 describe('pipelineLog', () => {
   it('keeps events in order with increasing ids and timestamps', () => {
     record('boss-kill', 'Boss killed: Ula\'tek', { difficultyId: 15 });
-    record('chat-win', 'Thundoor won Crown');
+    record('chat-win', 'Thurlowe won Crown');
     const events = recent();
     expect(events.map((e) => e.kind)).toEqual(['boss-kill', 'chat-win']);
     expect(events[1].id).toBeGreaterThan(events[0].id);

@@ -340,7 +340,7 @@ export function generateFeedback(r: Raider, window: Window, gates: Gates, derive
             ? `${gates.rio - rioBest} points of Raider.IO, nothing else.`
             : `Keys move both numbers, so this is one errand rather than two.`,
       action: rioFail
-        ? `Three or four keys this week and the gate is gone. Ask Zalanto for a group.`
+        ? `Three or four keys this week and the gate is gone. Ask Zephyrine for a group.`
         : pick([`Droptimizer first, then the crafted slots. Mats are in the bank.`, `Ask in Discord -- someone will craft the missing slots. Pay it forward.`]),
     };
   }
@@ -378,7 +378,7 @@ export function generateFeedback(r: Raider, window: Window, gates: Gates, derive
           ? pick([`${causeText} -- review that mechanic with an officer before Saturday.`, `Walk ${topCause!.boss} back and isolate ${topCause!.ability}. One rep, this week.`])
           : pick([`Survivability only this week. The damage is already there.`, `One mechanic, one pull, with an officer before Saturday. Nothing else.`])
         : {
-            perf: getRotationTip(r.class, r.spec) ?? pick([`One boss, one log read with an officer. Not the whole night.`, `Pick the fight where it falls off and watch it back with Shortie.`]),
+            perf: getRotationTip(r.class, r.spec) ?? pick([`One boss, one log read with an officer. Not the whole night.`, `Pick the fight where it falls off and watch it back with Sablemoor.`]),
             gear: pick([`Gems and enchants before Saturday's Heroic. Twenty minutes.`, `Fill the empty slots this week -- cheapest point on the board.`]),
             trend: pick([`Flat two weeks running -- pull last week's log and find where it plateaus.`, `Trend's flat. Isolate the pull where it drops off before next week.`]),
           }[weak.k],

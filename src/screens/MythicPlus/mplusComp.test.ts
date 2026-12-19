@@ -243,22 +243,22 @@ describe('filterGuildGroups', () => {
 describe('eventAvailability', () => {
   const invites = [
     { name: 'narima', answer: 'coming' as const },
-    { name: 'Odasa', answer: 'maybe' as const },
-    { name: 'Silverhorn', answer: 'no' as const },
+    { name: 'Odarn', answer: 'maybe' as const },
+    { name: 'Silkmeadow', answer: 'no' as const },
     { name: 'Altchar', answer: 'coming' as const },
   ];
-  const list = ['Narima', 'Odasa', 'Silverhorn', 'Zakainu'];
+  const list = ['Narima', 'Odarn', 'Silkmeadow', 'Zakainu'];
 
   it('marks everyone not coming as away, matching names without regard to case', () => {
     const a = eventAvailability(list, invites, false);
-    expect([...a.away].sort()).toEqual(['Odasa', 'Silverhorn', 'Zakainu']);
+    expect([...a.away].sort()).toEqual(['Odarn', 'Silkmeadow', 'Zakainu']);
     expect(a.coming).toEqual(['Narima']);
-    expect(a.maybe).toEqual(['Odasa']);
+    expect(a.maybe).toEqual(['Odarn']);
     expect(a.extra).toEqual(['Altchar']);
   });
 
   it('counts tentative when asked to', () => {
-    expect([...eventAvailability(list, invites, true).away].sort()).toEqual(['Silverhorn', 'Zakainu']);
+    expect([...eventAvailability(list, invites, true).away].sort()).toEqual(['Silkmeadow', 'Zakainu']);
   });
 });
 
@@ -356,13 +356,13 @@ describe('officers per group (at most)', () => {
 
 describe('scores in other roles', () => {
   it('adds a role they have a real score in, with their best spec there', () => {
-    // Silverhorn: DPS 2916, tank 1571 (54%) -- can tank.
+    // Silkmeadow: DPS 2916, tank 1571 (54%) -- can tank.
     const roles = addScoredRoles([{ role: 'dps', spec: 'Retribution', keys: 12 }], { tank: 1571, healer: 0, dps: 2916 }, [{ spec: 'Retribution', score: 2916 }, { spec: 'Protection', score: 1571 }]);
     expect(roles).toEqual([{ role: 'dps', spec: 'Retribution', keys: 12 }, { role: 'tank', spec: 'Protection', keys: 0 }]);
   });
 
   it("doesn't count a role they barely tried", () => {
-    // Elishaunt: DPS 2663, tank 156.
+    // Elifarrow: DPS 2663, tank 156.
     expect(addScoredRoles([{ role: 'dps', spec: 'Havoc', keys: 10 }], { tank: 156, healer: 0, dps: 2663 }).map((r) => r.role)).toEqual(['dps']);
   });
 
@@ -372,7 +372,7 @@ describe('scores in other roles', () => {
   });
 
   it('scores someone by their IO in the role they would play', () => {
-    const m = { ...member('Silverhorn', 'dps', 2916), roleScores: { tank: 1571, healer: 0, dps: 2916 } };
+    const m = { ...member('Silkmeadow', 'dps', 2916), roleScores: { tank: 1571, healer: 0, dps: 2916 } };
     expect(scoreFor(m, 'tank')).toBe(1571);
     expect(scoreFor(m, 'healer')).toBe(2916); // no score there: overall
   });

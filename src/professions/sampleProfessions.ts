@@ -3,10 +3,10 @@ import type { MemberProfessions } from './types';
 /** Fabricated demo data — shown when the live pipeline (Blizzard API) isn't configured. */
 export const SAMPLE_MEMBERS: MemberProfessions[] = [
   {
-    mainName: 'Vadailla',
+    mainName: 'Xandrel',
     characters: [
       {
-        characterName: 'Vadailla',
+        characterName: 'Xandrel',
         realm: 'The Scryers',
         class: 'Warrior',
         lastLoginDaysAgo: 1,
@@ -21,10 +21,10 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Perseffonee',
+    mainName: 'Oakenshade',
     characters: [
       {
-        characterName: 'Perseffonee',
+        characterName: 'Oakenshade',
         realm: 'The Scryers',
         class: 'Priest',
         lastLoginDaysAgo: 0,
@@ -39,14 +39,14 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
           },
         ],
       },
-      { characterName: 'Perseffskin', realm: 'The Scryers', class: 'Rogue', lastLoginDaysAgo: 4, professions: [{ profession: 'Skinning', tiers: [{ tierName: 'Khaz Algar Skinning', skillPoints: 100, maxSkillPoints: 100, knownRecipes: [] }] }] },
+      { characterName: 'Oakenskin', realm: 'The Scryers', class: 'Rogue', lastLoginDaysAgo: 4, professions: [{ profession: 'Skinning', tiers: [{ tierName: 'Khaz Algar Skinning', skillPoints: 100, maxSkillPoints: 100, knownRecipes: [] }] }] },
     ],
   },
   {
-    mainName: 'Zalanto',
+    mainName: 'Zephyrine',
     characters: [
       {
-        characterName: 'Zalanto',
+        characterName: 'Zephyrine',
         realm: 'The Scryers',
         class: 'Warlock',
         lastLoginDaysAgo: 2,
@@ -58,10 +58,10 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Hotchick',
+    mainName: 'Ironvale',
     characters: [
       {
-        characterName: 'Hotchick',
+        characterName: 'Ironvale',
         realm: 'The Scryers',
         class: 'Hunter',
         lastLoginDaysAgo: 1,
@@ -73,10 +73,10 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Torvyn',
+    mainName: 'Willowmere',
     characters: [
       {
-        characterName: 'Torvyn',
+        characterName: 'Willowmere',
         realm: 'The Scryers',
         class: 'Demon Hunter',
         lastLoginDaysAgo: 6,
@@ -85,10 +85,10 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Duskwren',
+    mainName: 'Dawnmere',
     characters: [
       {
-        characterName: 'Duskwren',
+        characterName: 'Dawnmere',
         realm: 'The Scryers',
         class: 'Priest',
         lastLoginDaysAgo: 3,
@@ -97,10 +97,10 @@ export const SAMPLE_MEMBERS: MemberProfessions[] = [
     ],
   },
   {
-    mainName: 'Kaldresh',
+    mainName: 'Jadeburrow',
     characters: [
       {
-        characterName: 'Kaldresh',
+        characterName: 'Jadeburrow',
         realm: 'The Scryers',
         class: 'Paladin',
         lastLoginDaysAgo: 12,

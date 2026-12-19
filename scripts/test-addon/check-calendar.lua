@@ -72,7 +72,7 @@ local calendar = {
   [0] = {
     [29] = {
       { title = "M+ Night", calendarType = "GUILD_EVENT", startTime = { year = 2026, month = 9, monthDay = 29, hour = 20, minute = 30 }, answers = true,
-        invites = { INV("Narima", "Death Knight", 1), INV("Jesmarie", "Priest", 6), INV("Odasa-ArgentDawn", "Shaman", 8), INV("Silverhorn", "Paladin", 2) } },
+        invites = { INV("Narima", "Death Knight", 1), INV("Jesmarie", "Priest", 6), INV("Odarn-ArgentDawn", "Shaman", 8), INV("Silkmeadow", "Paladin", 2) } },
       { title = "Darkmoon Faire", calendarType = "HOLIDAY", startTime = { year = 2026, month = 9, monthDay = 29, hour = 0, minute = 0 } },
     },
   },
@@ -123,7 +123,7 @@ check("reads the two guild events in the next 14 days, skips the holiday and the
 local mplus, raid = events[1] or {}, events[2] or {}
 check("event time is realm time as YYYY-MM-DDTHH:MM", mplus.start == "2026-09-29T20:30", tostring(mplus.start))
 check("reads every invitee with a readable status", mplus.invites and #mplus.invites == 4 and mplus.invites[1].status == "available" and mplus.invites[2].status == "signedup" and mplus.invites[3].status == "tentative" and mplus.invites[4].status == "declined")
-check("keeps the realm on a cross-realm name for the app to handle", mplus.invites and mplus.invites[3].name == "Odasa-ArgentDawn")
+check("keeps the realm on a cross-realm name for the app to handle", mplus.invites and mplus.invites[3].name == "Odarn-ArgentDawn")
 check("crosses into next month (offset 1) for early-October events", raid.start == "2026-10-03T19:00", tostring(raid.start))
 check("an event the game never opens is saved without a list, and says why", raid.invites == nil and type(raid.note) == "string", tostring(raid.note))
 check("the command says how many are coming", said:find("3 coming of 4 invited", 1, true) ~= nil, said:sub(1, 300))
@@ -155,7 +155,7 @@ local at = function(d, h) return { year = 2026, month = 9, monthDay = d, hour = 
 calendar = {
   [0] = {
     [29] = { { title = "Z's Keys", calendarType = "GUILD_EVENT", startTime = at(29, 20), mode = "late", invites = { INV("Zakainu-Feathermoon", "Shaman", 3) } } },
-    [30] = { { title = "Raid", calendarType = "GUILD_EVENT", startTime = at(30, 19), mode = "retry", opens = 0, invites = { INV("Devkra", "Death Knight", 6), INV("Narima", "Death Knight", 6) } } },
+    [30] = { { title = "Raid", calendarType = "GUILD_EVENT", startTime = at(30, 19), mode = "retry", opens = 0, invites = { INV("Devorn", "Death Knight", 6), INV("Narima", "Death Knight", 6) } } },
   },
   [1] = {
     [6] = { { title = "Z's Keys", calendarType = "GUILD_EVENT", startTime = { year = 2026, month = 10, monthDay = 6, hour = 20, minute = 30 }, mode = "now", invites = { INV("Nightestrike", "Rogue", 6) } } },
@@ -197,8 +197,8 @@ check("the retry opened the missed event a second time", calendar[0][30][1].open
 -- ======= Raid group capture =======
 local raid = {
   { "Narima", 2, 1, 90, "Death Knight", "DEATHKNIGHT", "Zone", true, false, nil, false, "TANK" },
-  { "Vadailla", 1, 1, 90, "Shaman", "SHAMAN", "Zone", true, false, nil, false, "HEALER" },
-  { "Odasa-ArgentDawn", 5, 2, 90, "Shaman", "SHAMAN", "Zone", false, false, nil, false, "DAMAGER" },
+  { "Xandrel", 1, 1, 90, "Shaman", "SHAMAN", "Zone", true, false, nil, false, "HEALER" },
+  { "Odarn-ArgentDawn", 5, 2, 90, "Shaman", "SHAMAN", "Zone", false, false, nil, false, "DAMAGER" },
 }
 local inRaid, inGroup = true, true
 IsInRaid = function() return inRaid end
@@ -216,7 +216,7 @@ SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
 local rg = GuildToolsLootTestDB.raidGroup
 check("captures everyone in the raid", rg and #rg.members == 3 and rg.inRaid == true)
 check("with class, subgroup, online and the role they're assigned", rg and rg.members[1].className == "Death Knight" and rg.members[1].role == "tank" and rg.members[2].role == "healer" and rg.members[3].role == "dps" and rg.members[3].online == false and rg.members[3].subgroup == 2)
-check("keeps the realm on a cross-realm name", rg and rg.members[3].name == "Odasa-ArgentDawn")
+check("keeps the realm on a cross-realm name", rg and rg.members[3].name == "Odarn-ArgentDawn")
 check("says what it captured", table.concat(printed, " "):find("3 players (1 offline)", 1, true) ~= nil, table.concat(printed, " "):sub(1, 200))
 
 inRaid = false

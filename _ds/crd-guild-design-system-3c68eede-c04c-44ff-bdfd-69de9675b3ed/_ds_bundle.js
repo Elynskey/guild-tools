@@ -813,7 +813,7 @@ function AppShell({
       fontSize: 'var(--text-body-s)',
       color: 'var(--text-strong)'
     }
-  }, "Perseffonee"), /*#__PURE__*/React.createElement("div", {
+  }, "Oakenshade"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 'var(--text-micro)',
       color: 'var(--text-faint)',
@@ -898,7 +898,7 @@ const APPS = [{
   tz: 'CET',
   nights: ['Normal Alt Raid (Fri)'],
   tags: ['Delves', 'PvP', 'Contests & silliness'],
-  why: 'Friend of Odasa. Mostly here for Shortie’s Shenanigans and the keys, happy to fill in on the alt raid when you are short.'
+  why: 'Friend of Odarn. Mostly here for Sablemoor’s Shenanigans and the keys, happy to fill in on the alt raid when you are short.'
 }];
 function ApplicationsScreen({
   onDecision
@@ -1075,17 +1075,17 @@ const UPCOMING = [{
   kind: 'Progression'
 }];
 const FEED = [{
-  who: 'Perseffonee',
+  who: 'Oakenshade',
   rank: 'Guild Master',
   text: 'Saturday is Heroic progression — we are 3/8 in the Abyss. Be polite, punctual and prepared, and we will get the fourth.',
   when: '2h'
 }, {
-  who: 'Hotchick',
+  who: 'Ironvale',
   rank: 'Officer Banker',
   text: 'Bank restocked with mats for feasts and cauldrons. Brunch is farming and fishing this weekend — come chat.',
   when: 'Yesterday'
 }, {
-  who: 'Shortie',
+  who: 'Sablemoor',
   rank: 'Officer',
   text: 'Before the end of the month, message me to cast your vote for Guildie of the Month!',
   when: 'Yesterday'
@@ -1119,7 +1119,7 @@ function DashboardScreen({
       marginBottom: 'var(--space-5)',
       color: 'var(--text-body)'
     }
-  }, "Hosted by Officer Perseffonee. Feasts and cauldrons are covered by the bank \u2014 thank Hotchick. Be polite, punctual and prepared."), /*#__PURE__*/React.createElement("div", {
+  }, "Hosted by Officer Oakenshade. Feasts and cauldrons are covered by the bank \u2014 thank Ironvale. Be polite, punctual and prepared."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 'var(--space-3)',
@@ -1374,7 +1374,7 @@ function EventScreen({
       fontSize: 'var(--text-label)',
       color: 'var(--text-muted)'
     }
-  }, "Saturday \xB7 Hosted by Officer Perseffonee")), /*#__PURE__*/React.createElement("h2", {
+  }, "Saturday \xB7 Hosted by Officer Oakenshade")), /*#__PURE__*/React.createElement("h2", {
     style: {
       marginTop: 'var(--space-4)'
     }
@@ -1634,7 +1634,7 @@ const {
   IconButton
 } = window.CRDGuildDesignSystem_3c68ee;
 const ROWS = [{
-  name: 'Perseffonee',
+  name: 'Oakenshade',
   cls: 'Priest',
   rank: 'Guild Master',
   role: 'Healer',
@@ -1643,7 +1643,7 @@ const ROWS = [{
   on: true,
   tone: 'gold'
 }, {
-  name: 'Vadailla',
+  name: 'Xandrel',
   cls: 'Druid',
   rank: 'Chief Officer',
   role: 'Tank',
@@ -1652,7 +1652,7 @@ const ROWS = [{
   on: true,
   tone: 'gold'
 }, {
-  name: 'Hotchick',
+  name: 'Ironvale',
   cls: 'Shaman',
   rank: 'Officer Banker',
   role: 'Healer',
@@ -1661,7 +1661,7 @@ const ROWS = [{
   on: false,
   tone: 'gold'
 }, {
-  name: 'Harima',
+  name: 'Hollowpine',
   cls: 'Mage',
   rank: 'Officer',
   role: 'Ranged',
@@ -1670,7 +1670,7 @@ const ROWS = [{
   on: true,
   tone: 'gold'
 }, {
-  name: 'Shortie',
+  name: 'Sablemoor',
   cls: 'Rogue',
   rank: 'Officer',
   role: 'Melee',
@@ -1679,7 +1679,7 @@ const ROWS = [{
   on: true,
   tone: 'gold'
 }, {
-  name: 'Zalanto',
+  name: 'Zephyrine',
   cls: 'Hunter',
   rank: 'Officer',
   role: 'Ranged',
@@ -1688,7 +1688,7 @@ const ROWS = [{
   on: false,
   tone: 'gold'
 }, {
-  name: 'Odasa',
+  name: 'Odarn',
   cls: 'Warrior',
   rank: 'Veteran Member',
   role: 'Melee',
@@ -1697,7 +1697,7 @@ const ROWS = [{
   on: true,
   tone: 'success'
 }, {
-  name: 'Addy',
+  name: 'Ambervale',
   cls: 'Monk',
   rank: 'Veteran Member',
   role: 'Melee',
@@ -1926,42 +1926,42 @@ const EVENTS = [{
 }, {
   img: 'keysSunday',
   title: '"Sunday Funday Keys"',
-  host: 'Officer Harima',
+  host: 'Officer Hollowpine',
   note: 'Mythic keystones, relaxed pace.'
 }, {
   img: 'keysMonday',
   title: '"Monday Mayhem Keys"',
-  host: 'Officer Harima',
+  host: 'Officer Hollowpine',
   note: 'Mythic keystones, a little louder.'
 }, {
   img: 'shenanigans',
   title: 'Shenanigans',
-  host: 'Officer Shortie',
-  note: 'Delves and whatever else Shortie invents.'
+  host: 'Officer Sablemoor',
+  note: 'Delves and whatever else Sablemoor invents.'
 }, {
   img: 'brunch',
   title: '"Brunch" — Farming and Fishing',
-  host: 'Officer Hotchick',
+  host: 'Officer Ironvale',
   note: 'Mats for feasts and cauldrons; come chat.'
 }, {
   img: 'midnight',
   title: 'Normal Alt Raid',
-  host: 'Officer Vadailla',
+  host: 'Officer Xandrel',
   note: 'Every Friday. Bring the alt you never gear.'
 }, {
   img: 'midnight',
   title: 'LFR & BFFs',
-  host: 'Officer Quixxie',
+  host: 'Officer Quillfeather',
   note: 'Every Wednesday. Guild LFR, no pressure.'
 }, {
   img: 'midnight',
   title: 'Heroic Progression',
-  host: 'Officer Perseffonee',
+  host: 'Officer Oakenshade',
   note: 'Every Saturday. The Venomous Abyss, 3/8.'
 }, {
   img: 'advKeys',
   title: '"Adventurous Keys"',
-  host: 'Officer Zalanto',
+  host: 'Officer Zephyrine',
   note: 'Keys with a sense of adventure.'
 }];
 function EventsScreen({
@@ -2076,7 +2076,7 @@ const RANKS = [{
 }, {
   rank: 'Officer Banker',
   tone: 'gold',
-  desc: 'Hotchick is our guild auctioneer and venture capitalist. From recipe mats to crafted items, she auctions these items to earn gold for the guild bank, keeps the bank organized, and ensures we have enough mats for feasts and cauldrons during raid progression.',
+  desc: 'Ironvale is our guild auctioneer and venture capitalist. From recipe mats to crafted items, she auctions these items to earn gold for the guild bank, keeps the bank organized, and ensures we have enough mats for feasts and cauldrons during raid progression.',
   perks: ['full access to the guild bank', '1000 gold guild repair allowance', 'decision-making privileges']
 }, {
   rank: 'Chief Officer & Officers',
@@ -2325,17 +2325,17 @@ const KILLS = [{
 const RAIDS = [{
   title: 'Heroic Progression',
   when: 'Every Saturday',
-  who: 'Officer Perseffonee',
+  who: 'Officer Oakenshade',
   tone: 'gold'
 }, {
   title: 'Normal Alt Raid',
   when: 'Every Friday',
-  who: 'Officer Vadailla',
+  who: 'Officer Xandrel',
   tone: 'info'
 }, {
   title: 'Guild LFR & BFFs',
   when: 'Every Wednesday',
-  who: 'Officer Quixxie',
+  who: 'Officer Quillfeather',
   tone: 'success'
 }];
 const FEATURED = [{
@@ -2350,24 +2350,24 @@ const FEATURED = [{
   route: 'events'
 }, {
   img: 'contests',
-  title: "Harima's Novel: Fall of Light",
-  body: 'Chapter 3: Visions is now finished! Read why Harima must proceed with caution — one false step and the entire Alliance crumbles!',
+  title: "Hollowpine's Novel: Fall of Light",
+  body: 'Chapter 3: Visions is now finished! Read why Hollowpine must proceed with caution — one false step and the entire Alliance crumbles!',
   route: 'events'
 }];
 const NEWS = [{
   date: '11/08/26',
-  by: 'Shortie',
-  head: 'MAKE SOME NOISE FOR ADDY — OUR AUGUST GUILDIE OF THE MONTH!',
+  by: 'Sablemoor',
+  head: 'MAKE SOME NOISE FOR AMBERVALE — OUR AUGUST GUILDIE OF THE MONTH!',
   intro: 'And honestly … this one makes PERFECT sense.',
-  acrostic: [['A', 'Always among the first to fill those crafting orders! Need something crafted? Addy is already on it!'], ['D', "Dedicated to keeping us informed! He's constantly posting helpful resources in “Tips & Tricks,” keeping us updated on patch notes, changes, and anything else we need to know!"], ['D', 'Dedicated ALTAHOLIC! If there’s an empty character slot, Addy has probably already filled it.'], ['Y', 'You can always count on Addy for helpful advice, useful information … and a little clean dirty talk when the guild chat needs it.']],
-  outro: 'And a HUGE congratulations to everyone else who received votes — Arkved, Haedrath, Oopsie, Pauhana, Shortie & Vitae!'
+  acrostic: [['A', 'Always among the first to fill those crafting orders! Need something crafted? Ambervale is already on it!'], ['D', "Dedicated to keeping us informed! He's constantly posting helpful resources in “Tips & Tricks,” keeping us updated on patch notes, changes, and anything else we need to know!"], ['D', 'Dedicated ALTAHOLIC! If there’s an empty character slot, Ambervale has probably already filled it.'], ['Y', 'You can always count on Ambervale for helpful advice, useful information … and a little clean dirty talk when the guild chat needs it.']],
+  outro: 'And a HUGE congratulations to everyone else who received votes — Arkved, Haedrath, Oopsie, Pauhana, Sablemoor & Vitae!'
 }, {
   date: '07/07/26',
-  by: 'Shortie',
+  by: 'Sablemoor',
   head: 'LIGHT UP THE FIREWORKS!! July’s Guildie of the Month — Congratulations, Melfinnaa!',
   intro: 'Not every guild hero is measured by raid parses or Mythic+ scores. Some make a guild feel like home — and that’s exactly what Melfinnaa does.',
   acrostic: [['M', 'Magnetic — people naturally enjoy talking with her.'], ['E', 'Engaging — keeps guild chat lively and inclusive.'], ['L', 'Lively — brings energy and laughter.'], ['F', 'Friendly — always kind and welcoming.']],
-  outro: 'Big congratulations as well to our other nominees and vote-getters: Addy, Foxxy, Odasa, Perseffonee and Snow!'
+  outro: 'Big congratulations as well to our other nominees and vote-getters: Ambervale, Foxxy, Odarn, Oakenshade and Snow!'
 }];
 function HomeScreen({
   go
@@ -2566,7 +2566,7 @@ function HomeScreen({
       fontSize: 'var(--text-body-s)',
       color: 'var(--text-muted)'
     }
-  }, "Kill shots from Heroic progression, Saturdays with Officer Perseffonee."), /*#__PURE__*/React.createElement(Button, {
+  }, "Kill shots from Heroic progression, Saturdays with Officer Oakenshade."), /*#__PURE__*/React.createElement(Button, {
     size: "sm",
     variant: "ghost",
     style: {
@@ -2751,7 +2751,7 @@ function HomeScreen({
       letterSpacing: 'var(--tracking-display)',
       marginTop: 'var(--space-2)'
     }
-  }, "Addy!"))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
+  }, "Ambervale!"))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
     className: "crd-eyebrow"
   }, "Are You A New Member?"), /*#__PURE__*/React.createElement("p", {
     style: {
@@ -2918,7 +2918,7 @@ function OfferScreen({
       gridTemplateColumns: 'repeat(3,1fr)',
       gap: 'var(--space-5)'
     }
-  }, [['Cast your vote', 'Before the end of the month, message Officer Shortie in Discord. Anyone can be nominated.'], ['Votes are tallied', 'At the end of each month Officer Shortie tallies the votes; the person with the most votes wins. In a tie, she spins the wheel.'], ['The winner is recognized', 'The winner is invited to attend one Officer meeting, to share ideas, comments and/or speak on behalf of the guild.']].map(([h, p], i) => /*#__PURE__*/React.createElement(Card, {
+  }, [['Cast your vote', 'Before the end of the month, message Officer Sablemoor in Discord. Anyone can be nominated.'], ['Votes are tallied', 'At the end of each month Officer Sablemoor tallies the votes; the person with the most votes wins. In a tie, she spins the wheel.'], ['The winner is recognized', 'The winner is invited to attend one Officer meeting, to share ideas, comments and/or speak on behalf of the guild.']].map(([h, p], i) => /*#__PURE__*/React.createElement(Card, {
     key: h
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3178,8 +3178,8 @@ const IMG = {
   contests: CDN + '31d447_826dacab93ac499e967d4e6d343273e6.jpg/v1/fill/w_183,h_126,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/31d447_826dacab93ac499e967d4e6d343273e6.jpg',
   legacy: CDN + '31d447_7398ddc44a4a400e866cb86832b14c2b.jpg/v1/fill/w_183,h_126,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/31d447_7398ddc44a4a400e866cb86832b14c2b.jpg',
   keysSunday: CDN + "31d447_47a08b6402814f3b8005ad8dde14a721~mv2.png/v1/crop/x_28,y_0,w_1480,h_1024/fill/w_183,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/dawnrunner%20keys.png",
-  keysMonday: CDN + "31d447_096f8e877e104f9f9c8f3fcc4e0ef9ee~mv2.png/v1/crop/x_28,y_0,w_1480,h_1024/fill/w_183,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/harima's%20keys.png",
-  shenanigans: CDN + "31d447_cbed4420048b43d18d784ca54d469c97~mv2.png/v1/crop/x_0,y_411,w_1024,h_714/fill/w_183,h_127,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/shorties%20shenanigans.png",
+  keysMonday: CDN + "31d447_096f8e877e104f9f9c8f3fcc4e0ef9ee~mv2.png/v1/crop/x_28,y_0,w_1480,h_1024/fill/w_183,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/hollowpine's%20keys.png",
+  shenanigans: CDN + "31d447_cbed4420048b43d18d784ca54d469c97~mv2.png/v1/crop/x_0,y_411,w_1024,h_714/fill/w_183,h_127,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/sablemoors%20shenanigans.png",
   brunch: CDN + "31d447_af563ca457a54c00ab8e2f2fd38c1300~mv2.png/v1/crop/x_112,y_0,w_976,h_675/fill/w_183,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/hotvchik's%20feast.png",
   midnight: CDN + '31d447_34ae3648f3dc41828a6af9a874e92053~mv2.avif/v1/fill/w_183,h_126,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/midnight-logo-1.avif',
   advKeys: CDN + '31d447_65d0c00b88c44a6eaa3263acd68f4a4e.png/v1/crop/x_26,y_1,w_311,h_215/fill/w_183,h_126,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/dungeon_finder.png'
@@ -3363,7 +3363,7 @@ function NavBar({
   })));
 }
 const QUICK_LINKS = ['Battle.net', 'Blizzard Watch', 'Combat Logs', "CRD's YouTube Channel", "CRD's Music Playlist", "CRD's Facebook Page", 'CurseForge', 'Discord', 'Icy Veins', 'Raider.IO', 'The Scryers Forums', 'WoW Analyzer', 'WoW Armory', 'WoW Head'];
-const ACTIVE_OFFICERS = ['Harima', 'Hotchick', 'Perseffonee [GM]', 'Quixxie', 'Shortie', 'Vadailla [Co-GM]', 'Zalanto'];
+const ACTIVE_OFFICERS = ['Hollowpine', 'Ironvale', 'Oakenshade [GM]', 'Quillfeather', 'Sablemoor', 'Xandrel [Co-GM]', 'Zephyrine'];
 const RETIRED = 'Anicetus, Caine, Calesong, Celyndrashad, Chûcknorris, Dakkin, Datgoblin, Deriela, Ellette, Flanoira, Gnazz, Gordn, Hellis, Jinnae, Kyourin, Myrlin, Nighcon, Oopsie, Prophyria, Raphayela, Roku, Savvy, Scahl, Schnozz, Smytra, Soar, Sorrick, Soulafein, Spellcheck & Tyin';
 function SiteFooter() {
   return /*#__PURE__*/React.createElement("footer", {
@@ -3467,7 +3467,7 @@ function SiteFooter() {
       fontSize: 'var(--text-body-s)',
       color: 'var(--text-muted)'
     }
-  }, "All donations are deposited into Perseffonee's PayPal account and go toward the cost of guild leadership. Any donation is greatly appreciated."), /*#__PURE__*/React.createElement(Button, {
+  }, "All donations are deposited into Oakenshade's PayPal account and go toward the cost of guild leadership. Any donation is greatly appreciated."), /*#__PURE__*/React.createElement(Button, {
     size: "sm",
     variant: "secondary",
     block: true
@@ -3480,7 +3480,7 @@ function SiteFooter() {
       fontSize: 'var(--text-body-s)',
       color: 'var(--text-muted)'
     }
-  }, "Before the end of the month, be sure to message Officer Shortie to cast your vote!")))), /*#__PURE__*/React.createElement("div", {
+  }, "Before the end of the month, be sure to message Officer Sablemoor to cast your vote!")))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       placeItems: 'center',

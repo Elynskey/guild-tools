@@ -50,10 +50,10 @@ afterEach(() => {
 
 describe('detectCharacterFromWtf', () => {
   it('picks the character folder written most recently, across realms and accounts', () => {
-    makeCharacter('88#1', 'Argent Dawn', 'Elishock', '2026-09-18T17:53:00Z');
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T13:20:00Z');
+    makeCharacter('88#1', 'Argent Dawn', 'Elitwine', '2026-09-18T17:53:00Z');
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T13:20:00Z');
     makeCharacter('88#2', 'Dalaran', 'Charguel', '2026-09-14T15:20:00Z');
-    expect(lootLog.detectCharacterFromWtf(wowPath)).toMatchObject({ name: 'Elishaunt', realm: 'Argent Dawn' });
+    expect(lootLog.detectCharacterFromWtf(wowPath)).toMatchObject({ name: 'Elifarrow', realm: 'Argent Dawn' });
   });
 
   it('ignores the account-level SavedVariables folder (its children are addon files, not characters)', () => {
@@ -68,34 +68,34 @@ describe('detectCharacterFromWtf', () => {
 
 describe('resolveCharacter', () => {
   it('a manual override always wins', () => {
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T13:20:00Z');
-    lootLog.setCharacterName('Elishock');
-    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elishock', source: 'manual' });
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T13:20:00Z');
+    lootLog.setCharacterName('Elitwine');
+    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elitwine', source: 'manual' });
   });
 
   it('uses the character the addon recorded at login', () => {
-    writeAddonSv('88#2', 'Elishaunt', Math.floor(Date.parse('2026-09-19T12:38:00Z') / 1000));
-    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elishaunt', source: 'addon' });
+    writeAddonSv('88#2', 'Elifarrow', Math.floor(Date.parse('2026-09-19T12:38:00Z') / 1000));
+    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elifarrow', source: 'addon' });
   });
 
   it('falls back to the newest WoW-folder character when the addon has recorded nothing (an older addon build)', () => {
     writeAddonSv('88#2', null, 0);
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T13:20:00Z');
-    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elishaunt', source: 'wtf' });
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T13:20:00Z');
+    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elifarrow', source: 'wtf' });
   });
 
   it('prefers whichever flush is clearly newer when the addon and the WoW folder disagree', () => {
-    // Addon last recorded Elishock a day ago; the client has since saved Elishaunt (played with an older addon build).
-    writeAddonSv('88#2', 'Elishock', Math.floor(Date.parse('2026-09-18T17:00:00Z') / 1000));
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T13:20:00Z');
-    expect(lootLog.resolveCharacter().name).toBe('Elishaunt');
+    // Addon last recorded Elitwine a day ago; the client has since saved Elifarrow (played with an older addon build).
+    writeAddonSv('88#2', 'Elitwine', Math.floor(Date.parse('2026-09-18T17:00:00Z') / 1000));
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T13:20:00Z');
+    expect(lootLog.resolveCharacter().name).toBe('Elifarrow');
   });
 
   it('trusts the addon when both flushes are the same session (WoW folder stamps the logout, the addon the login)', () => {
-    writeAddonSv('88#2', 'Elishaunt', Math.floor(Date.parse('2026-09-19T12:38:00Z') / 1000));
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T12:38:30Z');
-    makeCharacter('88#2', 'Argent Dawn', 'Elishock', '2026-09-19T12:38:20Z');
-    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elishaunt', source: 'addon' });
+    writeAddonSv('88#2', 'Elifarrow', Math.floor(Date.parse('2026-09-19T12:38:00Z') / 1000));
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T12:38:30Z');
+    makeCharacter('88#2', 'Argent Dawn', 'Elitwine', '2026-09-19T12:38:20Z');
+    expect(lootLog.resolveCharacter()).toEqual({ name: 'Elifarrow', source: 'addon' });
   });
 
   it('reports nothing when there is nothing to detect', () => {
@@ -103,10 +103,10 @@ describe('resolveCharacter', () => {
   });
 
   it('surfaces the effective name, its source and any override through getWowPathConfig', () => {
-    makeCharacter('88#2', 'Argent Dawn', 'Elishaunt', '2026-09-19T13:20:00Z');
-    expect(lootLog.getWowPathConfig()).toMatchObject({ characterName: 'Elishaunt', characterSource: 'wtf', characterOverride: null });
-    lootLog.setCharacterName('Elishock');
-    expect(lootLog.getWowPathConfig()).toMatchObject({ characterName: 'Elishock', characterSource: 'manual', characterOverride: 'Elishock' });
+    makeCharacter('88#2', 'Argent Dawn', 'Elifarrow', '2026-09-19T13:20:00Z');
+    expect(lootLog.getWowPathConfig()).toMatchObject({ characterName: 'Elifarrow', characterSource: 'wtf', characterOverride: null });
+    lootLog.setCharacterName('Elitwine');
+    expect(lootLog.getWowPathConfig()).toMatchObject({ characterName: 'Elitwine', characterSource: 'manual', characterOverride: 'Elitwine' });
     lootLog.setCharacterName('');
     expect(lootLog.getWowPathConfig().characterOverride).toBeNull();
   });
@@ -176,8 +176,8 @@ describe('normalizeCalendar', () => {
           { ["title"] = "Raid", ["start"] = "2026-10-03T19:00", ["calendarType"] = "GUILD_EVENT", ["note"] = "the game didn't open this event in time" },
           { ["title"] = "M+ Night", ["start"] = "2026-09-29T20:30", ["calendarType"] = "GUILD_EVENT", ["invites"] = {
             { ["name"] = "Narima", ["className"] = "Death Knight", ["status"] = "available" },
-            { ["name"] = "Odasa-ArgentDawn", ["className"] = "Shaman", ["status"] = "tentative" },
-            { ["name"] = "Silverhorn", ["className"] = "Paladin", ["status"] = "declined" },
+            { ["name"] = "Odarn-ArgentDawn", ["className"] = "Shaman", ["status"] = "tentative" },
+            { ["name"] = "Silkmeadow", ["className"] = "Paladin", ["status"] = "declined" },
           } },
         },
       },
@@ -185,7 +185,7 @@ describe('normalizeCalendar', () => {
     const cal = normalizeCalendar(readLuaVariable(saved, 'GuildToolsLootTestDB'));
     expect(cal.scannedAt).toBe(1790000000 * 1000);
     expect(cal.events.map((e) => e.title)).toEqual(['M+ Night', 'Raid']);
-    expect(cal.events[0].invites.map((i) => [i.name, i.answer])).toEqual([['Narima', 'coming'], ['Odasa', 'maybe'], ['Silverhorn', 'no']]);
+    expect(cal.events[0].invites.map((i) => [i.name, i.answer])).toEqual([['Narima', 'coming'], ['Odarn', 'maybe'], ['Silkmeadow', 'no']]);
     expect(cal.events[1].invites).toBeNull();
   });
 
@@ -203,7 +203,7 @@ describe('normalizeRaidGroup', () => {
     const saved = `GuildToolsLootTestDB = {
       ["raidGroup"] = { ["capturedAt"] = 1790000000, ["inRaid"] = true, ["members"] = {
         { ["name"] = "Narima", ["className"] = "Death Knight", ["role"] = "tank", ["online"] = true, ["subgroup"] = 1 },
-        { ["name"] = "Odasa-ArgentDawn", ["className"] = "Shaman", ["online"] = false, ["subgroup"] = 2 },
+        { ["name"] = "Odarn-ArgentDawn", ["className"] = "Shaman", ["online"] = false, ["subgroup"] = 2 },
       } },
     }`;
     const g = normalizeRaidGroup(readLuaVariable(saved, 'GuildToolsLootTestDB'));
@@ -211,7 +211,7 @@ describe('normalizeRaidGroup', () => {
     expect(g.inRaid).toBe(true);
     expect(g.members.map((m) => [m.name, m.fullName, m.role, m.online])).toEqual([
       ['Narima', 'Narima', 'tank', true],
-      ['Odasa', 'Odasa-ArgentDawn', null, false],
+      ['Odarn', 'Odarn-ArgentDawn', null, false],
     ]);
   });
 

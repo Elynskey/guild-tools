@@ -134,7 +134,7 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
           <Input
             label="Search the guild"
             icon="search"
-            placeholder='Character, profession or recipe — e.g. "flask", "Enchant Ring", "Vadailla"'
+            placeholder='Character, profession or recipe — e.g. "flask", "Enchant Ring", "Xandrel"'
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

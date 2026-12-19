@@ -7,8 +7,8 @@ describe('parseCharacter', () => {
   });
 
   it('splits Name-Realm, and spaces out a realm written without spaces (as the calendar does)', () => {
-    expect(parseCharacter('Odasa-ArgentDawn')).toEqual({ name: 'Odasa', realm: 'Argent Dawn' });
+    expect(parseCharacter('Odarn-ArgentDawn')).toEqual({ name: 'Odarn', realm: 'Argent Dawn' });
     expect(parseCharacter('Zakainu-Feathermoon')).toEqual({ name: 'Zakainu', realm: 'Feathermoon' });
-    expect(parseCharacter('Devkra-The Scryers')).toEqual({ name: 'Devkra', realm: 'The Scryers' });
+    expect(parseCharacter('Devorn-The Scryers')).toEqual({ name: 'Devorn', realm: 'The Scryers' });
   });
 });

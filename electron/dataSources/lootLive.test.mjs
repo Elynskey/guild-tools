@@ -36,7 +36,7 @@ afterEach(() => {
 const KILL_ULATEK = `9/18/2026 21:01:53.674-5  ENCOUNTER_END,3492,"Ula'tek",14,23,1,438881`;
 const WIPE_ULATEK = `9/18/2026 20:43:16.682-5  ENCOUNTER_END,3492,"Ula'tek",14,23,0,117927`;
 const KILL_NEKZALI_HEROIC = `9/18/2026 21:48:28.560-5  ENCOUNTER_END,3373,"Nek'zali the Soulcoiler",15,23,1,470000`;
-const NOISE = `9/18/2026 21:01:50.100-5  SPELL_DAMAGE,Player-1-0A,"Odasa-ArgentDawn",0x511,0x0,Creature-0,"Ula'tek",0x10a48,0x0,12345,"Lightning Bolt"`;
+const NOISE = `9/18/2026 21:01:50.100-5  SPELL_DAMAGE,Player-1-0A,"Odarn-ArgentDawn",0x511,0x0,Creature-0,"Ula'tek",0x10a48,0x0,12345,"Lightning Bolt"`;
 const utc = (isoLocalMinus5) => Date.parse(isoLocalMinus5 + '-05:00');
 
 describe('parseKills', () => {
@@ -61,7 +61,7 @@ describe('enrichWin', () => {
   };
   const NOW = 1_800_000_000;
   const kill = (boss, difficultyId, agoSeconds) => ({ boss, difficultyId, endedAt: (NOW - agoSeconds) * 1000 });
-  const win = (name, over = {}) => ({ itemId: null, itemLink: `[${name}]`, winner: 'Ranikina', boss: null, slot: null, difficulty: null, source: 'chat-tail', time: NOW, ...over });
+  const win = (name, over = {}) => ({ itemId: null, itemLink: `[${name}]`, winner: 'Ranvelle', boss: null, slot: null, difficulty: null, source: 'chat-tail', time: NOW, ...over });
 
   it('recognises a companion pet or recipe from the table, and nothing else', () => {
     const table = {
@@ -192,8 +192,8 @@ describe('pollCombatLog', () => {
 
 describe('live records in the store', () => {
   const NOW = 1_800_000_000;
-  const live = (over = {}) => ({ itemId: 10, itemLink: "[Wavecaller's Seastone]", winner: 'Ranikina', boss: 'Nymrissa Wavecaller', slot: 'Trinket', difficulty: 'Heroic', source: 'live', time: NOW, ...over });
-  const fromAddon = (over = {}) => ({ itemId: 10, itemLink: "|cff|Hitem:10|h[Wavecaller's Seastone]|h|r", winner: 'Ranikina', boss: 'Nymrissa Wavecaller', slot: 'Trinket', difficulty: 'Heroic', time: NOW + 20, ...over });
+  const live = (over = {}) => ({ itemId: 10, itemLink: "[Wavecaller's Seastone]", winner: 'Ranvelle', boss: 'Nymrissa Wavecaller', slot: 'Trinket', difficulty: 'Heroic', source: 'live', time: NOW, ...over });
+  const fromAddon = (over = {}) => ({ itemId: 10, itemLink: "|cff|Hitem:10|h[Wavecaller's Seastone]|h|r", winner: 'Ranvelle', boss: 'Nymrissa Wavecaller', slot: 'Trinket', difficulty: 'Heroic', time: NOW + 20, ...over });
 
   it('a newly added live record counts as verified (that is what lets auto-post fire with no /reload)', () => {
     const r = store.sync([live()], [], []);

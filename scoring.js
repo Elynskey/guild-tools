@@ -186,8 +186,8 @@ export function generateFeedback(r, window, gates, derived) {
         : `Keys move both numbers, so this is one errand rather than two.`,
       action: rioFail
         ? pick([
-            `Sunday Funday Keys with Officer Harima. Nobody runs them alone.`,
-            `Three or four keys this week and the gate is gone. Ask Zalanto for a group.`
+            `Sunday Funday Keys with Officer Hollowpine. Nobody runs them alone.`,
+            `Three or four keys this week and the gate is gone. Ask Zephyrine for a group.`
           ])
         : pick([
             `Droptimizer first, then the crafted slots. Mats are in the bank.`,
@@ -237,7 +237,7 @@ export function generateFeedback(r, window, gates, derived) {
       : {
         perf: pick([
             `One boss, one log read with an officer. Not the whole night.`,
-            `Pick the fight where it falls off and watch it back with Shortie.`
+            `Pick the fight where it falls off and watch it back with Sablemoor.`
           ]),
         gear: pick([
             `Gems and enchants before Saturday's Heroic. Twenty minutes.`,
@@ -245,7 +245,7 @@ export function generateFeedback(r, window, gates, derived) {
           ]),
         trend: pick([
             `Same boss two weeks running, same officer watching.`,
-            `Worth a quick word with Officer Vadailla on Friday.`
+            `Worth a quick word with Officer Xandrel on Friday.`
           ])
       }[weak.k]
   };
@@ -353,34 +353,34 @@ const raider = (name, role, cls, spec, rioCurrent, rioHighestThisSeason, ilvlEqu
   ({ name, role, class: cls, spec, rioCurrent, rioHighestThisSeason, ilvlEquipped, ilvlHighestThisSeason, perf, gearCompletion, parseTrend, deaths, nightParse });
 
 export const SAMPLE_ROSTER = [
-  raider('Vadailla', 'tank', 'Warrior', 'Protection', 2480, 2480, 709, 709, 108, 100, 3, 0, 81),
-  raider('Ogrimund', 'tank', 'Death Knight', 'Blood', 1620, 1690, 698, 701, 99, 92, 1, 1, 54),
-  raider('Thornwick', 'tank', 'Paladin', 'Protection', 1180, 1210, 691, 693, 94, 78, -2, 2, 38),
-  raider('Skarnak', 'tank', 'Druid', 'Guardian', 940, 985, 688, 689, 96, 85, 0, 0, 44),
-  raider('Perseffonee', 'healer', 'Priest', 'Holy', 2610, 2610, 711, 711, 91, 100, 5, 0, 89),
-  raider('Quixxie', 'healer', 'Shaman', 'Restoration', 2050, 2110, 704, 706, 84, 96, 2, 0, 80),
-  raider('Ellowyn', 'healer', 'Druid', 'Restoration', 1490, 1530, 697, 699, 61, 74, -3, 1, 58),
-  raider('Mirthwin', 'healer', 'Monk', 'Mistweaver', 1320, 1360, 694, 696, 55, 88, 1, 0, 51),
-  raider('Halvora', 'healer', 'Paladin', 'Holy', 1010, 1080, 692, 694, 42, 62, -6, 2, 35),
-  raider('Duskwren', 'healer', 'Priest', 'Discipline', 1780, 1810, 701, 703, 77, 90, 4, 0, 74),
-  raider('Harima', 'dps', 'Mage', 'Frost', 2740, 2740, 712, 712, 114, 100, 6, 0, 93),
-  raider('Hotchick', 'dps', 'Hunter', 'Beast Mastery', 2180, 2200, 707, 708, 106, 100, 3, 0, 77),
-  raider('Shortie', 'dps', 'Rogue', 'Subtlety', 1960, 1990, 703, 705, 101, 94, 2, 0, 62),
-  raider('Zalanto', 'dps', 'Warlock', 'Destruction', 2260, 2260, 708, 710, 109, 98, 4, 0, 84),
-  raider('Addy', 'dps', 'Druid', 'Balance', 1540, 1600, 699, 701, 97, 86, 5, 0, 55),
-  raider('Brumblade', 'dps', 'Warrior', 'Fury', 1150, 1180, 693, 695, 92, 70, -1, 1, 41),
-  raider('Grimsyl', 'dps', 'Death Knight', 'Unholy', 1420, 1470, 696, 698, 88, 82, -4, 0, 33),
-  raider('Mossbeard', 'dps', 'Shaman', 'Elemental', 1030, 1090, 690, 692, 84, 66, -5, 2, 26),
-  raider('Kaldresh', 'dps', 'Paladin', 'Retribution', 1680, 1700, 700, 702, 103, 92, 1, 0, 66),
-  raider('Sunnivah', 'dps', 'Priest', 'Shadow', 880, 930, 686, 687, 90, 80, 2, 0, 48),
-  raider('Bristlebane', 'dps', 'Monk', 'Windwalker', 1260, 1300, 695, 697, 95, 88, 0, 1, 50),
-  raider('Verrock', 'dps', 'Hunter', 'Marksmanship', 2040, 2060, 705, 707, 104, 96, 3, 0, 72),
-  raider('Nyxaria', 'dps', 'Evoker', 'Devastation', 1590, 1640, 698, 700, 99, 90, 7, 0, 68),
-  raider('Dromm', 'dps', 'Warrior', 'Arms', 1120, 1160, 687, 689, 86, 74, -2, 0, 30),
-  raider('Fizzlewick', 'dps', 'Mage', 'Fire', 1870, 1900, 702, 704, 100, 84, -1, 0, 57),
-  raider('Ashkara', 'dps', 'Rogue', 'Assassination', 1350, 1390, 694, 696, 93, 90, 2, 1, 46),
-  raider('Torvyn', 'dps', 'Demon Hunter', 'Havoc', 2120, 2140, 706, 708, 111, 100, 5, 0, 87),
-  raider('Selvara', 'dps', 'Warlock', 'Affliction', 1080, 1120, 691, 693, 81, 58, -7, 2, 22),
-  raider('Pyreleaf', 'dps', 'Druid', 'Feral', 1470, 1500, 697, 699, 96, 78, 1, 0, 53),
-  raider('Brakkus', 'dps', 'Shaman', 'Enhancement', 1240, 1280, 693, 695, 89, 86, 3, 0, 49)
+  raider('Xandrel', 'tank', 'Warrior', 'Protection', 2480, 2480, 709, 709, 108, 100, 3, 0, 81),
+  raider('Nettlebrook', 'tank', 'Death Knight', 'Blood', 1620, 1690, 698, 701, 99, 92, 1, 1, 54),
+  raider('Vellichor', 'tank', 'Paladin', 'Protection', 1180, 1210, 691, 693, 94, 78, -2, 2, 38),
+  raider('Thistledown', 'tank', 'Druid', 'Guardian', 940, 985, 688, 689, 96, 85, 0, 0, 44),
+  raider('Oakenshade', 'healer', 'Priest', 'Holy', 2610, 2610, 711, 711, 91, 100, 5, 0, 89),
+  raider('Quillfeather', 'healer', 'Shaman', 'Restoration', 2050, 2110, 704, 706, 84, 96, 2, 0, 80),
+  raider('Duskmere', 'healer', 'Druid', 'Restoration', 1490, 1530, 697, 699, 61, 74, -3, 1, 58),
+  raider('Kestrelwind', 'healer', 'Monk', 'Mistweaver', 1320, 1360, 694, 696, 55, 88, 1, 0, 51),
+  raider('Glimmerash', 'healer', 'Paladin', 'Holy', 1010, 1080, 692, 694, 42, 62, -6, 2, 35),
+  raider('Dawnmere', 'healer', 'Priest', 'Discipline', 1780, 1810, 701, 703, 77, 90, 4, 0, 74),
+  raider('Hollowpine', 'dps', 'Mage', 'Frost', 2740, 2740, 712, 712, 114, 100, 6, 0, 93),
+  raider('Ironvale', 'dps', 'Hunter', 'Beast Mastery', 2180, 2200, 707, 708, 106, 100, 3, 0, 77),
+  raider('Sablemoor', 'dps', 'Rogue', 'Subtlety', 1960, 1990, 703, 705, 101, 94, 2, 0, 62),
+  raider('Zephyrine', 'dps', 'Warlock', 'Destruction', 2260, 2260, 708, 710, 109, 98, 4, 0, 84),
+  raider('Ambervale', 'dps', 'Druid', 'Balance', 1540, 1600, 699, 701, 97, 86, 5, 0, 55),
+  raider('Cinderfell', 'dps', 'Warrior', 'Fury', 1150, 1180, 693, 695, 92, 70, -1, 1, 41),
+  raider('Frostwyn', 'dps', 'Death Knight', 'Unholy', 1420, 1470, 696, 698, 88, 82, -4, 0, 33),
+  raider('Larkspire', 'dps', 'Shaman', 'Elemental', 1030, 1090, 690, 692, 84, 66, -5, 2, 26),
+  raider('Jadeburrow', 'dps', 'Paladin', 'Retribution', 1680, 1700, 700, 702, 103, 92, 1, 0, 66),
+  raider('Umberglow', 'dps', 'Priest', 'Shadow', 880, 930, 686, 687, 90, 80, 2, 0, 48),
+  raider('Brightoak', 'dps', 'Monk', 'Windwalker', 1260, 1300, 695, 697, 95, 88, 0, 1, 50),
+  raider('Yarrowfield', 'dps', 'Hunter', 'Marksmanship', 2040, 2060, 705, 707, 104, 96, 3, 0, 72),
+  raider('Mistralon', 'dps', 'Evoker', 'Devastation', 1590, 1640, 698, 700, 99, 90, 7, 0, 68),
+  raider('Copperleaf', 'dps', 'Warrior', 'Arms', 1120, 1160, 687, 689, 86, 74, -2, 0, 30),
+  raider('Embercrest', 'dps', 'Mage', 'Fire', 1870, 1900, 702, 704, 100, 84, -1, 0, 57),
+  raider('Ashgrove', 'dps', 'Rogue', 'Assassination', 1350, 1390, 694, 696, 93, 90, 2, 1, 46),
+  raider('Willowmere', 'dps', 'Demon Hunter', 'Havoc', 2120, 2140, 706, 708, 111, 100, 5, 0, 87),
+  raider('Ravensong', 'dps', 'Warlock', 'Affliction', 1080, 1120, 691, 693, 81, 58, -7, 2, 22),
+  raider('Pebblethorn', 'dps', 'Druid', 'Feral', 1470, 1500, 697, 699, 96, 78, 1, 0, 53),
+  raider('Bramblewick', 'dps', 'Shaman', 'Enhancement', 1240, 1280, 693, 695, 89, 86, 3, 0, 49)
 ];

@@ -24,7 +24,7 @@ const NOW = 1_800_000_000;
 const ON = { autoPostLoot: true, lootLogChannelId: '999' };
 
 function rec(over = {}) {
-  return { id: over.id ?? 'r1', itemId: 1, itemLink: '[Sword of Flame]', winner: 'Ranikina', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', time: NOW - 60, ...over };
+  return { id: over.id ?? 'r1', itemId: 1, itemLink: '[Sword of Flame]', winner: 'Ranvelle', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', time: NOW - 60, ...over };
 }
 
 describe('announceVerified', () => {
@@ -46,13 +46,13 @@ describe('announceVerified', () => {
     const post = vi.fn().mockResolvedValue({});
     const mark = vi.fn();
     await autoPost.announceVerified(
-      [rec({ id: 'a' }), rec({ id: 'b', winner: 'Devkra', itemLink: '[Shield]', slot: 'Off Hand' }), rec({ id: 'c', boss: 'Sszorak', difficulty: 'Normal' })],
+      [rec({ id: 'a' }), rec({ id: 'b', winner: 'Devorn', itemLink: '[Shield]', slot: 'Off Hand' }), rec({ id: 'c', boss: 'Sszorak', difficulty: 'Normal' })],
       { nowSeconds: NOW, settings: ON, post, mark },
     );
     expect(post).toHaveBeenCalledTimes(2);
     expect(post.mock.calls[0][0]).toBe('999');
-    expect(post.mock.calls[0][1].content).toBe("**Ula'tek (Heroic)**\n🎲 Ranikina won Sword of Flame (Main Hand)\n🎲 Devkra won Shield (Off Hand)");
-    expect(post.mock.calls[1][1].content).toBe('**Sszorak (Normal)**\n🎲 Ranikina won Sword of Flame (Main Hand)');
+    expect(post.mock.calls[0][1].content).toBe("**Ula'tek (Heroic)**\n🎲 Ranvelle won Sword of Flame (Main Hand)\n🎲 Devorn won Shield (Off Hand)");
+    expect(post.mock.calls[1][1].content).toBe('**Sszorak (Normal)**\n🎲 Ranvelle won Sword of Flame (Main Hand)');
     expect(mark).toHaveBeenNthCalledWith(1, ['a', 'b']);
     expect(mark).toHaveBeenNthCalledWith(2, ['c']);
   });
@@ -86,7 +86,7 @@ describe('announceVerified', () => {
   });
 
   it('splits a boss with a huge loot list across messages under Discord\'s length cap', () => {
-    const many = Array.from({ length: 90 }, (_, i) => rec({ id: `x${i}`, itemLink: `[A Fairly Long Item Name Number ${i}]`, winner: 'Sylvara-Argent Dawn' }));
+    const many = Array.from({ length: 90 }, (_, i) => rec({ id: `x${i}`, itemLink: `[A Fairly Long Item Name Number ${i}]`, winner: 'Sylquen-Argent Dawn' }));
     const batches = autoPost.formatBatches(many);
     expect(batches.length).toBeGreaterThan(1);
     for (const b of batches) expect(b.content.length).toBeLessThanOrEqual(2000);
@@ -97,35 +97,35 @@ describe('announceVerified', () => {
 describe('end to end with the real store', () => {
   it('a chat-tail win posts only once the addon verifies it, exactly once, and the guessed self-win name is corrected', async () => {
     // Live capture: "You" won, app guessed the wrong character before a /reload.
-    store.sync([{ itemId: null, itemLink: '[Sword of Flame]', winner: 'Elishock', boss: null, slot: null, difficulty: null, source: 'chat-tail', selfWin: true, time: NOW - 300 }], [], []);
+    store.sync([{ itemId: null, itemLink: '[Sword of Flame]', winner: 'Elitwine', boss: null, slot: null, difficulty: null, source: 'chat-tail', selfWin: true, time: NOW - 300 }], [], []);
     const first = store.sync([], [], []);
     expect(first.verifiedRecords).toEqual([]); // nothing verified yet -> nothing to announce
 
     // The addon's own sync arrives: real name, real boss, marked `self`.
     const post = vi.fn().mockResolvedValue({});
-    const synced = store.sync([{ itemId: 5, itemLink: '|cff|Hitem:5|h[Sword of Flame]|h|r', winner: 'Elishaunt', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', self: true, time: NOW - 240 }], [], []);
+    const synced = store.sync([{ itemId: 5, itemLink: '|cff|Hitem:5|h[Sword of Flame]|h|r', winner: 'Elifarrow', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', self: true, time: NOW - 240 }], [], []);
     expect(synced.records).toHaveLength(1); // paired with the placeholder, not a duplicate
-    expect(synced.records[0].winner).toBe('Elishaunt'); // guess corrected
+    expect(synced.records[0].winner).toBe('Elifarrow'); // guess corrected
     expect(synced.records[0].selfWin).toBeUndefined();
     expect(synced.verifiedRecords).toHaveLength(1);
 
     await autoPost.announceVerified(synced.verifiedRecords, { nowSeconds: NOW, settings: ON, post });
     expect(post).toHaveBeenCalledTimes(1);
-    expect(post.mock.calls[0][1].content).toContain('Elishaunt won Sword of Flame');
+    expect(post.mock.calls[0][1].content).toContain('Elifarrow won Sword of Flame');
     expect(store.load().records[0].discordPostedAt).toBeTruthy();
 
     // The same data offered again on the next sync announces nothing new.
-    const again = store.sync([{ itemId: 5, itemLink: '|cff|Hitem:5|h[Sword of Flame]|h|r', winner: 'Elishaunt', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', self: true, time: NOW - 240 }], [], []);
+    const again = store.sync([{ itemId: 5, itemLink: '|cff|Hitem:5|h[Sword of Flame]|h|r', winner: 'Elifarrow', boss: "Ula'tek", slot: 'Main Hand', difficulty: 'Heroic', self: true, time: NOW - 240 }], [], []);
     expect(again.verifiedRecords).toEqual([]);
     await autoPost.announceVerified(again.verifiedRecords, { nowSeconds: NOW, settings: ON, post });
     expect(post).toHaveBeenCalledTimes(1);
   });
 
   it('a self-win does not steal another raider\'s record of an identically named item', () => {
-    store.sync([{ itemId: 5, itemLink: '[Curio]', winner: 'Silverhorn', boss: 'B', slot: 'Other', difficulty: 'Normal', time: NOW - 120 }], [], []);
-    store.sync([{ itemId: null, itemLink: '[Curio]', winner: 'Elishaunt', boss: null, slot: null, difficulty: null, source: 'chat-tail', selfWin: true, time: NOW - 100 }], [], []);
+    store.sync([{ itemId: 5, itemLink: '[Curio]', winner: 'Silkmeadow', boss: 'B', slot: 'Other', difficulty: 'Normal', time: NOW - 120 }], [], []);
+    store.sync([{ itemId: null, itemLink: '[Curio]', winner: 'Elifarrow', boss: null, slot: null, difficulty: null, source: 'chat-tail', selfWin: true, time: NOW - 100 }], [], []);
     const all = store.load().records;
-    expect(all).toHaveLength(2); // the addon's Silverhorn record has no `self` flag, so it does not pair
+    expect(all).toHaveLength(2); // the addon's Silkmeadow record has no `self` flag, so it does not pair
   });
 });
 
