@@ -31,7 +31,7 @@ export function ControlBar({ roleTabs, roleValue, setRole, query, setQuery, sort
       <div style={{ width: 240 }}>
         <Input placeholder="Find a raider" value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
-      <Switch label="Needs support first" checked={sortWorst} onChange={setSortWorst} />
+      <Switch label="Needs help first" checked={sortWorst} onChange={setSortWorst} />
     </div>
   );
 }

@@ -389,13 +389,23 @@ export function useLootHistory() {
     [electron, load],
   );
 
+  // Resolves true once the server has removed it, false (with saveError set) if it couldn't,
+  // so the dialog stays open and says why instead of closing on a delete that never happened.
   const removeRecord = useCallback(
-    (id: string) => {
-      if (!electron) return;
+    (id: string): Promise<boolean> => {
+      if (!electron) return Promise.resolve(false);
       setSaving(true);
-      electron
+      setSaveError(null);
+      return electron
         .removeLootRecord(id)
-        .then(() => load())
+        .then(() => {
+          load();
+          return true;
+        })
+        .catch((err: unknown) => {
+          setSaveError(`Couldn't remove this entry: ${errorDetail(err)}`);
+          return false;
+        })
         .finally(() => setSaving(false));
     },
     [electron, load],
@@ -428,12 +438,20 @@ export function useLootHistory() {
   }, [electron, selectedNight, load]);
 
   const removeTrade = useCallback(
-    (id: string) => {
-      if (!electron) return;
+    (id: string): Promise<boolean> => {
+      if (!electron) return Promise.resolve(false);
       setSaving(true);
-      electron
+      setSaveError(null);
+      return electron
         .removeLootTrade(id)
-        .then(() => load())
+        .then(() => {
+          load();
+          return true;
+        })
+        .catch((err: unknown) => {
+          setSaveError(`Couldn't remove this trade record: ${errorDetail(err)}`);
+          return false;
+        })
         .finally(() => setSaving(false));
     },
     [electron, load],

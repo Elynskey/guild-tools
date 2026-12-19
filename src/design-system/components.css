@@ -85,9 +85,10 @@ button.crd-tag{appearance:none;margin:0;line-height:inherit;letter-spacing:inher
 
 .crd-switch{display:inline-flex;align-items:center;gap:var(--space-3);cursor:pointer;min-height:var(--tap-min)}
 .crd-switch__track{position:relative;width:40px;height:20px;border-radius:var(--radius-pill);background:var(--surface-sunken);border:1px solid var(--border-control);box-shadow:var(--inset-well);transition:var(--transition-control)}
-.crd-switch__knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--radius-pill);background:var(--iron-200);transition:left var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
+/* The knob moves with transform, not left, so the slide stays on the compositor. */
+.crd-switch__knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--radius-pill);background:var(--iron-200);transition:transform var(--dur-fast) var(--ease-standard),background-color var(--dur-fast) var(--ease-standard)}
 .crd-switch__track[data-checked="true"]{border-color:var(--gold-600);background:rgba(192,144,47,.22)}
-.crd-switch__track[data-checked="true"] .crd-switch__knob{left:22px;background:var(--gold-300)}
+.crd-switch__track[data-checked="true"] .crd-switch__knob{transform:translateX(20px);background:var(--gold-300)}
 .crd-switch__label{font-size:var(--text-body-m);color:var(--text-body)}
 .crd-switch[data-disabled="true"]{opacity:.45;cursor:not-allowed}
 
@@ -107,6 +108,12 @@ button.crd-tag{appearance:none;margin:0;line-height:inherit;letter-spacing:inher
 .crd-dialog__foot{display:flex;justify-content:flex-end;gap:var(--space-3);padding:var(--space-4) var(--space-6) var(--space-6)}
 @keyframes crd-fade{from{opacity:0}to{opacity:1}}
 @keyframes crd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Exit: the dialog leaves the way it came (fades and drops back a little), quicker than it
+   arrived. Dialog.tsx waits for this before calling onClose. */
+.crd-scrim[data-closing="true"]{animation:crd-fade-out var(--dur-fast) var(--ease-in) forwards;pointer-events:none}
+.crd-scrim[data-closing="true"] .crd-dialog{animation:crd-sink var(--dur-fast) var(--ease-in) forwards}
+@keyframes crd-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes crd-sink{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6px)}}
 
 /* ---------- Toast ---------- */
 .crd-toast{display:flex;align-items:flex-start;gap:var(--space-3);min-width:300px;max-width:420px;padding:var(--space-4);background:var(--surface-raised);border:1px solid var(--border-iron);border-left:2px solid var(--border-gold);border-radius:var(--radius-sm);box-shadow:var(--shadow-3);animation:crd-rise var(--dur-base) var(--ease-out)}

@@ -18,6 +18,13 @@ function formatTime(unixSeconds: number): string {
 
 const GRID_TEMPLATE = '90px 1fr 1.4fr 110px 140px 130px 36px';
 
+/** Stable across polls and edits, so a row keeps its identity when entries above it change. */
+function entryKey(e: LootEntry): string {
+  if (e.id) return `win:${e.id}`;
+  if (e.tradeId) return `trade:${e.tradeId}`;
+  return `${e.time}:${e.winner}:${e.itemLink}`;
+}
+
 export function LootLogTable({ entries, itemIcons, itemIdByName, onEdit }: LootLogTableProps) {
   if (entries.length === 0) {
     return (
@@ -38,12 +45,12 @@ export function LootLogTable({ entries, itemIcons, itemIdByName, onEdit }: LootL
         <div className="crd-th">Traded to</div>
         <div />
       </div>
-      {entries.map((e, i) => {
+      {entries.map((e) => {
         const resolvedItemId = e.itemId ?? itemIdByName?.[itemLabel(e.itemLink)];
         const iconUrl = resolvedItemId != null ? itemIcons?.[resolvedItemId] : null;
         return (
           <div
-            key={i}
+            key={entryKey(e)}
             style={{
               display: 'grid',
               gridTemplateColumns: GRID_TEMPLATE,

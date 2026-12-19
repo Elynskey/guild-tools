@@ -247,8 +247,8 @@ export function useRaiderStatus() {
   );
 
   const windowTabs = [
-    { value: 'rolled', label: 'Season Overview' },
-    { value: 'night', label: 'Raid Night' },
+    { value: 'rolled', label: 'This tier' },
+    { value: 'night', label: 'Raid night' },
   ];
 
   const heroicKilled = meta?.heroicBossesKilled ?? config.tier.sampleModeKilled;

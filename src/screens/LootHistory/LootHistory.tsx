@@ -593,14 +593,16 @@ export function LootHistory() {
           }}
           onDelete={
             editing?.id
-              ? () => {
-                  lh.removeRecord(editing.id!);
-                  setEditing(null);
+              ? async () => {
+                  const ok = await lh.removeRecord(editing.id!);
+                  if (ok) setEditing(null);
+                  return ok;
                 }
               : editing?.tradeId
-                ? () => {
-                    lh.removeTrade(editing.tradeId!);
-                    setEditing(null);
+                ? async () => {
+                    const ok = await lh.removeTrade(editing.tradeId!);
+                    if (ok) setEditing(null);
+                    return ok;
                   }
                 : undefined
           }

@@ -74,8 +74,8 @@ export function RaidersScreen({ roster }: { roster: Loaded<RosterPayload> }) {
           </p>
 
           <div className="seg" role="tablist" aria-label="Time window">
-            <button role="tab" aria-selected={win === 'rolled'} onClick={() => setWin('rolled')}>Last 6 weeks</button>
-            <button role="tab" aria-selected={win === 'night'} onClick={() => setWin('night')}>Last raid night</button>
+            <button role="tab" aria-selected={win === 'rolled'} onClick={() => setWin('rolled')}>This tier</button>
+            <button role="tab" aria-selected={win === 'night'} onClick={() => setWin('night')}>Raid night</button>
           </div>
 
           <div className="tiles">

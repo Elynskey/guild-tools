@@ -37,7 +37,7 @@ Page background `--surface-page` (`#12100c`). Body font Alegreya Sans, `--text-b
   - eyebrow `CASUAL RAID DAYS · THE SCRYERS · EST. 2010` — 11px, uppercase, `letter-spacing .09em`, `--text-muted`
   - title `Raider Status` — Cinzel 600, 20px, `letter-spacing .06em`, `--parchment-100`, line-height 1.1
 - **Right cluster** (flex, `gap: 20px`): Midnight expansion logo (`assets/site/midnight-logo.avif`, height 38px, `opacity .9`); a right-aligned stack of eyebrow `CURRENT TIER` over `The Venomous Abyss · 3/8 Heroic` (14px, the `3/8` in IBM Plex Mono, `--gold-300`); then the window Tabs control.
-- **Window Tabs:** two tabs, `Rolled-up` (default) and `Last raid night`. Active tab is `--gold-300` with a 2px gold underline; inactive `--text-muted`.
+- **Window Tabs:** two tabs, `This tier` (default, tier-to-date) and `Raid night` (the latest by default; pick another night beside it). Active tab is `--gold-300` with a 2px gold underline; inactive `--text-muted`.
 
 #### 2. Status ribbon
 
@@ -55,7 +55,7 @@ Flex row, `align-items: flex-end`, `gap: 16px`, wraps, `margin-bottom: 24px`:
 - Role Tabs: `Full roster 30` / `Tanks 4` / `Healers 6` / `Damage 20` (count rendered as a small mono suffix).
 - Spacer.
 - Search input, `width: 240px`, placeholder `Find a raider`. Filters on name, class, spec, ilvl, RIO.
-- Switch labeled `Needs support first`, **default ON** (sorts worst-first).
+- Switch labeled `Needs help first`, **default ON** (sorts worst-first). The web page uses the same words on its sort chip.
 
 #### 4. Roster ledger — three sections (Tanks, Healers, Damage)
 
@@ -122,7 +122,7 @@ When filters match nothing: `padding: 48px`, centered, `1px dashed var(--border-
 | Band legend chip | Toggles a single-band filter across all three sections. Active chip gets `--border-strong` and a colored count. |
 | Role tabs | Filters to one role; sections for other roles disappear entirely. |
 | Search | Case-insensitive substring match on name + subline. |
-| "Needs support first" switch | ON (default): sort by band severity Red → Yellow → Ineligible → Green, then ascending score. OFF: descending score, then name. |
+| "Needs help first" switch | ON (default): sort by band severity Red → Yellow → Ineligible → Green, then ascending score. OFF: descending score, then name. |
 | Row click | Expands/collapses the feedback panel in place. Single-open accordion. |
 | Hover | Rows warm to `--surface-card-hover`; chips gain `--border-soft`; per the design system, hover *lightens*, press *sinks* (`translateY(1px)`, outer shadow → `--inset-well`). |
 

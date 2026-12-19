@@ -16,7 +16,8 @@ interface LootRecordDialogProps {
   onClose: () => void;
   /** keepOpen: true for "Save & add another" (dialog stays open for the next item on the same night) -- only ever true from the add flow, never from edit. Resolves false on failure (e.g. a duplicate-win rejection) so the dialog knows to stay open and show saveError instead of clearing its fields as if it had succeeded. */
   onSave: (fields: { winner: string; itemName: string; boss: string; slot: string; time?: number; itemId?: number | null; difficulty: string | null }, keepOpen: boolean) => Promise<boolean>;
-  onDelete?: () => void;
+  /** Resolves true once removed (the parent then closes the dialog), false on failure (saveError says why). */
+  onDelete?: () => Promise<boolean>;
   saving: boolean;
   /** Set when the most recent save attempt failed (e.g. manualAdd's duplicate-win check) -- cleared automatically on the next attempt. */
   saveError?: string | null;
@@ -177,6 +178,25 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
   // boss/item selection clears, without losing the chosen date/time above.
   const [formKey, setFormKey] = useState(0);
   const [justAdded, setJustAdded] = useState<string | null>(null);
+  // Remove is shared data for every officer and can't be undone, so it asks once, in place.
+  const [confirmingRemove, setConfirmingRemove] = useState(false);
+
+  const removeControls = (what: string) =>
+    confirmingRemove ? (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>Remove this {what} for every officer? This can't be undone.</span>
+        <Button variant="secondary" onClick={() => setConfirmingRemove(false)} disabled={saving}>
+          Keep it
+        </Button>
+        <Button variant="danger" onClick={() => void onDelete?.()} disabled={saving || !onDelete}>
+          {saving ? 'Removing…' : 'Remove'}
+        </Button>
+      </div>
+    ) : (
+      <Button variant="danger" onClick={() => setConfirmingRemove(true)} disabled={saving || !onDelete}>
+        Remove
+      </Button>
+    );
 
   // A standalone trade (no matching win record) isn't a "win" the app tracked -- it's
   // just a record that this character traded an item to someone. Nothing to edit, only
@@ -187,12 +207,9 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
         title="Remove trade record"
         eyebrow="Manual correction"
         onClose={onClose}
-        footer={
-          <Button variant="danger" onClick={onDelete} disabled={saving || !onDelete}>
-            {saving ? 'Removing…' : 'Remove'}
-          </Button>
-        }
+        footer={removeControls('trade record')}
       >
+        {saveError && <p style={{ margin: '0 0 12px', fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>{saveError}</p>}
         <p style={{ margin: 0, fontSize: 'var(--text-body-s)', lineHeight: 1.6, color: 'var(--text-body)' }}>
           {itemLabel(entry.itemLink)} -- traded from <b>{entry.winner}</b> to <b>{entry.tradedTo}</b>. This isn't a tracked Need win, only a
           trade record -- there's nothing to edit, just remove it if it shouldn't be here.
@@ -236,23 +253,19 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
       onClose={onClose}
       footer={
         <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: 8 }}>
-          {entry && onDelete ? (
-            <Button variant="danger" onClick={onDelete} disabled={saving}>
-              Remove
-            </Button>
-          ) : (
-            <span />
-          )}
-          <div style={{ display: 'flex', gap: 8 }}>
-            {!entry && (
-              <Button variant="secondary" disabled={!canSave} onClick={() => commit(true)}>
-                Save &amp; add another
+          {entry && onDelete ? removeControls('win') : <span />}
+          {!confirmingRemove && (
+            <div style={{ display: 'flex', gap: 8 }}>
+              {!entry && (
+                <Button variant="secondary" disabled={!canSave} onClick={() => commit(true)}>
+                  Save &amp; add another
+                </Button>
+              )}
+              <Button variant="primary" disabled={!canSave} onClick={() => commit(false)}>
+                {saving ? 'Saving…' : entry ? 'Save' : 'Save & close'}
               </Button>
-            )}
-            <Button variant="primary" disabled={!canSave} onClick={() => commit(false)}>
-              {saving ? 'Saving…' : entry ? 'Save' : 'Save & close'}
-            </Button>
-          </div>
+            </div>
+          )}
         </div>
       }
     >

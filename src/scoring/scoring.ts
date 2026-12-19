@@ -476,7 +476,7 @@ export function scoreRoster(roster: Raider[], window: Window = 'rolled', gates: 
   return roster.map((raider) => scoreRaider(raider, window, gates, deathStats, perfRawAvgByRole.get(raider.role) ?? null));
 }
 
-/** Sorting used by the "Needs support first" switch (ON by default). */
+/** Sorting used by the "Needs help first" switch (ON by default). */
 export const sortWorstFirst = (a: ScoredRaider, b: ScoredRaider) => a.severity - b.severity || (a.score ?? 0) - (b.score ?? 0);
 export const sortBestFirst = (a: ScoredRaider, b: ScoredRaider) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name);
 
