@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { config } from '../../config';
 import type { GuildToolsSettings } from '../../electron';
+import { errorDetail } from '../shared/errorDetail';
 
 const EMPTY: GuildToolsSettings = {
   raidSignupsChannelId: '',
@@ -27,16 +28,36 @@ export function useSettings() {
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState(false);
+
+  // `loading` stays true after a failed read, so the form (and its Save buttons) never shows
+  // with the empty defaults -- saving those would overwrite every officer's real settings.
+  const load = useCallback(() => {
     if (!electron) {
       setLoading(false);
       return;
     }
-    electron.getSettings().then((s) => {
-      setSettings(s);
-      setLoading(false);
-    });
+    setRetrying(true);
+    electron
+      .getSettings()
+      .then((s) => {
+        setSettings(s);
+        setLoadError(null);
+        setLoadErrorDetail(null);
+        setLoading(false);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load settings.");
+        setLoadErrorDetail(errorDetail(err));
+      })
+      .finally(() => setRetrying(false));
   }, [electron]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   // Waits for the proxy round-trip before touching `settings`/`savedAt` -- an earlier
   // version updated `settings` optimistically before the network call resolved, so a
@@ -64,5 +85,5 @@ export function useSettings() {
     [electron],
   );
 
-  return { settings, loading, saving, savedAt, saveError, save, available: !!electron };
+  return { settings, loading, loadError, loadErrorDetail, retry: load, retrying, saving, savedAt, saveError, save, available: !!electron };
 }

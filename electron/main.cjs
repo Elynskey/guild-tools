@@ -515,7 +515,13 @@ app.whenReady().then(() => {
   // a single officer's own local status only answers "am I logging," not "is the raid
   // covered at all." Fire-and-forget: a failed heartbeat just means this officer drops
   // out of everyone else's list for a beat, never worth surfacing as an error here.
+  // A slow tick (a big log file, a slow proxy) must not overlap the next one: two syncs
+  // reading the same file at once could race on the same new lines. A tick that finds the
+  // last one still running is skipped; the next tick picks up whatever it missed.
+  let chatTailBusy = false;
   const runChatTailPoll = () => {
+    if (chatTailBusy) return;
+    chatTailBusy = true;
     syncChatTailCapture()
       .then((result) => {
         chatTailStatus.lastPollAt = Date.now();
@@ -533,7 +539,10 @@ app.whenReady().then(() => {
       // After the chat log, so a flush that lands both at once (a /reload) is seen by the chat tail first and then
       // reconciled with the addon's own records.
       .then(() => syncAddonDataIfChanged())
-      .catch((err) => console.error('[lootAddonSync] Sync failed:', err));
+      .catch((err) => console.error('[lootAddonSync] Sync failed:', err))
+      .finally(() => {
+        chatTailBusy = false;
+      });
 
     if (proxyClient.isAvailable() && authState?.displayName) {
       const chatLog = getChatLogStatus();
@@ -558,7 +567,19 @@ app.whenReady().then(() => {
         if (!isTestModeBuild) writeAddonStatus(lua);
       },
     });
-    const runPostWatch = () => postWatcher.poll().catch((err) => console.error('[discordPostWatch] poll failed:', err.message));
+    // Same rule as the chat-tail poll: skip a tick while the last one is still waiting on the
+    // proxy, so slow responses don't pile up into several requests at once.
+    let postWatchBusy = false;
+    const runPostWatch = () => {
+      if (postWatchBusy) return;
+      postWatchBusy = true;
+      postWatcher
+        .poll()
+        .catch((err) => console.error('[discordPostWatch] poll failed:', err.message))
+        .finally(() => {
+          postWatchBusy = false;
+        });
+    };
     runPostWatch();
     const postWatchInterval = setInterval(runPostWatch, 15_000);
     app.on('will-quit', () => clearInterval(postWatchInterval));

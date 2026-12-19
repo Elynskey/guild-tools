@@ -5,6 +5,7 @@ import { DeathMechanicsReport } from './DeathMechanicsReport';
 import { PullLog } from './PullLog';
 import { Tabs } from '../../design-system/Tabs';
 import { usePullFeedback } from './usePullFeedback';
+import { LoadError } from '../shared/LoadError';
 
 type ViewTab = 'night' | 'tier';
 
@@ -12,20 +13,16 @@ export function PullFeedback() {
   const pf = usePullFeedback();
   const [tab, setTab] = useState<ViewTab>('night');
 
-  if (pf.error) {
-    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-danger)' }}>{pf.error}</div>;
-  }
-
-  if (pf.loading) {
-    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading raid night…</div>;
-  }
-
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <PullFeedbackHeader nights={pf.nights} selectedCode={pf.selectedCode} onSelect={pf.selectNight} />
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
-        {pf.nights.length === 0 ? (
+        {pf.nightsError ? (
+          <LoadError message={pf.nightsError.message} detail={pf.nightsError.detail} onRetry={pf.reloadNights} retrying={pf.loadingNights} />
+        ) : pf.loading ? (
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading raid night…</div>
+        ) : pf.nights.length === 0 ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No raid nights logged for this tier yet.
           </div>
@@ -44,7 +41,10 @@ export function PullFeedback() {
               onChange={(v) => setTab(v as ViewTab)}
               style={{ marginBottom: 20 }}
             />
-            {tab === 'night' ? (
+            {tab === 'night' && pf.pullsError ? (
+              // The tier tab doesn't depend on this night, so the failure only replaces this tab.
+              <LoadError message={pf.pullsError.message} detail={pf.pullsError.detail} onRetry={pf.retryPulls} retrying={pf.refreshing} />
+            ) : tab === 'night' ? (
               <>
                 <p style={{ margin: '0 0 22px', maxWidth: 720, fontSize: 'var(--text-body-m)', lineHeight: 1.6, color: 'var(--text-body)' }}>
                   Every attempt from this raid night, wipe or kill — and what's worth practicing before the next one.{' '}
@@ -57,6 +57,8 @@ export function PullFeedback() {
                 <MechanicsSummary groups={pf.mechanicsNeedingWork} />
                 <PullLog groups={pf.bossGroups} />
               </>
+            ) : pf.rosterError ? (
+              <LoadError message={pf.rosterError.message} detail={pf.rosterError.detail} onRetry={pf.reloadRoster} retrying={pf.loadingRoster} />
             ) : (
               <DeathMechanicsReport entries={pf.deathMechanics} />
             )}

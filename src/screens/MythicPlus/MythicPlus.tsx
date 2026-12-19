@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Crest } from '../../design-system/Crest';
 import { Icon } from '../../design-system/Icon';
 import { RefreshButton } from '../shared/RefreshButton';
+import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { specIcon } from '../../scoring/specIcons';
 import type { MythicPlusRun } from '../../scoring/types';
@@ -167,7 +169,10 @@ export function MythicPlus() {
           />
         </div>
 
-        {mp.loading ? (
+        {mp.loadError && mp.hasData && <RefreshError message="Couldn't refresh M+ keys." detail={mp.loadErrorDetail} onRetry={mp.refresh} retrying={mp.refreshing} />}
+        {mp.loadError && !mp.hasData ? (
+          <LoadError message={mp.loadError} detail={mp.loadErrorDetail} onRetry={mp.refresh} retrying={mp.refreshing} />
+        ) : mp.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
         ) : mp.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>

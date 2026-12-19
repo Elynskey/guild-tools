@@ -8,6 +8,9 @@ import { Dialog } from '../../design-system/Dialog';
 import { Badge } from '../../design-system/Badge';
 import { Toast } from '../../design-system/Toast';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
+import { RefreshButton } from '../shared/RefreshButton';
+import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { useGuildieOfTheMonth } from './useGuildieOfTheMonth';
 import { useAuth } from '../../shared/useAuth';
 
@@ -99,6 +102,7 @@ export function GuildieOfTheMonth() {
               style={{ minWidth: 200 }}
             />
           )}
+          {g.available && <RefreshButton onRefresh={g.refresh} refreshing={g.loadingPosts} />}
           <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
             New
           </Button>
@@ -106,10 +110,15 @@ export function GuildieOfTheMonth() {
       </header>
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+        {g.loadError && g.hasData && <RefreshError message="Couldn't refresh Guildie of the Month votes." detail={g.loadErrorDetail} onRetry={g.refresh} retrying={g.loadingPosts} />}
         {!g.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Guildie of the Month requires the desktop app.
           </div>
+        ) : g.loadError && !g.hasData ? (
+          <LoadError message={g.loadError} detail={g.loadErrorDetail} onRetry={g.refresh} retrying={g.loadingPosts} />
+        ) : g.loading ? (
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
         ) : !g.selected ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No vote open yet -- click "New" to post one to Discord.

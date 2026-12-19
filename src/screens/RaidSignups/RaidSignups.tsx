@@ -13,6 +13,9 @@ import { backupRank, backupsInOrder } from './backupOrder';
 import { channelIdError } from './channelId';
 import { specIcon, specIconFallback } from '../../scoring/specIcons';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
+import { RefreshButton } from '../shared/RefreshButton';
+import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import type { AssignmentTier, RaidRole, TeamType } from '../../electron';
 
 const ROLE_LABEL: Record<RaidRole, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -136,6 +139,7 @@ export function RaidSignups() {
               style={{ minWidth: 240 }}
             />
           )}
+          {rs.available && <RefreshButton onRefresh={rs.refresh} refreshing={rs.loadingPosts} />}
           <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
             New
           </Button>
@@ -143,10 +147,15 @@ export function RaidSignups() {
       </header>
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+        {rs.loadError && rs.hasData && <RefreshError message="Couldn't refresh raid signups." detail={rs.loadErrorDetail} onRetry={rs.refresh} retrying={rs.loadingPosts} />}
         {!rs.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Raid signups require the desktop app.
           </div>
+        ) : rs.loadError && !rs.hasData ? (
+          <LoadError message={rs.loadError} detail={rs.loadErrorDetail} onRetry={rs.refresh} retrying={rs.loadingPosts} />
+        ) : rs.loading ? (
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
         ) : !rs.selected ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No signup posts yet -- click "New" to post one to Discord.

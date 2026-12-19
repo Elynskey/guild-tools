@@ -6,6 +6,7 @@ import { Input } from '../../design-system/Input';
 import { Badge } from '../../design-system/Badge';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { RefreshButton } from '../shared/RefreshButton';
+import { LoadError } from '../shared/LoadError';
 import { useAnalytics, actionLabelFor, type CountRow } from './useAnalytics';
 
 function isCuratedAction(event: string): boolean {
@@ -91,7 +92,7 @@ export function Analytics() {
             Analytics require the desktop app.
           </div>
         ) : a.error ? (
-          <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-danger)' }}>{a.error}</div>
+          <LoadError message="Couldn't load analytics." detail={a.error} onRetry={a.refresh} retrying={a.loading} />
         ) : a.events.length === 0 && !a.loading ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No usage recorded yet -- this fills in as officers use the app.

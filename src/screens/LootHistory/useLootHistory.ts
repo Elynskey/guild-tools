@@ -4,6 +4,7 @@ import { annotateWithTrades, formatNightForDiscord, groupLootByNight, itemLabel,
 import type { LootNight } from '../../raid/lootLogic';
 import { sampleLootRecords, sampleLootTrades } from '../../data/sampleLoot';
 import { getRoster } from '../../data/rosterSource';
+import { errorDetail } from '../shared/errorDetail';
 import type { AddonVersionInfo, BossLootTable, GuildToolsSettings, LootRecordPatch, ManualLootRecordInput, WowPathConfig } from '../../electron';
 
 type LogStatus = 'ok' | 'not_configured' | 'addon_not_installed';
@@ -30,7 +31,15 @@ export function useLootHistory() {
   const [bossLootTable, setBossLootTable] = useState<BossLootTable | null>(null);
   const [classByName, setClassByName] = useState<Record<string, string>>({});
 
-  const load = useCallback((): Promise<void> => {
+  const [hasData, setHasData] = useState(!electron);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
+  // The load currently running, if any. The 30s poll skips a tick while one is in flight, and
+  // anything else that asks for a load (a save, the refresh button) waits for it and then loads
+  // again, so its result includes the change that was just made.
+  const inFlight = useRef<Promise<void> | null>(null);
+
+  const startLoad = useCallback((): Promise<void> => {
     if (!electron) {
       // Browser/dev-preview mode: no addon, no filesystem -- show sample data so the screen is reviewable.
       const entries = annotateWithTrades(sampleLootRecords, sampleLootTrades);
@@ -38,18 +47,34 @@ export function useLootHistory() {
       setStatus('ok');
       return Promise.resolve();
     }
+    if (inFlight.current) return inFlight.current;
     setRefreshing(true);
-    return Promise.all([
+    const run = Promise.all([
       electron.getLootLog().then((result) => {
         const entries = annotateWithTrades(result.records, result.trades);
         setNights(groupLootByNight(entries));
         setStatus(result.status);
+        setHasData(true);
       }),
       electron.getWowPathConfig().then(setWowPathState),
     ])
-      .then(() => undefined)
-      .finally(() => setRefreshing(false));
+      .then(() => {
+        setLoadError(null);
+        setLoadErrorDetail(null);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load the loot log.");
+        setLoadErrorDetail(errorDetail(err));
+      })
+      .finally(() => {
+        inFlight.current = null;
+        setRefreshing(false);
+      });
+    inFlight.current = run;
+    return run;
   }, [electron]);
+
+  const load = useCallback((): Promise<void> => (inFlight.current ? inFlight.current.then(startLoad) : startLoad()), [startLoad]);
 
   useEffect(() => {
     load();
@@ -59,7 +84,8 @@ export function useLootHistory() {
   // fresh on mount and after every "Update addon", not on the 30s poll (it only changes
   // when an officer updates the app or the addon).
   const loadAddonVersion = useCallback(() => {
-    if (electron) electron.getAddonVersionInfo().then(setAddonVersion);
+    // A failed read leaves the banner hidden; the "Update addon" row below still works.
+    if (electron) electron.getAddonVersionInfo().then(setAddonVersion).catch(() => {});
   }, [electron]);
 
   useEffect(() => {
@@ -76,17 +102,29 @@ export function useLootHistory() {
   // than requiring a manual reopen -- 30s keeps it feeling live without hammering the
   // proxy. Stops the moment the screen unmounts.
   useEffect(() => {
-    const interval = setInterval(load, 30_000);
+    const interval = setInterval(() => {
+      if (!inFlight.current) void startLoad();
+    }, 30_000);
     return () => clearInterval(interval);
-  }, [load]);
+  }, [startLoad]);
 
   // Live-capture status card's whole reason for existing: make "is this actually
   // working right now" an observable, self-refreshing fact in the app instead of
   // something an officer has to trust silently. Matches main.cjs's own 10s poll
   // cadence so this never looks stale relative to what it's reporting on.
+  // A failed read keeps the last status on screen; its "last checked" time keeps ageing, so it
+  // doesn't look fresher than it is.
+  const chatTailInFlight = useRef(false);
   const loadChatTailStatus = useCallback(() => {
-    if (!electron) return;
-    electron.getChatTailStatus().then(setChatTailStatus);
+    if (!electron || chatTailInFlight.current) return;
+    chatTailInFlight.current = true;
+    electron
+      .getChatTailStatus()
+      .then(setChatTailStatus)
+      .catch(() => {})
+      .finally(() => {
+        chatTailInFlight.current = false;
+      });
   }, [electron]);
 
   useEffect(() => {
@@ -104,8 +142,12 @@ export function useLootHistory() {
     secondsLeft: number;
     self: OfficerVerifyStatus;
     others: { name: string; status: OfficerVerifyStatus }[];
+    /** Set when the check couldn't start, e.g. the proxy didn't answer. */
+    error?: string;
   };
   const [verify, setVerify] = useState<VerifyState>({ phase: 'idle', secondsLeft: 0, self: 'waiting', others: [] });
+  // The 1s check below asks the proxy each tick; a slow answer must not stack up behind it.
+  const verifyTickInFlight = useRef(false);
   const verifyTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const stopVerifyTimer = useCallback(() => {
@@ -124,13 +166,20 @@ export function useLootHistory() {
   const startVerify = useCallback(async () => {
     if (!electron) return;
     stopVerifyTimer();
-    const [status, beats, auth] = await Promise.all([electron.getChatTailStatus(), electron.getLootCaptureHeartbeats(), electron.getAuthState()]);
+    const started = await Promise.all([electron.getChatTailStatus(), electron.getLootCaptureHeartbeats(), electron.getAuthState()]).catch((err: unknown) => {
+      setVerify({ phase: 'idle', secondsLeft: 0, self: 'waiting', others: [], error: `Couldn't start the check: ${errorDetail(err)}` });
+      return null;
+    });
+    if (!started) return;
+    const [status, beats, auth] = started;
     const baseline = snapshot(status);
     const ownName = auth?.displayName ?? null;
     const startedAtServer = beats.serverNow ?? Date.now();
     const startedAt = Date.now();
     setVerify({ phase: 'waiting', secondsLeft: Math.ceil(RAID_VERIFY_WINDOW_MS / 1000), self: 'waiting', others: [] });
     verifyTimer.current = setInterval(() => {
+      if (verifyTickInFlight.current) return;
+      verifyTickInFlight.current = true;
       void Promise.all([electron.getChatTailStatus(), electron.getLootCaptureHeartbeats()]).then(([current, latest]) => {
         const elapsed = Date.now() - startedAt;
         const selfResult = evaluateVerification(baseline, snapshot(current), elapsed, RAID_VERIFY_WINDOW_MS);
@@ -141,7 +190,12 @@ export function useLootHistory() {
           stopVerifyTimer();
           setChatTailStatus(current);
         }
-      });
+      })
+        // A missed tick is retried on the next one; the window still closes on time.
+        .catch(() => {})
+        .finally(() => {
+          verifyTickInFlight.current = false;
+        });
     }, 1000);
   }, [electron, stopVerifyTimer]);
 
@@ -149,9 +203,17 @@ export function useLootHistory() {
   // question, which is "is the RAID covered by at least one officer's app right now."
   // Only meaningful with a shared proxy (see lootCaptureHeartbeats.cjs); resolves to an
   // empty list with no electron/no proxy, same graceful-degradation as everywhere else.
+  const heartbeatsInFlight = useRef(false);
   const loadCaptureHeartbeats = useCallback(() => {
-    if (!electron) return;
-    electron.getLootCaptureHeartbeats().then((result) => setCaptureHeartbeats(result.heartbeats));
+    if (!electron || heartbeatsInFlight.current) return;
+    heartbeatsInFlight.current = true;
+    electron
+      .getLootCaptureHeartbeats()
+      .then((result) => setCaptureHeartbeats(result.heartbeats))
+      .catch(() => {})
+      .finally(() => {
+        heartbeatsInFlight.current = false;
+      });
   }, [electron]);
 
   useEffect(() => {
@@ -185,7 +247,8 @@ export function useLootHistory() {
     ];
     const missing = ids.filter((id) => !(id in itemIcons));
     if (missing.length === 0) return;
-    electron.getItemIconUrls(missing).then((result) => setItemIcons((prev) => ({ ...prev, ...result })));
+    // Icons are decoration: a failed fetch just leaves the placeholder, and the next new item retries.
+    electron.getItemIconUrls(missing).then((result) => setItemIcons((prev) => ({ ...prev, ...result }))).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [electron, nights, itemIdByName]);
 
@@ -196,10 +259,13 @@ export function useLootHistory() {
   // proxy, or a failed live fetch with nothing cached) just means the dialog falls back
   // to plain text fields, same graceful-degradation pattern as everywhere else here.
   useEffect(() => {
-    if (electron) electron.getBossLootTable().then(setBossLootTable);
-    getRoster().then((result) => {
-      setClassByName(Object.fromEntries(result.raiders.map((r) => [r.name, r.class])));
-    });
+    // Both only make the "Add loot entry" form smarter; without them it uses plain text fields.
+    if (electron) electron.getBossLootTable().then(setBossLootTable).catch(() => {});
+    getRoster()
+      .then((result) => {
+        setClassByName(Object.fromEntries(result.raiders.map((r) => [r.name, r.class])));
+      })
+      .catch(() => {});
   }, [electron]);
 
   // Icons for every item in the loot table, not just ones already won -- the item
@@ -209,7 +275,7 @@ export function useLootHistory() {
     const ids = Object.keys(bossLootTable.items).map(Number);
     const missing = ids.filter((id) => !(id in itemIcons));
     if (missing.length === 0) return;
-    electron.getItemIconUrls(missing).then((result) => setItemIcons((prev) => ({ ...prev, ...result })));
+    electron.getItemIconUrls(missing).then((result) => setItemIcons((prev) => ({ ...prev, ...result }))).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [electron, bossLootTable]);
 
@@ -270,6 +336,7 @@ export function useLootHistory() {
           loadAddonVersion();
         }
       })
+      .catch((err: unknown) => setInstallMessage(`Couldn't install the addon: ${errorDetail(err)}`))
       .finally(() => setInstalling(false));
   }, [electron, load, loadAddonVersion]);
 
@@ -423,6 +490,10 @@ export function useLootHistory() {
     installMessage,
     refresh: load,
     refreshing,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData,
+    loadError,
+    loadErrorDetail,
     empty: nights.length === 0,
     itemIcons,
     itemIdByName,

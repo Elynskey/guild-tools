@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getRoster } from '../../data/rosterSource';
 import type { MythicPlusRun, Raider, Role } from '../../scoring/types';
+import { errorDetail } from '../shared/errorDetail';
 
 export interface MythicPlusRow {
   name: string;
@@ -35,6 +36,9 @@ function toRow(r: Raider): MythicPlusRow {
 export function useMythicPlus() {
   const [rows, setRows] = useState<MythicPlusRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasData, setHasData] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -43,6 +47,13 @@ export function useMythicPlus() {
     return getRoster()
       .then((result) => {
         setRows(result.raiders.map(toRow).sort((a, b) => b.rioCurrent - a.rioCurrent));
+        setHasData(true);
+        setLoadError(null);
+        setLoadErrorDetail(null);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load M+ keys.");
+        setLoadErrorDetail(errorDetail(err));
       })
       .finally(() => {
         setLoading(false);
@@ -61,7 +72,11 @@ export function useMythicPlus() {
 
   return {
     rows: visibleRows,
-    loading,
+    loading: loading && !loadError,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData,
+    loadError,
+    loadErrorDetail,
     refreshing,
     refresh: load,
     query,

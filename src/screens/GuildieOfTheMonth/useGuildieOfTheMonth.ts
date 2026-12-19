@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { errorDetail } from '../shared/errorDetail';
 import type { GotmPost, GotmTallyEntry } from '../../electron';
 
 /** Computed client-side from votes rather than trusted from the server -- not every
@@ -30,12 +31,28 @@ export function useGuildieOfTheMonth() {
   const [announcing, setAnnouncing] = useState(false);
   const [announceError, setAnnounceError] = useState<string | null>(null);
 
+  const [loaded, setLoaded] = useState(false);
+  const [loadingPosts, setLoadingPosts] = useState(!!electron);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
+
   const refresh = useCallback(() => {
     if (!electron) return;
-    electron.listGotmPosts().then((list) => {
-      setPosts(list);
-      setSelectedId((current) => current ?? list[0]?.id ?? null);
-    });
+    setLoadingPosts(true);
+    electron
+      .listGotmPosts()
+      .then((list) => {
+        setPosts(list);
+        setSelectedId((current) => current ?? list[0]?.id ?? null);
+        setLoaded(true);
+        setLoadError(null);
+        setLoadErrorDetail(null);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load Guildie of the Month votes.");
+        setLoadErrorDetail(errorDetail(err));
+      })
+      .finally(() => setLoadingPosts(false));
   }, [electron]);
 
   useEffect(() => {
@@ -135,6 +152,13 @@ export function useGuildieOfTheMonth() {
 
   return {
     available: !!electron,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData: loaded,
+    loading: loadingPosts && !loaded,
+    loadingPosts,
+    loadError,
+    loadErrorDetail,
+    refresh,
     posts,
     selected,
     selectedTally,

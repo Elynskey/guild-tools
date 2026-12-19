@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { errorDetail } from '../shared/errorDetail';
 import type { AssignmentTier, RaidAssignment, RaidRole, RaidSignupEntry, RaidSignupPost, TeamType } from '../../electron';
 import { getRoster } from '../../data/rosterSource';
 import type { Raider } from '../../scoring/types';
@@ -34,18 +35,37 @@ export function useRaidSignups() {
     [electron],
   );
 
+  const [loaded, setLoaded] = useState(false);
+  const [loadingPosts, setLoadingPosts] = useState(!!electron);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
+
   const refresh = useCallback(() => {
     if (!electron) return;
-    electron.listRaidSignups().then((list) => {
-      saver.reset(); // the server's copy is the truth again (ignored if a save is still in flight)
-      setPosts(list);
-      setSelectedId((current) => current ?? list[0]?.id ?? null);
-    });
+    setLoadingPosts(true);
+    electron
+      .listRaidSignups()
+      .then((list) => {
+        saver.reset(); // the server's copy is the truth again (ignored if a save is still in flight)
+        setPosts(list);
+        setSelectedId((current) => current ?? list[0]?.id ?? null);
+        setLoaded(true);
+        setLoadError(null);
+        setLoadErrorDetail(null);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load raid signups.");
+        setLoadErrorDetail(errorDetail(err));
+      })
+      .finally(() => setLoadingPosts(false));
   }, [electron, saver]);
 
   useEffect(() => {
     refresh();
-    void getRoster().then((r) => setRoster(r.raiders));
+    // Roster only adds performance hints beside each signup; without it the page still works.
+    getRoster()
+      .then((r) => setRoster(r.raiders))
+      .catch(() => {});
   }, [refresh]);
 
   const selected = posts.find((p) => p.id === selectedId) ?? null;
@@ -184,6 +204,13 @@ export function useRaidSignups() {
 
   return {
     available: !!electron,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData: loaded,
+    loading: loadingPosts && !loaded,
+    loadingPosts,
+    loadError,
+    loadErrorDetail,
+    refresh,
     posts,
     selected,
     setSelectedId,

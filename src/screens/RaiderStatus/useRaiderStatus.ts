@@ -96,7 +96,11 @@ export function useRaiderStatus() {
   const [gates, setGates] = useState<Gates>(config.gates);
   useEffect(() => {
     if (!window.electronAPI) return;
-    window.electronAPI.getSettings().then((s) => setGates({ ...config.gates, rio: s.gates.rio, ilvl: s.gates.ilvl }));
+    // A failed read keeps the built-in gates from config.
+    window.electronAPI
+      .getSettings()
+      .then((s) => setGates({ ...config.gates, rio: s.gates.rio, ilvl: s.gates.ilvl }))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {

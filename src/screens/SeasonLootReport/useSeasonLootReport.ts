@@ -3,6 +3,7 @@ import { annotateWithTrades, buildSeasonLootReport, type SeasonLootRow } from '.
 import { sampleLootRecords, sampleLootTrades, sampleNeedLosses } from '../../data/sampleLoot';
 import { getRoster } from '../../data/rosterSource';
 import { getCachedProfessions } from '../../professions/professionsSource';
+import { errorDetail } from '../shared/errorDetail';
 
 export type SortKey = 'name' | 'needWinCount' | 'totalWon' | 'lossCount' | 'lastWonAt';
 
@@ -15,6 +16,9 @@ export function useSeasonLootReport() {
   const electron = window.electronAPI;
   const [rows, setRows] = useState<SeasonLootRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasData, setHasData] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState('');
   const [showGuests, setShowGuests] = useState(false);
@@ -37,6 +41,13 @@ export function useSeasonLootReport() {
       .then(([rosterNames, { records, trades, needLosses }, guildNames]) => {
         const entries = annotateWithTrades(records, trades);
         setRows(buildSeasonLootReport(entries, rosterNames, needLosses, guildNames));
+        setHasData(true);
+        setLoadError(null);
+        setLoadErrorDetail(null);
+      })
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load the season loot report.");
+        setLoadErrorDetail(errorDetail(err));
       })
       .finally(() => {
         setLoading(false);
@@ -71,6 +82,10 @@ export function useSeasonLootReport() {
   return {
     rows: visibleRows,
     loading,
+    /** True once a load has succeeded: a later failed refresh keeps this data on screen. */
+    hasData,
+    loadError,
+    loadErrorDetail,
     refreshing,
     refresh: load,
     query,

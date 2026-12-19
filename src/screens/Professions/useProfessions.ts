@@ -76,18 +76,26 @@ export function useProfessions() {
     // successful scan (electron/dataSources/professionsCache.cjs) instead of blocking
     // every launch on a rescan. Officers pull fresh data with the header's refresh
     // button; only a genuinely empty cache (first run) triggers a live scan on mount.
-    void getCachedProfessions().then((cached) => {
-      if (cached) {
-        applyResult(cached);
-      } else {
-        void loadLive(false);
-      }
-    });
+    // An unreadable cache is treated as no cache: scan live, which reports its own errors.
+    void getCachedProfessions()
+      .catch(() => null)
+      .then((cached) => {
+        if (cached) {
+          applyResult(cached);
+        } else {
+          void loadLive(false);
+        }
+      });
     // The recipe catalogue is cheap to instant-paint from cache and self-limits its own
     // live refetch to a 7-day TTL server-side (electron/dataSources/recipeCatalogueCache.cjs),
     // so it's safe to always follow the cache read with a "live" call here.
-    void getCachedRecipeCatalogue().then((cached) => setCatalogue(cached.catalogue));
-    void getRecipeCatalogue().then((live) => setCatalogue(live.catalogue));
+    // A failed read leaves the catalogue as it was (empty before the first success).
+    void getCachedRecipeCatalogue()
+      .then((cached) => setCatalogue(cached.catalogue))
+      .catch(() => {});
+    void getRecipeCatalogue()
+      .then((live) => setCatalogue(live.catalogue))
+      .catch(() => {});
   }, [applyResult, loadLive]);
 
   useEffect(() => subscribeProfessionsProgress(setProgress), []);

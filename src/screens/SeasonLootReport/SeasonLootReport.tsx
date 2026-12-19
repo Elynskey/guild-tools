@@ -5,6 +5,8 @@ import { Crest } from '../../design-system/Crest';
 import { Icon } from '../../design-system/Icon';
 import { Switch } from '../../design-system/Switch';
 import { RefreshButton } from '../shared/RefreshButton';
+import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { BossIcon } from '../../raid/BossIcon';
 import { itemLabel } from '../../raid/lootLogic';
@@ -102,7 +104,10 @@ export function SeasonLootReport() {
           )}
         </div>
 
-        {lr.loading ? (
+        {lr.loadError && lr.hasData && <RefreshError message="Couldn't refresh the season loot report." detail={lr.loadErrorDetail} onRetry={lr.refresh} retrying={lr.refreshing} />}
+        {lr.loadError && !lr.hasData ? (
+          <LoadError message={lr.loadError} detail={lr.loadErrorDetail} onRetry={lr.refresh} retrying={lr.refreshing} />
+        ) : lr.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
         ) : lr.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>

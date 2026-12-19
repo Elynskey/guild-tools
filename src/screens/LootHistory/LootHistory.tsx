@@ -9,6 +9,8 @@ import { Badge } from '../../design-system/Badge';
 import { Link } from 'react-router-dom';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { useLootHistory } from './useLootHistory';
+import { LoadError } from '../shared/LoadError';
+import { RefreshError } from '../shared/RefreshError';
 import { NEED_WIN_CAP, type LootEntry } from '../../raid/lootLogic';
 
 function timeAgo(ms: number | null): string {
@@ -241,6 +243,11 @@ function VerifyRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
         </Button>
         <HelpTooltip text="WoW keeps chat lines in memory and writes the chat log file only when you log out (a /reload does not write it), so a quiet file during play is normal and does NOT mean logging is off. Say ONE line in raid or party chat while this watches: a check mark means that officer's file really got written just now (usually right after a reload). A gold dot means their game says logging is ON and the file will catch up when you next log out. A cross means logging is not on, or can't be confirmed (the addon must be version 1.7+ for the game to report its state). Officers not in your raid group show the same way." />
         {v.phase === 'waiting' && <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>Say one line in raid or party chat now, in game.</span>}
+        {v.error && (
+          <span role="alert" style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>
+            {v.error}
+          </span>
+        )}
         {v.phase === 'done' && failedNames.length === 0 && bufferedNames.length === 0 && <Badge tone="success">Verified: everyone is writing</Badge>}
         {v.phase === 'done' && failedNames.length === 0 && bufferedNames.length > 0 && <Badge tone="gold">Logging is on; files catch up at a reload</Badge>}
         {v.phase === 'done' && failedNames.length > 0 && <Badge tone="warning">{failedNames.length} not confirmed on</Badge>}
@@ -378,125 +385,132 @@ export function LootHistory() {
       />
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
-        {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
-        {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
-        {lh.status === 'ok' && <AutoPostRow lh={lh} />}
-        {lh.status === 'ok' && (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6,
-              marginBottom: 16,
-              padding: '12px 16px',
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--surface-raised)',
-              fontSize: 'var(--text-body-s)',
-              color: 'var(--text-muted)',
-            }}
-          >
-            <div className="crd-eyebrow">In-game commands</div>
-            <div>
-              <code>/gtloot</code> -- opens a small window with buttons: stop or start logging for this run (old content, alts, off-progression), scan Loot History for wins the addon missed live, and restart chat logging if it reads OFF. It also shows whether logging and chat logging are on. A quiet chat log file is normal: WoW writes it only when you log out.
-            </div>
-            <div>
-              <code>/chatlog</code> -- turns on live updates to this app. Works right away (no logout), but it switches itself off every time you log out to the character screen, so the addon now turns it back on at login and when you press Start logging. The <code>/gtloot</code> window re-checks it each time you open it.
-            </div>
-          </div>
-        )}
-        {lh.status === 'ok' && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-            <Button variant="ghost" size="sm" onClick={lh.installAddon} disabled={lh.installing} iconLeft="download">
-              {lh.installing ? 'Updating…' : 'Update addon'}
-            </Button>
-            {lh.installMessage
-              ? lh.installMessage
-              : lh.addonVersion?.status === 'current'
-                ? `Addon v${lh.addonVersion.installed} is up to date with this version of Guild Tools.`
-                : 'Re-copies the addon bundled in this build of Guild Tools -- run this after updating the app to pick up addon fixes.'}
-          </div>
-        )}
-        {lh.status !== 'ok' ? (
-          <SetupCard lh={lh} />
-        ) : lh.empty ? (
-          <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
-            No loot logged yet. It'll show up here after your next raid.
-          </div>
+        {lh.loadError && !lh.hasData ? (
+          <LoadError message={lh.loadError} detail={lh.loadErrorDetail} onRetry={() => void lh.refresh()} retrying={lh.refreshing} />
         ) : (
           <>
-            <div className="crd-eyebrow" style={{ marginBottom: 8 }}>
-              Need wins this night
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
-              {[...lh.winCounts.entries()].map(([name, tally]) => {
-                const over = tally.capCount > NEED_WIN_CAP;
-                const parts = tally.byDifficulty.map((d) => `${d.count} ${d.difficulty ?? 'unknown difficulty'}`);
-                const split = tally.byDifficulty.length > 1;
-                return (
-                  <span
-                    key={name}
-                    title={
-                      over
-                        ? `${tally.total} Need win${tally.total === 1 ? '' : 's'} (${parts.join(', ')}) -- over the guild's ${NEED_WIN_CAP}-win cap at one difficulty`
-                        : split
-                          ? `${tally.total} Need wins (${parts.join(', ')}) -- within the ${NEED_WIN_CAP}-win cap, which is counted per difficulty`
-                          : `${tally.total} Need win${tally.total === 1 ? '' : 's'}${parts.length ? ` (${parts.join(', ')})` : ''}`
-                    }
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '4px 10px',
-                      border: `1px solid ${over ? 'rgba(168,50,50,.5)' : 'var(--border-hairline)'}`,
-                      borderRadius: 'var(--radius-sm)',
-                      background: over ? 'rgba(168,50,50,.12)' : 'var(--surface-raised)',
-                      fontSize: 'var(--text-body-s)',
-                    }}
-                  >
-                    <span style={{ color: 'var(--text-body)' }}>{name}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: over ? 'var(--text-danger)' : 'var(--text-gold)' }}>{tally.total}</span>
-                    {split && <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{parts.join(' · ')}</span>}
-                  </span>
-                );
-              })}
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
-              <input
-                type="text"
-                placeholder="Filter by raider…"
-                value={lh.query}
-                onChange={(e) => lh.setQuery(e.target.value)}
+            {lh.loadError && <RefreshError message="Couldn't refresh the loot log." detail={lh.loadErrorDetail} onRetry={() => void lh.refresh()} retrying={lh.refreshing} />}
+            {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
+            {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
+            {lh.status === 'ok' && <AutoPostRow lh={lh} />}
+            {lh.status === 'ok' && (
+              <div
                 style={{
-                  padding: '8px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                  marginBottom: 16,
+                  padding: '12px 16px',
                   border: '1px solid var(--border-hairline)',
                   borderRadius: 'var(--radius-sm)',
                   background: 'var(--surface-raised)',
-                  color: 'var(--text-body)',
-                  fontFamily: 'var(--font-ui)',
                   fontSize: 'var(--text-body-s)',
-                  minWidth: 220,
+                  color: 'var(--text-muted)',
                 }}
-              />
-              {lh.query && (
-                <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-                  {lh.visibleEntries.length} match{lh.visibleEntries.length === 1 ? '' : 'es'}
+              >
+                <div className="crd-eyebrow">In-game commands</div>
+                <div>
+                  <code>/gtloot</code> -- opens a small window with buttons: stop or start logging for this run (old content, alts, off-progression), scan Loot History for wins the addon missed live, and restart chat logging if it reads OFF. It also shows whether logging and chat logging are on. A quiet chat log file is normal: WoW writes it only when you log out.
                 </div>
-              )}
-              <div style={{ flex: 1 }} />
-              {lh.available && (
-                <Button variant="secondary" size="sm" iconLeft="send" onClick={() => setPostingOpen(true)}>
-                  Post to Discord
+                <div>
+                  <code>/chatlog</code> -- turns on live updates to this app. Works right away (no logout), but it switches itself off every time you log out to the character screen, so the addon now turns it back on at login and when you press Start logging. The <code>/gtloot</code> window re-checks it each time you open it.
+                </div>
+              </div>
+            )}
+            {lh.status === 'ok' && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
+                <Button variant="ghost" size="sm" onClick={lh.installAddon} disabled={lh.installing} iconLeft="download">
+                  {lh.installing ? 'Updating…' : 'Update addon'}
                 </Button>
-              )}
-              {lh.available && (
-                <Button variant="secondary" size="sm" iconLeft="plus" onClick={() => setAdding(true)}>
-                  Add entry
-                </Button>
-              )}
-            </div>
-            <LootLogTable entries={lh.visibleEntries} itemIcons={lh.itemIcons} itemIdByName={lh.itemIdByName} onEdit={lh.available ? setEditing : undefined} />
+                {lh.installMessage
+                  ? lh.installMessage
+                  : lh.addonVersion?.status === 'current'
+                    ? `Addon v${lh.addonVersion.installed} is up to date with this version of Guild Tools.`
+                    : 'Re-copies the addon bundled in this build of Guild Tools -- run this after updating the app to pick up addon fixes.'}
+              </div>
+            )}
+            {lh.status !== 'ok' ? (
+              <SetupCard lh={lh} />
+            ) : lh.empty ? (
+              <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
+                No loot logged yet. It'll show up here after your next raid.
+              </div>
+            ) : (
+              <>
+                <div className="crd-eyebrow" style={{ marginBottom: 8 }}>
+                  Need wins this night
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
+                  {[...lh.winCounts.entries()].map(([name, tally]) => {
+                    const over = tally.capCount > NEED_WIN_CAP;
+                    const parts = tally.byDifficulty.map((d) => `${d.count} ${d.difficulty ?? 'unknown difficulty'}`);
+                    const split = tally.byDifficulty.length > 1;
+                    return (
+                      <span
+                        key={name}
+                        title={
+                          over
+                            ? `${tally.total} Need win${tally.total === 1 ? '' : 's'} (${parts.join(', ')}) -- over the guild's ${NEED_WIN_CAP}-win cap at one difficulty`
+                            : split
+                              ? `${tally.total} Need wins (${parts.join(', ')}) -- within the ${NEED_WIN_CAP}-win cap, which is counted per difficulty`
+                              : `${tally.total} Need win${tally.total === 1 ? '' : 's'}${parts.length ? ` (${parts.join(', ')})` : ''}`
+                        }
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          padding: '4px 10px',
+                          border: `1px solid ${over ? 'rgba(168,50,50,.5)' : 'var(--border-hairline)'}`,
+                          borderRadius: 'var(--radius-sm)',
+                          background: over ? 'rgba(168,50,50,.12)' : 'var(--surface-raised)',
+                          fontSize: 'var(--text-body-s)',
+                        }}
+                      >
+                        <span style={{ color: 'var(--text-body)' }}>{name}</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', color: over ? 'var(--text-danger)' : 'var(--text-gold)' }}>{tally.total}</span>
+                        {split && <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{parts.join(' · ')}</span>}
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    placeholder="Filter by raider…"
+                    value={lh.query}
+                    onChange={(e) => lh.setQuery(e.target.value)}
+                    style={{
+                      padding: '8px 14px',
+                      border: '1px solid var(--border-hairline)',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--surface-raised)',
+                      color: 'var(--text-body)',
+                      fontFamily: 'var(--font-ui)',
+                      fontSize: 'var(--text-body-s)',
+                      minWidth: 220,
+                    }}
+                  />
+                  {lh.query && (
+                    <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
+                      {lh.visibleEntries.length} match{lh.visibleEntries.length === 1 ? '' : 'es'}
+                    </div>
+                  )}
+                  <div style={{ flex: 1 }} />
+                  {lh.available && (
+                    <Button variant="secondary" size="sm" iconLeft="send" onClick={() => setPostingOpen(true)}>
+                      Post to Discord
+                    </Button>
+                  )}
+                  {lh.available && (
+                    <Button variant="secondary" size="sm" iconLeft="plus" onClick={() => setAdding(true)}>
+                      Add entry
+                    </Button>
+                  )}
+                </div>
+                <LootLogTable entries={lh.visibleEntries} itemIcons={lh.itemIcons} itemIdByName={lh.itemIdByName} onEdit={lh.available ? setEditing : undefined} />
+              </>
+            )}
           </>
         )}
       </div>

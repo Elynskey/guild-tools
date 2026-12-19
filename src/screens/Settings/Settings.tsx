@@ -10,9 +10,10 @@ import { Switch } from '../../design-system/Switch';
 import { BossIcon } from '../../raid/BossIcon';
 import { TIER_BOSS_NAMES } from '../../raid/bossIcons';
 import { useSettings } from './useSettings';
+import { LoadError } from '../shared/LoadError';
 
 export function Settings() {
-  const { settings, loading, saving, savedAt, saveError, save, available } = useSettings();
+  const { settings, loading, loadError, loadErrorDetail, retry, retrying, saving, savedAt, saveError, save, available } = useSettings();
   const [draft, setDraft] = useState(settings);
   const [dirty, setDirty] = useState(false);
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
@@ -23,7 +24,8 @@ export function Settings() {
   }, [settings, dirty]);
 
   useEffect(() => {
-    if (window.electronAPI) void window.electronAPI.getDiscordInviteUrl().then(setInviteUrl);
+    // No invite link just hides the invite section.
+    if (window.electronAPI) void window.electronAPI.getDiscordInviteUrl().then(setInviteUrl).catch(() => {});
   }, []);
 
   const copyInvite = () => {
@@ -95,6 +97,8 @@ export function Settings() {
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Settings require the desktop app -- nothing to configure in a browser preview.
           </div>
+        ) : loadError ? (
+          <LoadError message={loadError} detail={loadErrorDetail} onRetry={retry} retrying={retrying} />
         ) : loading ? null : (
           <div className="crd-card" style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div>
