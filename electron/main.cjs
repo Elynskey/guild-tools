@@ -28,16 +28,20 @@ const { fetchRecipeCatalogue, getCachedRecipeCatalogue } = require('./dataSource
 const { fetchRaidNightsList, fetchPullFeedback } = require('./dataSources/fetchPullFeedback.cjs');
 const { fetchNightSnapshotForCode } = require('./dataSources/fetchNightSnapshot.cjs');
 const { checkForUpdate } = require('./dataSources/updateCheck.cjs');
+const { checkForTestUpdate, getTestPage } = require('./dataSources/testUpdateCheck.cjs');
 const { listCraftRequests, addCraftRequest, fulfillCraftRequest, removeCraftRequest } = require('./dataSources/fetchCraftRequests.cjs');
 const { signIn: bnetSignIn } = require('./dataSources/bnetAuth.cjs');
 const { signIn: discordSignIn } = require('./dataSources/discordAuth.cjs');
 const { loadSession, saveSession, clearSession } = require('./dataSources/authSession.cjs');
-const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar, writeAddonStatus } = require('./dataSources/lootLog.cjs');
+const { getWowPathConfig, setWowPath, installAddon, setCharacterName, getAddonVersionInfo, getLootRecords, withAddonFlavor, getAddonCalendar, getAddonRaidGroup, getAddonRosterExport, writeAddonStatus } = require('./dataSources/lootLog.cjs');
 const { createWatcher: createDiscordPostWatcher } = require('./dataSources/discordPostWatch.cjs');
 const { getChatLogStatus } = require('./dataSources/lootChatTail.cjs');
 const { getCombatLogStatus, recentKills } = require('./dataSources/lootCombatLog.cjs');
 const pipelineLog = require('./dataSources/pipelineLog.cjs');
 const { getGuildKeyers, lookupCharacter } = require('./dataSources/mplusGuild.cjs');
+const guildRosterStore = require('./dataSources/guildRosterStore.cjs');
+const { startRosterScan } = require('./dataSources/guildRosterScan.cjs');
+const { normalizeExport, applyImport: applyRosterImport } = require('./dataSources/guildRosterImport.cjs');
 const { recentLootLines, recentEncounters } = require('./dataSources/rawFeeds.cjs');
 const { isLoggingOn } = require('./dataSources/chatLogState.cjs');
 const { fetchLootLog, syncAddonDataIfChanged, addManualLootRecord, updateLootRecord, removeLootRecord, removeLootTrade, deleteLootNight, syncChatTailCapture } = require('./dataSources/fetchLootLog.cjs');
@@ -142,6 +146,90 @@ ipcMain.handle('testTools:mplusCharacter', async (_event, name, realm) => {
   const r = typeof realm === 'string' && realm.trim() ? realm.trim() : guild.realm;
   if (proxyClient.isAvailable()) return proxyClient.lookupMplusCharacter(name.trim(), r);
   return lookupCharacter(guild.region, r, name.trim());
+});
+
+// Guild Roster (test builds): the full roster with every hidden alt, the counts, and the rank
+// names. Through the proxy (which holds the store and runs the daily scan) when there is one.
+ipcMain.handle('testTools:guildRoster', async () => {
+  if (!isTestModeBuild) return null;
+  if (proxyClient.isAvailable()) return proxyClient.fetchGuildRosterAdmin();
+  return guildRosterStore.adminRoster();
+});
+ipcMain.handle('testTools:setRankName', async (_event, rank, name) => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    const rankMap = proxyClient.isAvailable() ? await proxyClient.setGuildRosterRankName(rank, name) : guildRosterStore.setRankName(rank, name);
+    return { ok: true, rankMap };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+// Imports the roster the Test addon on this PC last exported (/gtloottest roster, then /reload).
+ipcMain.handle('testTools:importRosterFromAddon', async () => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    const exp = normalizeExport(getAddonRosterExport());
+    const result = proxyClient.isAvailable() ? await proxyClient.importGuildRoster(exp) : applyRosterImport(exp);
+    return { ok: true, result };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+ipcMain.handle('testTools:guildRosterScan', async () => {
+  if (!isTestModeBuild) return { ok: false, error: 'Only available in a test build.' };
+  try {
+    if (proxyClient.isAvailable()) return await proxyClient.startGuildRosterScan();
+    // Local dev only: runs in the background; the screen polls the scan state.
+    startRosterScan(mplusGuildConfig()).catch((err) => console.error('[guildRoster] scan failed:', err));
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
+// The raid/party group the test addon last captured (/gtloottest raid, or automatically when the
+// group changes): M+ Comp's "Your raid group" splits it into groups. Test addon only, so test builds only.
+ipcMain.handle('testTools:raidGroup', async () => {
+  if (!isTestModeBuild) return null;
+  return getAddonRaidGroup();
+});
+
+// Gear Upgrades (test builds): the raid gear upgrade analysis. The pipeline (Warcraft Logs ingest, Armory,
+// SimulationCraft) runs from a repo checkout that has the .env credentials and SimC -- a packaged install has
+// neither, so there it just reports "not available on this PC". The Refresh button starts the same script the
+// 5 AM scheduled task runs, as a detached child process (never in-process: sims take minutes to hours).
+// Read-only against external services; writes only under the checkout's reports/gear-upgrades and .cache.
+function gearAnalysisRoot() {
+  if (process.env.GEAR_ANALYSIS_ROOT) return process.env.GEAR_ANALYSIS_ROOT;
+  return app.isPackaged ? null : path.join(__dirname, '..');
+}
+ipcMain.handle('testTools:gearUpgrades', async (_event, action) => {
+  if (!isTestModeBuild) return null;
+  const root = gearAnalysisRoot();
+  const refresh = require('./dataSources/gearAnalysis/refreshRunner.cjs');
+  if (!root || !fs.existsSync(path.join(root, 'scripts', 'gear-analysis-refresh.cjs'))) {
+    return { available: false, reason: 'The gear analysis runs from the repository checkout on the maintainer PC. This install has no pipeline, credentials or SimulationCraft.' };
+  }
+  const p = refresh.paths(root);
+  if (action === 'start') {
+    if (refresh.lockState(root).held) return { available: true, started: false, reason: 'A refresh is already running.' };
+    const child = require('node:child_process').spawn(process.execPath, ['scripts/gear-analysis-refresh.cjs', '--trigger=button'], {
+      cwd: root, detached: true, stdio: 'ignore', windowsHide: true, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+    });
+    child.unref();
+    return { available: true, started: true };
+  }
+  const reportFile = path.join(p.out, 'gear-upgrade-report.json');
+  const history = refresh.readJson(p.history, []);
+  return {
+    available: true,
+    report: action === 'status' ? undefined : refresh.readJson(reportFile, null),
+    reportUpdatedAt: fs.existsSync(reportFile) ? fs.statSync(reportFile).mtimeMs : null,
+    status: refresh.readJson(p.status, null),
+    running: refresh.lockState(root).held,
+    timing: refresh.summarizeHistory(history),
+    schedule: { daily: '05:00', note: 'Windows scheduled task on the maintainer PC; the PC must be on, or it runs at the next start.' },
+  };
 });
 
 // The in-game calendar the test addon saved (/gtloottest calendar, or automatically at login):
@@ -260,9 +348,15 @@ ipcMain.handle('nightSnapshot:fetch', async (_event, code) => fetchNightSnapshot
 ipcMain.handle('warcraftlogs:openReport', async (_event, code) => {
   if (typeof code === 'string' && /^[A-Za-z0-9]+$/.test(code)) shell.openExternal(`https://www.warcraftlogs.com/reports/${code}`);
 });
-ipcMain.handle('update:check', async () => checkForUpdate(app.getVersion()));
+// The public manifest and /update/download are the REAL app's release -- its installer has the real appId, so running it from the
+// Test build installs over the regular Guild Tools (found 2026-09-27). Test builds check the Test downloads page instead.
+function checkForAnyUpdate() {
+  const { testMode, buildId } = getProxyConfig();
+  return testMode ? checkForTestUpdate(buildId) : checkForUpdate(app.getVersion());
+}
+ipcMain.handle('update:check', async () => checkForAnyUpdate());
 ipcMain.handle('update:openReleasePage', async (_event, url) => {
-  if (typeof url === 'string' && url.startsWith('https://github.com/')) shell.openExternal(url);
+  if (typeof url === 'string' && (url.startsWith('https://github.com/') || url === getTestPage().url)) shell.openExternal(url);
 });
 
 // One-click update: the proxy holds the only credential (GITHUB_TOKEN) that can read a
@@ -272,17 +366,20 @@ ipcMain.handle('update:openReleasePage', async (_event, url) => {
 // installer's overwrite of this app's own files doesn't conflict with it still running --
 // the same close-then-install sequence used for every manual release this session.
 ipcMain.handle('update:downloadAndInstall', async () => {
-  const { baseUrl, apiKey } = getProxyConfig();
-  if (!baseUrl || !apiKey) throw new Error('Update download requires the API proxy to be configured.');
+  const { baseUrl, apiKey, testMode } = getProxyConfig();
+  if (!testMode && (!baseUrl || !apiKey)) throw new Error('Update download requires the API proxy to be configured.');
 
   // Re-check the manifest right before downloading (rather than trusting a value the
   // renderer might pass in) to get the expected hash -- the manifest itself comes from
   // gist.githubusercontent.com over HTTPS, so this is a real, independently-sourced
   // integrity check on the installer the proxy hands back, not just a formality.
-  const manifest = await checkForUpdate(app.getVersion());
+  // A Test build re-checks the Test page instead and downloads its own installer straight from there, with the page's service token.
+  const manifest = await checkForAnyUpdate();
   if (!manifest?.sha256) throw new Error('Could not verify this update -- no checksum is published for it yet. Try again shortly, or download it manually from the release page.');
 
-  const res = await fetch(`${baseUrl}/update/download`, { headers: { 'X-Proxy-Key': apiKey } });
+  const res = testMode
+    ? await fetch(manifest.installerUrl, { headers: getTestPage().headers, redirect: 'error' })
+    : await fetch(`${baseUrl}/update/download`, { headers: { 'X-Proxy-Key': apiKey } });
   if (!res.ok) throw new Error(`Update download failed: ${res.status} ${res.statusText}`);
 
   const buffer = Buffer.from(await res.arrayBuffer());
@@ -296,7 +393,7 @@ ipcMain.handle('update:downloadAndInstall', async () => {
   // time to actually complete rather than racing app.quit().
   track('update_downloaded', null);
 
-  const dest = path.join(app.getPath('temp'), 'Guild-Tools-Setup-latest.exe');
+  const dest = path.join(app.getPath('temp'), testMode ? 'Guild-Tools-TEST-Setup-latest.exe' : 'Guild-Tools-Setup-latest.exe');
   fs.writeFileSync(dest, buffer);
 
   const openErr = await shell.openPath(dest);

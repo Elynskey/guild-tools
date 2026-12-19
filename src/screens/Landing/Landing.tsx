@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
+import { PageIntro } from '../../shared/PageIntro';
 import { Icon } from '../../design-system/Icon';
 import { useTestMode } from '../../shared/useTestMode';
 import { DeveloperTag } from '../../testTools/DeveloperBanner';
@@ -77,6 +77,13 @@ const CARDS: NavCardDef[] = [
     testOnly: true,
   },
   {
+    to: '/test-tools/guild-roster',
+    icon: 'users',
+    title: 'Guild Roster',
+    description: 'Everyone in the guild from Blizzard, with joins, leaves and rank changes. Mains are never hidden; only inactive alts are.',
+    testOnly: true,
+  },
+  {
     to: '/test-tools/loot-monitor',
     icon: 'radar',
     title: 'Loot Logger Monitor',
@@ -91,61 +98,15 @@ const CARDS: NavCardDef[] = [
   },
 ];
 
-interface LandingProps {
-  displayName: string | null;
-  signOut: () => void;
-}
-
-export function Landing({ displayName, signOut }: LandingProps) {
+export function Landing() {
   const testMode = useTestMode();
   const cards = CARDS.filter((c) => !c.testOnly);
   const testCards = testMode ? CARDS.filter((c) => c.testOnly) : [];
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--surface-page)',
-        fontFamily: 'var(--font-ui)',
-        color: 'var(--text-body)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 32,
-        gap: 40,
-      }}
-    >
-      {displayName && (
-        <div style={{ position: 'fixed', top: 16, right: 20, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-          {displayName}{' '}
-          <button
-            type="button"
-            onClick={signOut}
-            style={{ background: 'none', border: 0, padding: 0, marginLeft: 6, cursor: 'pointer', color: 'var(--text-gold)', font: 'inherit' }}
-          >
-            Sign out
-          </button>
-        </div>
-      )}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-        <Crest size={64} />
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-          <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-          <div
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'var(--text-display-m)',
-              fontWeight: 600,
-              letterSpacing: '.06em',
-              color: 'var(--text-strong)',
-            }}
-          >
-            Guild Tools
-          </div>
-        </div>
-      </div>
+    <div className="crd-page" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+      <PageIntro title="Guild tools" description="Pick a tool. The links across the top get you to the ones used every week." />
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20, width: '100%', maxWidth: 760 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
         {cards.map((card) => (
           <Link
             key={card.to}
@@ -157,10 +118,9 @@ export function Landing({ displayName, signOut }: LandingProps) {
             <div
               style={{
                 marginTop: 14,
-                fontFamily: 'var(--font-display)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 'var(--text-title-l)',
                 fontWeight: 600,
-                letterSpacing: '.04em',
                 color: 'var(--text-strong)',
               }}
             >
@@ -172,7 +132,7 @@ export function Landing({ displayName, signOut }: LandingProps) {
       </div>
 
       {testCards.length > 0 && (
-        <div style={{ width: '100%', maxWidth: 760, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="crd-eyebrow" style={{ color: 'var(--text-gold)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <DeveloperTag />
             Test tools · only in Guild Tools (Test)
@@ -184,7 +144,7 @@ export function Landing({ displayName, signOut }: LandingProps) {
                   <Icon name={card.icon} size={28} style={{ color: 'var(--gold-300)' }} />
                   <DeveloperTag />
                 </div>
-                <div style={{ marginTop: 14, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>{card.title}</div>
+                <div style={{ marginTop: 14, fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)' }}>{card.title}</div>
                 <div style={{ marginTop: 6, fontSize: 'var(--text-body-s)', lineHeight: 1.5, color: 'var(--text-muted)' }}>{card.description}</div>
               </Link>
             ))}

@@ -17,7 +17,9 @@ export const SCREEN_LABELS: Record<string, string> = {
   '/raid-signups': 'Raid Signups',
   '/gotm': 'Guildie of the Month',
   '/analytics': 'Analytics',
+  '/test-tools/guild-roster': 'Guild Roster',
   '/test-tools/mplus-comp': 'M+ Comp',
+  '/test-tools/gear-upgrades': 'Gear Upgrades',
 };
 
 export function screenLabelFor(pathname: string): string {

@@ -14,6 +14,11 @@
 --   /gtloottest synctest             pretend another officer already synced (your sync button closes)
 --   /gtloottest flushtest            try ways to make WoW write WoWChatLog.txt now, without a reload
 --   /gtloottest calendar             read the next 14 days of calendar events and who's coming (saved for Guild Tools)
+--   /gtloottest raid                 capture who's in your raid/party now (also automatic when it changes), for M+ Comp
+--   /gtloottest roster               export the guild roster (ranks, public notes, last online) for Guild Roster
+--   /gtloottest capture [label]      save what this client says: build, difficulties, lockouts, loot method, journal raids/bosses, APIs
+--   /gtloottest character            save this character's gear, level and race under its whole name (Forever player lookup)
+--   /gtloottest raidgear             inspect everyone in range in your group and save their gear (Forever player lookup)
 --   /gtloottest help                 list every test command
 --
 -- This block runs after the whole copied addon, so it can use the file-level locals declared above
@@ -959,8 +964,10 @@ local function dropsProbe()
         enc.drops = #drops
         for j = 1, math.min(#drops, 3) do
           local sample = { drop = dropShape(drops[j]) }
-          if LH.GetSortedInfoForDrop and drops[j].lootListID then
-            local ok2, info = pcall(LH.GetSortedInfoForDrop, id, drops[j].lootListID)
+          -- lootListKey since game 12.1.7; lootListID before it.
+          local key = drops[j].lootListKey or drops[j].lootListID
+          if LH.GetSortedInfoForDrop and key then
+            local ok2, info = pcall(LH.GetSortedInfoForDrop, id, key)
             sample.infoOk = ok2
             if ok2 and type(info) == "table" then
               sample.info = dropShape(info)
@@ -1180,6 +1187,591 @@ local function calendarCommand()
   C_Timer.After(1, function() startCalendarScan(true) end)
 end
 
+-- Raid group: who's in the group you're in right now, so Guild Tools can sort them into M+ groups.
+-- Captured whenever the group changes (a few seconds after the last change) and on
+-- /gtloottest raid; saved to GuildToolsLootTestDB.raidGroup and read by the app after a /reload.
+local RAID_ROLES = { TANK = "tank", HEALER = "healer", DAMAGER = "dps" }
+local raidCapturePending = false
+
+local function captureRaidGroup(verbose)
+  local members = {}
+  if IsInRaid and IsInRaid() then
+    for i = 1, GetNumGroupMembers() do
+      local name, _, subgroup, level, className, _, _, online, _, _, _, combatRole = GetRaidRosterInfo(i)
+      if name then
+        members[#members + 1] = { name = name, className = className, level = level, subgroup = subgroup, online = online and true or false, role = RAID_ROLES[combatRole] }
+      end
+    end
+  elseif IsInGroup and IsInGroup() then
+    local units = { "player" }
+    for i = 1, GetNumGroupMembers() - 1 do units[#units + 1] = "party" .. i end
+    for _, unit in ipairs(units) do
+      local name = GetUnitName and GetUnitName(unit, true) or UnitName(unit)
+      if name then
+        local className = UnitClass(unit)
+        members[#members + 1] = { name = name, className = className, level = UnitLevel and UnitLevel(unit) or nil, subgroup = 1, online = UnitIsConnected == nil or UnitIsConnected(unit) and true or false, role = RAID_ROLES[UnitGroupRolesAssigned and UnitGroupRolesAssigned(unit) or "NONE"] }
+      end
+    end
+  end
+  if #members == 0 then
+    if verbose then announce("you're not in a group -- nothing to capture. (The last capture is kept.)") end
+    return
+  end
+  GuildToolsLootTestDB.raidGroup = { capturedAt = time(), inRaid = (IsInRaid and IsInRaid()) and true or false, members = members }
+  if verbose then
+    local offline = 0
+    for _, m in ipairs(members) do
+      if not m.online then offline = offline + 1 end
+    end
+    announce("captured your " .. ((IsInRaid and IsInRaid()) and "raid" or "party") .. ": " .. #members .. " players" .. (offline > 0 and (" (" .. offline .. " offline)") or "") .. ". /reload (or /gtloottest sync) so Guild Tools sees it, then pick \"Your raid group\" in M+ Comp.")
+  end
+end
+
+do
+  local raidFrame = CreateFrame("Frame")
+  raidFrame:RegisterEvent("GROUP_ROSTER_UPDATE")
+  raidFrame:SetScript("OnEvent", function()
+    -- Joins and leaves come in bursts; capture once, a few seconds after the last one.
+    if raidCapturePending then return end
+    raidCapturePending = true
+    C_Timer.After(3, function()
+      raidCapturePending = false
+      captureRaidGroup(false)
+    end)
+  end)
+end
+
+-- Guild Roster export: every guild member's name-realm, rank, level, class, public note, online flag and
+-- last-online, saved to GuildToolsLootTestDB.rosterExport for the Guild Roster screen's "Import from addon"
+-- (electron/dataSources/guildRosterImport.cjs). Only the latest export is kept.
+--
+-- Officer notes are never read: GetGuildRosterInfo's 8th return is the officer note, so only its first 7
+-- returns are kept (the public note is the 7th) and isOnline / class come from select(9, ...) and
+-- select(11, ...), which start past it. Main/alt information lives in the public note.
+--
+-- API names checked against warcraft.wiki.gg for 12.1.5 (2026-09-28): C_GuildInfo.GuildRoster (replaced
+-- GuildRoster() in 8.2.0; ignores calls within 10 s of the last one), GetNumGuildMembers (2 returns since
+-- 10.2.0), GetGuildRosterInfo, GetGuildRosterLastOnline (nil while online), GUILD_ROSTER_UPDATE, IsInGuild,
+-- UnitFullName. SetGuildRosterShowOffline is deliberately not used: it no longer does anything.
+local rosterExportCommand
+do
+  -- If the 10 s throttle swallows the request, no GUILD_ROSTER_UPDATE comes; the roster the client already
+  -- has is still current, so export that after this long.
+  local ROSTER_FALLBACK_SECONDS = 5
+  local rosterFrame = CreateFrame("Frame")
+  local rosterPending = false
+  local rosterRequest = 0
+
+  local function exporterName()
+    local name, realm = UnitFullName("player")
+    if realm and realm ~= "" then return name .. "-" .. realm end
+    return name
+  end
+
+  local function writeRosterExport()
+    local numTotal, numOnline = GetNumGuildMembers()
+    if not numTotal or numTotal == 0 then return false end
+    rosterPending = false
+    rosterFrame:UnregisterEvent("GUILD_ROSTER_UPDATE")
+    local members = {}
+    for i = 1, numTotal do
+      local name, rankName, rankIndex, level, classDisplayName, _, publicNote = GetGuildRosterInfo(i)
+      if name then
+        local isOnline = select(9, GetGuildRosterInfo(i))
+        local classFile = select(11, GetGuildRosterInfo(i))
+        local entry = {
+          name = name, -- "Name-Realm"
+          rankIndex = rankIndex,
+          rankName = rankName,
+          level = level,
+          class = classFile,
+          classDisplayName = classDisplayName,
+          publicNote = publicNote or "",
+          online = isOnline and true or false,
+        }
+        if not isOnline then
+          local years, months, days, hours = GetGuildRosterLastOnline(i)
+          entry.lastOnline = { years = years or 0, months = months or 0, days = days or 0, hours = hours or 0 }
+        end
+        members[#members + 1] = entry
+      end
+    end
+    GuildToolsLootTestDB.rosterExport = {
+      version = 1,
+      exportedAt = time(),
+      exportedBy = exporterName(),
+      numTotal = numTotal,
+      numOnline = numOnline,
+      members = members,
+    }
+    announce(string.format("exported %d of %d guild members. /reload (or /gtloottest sync) so Guild Tools sees it, then press \"Import from addon\" on Guild Roster.", #members, numTotal))
+    return true
+  end
+
+  rosterFrame:SetScript("OnEvent", function(_, event)
+    if event == "GUILD_ROSTER_UPDATE" and rosterPending then writeRosterExport() end
+  end)
+
+  rosterExportCommand = function()
+    if not IsInGuild() then
+      announce("you're not in a guild -- nothing to export.")
+      return
+    end
+    rosterPending = true
+    rosterRequest = rosterRequest + 1
+    local thisRequest = rosterRequest
+    rosterFrame:RegisterEvent("GUILD_ROSTER_UPDATE")
+    C_GuildInfo.GuildRoster()
+    announce("asking the server for the guild roster...")
+    C_Timer.After(ROSTER_FALLBACK_SECONDS, function()
+      if rosterPending and thisRequest == rosterRequest and not writeRosterExport() then
+        rosterPending = false
+        rosterFrame:UnregisterEvent("GUILD_ROSTER_UPDATE")
+        announce("the guild roster didn't load. Open the guild window once, then try /gtloottest roster again.")
+      end
+    end)
+  end
+end
+
+-- /gtloottest capture [label]: save what this client says about itself -- build and interface number, where you are and
+-- how the game names that place, every difficulty id it knows, lockouts, loot method, the Encounter Journal's raids with their
+-- bosses (and, for the newest tier, each boss's loot), which APIs exist, and your guild and group. Built for new content and
+-- new clients (WoW: Forever) where the real names and ids are not published anywhere yet. Saved to
+-- GuildToolsLootTestDB.gameCaptures (latest 6), which Claude reads from SavedVariables\GuildToolsLootTest.lua after a /reload.
+-- Every section is captured on its own: one API that throws is recorded as an error for that section and nothing else is lost.
+-- Only plain values are saved. Officer notes and chat are never read. The journal part moves the Encounter Journal's own
+-- selection (it has to select an instance to list its bosses); that is harmless and resets when you open the journal.
+local GAME_CAPTURE_KEEP = 6
+local GAME_CAPTURE_LOOT_PER_BOSS = 60
+local GAME_CAPTURE_MAX_LIST = 200
+-- The raids WoW: Forever opens on 2026-12-09 (Blizzard's raid overview). Their loot is listed whichever tier the journal files them
+-- under, since on a client that shares the retail journal they may not be in the newest tier. Matched case-insensitively by name.
+local GAME_CAPTURE_LOOT_RAID_NAMES = { "barrow deeps", "hyjal summit", "onyxia" }
+local function wantsRaidLoot(name)
+  local lower = tostring(name or ""):lower()
+  for _, wanted in ipairs(GAME_CAPTURE_LOOT_RAID_NAMES) do
+    if lower:find(wanted, 1, true) then return true end
+  end
+  return false
+end
+
+local function resolveGlobalPath(path)
+  local v = _G
+  for part in path:gmatch("[^.]+") do
+    if type(v) ~= "table" then return nil end
+    v = v[part]
+  end
+  return v
+end
+
+local GAME_CAPTURE_API_NAMES = {
+  "C_LootHistory", "C_LootHistory.GetItem", "C_Item.GetItemInfoInstant", "C_Item.GetItemInfo", "GetItemInfoInstant", "GetItemInfo",
+  "C_EncounterJournal", "C_EncounterJournal.GetLootInfoByIndex", "EJ_GetInstanceByIndex", "EJ_GetEncounterInfoByIndex",
+  "C_PartyInfo.GetLootMethod", "GetLootMethod", "GetLootThreshold", "RequestRaidInfo", "GetSavedInstanceInfo",
+  "C_GuildInfo.GuildRoster", "GetGuildRosterInfo", "C_Calendar", "C_ToyBox.GetToyInfo", "C_ChatInfo.IsLoggingChat", "LoggingChat",
+  "LoggingCombat", "C_Map.GetBestMapForUnit", "GetRaidRosterInfo", "UnitGroupRolesAssigned", "C_Container", "GetDifficultyInfo",
+  "GetLegacyRaidDifficultyID", "C_PlayerInfo", "COMBAT_LOG_MESSAGE",
+}
+
+local function captureSectionClient()
+  local version, build, buildDate, interface = GetBuildInfo()
+  local name, realm = UnitFullName("player")
+  local _, classFile = UnitClass("player")
+  return {
+    version = version, build = build, buildDate = buildDate, interface = interface,
+    locale = GetLocale and GetLocale() or nil, projectId = WOW_PROJECT_ID,
+    name = name, realm = (realm and realm ~= "") and realm or (GetRealmName and GetRealmName() or nil),
+    -- The same facts, unmixed: on WoW: Forever there are no realms, a character is "First Last", and UnitFullName's second value is
+    -- the last name, not a realm. The real ruleset/realm string is what GetRealmName reports.
+    unitName = UnitName("player"), fullNameSecondPart = realm, displayName = GetUnitName and GetUnitName("player", true) or nil,
+    realmName = GetRealmName and GetRealmName() or nil, normalizedRealm = GetNormalizedRealmName and GetNormalizedRealmName() or nil,
+    class = classFile, race = (UnitRace("player")), level = UnitLevel("player"), faction = (UnitFactionGroup("player")),
+  }
+end
+
+local function captureSectionLocation()
+  local inInstance, instanceType = IsInInstance()
+  local name, itype, difficultyID, difficultyName, maxPlayers, dynamicDifficulty, isDynamic, instanceID, instanceGroupSize, lfgDungeonID = GetInstanceInfo()
+  local out = {
+    inInstance = inInstance and true or false, instanceType = instanceType, name = name, type = itype,
+    difficultyID = difficultyID, difficultyName = difficultyName, maxPlayers = maxPlayers, dynamicDifficulty = dynamicDifficulty,
+    isDynamic = isDynamic, instanceID = instanceID, instanceGroupSize = instanceGroupSize, lfgDungeonID = lfgDungeonID,
+    zone = GetZoneText and GetZoneText() or nil, realZone = GetRealZoneText and GetRealZoneText() or nil,
+  }
+  if C_Map and C_Map.GetBestMapForUnit then out.mapID = C_Map.GetBestMapForUnit("player") end
+  return out
+end
+
+local function captureSectionDifficulties()
+  local out = {}
+  if not GetDifficultyInfo then return out end
+  for id = 1, 300 do
+    local name, groupType, isHeroic, isChallengeMode, displayHeroic, displayMythic, toggleDifficultyID = GetDifficultyInfo(id)
+    if name then
+      out[tostring(id)] = { name = name, groupType = groupType, isHeroic = isHeroic, isChallengeMode = isChallengeMode, displayHeroic = displayHeroic, displayMythic = displayMythic, toggleDifficultyID = toggleDifficultyID }
+    end
+  end
+  return out
+end
+
+local function captureSectionSettings()
+  return {
+    dungeon = GetDungeonDifficultyID and GetDungeonDifficultyID() or nil,
+    raid = GetRaidDifficultyID and GetRaidDifficultyID() or nil,
+    legacyRaid = GetLegacyRaidDifficultyID and GetLegacyRaidDifficultyID() or nil,
+  }
+end
+
+local function captureSectionLockouts()
+  -- RequestRaidInfo asks the server; the answer lands a moment later, so a second capture can show more than the first.
+  if RequestRaidInfo then RequestRaidInfo() end
+  local out = { instances = {} }
+  for i = 1, (GetNumSavedInstances and GetNumSavedInstances() or 0) do
+    local name, id, reset, difficulty, locked, extended, _, isRaid, maxPlayers, difficultyName, numEncounters, encounterProgress = GetSavedInstanceInfo(i)
+    local entry = { name = name, id = id, reset = reset, difficulty = difficulty, locked = locked, extended = extended, isRaid = isRaid, maxPlayers = maxPlayers, difficultyName = difficultyName, numEncounters = numEncounters, encounterProgress = encounterProgress, encounters = {} }
+    if GetSavedInstanceEncounterInfo then
+      for j = 1, (numEncounters or 0) do
+        local bossName, _, isKilled = GetSavedInstanceEncounterInfo(i, j)
+        entry.encounters[#entry.encounters + 1] = { name = bossName, killed = isKilled and true or false }
+      end
+    end
+    out.instances[#out.instances + 1] = entry
+  end
+  out.worldBosses = GetNumSavedWorldBosses and GetNumSavedWorldBosses() or nil
+  return out
+end
+
+local function captureSectionLoot()
+  local method
+  if C_PartyInfo and C_PartyInfo.GetLootMethod then method = C_PartyInfo.GetLootMethod()
+  elseif GetLootMethod then method = (GetLootMethod()) end
+  return {
+    method = method, threshold = GetLootThreshold and GetLootThreshold() or nil,
+    inGroup = IsInGroup and IsInGroup() and true or false, inRaid = IsInRaid and IsInRaid() and true or false,
+    groupSize = GetNumGroupMembers and GetNumGroupMembers() or nil,
+  }
+end
+
+local function captureSectionJournal()
+  local out = { raids = {}, dungeons = {} }
+  if not (EJ_GetNumTiers and EJ_SelectTier and EJ_GetInstanceByIndex) then return out end
+  local tiers = EJ_GetNumTiers()
+  for tier = 1, tiers do
+    EJ_SelectTier(tier)
+    local newest = tier == tiers
+    for _, isRaid in ipairs({ true, false }) do
+      if isRaid or newest then
+        for idx = 1, GAME_CAPTURE_MAX_LIST do
+          local instanceID, name = EJ_GetInstanceByIndex(idx, isRaid)
+          if not instanceID then break end
+          if not isRaid then
+            out.dungeons[#out.dungeons + 1] = { id = instanceID, name = name, tier = tier }
+          else
+            local raid = { id = instanceID, name = name, tier = tier, encounters = {} }
+            if EJ_SelectInstance and EJ_GetEncounterInfoByIndex then
+              EJ_SelectInstance(instanceID)
+              for j = 1, GAME_CAPTURE_MAX_LIST do
+                local bossName, _, encounterID = EJ_GetEncounterInfoByIndex(j)
+                if not bossName then break end
+                local boss = { id = encounterID, name = bossName }
+                if (newest or wantsRaidLoot(name)) and EJ_SelectEncounter and EJ_GetNumLoot and C_EncounterJournal and C_EncounterJournal.GetLootInfoByIndex then
+                  EJ_SelectEncounter(encounterID)
+                  boss.loot = {}
+                  for k = 1, math.min(EJ_GetNumLoot() or 0, GAME_CAPTURE_LOOT_PER_BOSS) do
+                    local info = C_EncounterJournal.GetLootInfoByIndex(k)
+                    if info then boss.loot[#boss.loot + 1] = { itemID = info.itemID, name = info.name, slot = info.slot, armorType = info.armorType } end
+                  end
+                end
+                raid.encounters[#raid.encounters + 1] = boss
+              end
+            end
+            out.raids[#out.raids + 1] = raid
+          end
+        end
+      end
+    end
+  end
+  return out
+end
+
+local function captureSectionApi()
+  local out = {}
+  for _, path in ipairs(GAME_CAPTURE_API_NAMES) do out[path] = resolveGlobalPath(path) ~= nil end
+  return out
+end
+
+local function captureSectionGuild()
+  if not (IsInGuild and IsInGuild()) then return { inGuild = false } end
+  local name, rankName, rankIndex, realm = GetGuildInfo("player")
+  return { inGuild = true, name = name, rankName = rankName, rankIndex = rankIndex, realm = realm }
+end
+
+local function captureSectionGroup()
+  local out = { size = GetNumGroupMembers and GetNumGroupMembers() or nil, members = {} }
+  if IsInRaid and IsInRaid() and GetRaidRosterInfo then
+    for i = 1, math.min(out.size or 0, 40) do
+      local name, _, subgroup, level, _, classFile = GetRaidRosterInfo(i)
+      if name then out.members[#out.members + 1] = { name = name, subgroup = subgroup, level = level, class = classFile } end
+    end
+  elseif IsInGroup and IsInGroup() then
+    for _, unit in ipairs({ "player", "party1", "party2", "party3", "party4" }) do
+      if UnitExists and UnitExists(unit) then
+        local _, classFile = UnitClass(unit)
+        out.members[#out.members + 1] = { name = GetUnitName and GetUnitName(unit, true) or UnitName(unit), class = classFile, level = UnitLevel(unit), role = UnitGroupRolesAssigned and UnitGroupRolesAssigned(unit) or nil }
+      end
+    end
+  end
+  return out
+end
+
+local GAME_CAPTURE_SECTIONS = {
+  { "client", captureSectionClient }, { "location", captureSectionLocation }, { "difficulties", captureSectionDifficulties },
+  { "settings", captureSectionSettings }, { "lockouts", captureSectionLockouts }, { "loot", captureSectionLoot },
+  { "journal", captureSectionJournal }, { "api", captureSectionApi }, { "guild", captureSectionGuild }, { "group", captureSectionGroup },
+}
+
+-- Keeps only strings, numbers, booleans and tables of those, so nothing odd (a function, a frame) ever reaches SavedVariables.
+local function plainCopy(v, depth)
+  local tv = type(v)
+  if tv == "string" or tv == "number" or tv == "boolean" then return v end
+  if tv ~= "table" or (depth or 0) > 8 then return nil end
+  local out = {}
+  for k, x in pairs(v) do
+    local tk = type(k)
+    if tk == "string" or tk == "number" then out[k] = plainCopy(x, (depth or 0) + 1) end
+  end
+  return out
+end
+
+local function captureGameData(msg)
+  local label = (msg or ""):match("^%s*%S+%s*(.-)%s*$") or ""
+  local capture = { at = time(), sections = 0, errors = 0 }
+  for _, section in ipairs(GAME_CAPTURE_SECTIONS) do
+    local ok, result = pcall(section[2])
+    capture.sections = capture.sections + 1
+    if ok then
+      capture[section[1]] = plainCopy(result)
+    else
+      capture.errors = capture.errors + 1
+      capture[section[1]] = "error: " .. tostring(result)
+    end
+  end
+  if label == "" then
+    local loc = type(capture.location) == "table" and capture.location or {}
+    label = tostring(loc.name or loc.zone or "somewhere") .. " d" .. tostring(loc.difficultyID or "?")
+  end
+  capture.label = label
+  GuildToolsLootTestDB.gameCaptures = GuildToolsLootTestDB.gameCaptures or {}
+  local list = GuildToolsLootTestDB.gameCaptures
+  list[#list + 1] = capture
+  while #list > GAME_CAPTURE_KEEP do table.remove(list, 1) end
+  announce(string.format("captured %d sections as \"%s\" (%d error%s). /reload to write it to disk, then tell Claude. Lockouts can fill in a moment after the first capture -- run it twice if they look empty.", capture.sections, label, capture.errors, capture.errors == 1 and "" or "s"))
+end
+
+-- /gtloottest character: save this character's own gear, level, race and guild under its whole name, for the Forever player lookup
+-- (scripts/forever-lookup.cjs reads GuildToolsLootTestDB.characterExports). On WoW: Forever there are no realms: a character is a unique
+-- two-word name and UnitFullName hands back the two words as name and "realm", so the key is "First Last"; on retail it is Name-Realm.
+-- Only the character you are logged in as can be read this way; /gtloottest raidgear inspects other people in the raid.
+-- Slots that hold nothing are skipped, the cosmetic shirt and tabard are not saved, and a missing item-level API leaves ilvl empty.
+local CHARACTER_SLOTS = {
+  head = 1, neck = 2, shoulder = 3, chest = 5, waist = 6, legs = 7, feet = 8, wrist = 9, hands = 10,
+  finger1 = 11, finger2 = 12, trinket1 = 13, trinket2 = 14, back = 15, mainhand = 16, offhand = 17, ranged = 18,
+}
+
+local function unitFullCharacterName(unit)
+  local name, second = UnitFullName(unit)
+  if not name then return nil end
+  if second and second ~= "" then
+    return name .. (isForeverClient() and " " or "-") .. second
+  end
+  return name
+end
+
+local function readEquippedItem(unit, slotId)
+  local link = GetInventoryItemLink(unit, slotId)
+  if not link then return nil end
+  local itemId, enchant, gem1, gem2, gem3, gem4 = link:match("item:(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*)")
+  itemId = tonumber(itemId)
+  if not itemId then return nil end
+  local gems = {}
+  for _, g in ipairs({ gem1, gem2, gem3, gem4 }) do
+    if g and g ~= "" and tonumber(g) and tonumber(g) > 0 then gems[#gems + 1] = tonumber(g) end
+  end
+  local ilvl
+  local detailed = (C_Item and C_Item.GetDetailedItemLevelInfo) or GetDetailedItemLevelInfo
+  if detailed then
+    local ok, value = pcall(detailed, link)
+    if ok and type(value) == "number" then ilvl = value end
+  end
+  local enchantId = tonumber(enchant)
+  return {
+    itemId = itemId, name = link:match("%[(.-)%]"), ilvl = ilvl,
+    enchantId = (enchantId and enchantId > 0) and enchantId or nil, gemIds = gems, link = link,
+  }
+end
+
+--- Reads the gear a unit is wearing as { slotName = item }. Used for yourself here and for inspected raid members later.
+local function readEquipment(unit)
+  local items, count = {}, 0
+  for slotName, slotId in pairs(CHARACTER_SLOTS) do
+    local item = readEquippedItem(unit, slotId)
+    if item then items[slotName] = item; count = count + 1 end
+  end
+  return items, count
+end
+
+-- Items a raid needs every player to carry. Onyxia's Lair needs the Drakefire Amulet in each raider's bags (Blizzard's raid overview,
+-- 2026-11-07); the others have attunement too, so add their item names here when they are known. The export records what it checked and
+-- whether it could look at all, so "does not have it" is never confused with "could not scan".
+local ATTUNEMENT_ITEM_NAMES = { "Drakefire Amulet" }
+
+local function scanAttunement()
+  local out = { scanned = false, checked = {}, found = {} }
+  for _, wanted in ipairs(ATTUNEMENT_ITEM_NAMES) do out.checked[#out.checked + 1] = wanted end
+  if not (C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo) then return out end
+  out.scanned = true
+  for bag = 0, (NUM_BAG_SLOTS or 4) + 1 do -- the backpack, the bag slots, and the reagent bag
+    for slot = 1, (C_Container.GetContainerNumSlots(bag) or 0) do
+      local info = C_Container.GetContainerItemInfo(bag, slot)
+      local name = info and ((info.hyperlink and info.hyperlink:match("%[(.-)%]")) or info.itemName)
+      if name then
+        for _, wanted in ipairs(ATTUNEMENT_ITEM_NAMES) do
+          if name:lower() == wanted:lower() then
+            local entry = out.found[wanted] or { itemId = info.itemID, count = 0 }
+            entry.count = entry.count + (info.stackCount or 1)
+            out.found[wanted] = entry
+          end
+        end
+      end
+    end
+  end
+  return out
+end
+
+local function characterExportCommand()
+  local key = unitFullCharacterName("player")
+  if not key then
+    announce("could not read this character's name -- nothing saved.")
+    return
+  end
+  local items, count = readEquipment("player")
+  local specName
+  if GetSpecialization and GetSpecializationInfo then
+    local okSpec, index = pcall(GetSpecialization)
+    if okSpec and index then
+      local okInfo, _, name = pcall(GetSpecializationInfo, index)
+      if okInfo then specName = name end
+    end
+  end
+  local _, classFile = UnitClass("player")
+  local guildName = IsInGuild and IsInGuild() and (GetGuildInfo("player")) or nil
+  local attunement = scanAttunement()
+  GuildToolsLootTestDB.characterExports = GuildToolsLootTestDB.characterExports or {}
+  GuildToolsLootTestDB.characterExports[key] = {
+    name = key, level = UnitLevel("player"), class = classFile, race = (UnitRace("player")), spec = specName,
+    guild = guildName, at = time(), averageItemLevel = GetAverageItemLevel and (GetAverageItemLevel()) or nil, items = items, attunement = attunement,
+  }
+  local attuneText = ""
+  for _, wanted in ipairs(attunement.checked) do
+    attuneText = attuneText .. string.format(" %s: %s.", wanted, not attunement.scanned and "could not check the bags" or attunement.found[wanted] and "in your bags" or "NOT in your bags")
+  end
+  announce(string.format("saved %s: %d items, level %s.%s /reload to write it to disk; then Claude can look this character up.", key, count, tostring(UnitLevel("player")), attuneText))
+end
+
+-- /gtloottest raidgear: save the gear of everyone in your party or raid who is in inspect range, for the Forever player lookup. Inspects
+-- one person at a time (NotifyInspect, then INSPECT_READY, then ClearInspectPlayer), gives each 4 seconds to answer, and records plainly who
+-- it could not read and why (offline, out of range, cannot be inspected, no response). You are read directly. Saved to
+-- GuildToolsLootTestDB.raidGear (latest 6 snapshots). Inspect range is about 28 yards, so run it with the group gathered. Whether Forever
+-- answers inspects the way retail does is not confirmed: the first real group run is the test.
+local RAIDGEAR_KEEP = 6
+local RAIDGEAR_TIMEOUT_SECONDS = 4
+local raidGearJob = nil
+local raidGearFrame = CreateFrame("Frame")
+
+local function raidGearSkip(job, name, reason)
+  job.skipped[#job.skipped + 1] = { name = name, reason = reason }
+end
+
+local function raidGearFinish(job)
+  raidGearJob = nil
+  raidGearFrame:UnregisterEvent("INSPECT_READY")
+  GuildToolsLootTestDB.raidGear = GuildToolsLootTestDB.raidGear or {}
+  local list = GuildToolsLootTestDB.raidGear
+  list[#list + 1] = { at = time(), by = job.by, members = job.members, skipped = job.skipped }
+  while #list > RAIDGEAR_KEEP do table.remove(list, 1) end
+  local why = {}
+  for _, sk in ipairs(job.skipped) do why[sk.reason] = (why[sk.reason] or 0) + 1 end
+  local parts = {}
+  for reason, count in pairs(why) do parts[#parts + 1] = count .. " " .. reason end
+  table.sort(parts)
+  announce(string.format("read the gear of %d of %d in your group, %d skipped%s. /reload to write it to disk; then Claude can look them up.",
+    #job.members, job.total, #job.skipped, #parts > 0 and (" (" .. table.concat(parts, ", ") .. ")") or ""))
+end
+
+local raidGearNext
+raidGearNext = function(job)
+  job.index = job.index + 1
+  local unit = job.units[job.index]
+  if not unit then return raidGearFinish(job) end
+  if not UnitExists(unit) or UnitIsUnit(unit, "player") then return raidGearNext(job) end
+  local name = unitFullCharacterName(unit)
+  if not name then return raidGearNext(job) end
+  if UnitIsConnected and not UnitIsConnected(unit) then raidGearSkip(job, name, "offline"); return raidGearNext(job) end
+  if CanInspect and not CanInspect(unit) then raidGearSkip(job, name, "cannot be inspected"); return raidGearNext(job) end
+  if CheckInteractDistance and not CheckInteractDistance(unit, 1) then raidGearSkip(job, name, "out of range"); return raidGearNext(job) end
+  local token = job.index
+  job.pending = { unit = unit, name = name, token = token }
+  NotifyInspect(unit)
+  C_Timer.After(RAIDGEAR_TIMEOUT_SECONDS, function()
+    if raidGearJob == job and job.pending and job.pending.token == token then
+      job.pending = nil
+      raidGearSkip(job, name, "no response")
+      if ClearInspectPlayer then ClearInspectPlayer() end
+      raidGearNext(job)
+    end
+  end)
+end
+
+raidGearFrame:SetScript("OnEvent", function(_, event, guid)
+  local job = raidGearJob
+  if event ~= "INSPECT_READY" or not job or not job.pending then return end
+  local pending = job.pending
+  local expected = UnitGUID and UnitGUID(pending.unit)
+  if guid and expected and expected ~= guid then return end -- someone else's inspect finished; keep waiting for ours
+  job.pending = nil
+  local items = readEquipment(pending.unit)
+  local _, classFile = UnitClass(pending.unit)
+  job.members[#job.members + 1] = { name = pending.name, level = UnitLevel(pending.unit), class = classFile, items = items }
+  if ClearInspectPlayer then ClearInspectPlayer() end
+  raidGearNext(job)
+end)
+
+local function raidGearCommand()
+  if raidGearJob then
+    announce("a raid gear snapshot is already running -- wait for it to finish.")
+    return
+  end
+  local by = unitFullCharacterName("player")
+  if not by then
+    announce("could not read this character's name -- nothing saved.")
+    return
+  end
+  local _, classFile = UnitClass("player")
+  local me = { name = by, level = UnitLevel("player"), class = classFile, items = (readEquipment("player")) }
+  local units = {}
+  local groupSize = GetNumGroupMembers and GetNumGroupMembers() or 0
+  if IsInRaid and IsInRaid() then
+    for i = 1, groupSize do units[#units + 1] = "raid" .. i end
+  elseif IsInGroup and IsInGroup() then
+    for i = 1, math.max(groupSize - 1, 0) do units[#units + 1] = "party" .. i end
+  end
+  local job = { by = by, members = { me }, skipped = {}, units = units, index = 0, total = math.max(groupSize, 1) }
+  raidGearJob = job
+  raidGearFrame:RegisterEvent("INSPECT_READY")
+  announce(#units > 0 and string.format("inspecting your group (%d people), one at a time...", #units) or "not in a group -- saving just your own gear.")
+  raidGearNext(job)
+end
+
 local function testHelp()
   announce("test commands (same names as the real /gtloot, plus more):")
   announce("  /gtloottest                             -- the window with buttons: stop or start logging, scan, restart chat logging")
@@ -1196,6 +1788,11 @@ local function testHelp()
   announce("  /gtloottest synctest                    -- pretend another officer synced: your sync button should close")
   announce("  /gtloottest flushtest                   -- try ways to make WoW write WoWChatLog.txt without a reload (four steps, ~65 s)")
   announce("  /gtloottest calendar                    -- read the next 14 days of calendar events and who's coming (saved for Guild Tools)")
+  announce("  /gtloottest raid                        -- capture who's in your raid/party now (also automatic when it changes), for M+ Comp")
+  announce("  /gtloottest roster                      -- export the guild roster (ranks, public notes, last online) for Guild Roster")
+  announce("  /gtloottest capture [label]             -- save what this client says: build, difficulties, lockouts, loot method, journal raids and bosses, APIs")
+  announce("  /gtloottest character                   -- save this character's gear, level and race under its whole name (for the Forever player lookup)")
+  announce("  /gtloottest raidgear                    -- inspect everyone in range in your group and save their gear (for the Forever player lookup)")
   announce("  /gtloottest help                        -- this list")
   announce("This test addon keeps its own data (GuildToolsLootTestDB) and never reaches the Guild Tools app.")
 end
@@ -1233,6 +1830,16 @@ SlashCmdList["GUILDTOOLSLOOTTEST"] = function(msg)
     showDrops()
   elseif arg == "calendar" then
     calendarCommand()
+  elseif arg == "raid" then
+    captureRaidGroup(true)
+  elseif arg == "roster" then
+    rosterExportCommand()
+  elseif arg == "capture" then
+    captureGameData(msg) -- the original text, so the label keeps its capitals
+  elseif arg == "character" then
+    characterExportCommand()
+  elseif arg == "raidgear" then
+    raidGearCommand()
   elseif arg == "help" then
     testHelp()
   else
@@ -1251,4 +1858,85 @@ do
     announceSyncNote()
     if not GuildToolsLootTestDB.checklistHidden then showChecklist() end
   end)
+end
+
+-- The /gtloottest window: the real addon's window (copied above), plus a button for every test
+-- command below its own three, so nothing here needs typing. Wraps the copied buildPanel -- this
+-- file is appended to the same chunk, so reassigning that local is what togglePanel calls.
+do
+  local TEST_BUTTON_W, TEST_BUTTON_H, TEST_ROW = 152, 24, 28
+  local testSections = {
+    { title = "M+ Comp", buttons = {
+      { "Capture raid group", function() captureRaidGroup(true) end },
+      { "Read calendar", function() calendarCommand() end },
+    } },
+    { title = "Guild Roster", buttons = {
+      { "Export guild roster", function() rosterExportCommand() end },
+    } },
+    { title = "Game data", buttons = {
+      { "Capture game data", function() captureGameData("capture") end },
+      { "Save my character", function() characterExportCommand() end },
+      { "Raid gear snapshot", function() raidGearCommand() end },
+    } },
+    { title = "Sync with Guild Tools", buttons = {
+      { "Sync now (/reload)", function() syncNow() end },
+      { "Sync test", function() syncPeerTest() end },
+    } },
+    { title = "Loot capture", buttons = {
+      { "Self-test", function() selfTest() end },
+      { "Last wins", function() showLast("") end },
+      { "Loot lines", function() showLootLines("") end },
+      { "Drops (loot history)", function() showDrops() end },
+    } },
+    { title = "Diagnostics", buttons = {
+      { "Checklist", function() checklistCommand("") end },
+      { "Debug info", function() showDebug() end },
+      { "tracking", nil }, -- filled in below: its label shows the current setting
+      { "Log mark", function() logMark() end },
+      { "Flush test", function() flushTest() end },
+      { "All commands", function() testHelp() end },
+    } },
+  }
+
+  local function trackingLabel()
+    return testTrackAll() and "Tracking: ALL content" or "Tracking: STRICT"
+  end
+
+  local copiedBuildPanel = buildPanel
+  buildPanel = function()
+    local f = copiedBuildPanel()
+    local y = -256
+    local heading = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    heading:SetPoint("TOP", f, "TOP", 0, y)
+    heading:SetText("|cff4cc9f0Test tools|r")
+    y = y - 20
+    f.testButtons = {}
+    for _, section in ipairs(testSections) do
+      local label = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+      label:SetPoint("TOPLEFT", f, "TOPLEFT", 20, y)
+      label:SetText(section.title)
+      y = y - 16
+      for i, def in ipairs(section.buttons) do
+        local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+        b:SetSize(TEST_BUTTON_W, TEST_BUTTON_H)
+        local col = (i - 1) % 2
+        b:SetPoint("TOPLEFT", f, "TOPLEFT", 16 + col * (TEST_BUTTON_W + 4), y)
+        if def[1] == "tracking" then
+          b:SetText(trackingLabel())
+          b:SetScript("OnClick", function(self)
+            setTracking(testTrackAll() and "strict" or "all")
+            self:SetText(trackingLabel())
+          end)
+        else
+          b:SetText(def[1])
+          b:SetScript("OnClick", def[2])
+        end
+        f.testButtons[#f.testButtons + 1] = b
+        if col == 1 or i == #section.buttons then y = y - TEST_ROW end
+      end
+      y = y - 4
+    end
+    f:SetSize(340, -y + 40)
+    return f
+  end
 end

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../../design-system/Icon';
 import { BossIcon } from '../../raid/BossIcon';
 import type { BossMechanics } from '../../raid/pullLogic';
+import { rowButton } from '../../design-system/rowButton';
 import { groupOccurrencesByRaider } from '../../raid/pullLogic';
 
 interface MechanicsSummaryProps {
@@ -84,7 +85,7 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
               }}
             >
               <BossIcon boss={g.boss} size={20} />
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.04em', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{g.boss}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{g.boss}</span>
             </div>
             {g.mechanics.map((m) => {
               const key = `${g.boss}::${m.ability}`;
@@ -92,11 +93,11 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
               return (
                 <div
                   key={m.ability}
-                  onClick={() => setExpandedKey(expanded ? null : key)}
+                  {...rowButton(() => setExpandedKey(expanded ? null : key), expanded)}
                   style={{ padding: '16px 24px', borderBottom: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>
                       {m.ability}
                     </span>
                     <div style={{ flex: 1 }} />
@@ -110,13 +111,13 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
                   {(m.what || m.fix) && (
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 14 }}>
                       <div>
-                        <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 4 }}>
+                        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', marginBottom: 4 }}>
                           What's happening
                         </div>
                         <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)', lineHeight: 1.5 }}>{m.what}</div>
                       </div>
                       <div>
-                        <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)', marginBottom: 4 }}>
+                        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', marginBottom: 4 }}>
                           How to fix it
                         </div>
                         <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-gold)', lineHeight: 1.5 }}>{m.fix}</div>

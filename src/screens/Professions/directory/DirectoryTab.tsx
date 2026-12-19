@@ -24,6 +24,7 @@ import { TableView } from './TableView';
 import { ByProfessionView } from './ByProfessionView';
 import { RosterDetailView } from './RosterDetailView';
 import { Pager } from './Pager';
+import { Segmented } from '../../../design-system/Segmented';
 import type { MemberProfessions } from '../../../professions/types';
 
 const PAGE_SIZE = 50;
@@ -196,7 +197,7 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
       </div>
 
       <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap', padding: '12px 14px', background: 'var(--surface-raised)', border: '1px solid var(--border-hairline)', borderRadius: 5 }}>
-        <div style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-faint)', paddingTop: 5, width: 78, flex: 'none' }}>Profession</div>
+        <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', paddingTop: 5, width: 78, flex: 'none' }}>Profession</div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', flex: 1 }}>
           {ALL_PROFESSIONS.map((p) => (
             <Tag key={p} selected={professions.includes(p)} onClick={() => toggleProfessionChip(p)}>
@@ -214,8 +215,8 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
 
       {recipeFilter && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 14px', border: '1px solid var(--border-strong)', borderRadius: 5, background: 'rgba(212,179,88,.07)' }}>
-          <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-gold)' }}>Recipe lookup</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', letterSpacing: '.03em', color: 'var(--text-strong)' }}>{recipeFilter}</span>
+          <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-gold)' }}>Recipe lookup</span>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', color: 'var(--text-strong)' }}>{recipeFilter}</span>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>{recipeFilterKnownCount} characters know it</span>
           <div style={{ marginLeft: 'auto' }}>
             <Button
@@ -243,25 +244,8 @@ export function DirectoryTab({ members, expansion, expansionOptions, onExpansion
             </span>
           )}
         </div>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 2, padding: 3, border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)' }}>
-          {VIEW_OPTIONS.map((v) => (
-            <div
-              key={v.key}
-              onClick={() => setView(v.key)}
-              style={{
-                padding: '6px 13px',
-                borderRadius: 3,
-                cursor: 'pointer',
-                fontSize: 'var(--text-label)',
-                letterSpacing: '.04em',
-                textTransform: 'uppercase',
-                background: view === v.key ? 'var(--action-secondary-hover)' : 'transparent',
-                color: view === v.key ? 'var(--text-gold)' : 'var(--text-muted)',
-              }}
-            >
-              {v.label}
-            </div>
-          ))}
+        <div style={{ marginLeft: 'auto' }}>
+          <Segmented label="View" options={VIEW_OPTIONS.map((v) => ({ value: v.key, label: v.label }))} value={view} onChange={(v) => setView(v as typeof view)} />
         </div>
       </div>
 

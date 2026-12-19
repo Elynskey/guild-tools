@@ -195,3 +195,28 @@ describe('normalizeCalendar', () => {
     expect(normalizeCalendar(null)).toBeNull();
   });
 });
+
+describe('normalizeRaidGroup', () => {
+  it('reads the captured group: names without realm, role, online', async () => {
+    const { normalizeRaidGroup } = await import('./lootLog.cjs');
+    const { readLuaVariable } = await import('./luaTableReader.cjs');
+    const saved = `GuildToolsLootTestDB = {
+      ["raidGroup"] = { ["capturedAt"] = 1790000000, ["inRaid"] = true, ["members"] = {
+        { ["name"] = "Narima", ["className"] = "Death Knight", ["role"] = "tank", ["online"] = true, ["subgroup"] = 1 },
+        { ["name"] = "Odarn-ArgentDawn", ["className"] = "Shaman", ["online"] = false, ["subgroup"] = 2 },
+      } },
+    }`;
+    const g = normalizeRaidGroup(readLuaVariable(saved, 'GuildToolsLootTestDB'));
+    expect(g.capturedAt).toBe(1790000000 * 1000);
+    expect(g.inRaid).toBe(true);
+    expect(g.members.map((m) => [m.name, m.fullName, m.role, m.online])).toEqual([
+      ['Narima', 'Narima', 'tank', true],
+      ['Odarn', 'Odarn-ArgentDawn', null, false],
+    ]);
+  });
+
+  it('is null before anything was captured', async () => {
+    const { normalizeRaidGroup } = await import('./lootLog.cjs');
+    expect(normalizeRaidGroup({})).toBeNull();
+  });
+});

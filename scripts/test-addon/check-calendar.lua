@@ -32,6 +32,7 @@ GetUnitName = function() return "Tester-ArgentDawn" end
 GetRealmName = function() return "Argent Dawn" end
 IsInRaid = function() return false end
 IsInGroup = function() return true end
+IsInGuild = function() return false end -- the roster export button then just says "not in a guild"
 C_Timer = { After = function(_, fn) fn() end }
 C_LootHistory = nil
 C_ToyBox = nil
@@ -43,6 +44,16 @@ IsInInstance = function() return env.inInstance, env.instanceType end
 GetInstanceInfo = function() return env.name, env.instanceType, env.difficultyID, "", 5, 0, false, 999 end
 local DIFFICULTY_NAMES = { [14] = "Normal", [15] = "Heroic", [16] = "Mythic", [17] = "Raid Finder", [23] = "Mythic", [208] = "Delves" }
 GetDifficultyInfo = function(id) return DIFFICULTY_NAMES[id] end
+-- what "Save my character" reads (it runs when every test button is pressed)
+GetInventoryItemLink = function() return nil end
+UnitExists = UnitExists or function() return false end
+UnitIsUnit = UnitIsUnit or function(x, y) return x == y end
+NotifyInspect = NotifyInspect or function() end
+ClearInspectPlayer = ClearInspectPlayer or function() end
+GetNumGroupMembers = GetNumGroupMembers or function() return 0 end
+UnitClass = UnitClass or function() return "Warrior", "WARRIOR" end
+UnitRace = UnitRace or function() return "Human", "Human" end
+UnitLevel = UnitLevel or function() return 60 end
 GetItemInfoInstant = function() return 25, "Weapon", "One-Handed Swords", "INVTYPE_WEAPON", 0, 2, 7 end
 GetItemInfo = function() return "Worn Shortsword", nil, 1, 1, 1, "Weapon", "Swords", 1, "INVTYPE_WEAPON" end
 INVTYPE_WEAPON = "One-Hand"
@@ -181,6 +192,70 @@ check("a late answer still fills in its own event", late and late.invites and #l
 check("an event that only answers on the retry gets its list", retry and retry.invites and #retry.invites == 2 and retry.note == nil, retry and tostring(retry.note))
 check("two events with the same title keep their own sign-ups", later and later.invites and later.invites[1].name == "Nightestrike")
 check("the retry opened the missed event a second time", calendar[0][30][1].opens == 2, tostring(calendar[0][30][1].opens))
+
+
+-- ======= Raid group capture =======
+local raid = {
+  { "Narima", 2, 1, 90, "Death Knight", "DEATHKNIGHT", "Zone", true, false, nil, false, "TANK" },
+  { "Xandrel", 1, 1, 90, "Shaman", "SHAMAN", "Zone", true, false, nil, false, "HEALER" },
+  { "Odarn-ArgentDawn", 5, 2, 90, "Shaman", "SHAMAN", "Zone", false, false, nil, false, "DAMAGER" },
+}
+local inRaid, inGroup = true, true
+IsInRaid = function() return inRaid end
+IsInGroup = function() return inGroup end
+GetNumGroupMembers = function() return inRaid and #raid or 2 end
+GetRaidRosterInfo = function(i) local r = raid[i]; if r then return table.unpack(r) end end
+UnitClass = function(unit) return unit == "player" and "Priest" or "Rogue" end
+UnitGroupRolesAssigned = function(unit) return unit == "player" and "HEALER" or "DAMAGER" end
+UnitIsConnected = function() return true end
+UnitLevel = function() return 90 end
+GetUnitName = function(unit) return unit == "player" and "Tester-ArgentDawn" or "Buddy" end
+
+printed = {}
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+local rg = GuildToolsLootTestDB.raidGroup
+check("captures everyone in the raid", rg and #rg.members == 3 and rg.inRaid == true)
+check("with class, subgroup, online and the role they're assigned", rg and rg.members[1].className == "Death Knight" and rg.members[1].role == "tank" and rg.members[2].role == "healer" and rg.members[3].role == "dps" and rg.members[3].online == false and rg.members[3].subgroup == 2)
+check("keeps the realm on a cross-realm name", rg and rg.members[3].name == "Odarn-ArgentDawn")
+check("says what it captured", table.concat(printed, " "):find("3 players (1 offline)", 1, true) ~= nil, table.concat(printed, " "):sub(1, 200))
+
+inRaid = false
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+rg = GuildToolsLootTestDB.raidGroup
+check("a 5-man party works too (player + party members)", rg and #rg.members == 2 and rg.members[1].name == "Tester-ArgentDawn" and rg.members[1].role == "healer" and rg.inRaid == false)
+
+inGroup = false
+printed = {}
+SlashCmdList["GUILDTOOLSLOOTTEST"]("raid")
+check("out of a group it keeps the last capture and says so", GuildToolsLootTestDB.raidGroup == rg and table.concat(printed, " "):find("not in a group", 1, true) ~= nil)
+
+-- The roster-change event captures by itself, once, after the burst settles.
+inGroup, inRaid = true, true
+GuildToolsLootTestDB.raidGroup = nil
+timers = {}
+fire("GROUP_ROSTER_UPDATE"); fire("GROUP_ROSTER_UPDATE"); fire("GROUP_ROSTER_UPDATE")
+check("a burst of roster changes schedules one capture", #timers == 1, tostring(#timers))
+runTimers()
+check("...which saves the raid", GuildToolsLootTestDB.raidGroup and #GuildToolsLootTestDB.raidGroup.members == 3)
+
+
+-- ======= The /gtloottest window has a button for every test command =======
+ReloadUI = function() end
+local before = #frames
+SlashCmdList["GUILDTOOLSLOOTTEST"]("")
+local panel = nil
+for i = before + 1, #frames do
+  if rawget(frames[i], "testButtons") then panel = frames[i] end
+end
+check("/gtloottest opens the window with the test tools added", panel ~= nil and #panel.testButtons == 18, panel and tostring(#panel.testButtons) or "no window")
+local broken = {}
+for _, b in ipairs((panel and panel.testButtons) or {}) do
+  local onClick = b.scripts.OnClick
+  local ok, err = pcall(onClick, b)
+  if not ok then broken[#broken + 1] = tostring(err) end
+  runTimers()
+end
+check("every test button runs without an error", #broken == 0, table.concat(broken, " | "):sub(1, 300))
 
 print(string.format("%d/%d checks passed", checks - failed, checks))
 os.exit(failed == 0 and 0 or 1)

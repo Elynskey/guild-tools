@@ -1,33 +1,60 @@
 import type { HTMLAttributes, MouseEvent } from 'react';
 import { Icon } from './Icon';
 
-/** Ported from _ds_bundle.js's Tag.jsx. */
+/** Ported from _ds_bundle.js's Tag.jsx. A real <button> when it's clickable, a plain label otherwise. */
 
-export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+export interface TagProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'> {
   icon?: string;
   selected?: boolean;
-  onRemove?: (e: MouseEvent<HTMLSpanElement>) => void;
+  onClick?: (e: MouseEvent<HTMLElement>) => void;
+  onRemove?: (e: MouseEvent<HTMLElement>) => void;
 }
 
 export function Tag({ children, icon, selected = false, onClick, onRemove, className = '', ...rest }: TagProps) {
   const cls = `crd-tag${selected ? ' crd-tag--selected' : ''}${onClick ? ' crd-tag--button' : ''} ${className}`;
-  return (
-    <span className={cls} onClick={onClick} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined} {...rest}>
+  const inner = (
+    <>
       {icon && <Icon name={icon} size={13} />}
       {children}
-      {onRemove && (
-        <span
-          className="crd-tag__remove"
-          role="button"
-          aria-label="Remove"
-          onClick={(e) => {
-            e.stopPropagation();
-            onRemove(e);
-          }}
-        >
-          <Icon name="x" size={12} />
-        </span>
-      )}
+    </>
+  );
+  const remove = onRemove && (
+    <button
+      type="button"
+      className="crd-tag__remove"
+      aria-label="Remove"
+      onClick={(e) => {
+        e.stopPropagation();
+        onRemove(e);
+      }}
+    >
+      <Icon name="x" size={12} />
+    </button>
+  );
+
+  // A clickable tag can't also hold a remove button (a button can't nest one), so with both,
+  // the label part is the button and the remove button sits beside it inside the tag shell.
+  if (onClick && remove) {
+    return (
+      <span className={cls.replace(' crd-tag--button', '')} {...rest}>
+        <button type="button" className="crd-tag__label" aria-pressed={selected} onClick={onClick}>
+          {inner}
+        </button>
+        {remove}
+      </span>
+    );
+  }
+  if (onClick) {
+    return (
+      <button type="button" className={cls} aria-pressed={selected} onClick={onClick} {...(rest as HTMLAttributes<HTMLButtonElement>)}>
+        {inner}
+      </button>
+    );
+  }
+  return (
+    <span className={cls} {...rest}>
+      {inner}
+      {remove}
     </span>
   );
 }

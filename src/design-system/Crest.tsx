@@ -17,7 +17,7 @@ export function Crest({ size = 64, wordmark = false, assetBase = './assets', cla
       alt="Casual Raid Days guild crest"
       width={size}
       height={size}
-      style={{ display: 'block', width: size, height: 'auto', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,.55))' }}
+      style={{ display: 'block', width: size, height: 'auto' }}
     />
   );
 
@@ -37,7 +37,6 @@ export function Crest({ size = 64, wordmark = false, assetBase = './assets', cla
           fontFamily: 'var(--font-display)',
           fontWeight: 900,
           fontSize: Math.round(size * 0.46),
-          letterSpacing: '0.1em',
           color: 'var(--text-gold)',
           lineHeight: 1,
         }}

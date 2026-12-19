@@ -787,5 +787,64 @@ LoggingChat = function(on) state = on end
 out = say("GUILDTOOLSLOOTTEST", "help")
 check("help lists sync and flushtest", out:find("sync") and out:find("flushtest"), "")
 
+-- =========================== WoW: Forever (interface 16xxx) ===========================
+-- Forever runs on the modern client with interface 16001 (read from the addons installed in its own game folder, 2026-11-07).
+-- Its raids (Barrow Deeps 10, Hyjal Summit 20, Onyxia's Lair 40) open 2026-12-09, so the real in-game names and difficulty ids are
+-- not confirmed: on a Forever client every raid instance counts (Forever has no Raid Finder), and the retail raid-name gate does not apply.
+local realBuildInfo = GetBuildInfo
+GetBuildInfo = function() return "1.60.1", "70399", "Nov 4 2026", 16001 end
+GuildToolsLootDB.records = {}
+for _, raidName in ipairs({ "Barrow Deeps", "Hyjal Summit", "Onyxia's Lair" }) do
+  local before = #GuildToolsLootDB.records
+  zone(true, "raid", raidName, 14)
+  realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 9000 + n, raidName .. " Boss")
+  win(realFrame, "Alpha")
+  check("Forever: REAL addon records " .. raidName, #GuildToolsLootDB.records == before + 1, tostring(#GuildToolsLootDB.records - before))
+end
+local foreverRec = GuildToolsLootDB.records[#GuildToolsLootDB.records]
+check("...with a Normal/Heroic label the app understands", foreverRec.difficulty == "Normal", tostring(foreverRec.difficulty))
+local beforeOdd = #GuildToolsLootDB.records
+zone(true, "raid", "Hyjal Summit", 3) -- an older-style raid difficulty id the retail list does not know
+win(realFrame, "Alpha")
+check("Forever: a raid difficulty id we do not know still records", #GuildToolsLootDB.records == beforeOdd + 1, tostring(#GuildToolsLootDB.records - beforeOdd))
+-- Forever has no Raid Finder, so no difficulty id is excluded: 17 and 7 are the retail Raid Finder ids and must still record here.
+for _, id in ipairs({ 17, 7 }) do
+  local beforeId = #GuildToolsLootDB.records
+  zone(true, "raid", "Hyjal Summit", id)
+  win(realFrame, "Alpha")
+  check("Forever: difficulty id " .. id .. " (retail Raid Finder) still records, there is no Raid Finder", #GuildToolsLootDB.records == beforeId + 1, tostring(#GuildToolsLootDB.records - beforeId))
+end
+beforeOdd = #GuildToolsLootDB.records
+GuildToolsLootDB.encounterContext = {} -- a remembered raid pull would otherwise vouch for a win resolved after leaving the raid (by design, addon 1.16)
+zone(true, "party", "Some Forever Dungeon", 1)
+win(realFrame, "Alpha")
+check("Forever: a dungeon does not record", #GuildToolsLootDB.records == beforeOdd, tostring(#GuildToolsLootDB.records - beforeOdd))
+GetBuildInfo = function() return "12.1.5", "70688", "Oct 2026", 120105 end
+zone(true, "raid", "Hyjal Summit", 14)
+win(realFrame, "Alpha")
+check("Retail client: the same raid name is still ignored (the retail gate is unchanged)", #GuildToolsLootDB.records == beforeOdd, tostring(#GuildToolsLootDB.records - beforeOdd))
+-- Forever has no realms: a character is "First Last" (two words), and UnitFullName hands the two halves back as name and "realm".
+-- Loot messages carry the whole two-word name, so "You" has to become that, not just the first word.
+GetBuildInfo = function() return "1.60.1", "70862", "Nov 6 2026", 16001 end
+local savedUnitName, savedUnitFullName = UnitName, UnitFullName
+UnitName = function() return "Elishan" end
+UnitFullName = function() return "Elishan", "Lynrel" end
+GuildToolsLootDB.records = {}
+GuildToolsLootDB.encounterContext = {}
+zone(true, "raid", "Hyjal Summit", 14)
+realFrame.scripts.OnEvent(realFrame, "ENCOUNTER_START", 9100, "Boss")
+local sameItem = link(777777)
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: You (Need - 77, Main-Spec) Won: " .. sameItem)
+local mine = GuildToolsLootDB.records[1]
+check("Forever: a win by You is recorded under the full two-word name", mine and mine.winner == "Elishan Lynrel", mine and tostring(mine.winner))
+check("...and flagged as this character's own", mine and mine.self == true)
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: Elishan Lynrel (Need - 77, Main-Spec) Won: " .. sameItem)
+check("...and the same win reported by name is not recorded twice", #GuildToolsLootDB.records == 1, tostring(#GuildToolsLootDB.records))
+realFrame.scripts.OnEvent(realFrame, "CHAT_MSG_LOOT", "|HlootHistory:9100|h[Loot]|h: Zarnok Darkfear (Need - 80, Main-Spec) Won: " .. link(777778))
+local other = GuildToolsLootDB.records[2]
+check("Forever: another player's two-word name is captured whole, and is not flagged as yours", other and other.winner == "Zarnok Darkfear" and not other.self, other and tostring(other.winner))
+UnitName, UnitFullName = savedUnitName, savedUnitFullName
+GetBuildInfo = realBuildInfo
+
 print(string.format("\n%d checks, %d failed", checks, failed))
 os.exit(failed == 0 and 0 or 1)

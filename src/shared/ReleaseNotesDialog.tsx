@@ -34,7 +34,7 @@ function Note({ note }: { note: ReleaseNote }) {
       <div className="crd-eyebrow" style={{ color: 'var(--text-gold)', marginBottom: 2 }}>
         v{note.version} · {formatDate(note.date)}
       </div>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 10 }}>{note.title}</div>
+      <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-m)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 10 }}>{note.title}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {note.highlights.map((h) => (
           <div key={h.heading}>
@@ -44,7 +44,7 @@ function Note({ note }: { note: ReleaseNote }) {
         ))}
       </div>
       {note.headsUp && (
-        <div style={{ marginTop: 12, padding: '8px 12px', border: '1px solid var(--border-hairline)', borderLeft: '2px solid var(--status-warning)', borderRadius: 3, fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
+        <div style={{ marginTop: 12, padding: '8px 12px', border: '1px solid var(--status-warning)', borderRadius: 3, fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
           <b style={{ color: 'var(--status-warning)' }}>Heads up: </b>
           {note.headsUp}
         </div>

@@ -34,13 +34,18 @@ export function useRaidSignups() {
     [electron],
   );
 
+  const [loadError, setLoadError] = useState(false);
   const refresh = useCallback(() => {
     if (!electron) return;
-    electron.listRaidSignups().then((list) => {
-      saver.reset(); // the server's copy is the truth again (ignored if a save is still in flight)
-      setPosts(list);
-      setSelectedId((current) => current ?? list[0]?.id ?? null);
-    });
+    electron
+      .listRaidSignups()
+      .then((list) => {
+        saver.reset(); // the server's copy is the truth again (ignored if a save is still in flight)
+        setPosts(list);
+        setSelectedId((current) => current ?? list[0]?.id ?? null);
+        setLoadError(false);
+      })
+      .catch(() => setLoadError(true));
   }, [electron, saver]);
 
   useEffect(() => {
@@ -183,6 +188,7 @@ export function useRaidSignups() {
   }, [electron, selected, saver]);
 
   return {
+    loadError,
     available: !!electron,
     posts,
     selected,

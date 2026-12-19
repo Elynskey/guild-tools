@@ -29,9 +29,8 @@ export function DeleteNightDialog({ entryCount, nightLabel, onClose, onConfirm, 
       }
     >
       <p style={{ margin: 0, fontSize: 'var(--text-body-s)', lineHeight: 1.6, color: 'var(--text-body)' }}>
-        This permanently deletes every loot record and trade logged for <b>{nightLabel}</b> -- {entryCount} {entryCount === 1 ? 'entry' : 'entries'} shown
-        below, plus any background Need-loss data from the same window. This can't be undone from the app, and it's tombstoned server-side so a later
-        sync won't bring it back.
+        This permanently deletes every loot record and trade logged for <b>{nightLabel}</b> -- {entryCount} {entryCount === 1 ? 'entry' : 'entries'},
+        plus any background Need-loss data from the same window. This can't be undone from the app, and a later sync won't bring it back.
       </p>
       {error && <p style={{ margin: '12px 0 0', fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{error}</p>}
     </Dialog>

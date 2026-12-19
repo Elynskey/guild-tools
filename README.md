@@ -2,6 +2,14 @@
 
 ## Current status
 
+**Current phase (set by Ethan, 2026-10-03): Production Reliability & Raid Readiness.** The initial build is complete and the project stays active. Objectives, in Ethan's order:
+
+1. Reliability and bug fixing.
+2. Accurate, useful reporting.
+3. Readiness to add new raids when future WoW PTR/patch raid information becomes available (`SEASON-UPDATE.md` covers the per-season page values today).
+
+The browser live-data work described at the end of this section is not one of the current objectives.
+
 This started as a design handoff for one screen (Raider Status) and has since shipped as a full app: **React + Vite + TypeScript**, packaged as an **Electron desktop app** (`electron-builder`, Windows NSIS installer) for its primary distribution. Eleven screens now exist under `src/screens/`: Landing, Raider Status, Professions, Pull Feedback, Loot History, Season Loot Report, Mythic+, Settings, Raid Signups, Guildie of the Month, and Analytics. Real data (Warcraft Logs, Raider.IO, wowaudit, Blizzard, Discord) flows through a proxy server the Electron main process talks to over IPC (`electron/dataSources/`, `electron/main.cjs`); credentials never enter the renderer or the web bundle.
 
 **It also runs as a plain website**, and this was verified directly (not assumed): `npm run build && npm run preview` serves a working app with zero console errors across every route. Screens backed by read-mostly data (Raider Status, Professions, Pull Feedback, Loot History, Loot Report, Mythic+) fall back to bundled sample data when there's no Electron IPC bridge (`src/data/rosterSource.ts` and siblings — `window.electronAPI` is checked, sample data used when absent). Screens needing officer actions or live Discord data (Settings, Raid Signups, GOTM, Analytics) show a clean "requires the desktop app" message instead of crashing.
@@ -226,10 +234,9 @@ All local in this bundle — nothing hot-links.
 
 ## Local-only details
 
-This repo is public, so a few details live in gitignored files on your own PC instead of in the code:
+This repo is public, so a few details stay out of the code:
 
-- `deploy.local.json` holds the ssh host and tailnet host used by `npm run dist:win:test:publish`. Copy `deploy.local.example.json` to start. The `GUILD_TOOLS_SSH_HOST` and `GUILD_TOOLS_TAILNET_HOST` environment variables work too.
-- The nginx confs in `web/deploy/` hold `__TAILNET_HOST__`. `deploy.sh` and `test-downloads.sh` fill it from `TAILNET_HOST` on the server and refuse to install a conf that still holds the placeholder.
+- The nginx confs in `web/deploy/` hold `__TAILNET_HOST__`. `deploy.sh` and `test-downloads.sh` read the server's tailnet name from `tailscale status` when they run, fill it in, and refuse to install a conf that still holds the placeholder.
 - `sample-names.local.json` (optional) swaps the sample roster's invented names for names of your choosing in the browser preview. Copy `sample-names.local.example.json` to start.
 
 ## Files

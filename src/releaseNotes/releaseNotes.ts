@@ -23,6 +23,18 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.1.18',
+    date: '2026-12-18',
+    title: 'The after-kill loot check works again',
+    highlights: [
+      {
+        heading: 'No more "Scan error" after a boss',
+        body: "Since the December game patch, the loot addon's check after each kill stopped with a 'Scan error (send this to Elishan)' message and skipped looking for missed Need wins. It works again. Wins the game reported as they happened were still logged; this only brings back the catch-up for any it missed.",
+      },
+    ],
+    headsUp: 'On Loot History, press "Update addon now", then restart WoW once (or /reload).',
+  },
+  {
     version: '1.1.17',
     date: '2026-12-01',
     title: 'Guildie of the Month tells you when Discord refuses a vote',

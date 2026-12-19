@@ -53,18 +53,12 @@ unset KEY
 umask 022
 
 # --- the locations, and the one include line in the default site
-# The conf in the repo holds __TAILNET_HOST__ in place of the real tailnet host (the repo is public).
-# Fill it from TAILNET_HOST (for example: sudo TAILNET_HOST=machine.tailnet.ts.net bash deploy.sh), and refuse to
-# install a conf that still holds the placeholder.
-fill_host() {
-  local f=$1
-  if grep -q '__TAILNET_HOST__' "$f"; then
-    [ -n "${TAILNET_HOST:-}" ] || { echo "$f still holds __TAILNET_HOST__: set TAILNET_HOST"; return 1; }
-    sed -i "s/__TAILNET_HOST__/${TAILNET_HOST}/g" "$f"
-  fi
-}
-fill_host "$SRC/guild-tools-web.conf"
-install -m 644 "$SRC/guild-tools-web.conf" "$SNIP/guild-tools-web.conf"
+# The repo (public) holds __TAILNET_HOST__ instead of this server's tailnet name; fill it in from the server itself.
+TAILNET_HOST=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
+case "$TAILNET_HOST" in *.ts.net) ;; *) echo "could not read this server's tailnet name"; false ;; esac
+sed "s/__TAILNET_HOST__/$TAILNET_HOST/g" "$SRC/guild-tools-web.conf" > "$SNIP/guild-tools-web.conf"
+chmod 644 "$SNIP/guild-tools-web.conf"
+if grep -q "__TAILNET_HOST__" "$SNIP/guild-tools-web.conf"; then echo "placeholder left in guild-tools-web.conf"; false; fi
 if ! grep -q 'snippets/guild-tools-web.conf' "$SITE"; then
   python3 - "$SITE" <<'PY'
 import sys

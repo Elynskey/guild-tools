@@ -59,6 +59,8 @@ function mergeSources({ wowauditRoster, rio, gearCompletion, portraits, wcl }) {
         mythicPlusRuns: rioData.mythicPlusRuns ?? [],
         mythicPlusSeasonRuns: rioData.mythicPlusSeasonRuns ?? rioData.mythicPlusRuns ?? [],
         mythicPlusSeasonKeys: rioData.mythicPlusSeasonKeys ?? null,
+        roleScores: rioData.roleScores ?? null,
+        specScores: rioData.specScores ?? [],
         gearCompletion: gearCompletion[key]?.score ?? 0,
         gearDetail: gearCompletion[key] ?? null,
         portraitUrl: portraits?.[key] ?? null,

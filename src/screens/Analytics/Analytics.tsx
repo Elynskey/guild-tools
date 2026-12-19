@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Select } from '../../design-system/Select';
 import { Input } from '../../design-system/Input';
 import { Badge } from '../../design-system/Badge';
-import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { RefreshButton } from '../shared/RefreshButton';
+import { PageIntro } from '../../shared/PageIntro';
 import { useAnalytics, actionLabelFor, type CountRow } from './useAnalytics';
 
 function isCuratedAction(event: string): boolean {
@@ -53,34 +51,27 @@ export function Analytics() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Analytics
-                <HelpTooltip text="Every screen visit and key officer action, logged with a timestamp -- plus which app version each signed-in officer is currently running. A test-mode build's usage never mixes into this view." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <Select
-            label="Showing"
-            value={which}
-            onChange={(e) => setWhich(e.target.value as 'prod' | 'test')}
-            options={[
-              { value: 'prod', label: 'Officers using the real app' },
-              { value: 'test', label: 'Test builds only' },
-            ]}
-            style={{ minWidth: 230 }}
-          />
-          <RefreshButton onRefresh={a.refresh} refreshing={a.loading} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page">
+        <PageIntro
+          title="Analytics"
+          description="Every screen visit and key officer action, logged with a timestamp -- plus which app version each signed-in officer is currently running. A test-mode build's usage never mixes into this view."
+          actions={
+            <>
+              <Select
+                          label="Showing"
+                          value={which}
+                          onChange={(e) => setWhich(e.target.value as 'prod' | 'test')}
+                          options={[
+                            { value: 'prod', label: 'Officers using the real app' },
+                            { value: 'test', label: 'Test builds only' },
+                          ]}
+                          style={{ minWidth: 230 }}
+                        />
+                        <RefreshButton onRefresh={a.refresh} refreshing={a.loading} />
+            </>
+          }
+        />
         {!a.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Analytics require the desktop app.

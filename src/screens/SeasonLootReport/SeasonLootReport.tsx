@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Badge } from '../../design-system/Badge';
-import { Crest } from '../../design-system/Crest';
 import { Icon } from '../../design-system/Icon';
 import { Switch } from '../../design-system/Switch';
 import { RefreshButton } from '../shared/RefreshButton';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { BossIcon } from '../../raid/BossIcon';
 import { itemLabel } from '../../raid/lootLogic';
+import { PageIntro } from '../../shared/PageIntro';
+import { rowButton } from '../../design-system/rowButton';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
+import { FilterField } from '../../shared/FilterField';
 import { useSeasonLootReport, type SortKey } from './useSeasonLootReport';
 
 const GRID_TEMPLATE = '1fr 130px 130px 130px 160px 24px';
@@ -30,6 +33,7 @@ function SortHeader({ label, sortKey, active, dir, onClick, align }: { label: st
         background: 'none',
         border: 0,
         padding: 0,
+        minHeight: 44,
         cursor: 'pointer',
         color: active ? 'var(--text-gold)' : 'var(--text-faint)',
         font: 'inherit',
@@ -49,52 +53,27 @@ export function SeasonLootReport() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Season Loot Report
-                <HelpTooltip text="Every Need win this tier, per raider -- who's behind, who's kept what, and when they last won something." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <RefreshButton onRefresh={lr.refresh} refreshing={lr.refreshing} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
-        <p style={{ margin: '0 0 20px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 640 }}>
-          Every Need win this tier, per raider -- who's behind, who's kept what, and when they last won something.
-        </p>
-
-        <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-          <input
-            type="text"
-            placeholder="Filter by raider…"
-            value={lr.query}
-            onChange={(e) => lr.setQuery(e.target.value)}
-            style={{
-              padding: '8px 14px',
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--surface-raised)',
-              color: 'var(--text-body)',
-              fontFamily: 'var(--font-ui)',
-              fontSize: 'var(--text-body-s)',
-              minWidth: 220,
-            }}
-          />
+      <div className="crd-page">
+        <PageIntro
+          title="Season loot report"
+          description="Every Need win this tier, per raider -- who's behind, who's kept what, and when they last won something."
+          actions={
+            <>
+              <RefreshButton onRefresh={lr.refresh} refreshing={lr.refreshing} />
+            </>
+          }
+        />
+        {lr.sample && <SampleDataNotice />}
+        {lr.error && <Notice kind="error" title="Couldn't load the loot report.">{lr.error}</Notice>}
+        <FilterField label="Filter by raider" value={lr.query} onChange={lr.setQuery} shown={lr.rows.length} total={lr.totalCount}>
           {lr.guestCount > 0 && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <Switch label={`Show ${lr.guestCount} one-night guest${lr.guestCount === 1 ? '' : 's'}`} checked={lr.showGuests} onChange={lr.setShowGuests} />
               <HelpTooltip text="People who were in a raid group but aren't on the roster or in the guild, and were only seen on one raid night -- pugs and visitors. Hidden by default so this report is your raiders." />
             </span>
           )}
-        </div>
+        </FilterField>
 
         {lr.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
@@ -118,11 +97,11 @@ export function SeasonLootReport() {
               return (
                 <div key={r.name}>
                   <div
-                    onClick={() => setExpanded(isOpen ? null : r.name)}
+                    {...rowButton(() => setExpanded(isOpen ? null : r.name), isOpen)}
                     className="raider-row"
                     style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                   >
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
                       {r.name}
                       {r.isGuest && <Badge tone="neutral">Guest</Badge>}
                     </div>

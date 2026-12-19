@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Input } from '../../design-system/Input';
 import { Button } from '../../design-system/Button';
 import { Toast } from '../../design-system/Toast';
@@ -9,10 +7,12 @@ import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { Switch } from '../../design-system/Switch';
 import { BossIcon } from '../../raid/BossIcon';
 import { TIER_BOSS_NAMES } from '../../raid/bossIcons';
+import { PageIntro } from '../../shared/PageIntro';
+import { Notice } from '../../design-system/Notice';
 import { useSettings } from './useSettings';
 
 export function Settings() {
-  const { settings, loading, saving, savedAt, saveError, save, available } = useSettings();
+  const { settings, loading, loadError, saving, savedAt, saveError, save, available } = useSettings();
   const [draft, setDraft] = useState(settings);
   const [dirty, setDirty] = useState(false);
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
@@ -70,26 +70,20 @@ export function Settings() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24 }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Settings
-                <HelpTooltip text="Discord channel IDs, this tier's gates and DPS bar, and the Discord bot invite -- everything an officer configures without needing a code change and a new release." />
-              </div>
-            </div>
-          </Link>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page" style={{ maxWidth: 560 }}>
+        <PageIntro
+          title="Settings"
+          description="Discord channel IDs, this tier's gates and DPS bar, and the Discord bot invite -- everything an officer configures without needing a code change and a new release."
+        />
         {!available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Settings require the desktop app -- nothing to configure in a browser preview.
           </div>
+        ) : loadError ? (
+          <Notice kind="error" title="Couldn't load the settings.">
+            {loadError} Nothing here can be changed until they load, so reopen this page to try again.
+          </Notice>
         ) : loading ? null : (
           <div className="crd-card" style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div>
@@ -105,18 +99,21 @@ export function Settings() {
             <Input
               label="Default raid signups channel"
               placeholder="Channel ID"
+              mono
               value={draft.raidSignupsChannelId}
               onChange={(e) => field('raidSignupsChannelId', e.target.value)}
             />
             <Input
               label="Loot log channel"
               placeholder="Channel ID"
+              mono
               value={draft.lootLogChannelId}
               onChange={(e) => field('lootLogChannelId', e.target.value)}
             />
             <Input
               label="Guildie of the Month channel"
               placeholder="Channel ID"
+              mono
               value={draft.gotmChannelId}
               onChange={(e) => field('gotmChannelId', e.target.value)}
             />
@@ -159,18 +156,21 @@ export function Settings() {
             <Input
               label="Test raid signups channel"
               placeholder="Channel ID"
+              mono
               value={draft.testRaidSignupsChannelId}
               onChange={(e) => field('testRaidSignupsChannelId', e.target.value)}
             />
             <Input
               label="Test Guildie of the Month channel"
               placeholder="Channel ID"
+              mono
               value={draft.testGotmChannelId}
               onChange={(e) => field('testGotmChannelId', e.target.value)}
             />
             <Input
               label="Test loot log channel"
               placeholder="Channel ID"
+              mono
               hint="Where a test build's loot posts go. A test build's loot log is also completely separate from the real one."
               value={draft.testLootLogChannelId}
               onChange={(e) => field('testLootLogChannelId', e.target.value)}

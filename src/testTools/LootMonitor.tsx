@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Badge } from '../design-system/Badge';
 import { Button } from '../design-system/Button';
 import { Tabs } from '../design-system/Tabs';
-import { Crest } from '../design-system/Crest';
-import { HelpTooltip } from '../design-system/HelpTooltip';
 import { RefreshButton } from '../screens/shared/RefreshButton';
 import { itemLabel } from '../raid/lootLogic';
 import { ADDON_COMMANDS } from './addonCommands';
 import { useLootMonitor, type ActionState } from './useLootMonitor';
 import type { MonitorView } from './lootPipelineHealth';
+import { PageIntro } from '../shared/PageIntro';
 import { ago, difficultyName, type CheckGroup, type CheckStatus, type HealthCheck } from './lootPipelineHealth';
 
 const GROUPS: { id: CheckGroup; title: string; blurb: string }[] = [
@@ -77,6 +75,7 @@ function loadView(): MonitorView {
 
 export function LootMonitor() {
   const [view, setViewState] = useState<MonitorView>(loadView);
+  const [confirmingClear, setConfirmingClear] = useState(false);
   const setView = (v: MonitorView) => {
     setViewState(v);
     try {
@@ -91,33 +90,26 @@ export function LootMonitor() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Guild Tools (Test) · test-only tool</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Loot Logger Monitor
-                <HelpTooltip text="Watches every hand-off in the loot pipeline on this PC while you play: the boss kill in the combat log, Need wins in the chat log, the test addon's saved data, the shared test store, the test Discord channel. It only reads; it never changes anything (except that reading the store also offers your addon's wins to the TEST store)." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <Tabs
-            aria-label="Which pipeline to watch"
-            tabs={[
-              { value: 'test', label: 'Test' },
-              { value: 'live', label: 'Live (read-only)' },
-            ]}
-            value={view}
-            onChange={(v) => setView(v as MonitorView)}
-          />
-          <RefreshButton onRefresh={m.refresh} refreshing={false} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="crd-page" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <PageIntro
+          title="Loot logger monitor"
+          description="Watches every hand-off in the loot pipeline on this PC while you play: the boss kill in the combat log, Need wins in the chat log, the test addon's saved data, the shared test store, the test Discord channel. It only reads; it never changes anything (except that reading the store also offers your addon's wins to the TEST store)."
+          actions={
+            <>
+              <Tabs
+                          aria-label="Which pipeline to watch"
+                          tabs={[
+                            { value: 'test', label: 'Test' },
+                            { value: 'live', label: 'Live (read-only)' },
+                          ]}
+                          value={view}
+                          onChange={(v) => setView(v as MonitorView)}
+                        />
+                        <RefreshButton onRefresh={m.refresh} refreshing={false} />
+            </>
+          }
+        />
         <div className="crd-card" style={{ padding: '12px 20px', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', borderColor: live ? 'rgba(192,144,47,.55)' : undefined }}>
           {live ? (
             <>
@@ -188,16 +180,29 @@ export function LootMonitor() {
               </div>
               {!live && (
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-                <Button
-                  variant="danger"
-                  size="sm"
-                  disabled={m.clearState.running}
-                  onClick={() => {
-                    if (window.confirm('Empty the TEST loot log? (The real loot log is not touched.)')) void m.clearTestLoot();
-                  }}
-                >
-                  Clear the test loot log
-                </Button>
+                {confirmingClear ? (
+                  <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span>Empty the TEST loot log? The real loot log is not touched.</span>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      disabled={m.clearState.running}
+                      onClick={() => {
+                        setConfirmingClear(false);
+                        void m.clearTestLoot();
+                      }}
+                    >
+                      Yes, empty it
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={() => setConfirmingClear(false)}>
+                      Keep it
+                    </Button>
+                  </span>
+                ) : (
+                  <Button variant="danger" size="sm" disabled={m.clearState.running} onClick={() => setConfirmingClear(true)}>
+                    Clear the test loot log
+                  </Button>
+                )}
                 <div style={{ flex: 1, minWidth: 260 }}>
                   <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)', marginBottom: 4 }}>Start a run from a clean slate.</div>
                   <ActionResult state={m.clearState} />
