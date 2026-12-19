@@ -8,7 +8,7 @@ export function VersionTag() {
         left: 10,
         zIndex: 5,
         fontFamily: 'var(--font-mono)',
-        fontSize: 10,
+        fontSize: 'var(--text-label)',
         color: 'var(--text-faint)',
         pointerEvents: 'none',
         userSelect: 'none',

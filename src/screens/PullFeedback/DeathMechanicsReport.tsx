@@ -54,14 +54,14 @@ export function DeathMechanicsReport({ entries }: DeathMechanicsReportProps) {
         <div style={{ padding: '10px 18px', background: 'rgba(194,91,40,.08)', borderBottom: '1px solid var(--border-hairline)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
             <Icon name="alert-triangle" size={13} color="var(--accent-ember)" />
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--accent-ember)' }}>
+            <span style={{ fontSize: 'var(--text-micro)', color: 'var(--accent-ember)' }}>
               Missing a mechanic — died to it {REPEAT_MECHANIC_THRESHOLD}+ times
             </span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {offenders.map((o) => (
               <div key={o.name} style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-strong)' }}>{o.name}</span>{' '}
+                <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, color: 'var(--text-strong)' }}>{o.name}</span>{' '}
                 <span style={{ color: 'var(--text-faint)' }}>
                   — {o.mechanics.map((m) => `${m.ability} on ${m.boss} (${m.count}x)`).join(', ')}
                 </span>
@@ -78,12 +78,12 @@ export function DeathMechanicsReport({ entries }: DeathMechanicsReportProps) {
           <div key={group.boss}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 18px', background: 'var(--surface-sunken)', borderBottom: '1px solid var(--border-hairline)' }}>
               <BossIcon boss={group.boss} size={20} />
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-body-s)', color: 'var(--text-strong)' }}>{group.boss}</span>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-body-s)', color: 'var(--text-strong)' }}>{group.boss}</span>
             </div>
             {group.entries.map((e) => (
               <div key={`${e.boss}::${e.ability}`} style={{ display: 'grid', gridTemplateColumns: '1fr 90px', gap: 14, padding: '10px 18px', borderBottom: '1px solid var(--border-hairline)', alignItems: 'baseline' }}>
                 <div>
-                  <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', fontSize: 'var(--text-title-s)', color: 'var(--text-strong)' }}>{e.ability}</span>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 'var(--text-title-s)', color: 'var(--text-strong)' }}>{e.ability}</span>
                   <div style={{ marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '0 5px', fontSize: 'var(--text-micro)' }}>
                     {e.byRaider.map((b, i) => {
                       const flagged = b.count >= REPEAT_MECHANIC_THRESHOLD;

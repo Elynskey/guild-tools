@@ -9,6 +9,9 @@ import { Badge } from '../../design-system/Badge';
 import { Link } from 'react-router-dom';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { useLootHistory } from './useLootHistory';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
+import { FilterField } from '../../shared/FilterField';
 import { NEED_WIN_CAP, type LootEntry } from '../../raid/lootLogic';
 
 function timeAgo(ms: number | null): string {
@@ -111,6 +114,7 @@ function CharacterRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
               onKeyDown={(e) => { if (e.key === 'Enter' && draft.trim()) save(); }}
               style={{
                 padding: '6px 10px',
+                minHeight: 44,
                 border: '1px solid var(--border-hairline)',
                 borderRadius: 'var(--radius-sm)',
                 background: 'var(--surface-raised)',
@@ -187,6 +191,13 @@ function combatLogLine(lh: ReturnType<typeof useLootHistory>): { text: string; o
 
 /** Read-only: whether auto-post is on (it is changed in Settings) and this PC's half of live posting. */
 function AutoPostRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
+  if (lh.settingsFailed) {
+    return (
+      <Notice kind="warn" title="Couldn't read the auto-post setting.">
+        Whether wins post to Discord on their own isn't shown here. Check it in <Link to="/settings">Settings</Link>.
+      </Notice>
+    );
+  }
   if (!lh.available || !lh.autoPostReady) return null;
   const on = lh.autoPostLoot;
   const combat = combatLogLine(lh);
@@ -368,6 +379,7 @@ export function LootHistory() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
+      <div className="crd-page">
       <LootHistoryHeader
         nights={lh.nights}
         selectedNightKey={lh.selectedNightKey}
@@ -376,8 +388,12 @@ export function LootHistory() {
         refreshing={lh.refreshing}
         onDeleteNight={lh.available && selectedNight ? () => setDeletingNightOpen(true) : undefined}
       />
-
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+        {lh.sample && <SampleDataNotice />}
+        {lh.loadError && (
+          <Notice kind="warn" title="Couldn't refresh the loot log.">
+            What's shown is the last list that loaded. It tries again every 30 seconds.
+          </Notice>
+        )}
         {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
         {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
         {lh.status === 'ok' && <AutoPostRow lh={lh} />}
@@ -463,27 +479,7 @@ export function LootHistory() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
-              <input
-                type="text"
-                placeholder="Filter by raider…"
-                value={lh.query}
-                onChange={(e) => lh.setQuery(e.target.value)}
-                style={{
-                  padding: '8px 14px',
-                  border: '1px solid var(--border-hairline)',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--surface-raised)',
-                  color: 'var(--text-body)',
-                  fontFamily: 'var(--font-ui)',
-                  fontSize: 'var(--text-body-s)',
-                  minWidth: 220,
-                }}
-              />
-              {lh.query && (
-                <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-                  {lh.visibleEntries.length} match{lh.visibleEntries.length === 1 ? '' : 'es'}
-                </div>
-              )}
+              <FilterField label="Filter by raider" value={lh.query} onChange={lh.setQuery} shown={lh.visibleEntries.length} total={lh.nightEntryCount} noun="wins" />
               <div style={{ flex: 1 }} />
               {lh.available && (
                 <Button variant="secondary" size="sm" iconLeft="send" onClick={() => setPostingOpen(true)}>
@@ -523,14 +519,12 @@ export function LootHistory() {
           }}
           onDelete={
             editing?.id
-              ? () => {
-                  lh.removeRecord(editing.id!);
-                  setEditing(null);
+              ? async () => {
+                  if (await lh.removeRecord(editing.id!)) setEditing(null);
                 }
               : editing?.tradeId
-                ? () => {
-                    lh.removeTrade(editing.tradeId!);
-                    setEditing(null);
+                ? async () => {
+                    if (await lh.removeTrade(editing.tradeId!)) setEditing(null);
                   }
                 : undefined
           }

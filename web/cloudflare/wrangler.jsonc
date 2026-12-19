@@ -1,0 +1,26 @@
+// Guild Tools phone page on Cloudflare (see worker.js). Deploy: npm run web:deploy:cf. The proxy key is a Worker secret
+// (npm run web:cf:secret), never in this file. Cloudflare Access must be ON for this Worker, or every request gets a 403.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "guild-tools-web",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  // Preview URLs would be extra unprotected hostnames for the same code; not needed.
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../web-dist",
+    "binding": "ASSETS",
+    // The Worker runs before every file, so the Access check covers the page itself, not just /api/.
+    "run_worker_first": true
+  },
+  // The TEST downloads page (/test/*): scripts/publish-test-build.mjs uploads the Test installer, test addon and manifest here.
+  "r2_buckets": [{ "binding": "TEST_FILES", "bucket_name": "guild-tools-test" }],
+  "vars": {
+    "PROXY_BASE_URL": "https://member.mightycrimsontigers.org/guild-tools-api",
+    // The Access app protecting this Worker ("guild-tools-web - Cloudflare Workers", destination type "worker"): its team domain and
+    // audience tag. Not secrets -- worker.js checks every request's Access token against them.
+    "ACCESS_TEAM_DOMAIN": "https://soft-breeze-5abb.cloudflareaccess.com",
+    "ACCESS_AUD": "1ab543b1e4ffc4c70e0957301cf2a013bce9a4e56107dcdedd237d8f58ee2ffc"
+  }
+}

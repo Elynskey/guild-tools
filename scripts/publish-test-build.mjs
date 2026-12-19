@@ -1,8 +1,13 @@
-// Publishes the latest Guild Tools TEST installer and the test addon to the VPS, on a page only the tailnet can open:
-//   https://mct-vps.__TAILNET__.ts.net/guild/test/
-// Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, copies it to the server and runs
-// web/deploy/test-downloads.sh there (backup first, nginx -t, automatic rollback, reload not restart).
+// Publishes the latest Guild Tools TEST installer and the test addon to the Test downloads page:
+//   Cloudflare: <the guild-tools-web Worker>/test/, behind the officer sign-in (files in the R2 bucket guild-tools-test, see
+//               web/cloudflare). The Test app's update check reads it with a service token.
+//   VPS:        <the server's tailnet name>/guild/test/ (tailnet only), still published so Test builds from before the move
+//               find their next update there. Skip it with --no-vps once every Test app has updated past the move.
+// Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, uploads it to R2 (manifest.json last,
+// so it never names a file that isn't there yet), then copies it to the server and runs web/deploy/test-downloads.sh there (backup
+// first, nginx -t, automatic rollback, reload not restart).
 //   node scripts/publish-test-build.mjs             build the site, upload it, publish it
+//   node scripts/publish-test-build.mjs --no-vps    Cloudflare only
 //   node scripts/publish-test-build.mjs --dry-run   build the site in a temp folder and stop
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, copyFileSync, writeFileSync } from 'node:fs';
@@ -13,11 +18,16 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HOST = 'mct-vps';
 const dryRun = process.argv.includes('--dry-run');
+const skipVps = process.argv.includes('--no-vps');
+const R2_BUCKET = 'guild-tools-test';
 
 const version = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const installer = path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.exe`);
 const addonDir = path.join(ROOT, 'addon-test', 'GuildToolsLootTest');
 if (!existsSync(installer)) throw new Error(`no Test installer for ${version}: run npm run dist:win:test first (${installer})`);
+const buildInfoFile = path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.build.json`);
+if (!existsSync(buildInfoFile)) throw new Error(`no build ID for the ${version} Test installer: rebuild it with npm run dist:win:test (${buildInfoFile})`);
+const { buildId } = JSON.parse(readFileSync(buildInfoFile, 'utf8'));
 if (!existsSync(addonDir)) throw new Error('no generated test addon: run npm run addon:test first');
 
 const addonToc = readFileSync(path.join(addonDir, 'GuildToolsLootTest.toc'), 'utf8');
@@ -42,7 +52,7 @@ copyFileSync(installer, path.join(site, installerName));
 const winTar = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
 execFileSync(existsSync(winTar) ? winTar : 'tar', ['-a', '-c', '-f', path.join(site, addonZipName), '-C', path.dirname(addonDir), 'GuildToolsLootTest'], { stdio: 'inherit' });
 
-const installerInfo = { file: installerName, bytes: statSync(installer).size, sha256: await sha256(installer), builtAt: statSync(installer).mtime.toISOString() };
+const installerInfo = { file: installerName, bytes: statSync(installer).size, sha256: await sha256(installer), builtAt: statSync(installer).mtime.toISOString(), buildId };
 const zipPath = path.join(site, addonZipName);
 const addonInfo = { file: addonZipName, bytes: statSync(zipPath).size, sha256: await sha256(zipPath), version: addonVersion };
 writeFileSync(path.join(site, 'manifest.json'), JSON.stringify({ version, installer: installerInfo, addon: addonInfo }, null, 2));
@@ -79,7 +89,7 @@ li { margin: 4px 0; }
 <body>
 <main>
 <h1>Guild Tools TEST downloads</h1>
-<p class="muted">Version ${esc(version)}, built ${esc(built)}. For Windows PCs on the tailnet.</p>
+<p class="muted">Version ${esc(version)}, built ${esc(built)}. For Windows PCs.</p>
 
 <div class="card warn"><b>Close the real Guild Tools app before a test raid.</b> Both apps read the same WoW chat log, and the real one can copy test wins into the live loot store. The Test app itself only writes to the test data.</div>
 
@@ -117,6 +127,24 @@ if (dryRun) {
   process.exit(0);
 }
 
+// Cloudflare R2. wrangler's own login is used (npx wrangler login once). Run straight through node, never a shell: Windows' shell
+// split "text/html; charset=utf-8" at the semicolon (found on the first publish, 2026-10-05).
+const WRANGLER = path.join(ROOT, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
+const r2Put = (file, contentType) =>
+  execFileSync(process.execPath, [WRANGLER, 'r2', 'object', 'put', `${R2_BUCKET}/${path.basename(file)}`, '--file', file, '--content-type', contentType, '--remote'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+r2Put(path.join(site, installerName), 'application/vnd.microsoft.portable-executable');
+r2Put(path.join(site, addonZipName), 'application/zip');
+r2Put(path.join(site, 'index.html'), 'text/html; charset=utf-8');
+r2Put(path.join(site, 'manifest.json'), 'application/json');
+console.log('\npublished to Cloudflare: /test/ on the guild-tools-web Worker');
+if (skipVps) {
+  rmSync(stage, { recursive: true, force: true });
+  process.exit(0);
+}
+
 const remote = '/tmp/guild-test';
 const deployDir = path.join(ROOT, 'web', 'deploy');
 // the server script must have Unix line endings whatever the working copy has
@@ -129,4 +157,4 @@ execFileSync('ssh', [HOST, `rm -rf ${remote} && mkdir -p ${remote}`], { stdio: '
 execFileSync('scp', ['-r', site, path.join(stage, 'test-downloads.sh'), path.join(stage, 'guild-tools-test-downloads.conf'), `${HOST}:${remote}/`], { stdio: 'inherit' });
 execFileSync('ssh', [HOST, `bash ${remote}/test-downloads.sh && rm -rf ${remote}`], { stdio: 'inherit' });
 rmSync(stage, { recursive: true, force: true });
-console.log('\npublished: https://mct-vps.__TAILNET__.ts.net/guild/test/');
+console.log('\npublished: the VPS Test page, /guild/test/ on the server (tailnet only)');

@@ -92,3 +92,12 @@ describe('mergeSources', () => {
     expect(result).toHaveLength(0);
   });
 });
+
+describe('scoresByRoleAndSpec', () => {
+  it('names spec scores in the class spec order and drops the empty ones, best first', async () => {
+    const { scoresByRoleAndSpec } = await import('./raiderio.cjs');
+    const out = scoresByRoleAndSpec('Monk', { all: 2679, tank: 2679.3, healer: 0, dps: 982.9, spec_0: 2679.3, spec_1: 0, spec_2: 982.9, spec_3: 0 });
+    expect(out.roleScores).toEqual({ tank: 2679.3, healer: 0, dps: 982.9 });
+    expect(out.specScores).toEqual([{ spec: 'Brewmaster', score: 2679.3 }, { spec: 'Windwalker', score: 982.9 }]);
+  });
+});

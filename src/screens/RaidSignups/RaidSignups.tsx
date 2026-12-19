@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Select } from '../../design-system/Select';
 import { Input } from '../../design-system/Input';
 import { Button } from '../../design-system/Button';
@@ -13,6 +11,8 @@ import { backupRank, backupsInOrder } from './backupOrder';
 import { channelIdError } from './channelId';
 import { specIcon, specIconFallback } from '../../scoring/specIcons';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
+import { PageIntro } from '../../shared/PageIntro';
+import { Notice } from '../../design-system/Notice';
 import type { AssignmentTier, RaidRole, TeamType } from '../../electron';
 
 const ROLE_LABEL: Record<RaidRole, string> = { tank: 'Tank', healer: 'Healer', dps: 'DPS' };
@@ -43,7 +43,7 @@ function CompStat({ label, value }: { label: string; value: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 64 }}>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-m)', color: 'var(--text-strong)' }}>{value}</div>
-      <div style={{ fontSize: 'var(--text-micro)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>{label}</div>
+      <div style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{label}</div>
     </div>
   );
 }
@@ -90,6 +90,7 @@ function CreateDialog({
         <Input
           label="Discord channel (optional)"
           placeholder="Channel ID -- blank uses the raid signups channel from Settings"
+          mono
           value={channelId}
           onChange={(e) => setChannelId(e.target.value)}
           error={channelProblem ?? undefined}
@@ -109,35 +110,31 @@ export function RaidSignups() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Raid Signups
-                <HelpTooltip text="Post Heroic Progression and Alt Raid signups to Discord for the season, assign primaries and put the backups in call-up order by hand, then post the final roster." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          {rs.posts.length > 0 && (
-            <Select
-              label="Signup post"
-              value={rs.selected?.id ?? ''}
-              onChange={(e) => rs.setSelectedId(e.target.value)}
-              options={rs.posts.map((p) => ({ value: p.id, label: `${p.raidName} — ${TEAM_LABEL[p.teamType]}` }))}
-              style={{ minWidth: 240 }}
-            />
-          )}
-          <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
-            New
-          </Button>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page">
+        <PageIntro
+          title="Raid signups"
+          description="Post Heroic Progression and Alt Raid signups to Discord for the season, assign primaries and put the backups in call-up order by hand, then post the final roster."
+          actions={
+            <>
+              {rs.posts.length > 0 && (
+                          <Select
+                            label="Signup post"
+                            value={rs.selected?.id ?? ''}
+                            onChange={(e) => rs.setSelectedId(e.target.value)}
+                            options={rs.posts.map((p) => ({ value: p.id, label: `${p.raidName} — ${TEAM_LABEL[p.teamType]}` }))}
+                            style={{ minWidth: 240 }}
+                          />
+                        )}
+                        <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
+                          New
+                        </Button>
+            </>
+          }
+        />
+        {rs.loadError && (
+          <Notice kind="error" title="Couldn't load the signup posts.">The list below may be out of date. Reopen this page to try again.</Notice>
+        )}
         {!rs.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Raid signups require the desktop app.
@@ -152,7 +149,7 @@ export function RaidSignups() {
               <div className="crd-eyebrow" style={{ color: 'var(--text-gold)', marginBottom: 4 }}>
                 {TEAM_LABEL[rs.selected.teamType]}
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 6 }}>{rs.selected.raidName}</div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-l)', fontWeight: 600, color: 'var(--text-strong)', marginBottom: 6 }}>{rs.selected.raidName}</div>
               {rs.selected.signupText && <p style={{ margin: '0 0 8px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', lineHeight: 1.6 }}>{rs.selected.signupText}</p>}
               {!rs.selected.discordMessageId && (
                 <p style={{ margin: 0, fontSize: 'var(--text-micro)', color: 'var(--status-danger)' }}>

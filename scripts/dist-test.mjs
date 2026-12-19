@@ -13,10 +13,14 @@
 // `npm run dist:win` normally for the real thing; this is strictly an additional,
 // occasional build for testing/demos.
 import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const env = { ...process.env, GUILD_TOOLS_TEST_MODE: '1' };
+// Stamped into the app (proxyConfig.generated.cjs BUILD_ID) and, via the .build.json written below, into the Test page's manifest
+// by publish-test-build.mjs -- the Test app's update banner compares the two (electron/dataSources/testUpdateCheck.cjs).
+const buildId = new Date().toISOString();
+const env = { ...process.env, GUILD_TOOLS_TEST_MODE: '1', GUILD_TOOLS_BUILD_ID: buildId };
 
 function run(cmd, args) {
   console.log(`\n> ${cmd} ${args.join(' ')}`);
@@ -52,5 +56,11 @@ run('npx', [
   '-c.extraResources.from=addon-test/GuildToolsLootTest',
   '-c.extraResources.to=addon-test/GuildToolsLootTest',
 ]);
+
+const version = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+writeFileSync(path.join(ROOT, 'release', `Guild-Tools-TEST-Setup-${version}.build.json`), JSON.stringify({ buildId }, null, 2));
+
+// Put the normal build config back, so a later dev run or real build isn't quietly in test mode.
+execFileSync('npm', ['run', 'proxy-config'], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, GUILD_TOOLS_TEST_MODE: '', GUILD_TOOLS_BUILD_ID: '' }, shell: true });
 
 console.log('\n[dist-test] Done -- installer is release/Guild-Tools-TEST-Setup-<version>.exe');

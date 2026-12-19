@@ -32,7 +32,12 @@ rollback() {
 }
 trap rollback ERR
 
-install -m 644 "$SRC/$CONF" "$SNIP/$CONF"
+# The repo (public) holds __TAILNET_HOST__ instead of this server's tailnet name; fill it in from the server itself.
+TAILNET_HOST=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
+case "$TAILNET_HOST" in *.ts.net) ;; *) echo "could not read this server's tailnet name"; false ;; esac
+sed "s/__TAILNET_HOST__/$TAILNET_HOST/g" "$SRC/$CONF" > "$SNIP/$CONF"
+chmod 644 "$SNIP/$CONF"
+if grep -q "__TAILNET_HOST__" "$SNIP/$CONF"; then echo "placeholder left in $CONF"; false; fi
 if ! grep -q "snippets/$CONF" "$SITE"; then
   python3 - "$SITE" <<'PY'
 import sys

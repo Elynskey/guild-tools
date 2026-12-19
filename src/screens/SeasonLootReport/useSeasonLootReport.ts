@@ -18,12 +18,14 @@ export function useSeasonLootReport() {
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState('');
   const [showGuests, setShowGuests] = useState(false);
+  const [sample, setSample] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>('needWinCount');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
 
   const load = useCallback((): Promise<void> => {
     setRefreshing(true);
-    const rosterPromise = getRoster().then((r) => r.raiders.map((raider) => raider.name));
+    const rosterPromise = getRoster().then((r) => ({ names: r.raiders.map((raider) => raider.name), sample: r.source === 'sample' }));
     const lootPromise = electron ? electron.getLootLog() : Promise.resolve({ records: sampleLootRecords, trades: sampleLootTrades, needLosses: sampleNeedLosses, status: 'ok' as const });
 
     // Every guild character we know of (mains and alts), from the last professions scan --
@@ -34,10 +36,13 @@ export function useSeasonLootReport() {
       .catch(() => null);
 
     return Promise.all([rosterPromise, lootPromise, guildPromise])
-      .then(([rosterNames, { records, trades, needLosses }, guildNames]) => {
+      .then(([roster, { records, trades, needLosses }, guildNames]) => {
         const entries = annotateWithTrades(records, trades);
-        setRows(buildSeasonLootReport(entries, rosterNames, needLosses, guildNames));
+        setRows(buildSeasonLootReport(entries, roster.names, needLosses, guildNames));
+        setSample(!electron || roster.sample);
+        setError(null);
       })
+      .catch(() => setError("Couldn't load the loot log. Press refresh to try again."))
       .finally(() => {
         setLoading(false);
         setRefreshing(false);
@@ -81,6 +86,9 @@ export function useSeasonLootReport() {
     sortKey,
     sortDir,
     toggleSort,
+    sample,
+    error,
+    totalCount: showGuests ? rows.length : rows.filter((r) => !r.isGuest).length,
     empty: rows.length === 0,
   };
 }

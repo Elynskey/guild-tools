@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getPullFeedback, listRaidNights } from '../../raid/pullsSource';
+import { loadPullFeedback, loadRaidNights } from '../../raid/pullsSource';
 import { groupMechanicsNeedingWorkByBoss, groupPullsByBoss } from '../../raid/pullLogic';
 import { getRoster } from '../../data/rosterSource';
 import { buildDeathMechanicsReport } from '../../scoring/deathMechanics';
@@ -14,14 +14,16 @@ export function usePullFeedback() {
   const [loadingNights, setLoadingNights] = useState(true);
   const [loadingPulls, setLoadingPulls] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sample, setSample] = useState(false);
 
   useEffect(() => {
-    listRaidNights()
+    loadRaidNights()
       .then((result) => {
-        setNights(result);
-        if (result.length > 0) setSelectedCode(result[0].code);
+        setNights(result.nights);
+        if (result.sample) setSample(true);
+        if (result.nights.length > 0) setSelectedCode(result.nights[0].code);
       })
-      .catch(() => setError('Could not load raid nights.'))
+      .catch(() => setError("Couldn't load the list of raid nights."))
       .finally(() => setLoadingNights(false));
   }, []);
 
@@ -29,7 +31,8 @@ export function usePullFeedback() {
   // needs the roster's own tier-to-date deathCauses field, not the full scoring/
   // gates/bands pipeline Raider Status runs.
   useEffect(() => {
-    getRoster().then((result) => setRoster(result.raiders));
+    // Only the tier-wide death tab needs this; if it fails that tab just stays empty and the nights still load.
+    getRoster().then((result) => setRoster(result.raiders)).catch(() => setError("Couldn't load the roster, so the tier-wide death list is empty."));
   }, []);
 
   const deathMechanics = useMemo(
@@ -41,9 +44,12 @@ export function usePullFeedback() {
     if (!selectedCode) return;
     setLoadingPulls(true);
     setError(null);
-    getPullFeedback(selectedCode)
-      .then((result) => setPulls(result.pulls))
-      .catch(() => setError('Could not load this raid night.'))
+    loadPullFeedback(selectedCode)
+      .then((result) => {
+        setPulls(result.result.pulls);
+        if (result.sample) setSample(true);
+      })
+      .catch(() => setError("Couldn't load this raid night."))
       .finally(() => setLoadingPulls(false));
   }, [selectedCode]);
 
@@ -64,6 +70,7 @@ export function usePullFeedback() {
     loading: loadingNights || (loadingPulls && pulls === null),
     refreshing: loadingPulls,
     error,
+    sample,
     empty: pulls !== null && pulls.length === 0,
   };
 }

@@ -93,13 +93,20 @@ export function useRaiderStatus() {
   // Falls back to config.gates.rio/ilvl outside Electron (sample mode) or before the
   // real fetch resolves.
   const [gates, setGates] = useState<Gates>(config.gates);
+  const [warnings, setWarnings] = useState<string[]>([]);
+  const warn = (msg: string) => setWarnings((w) => (w.includes(msg) ? w : [...w, msg]));
   useEffect(() => {
     if (!window.electronAPI) return;
-    window.electronAPI.getSettings().then((s) => setGates({ ...config.gates, rio: s.gates.rio, ilvl: s.gates.ilvl }));
+    window.electronAPI
+      .getSettings()
+      .then((s) => setGates({ ...config.gates, rio: s.gates.rio, ilvl: s.gates.ilvl }))
+      .catch(() => warn("Couldn't load your gate settings, so the default Raider.IO and item level gates are shown."));
   }, []);
 
   useEffect(() => {
-    listRaidNights().then(setNights).catch(() => {});
+    listRaidNights()
+      .then(setNights)
+      .catch(() => warn("Couldn't load the list of raid nights, so the night picker is empty."));
   }, []);
 
   const latestNightCode = nights[0]?.code ?? null;
@@ -247,6 +254,7 @@ export function useRaiderStatus() {
   return {
     loading: roster === null && !loadError,
     loadError,
+    warnings,
     refreshing,
     refresh: () => load(true),
     window: win,

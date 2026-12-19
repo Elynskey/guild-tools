@@ -59,6 +59,9 @@ export interface Raider {
   mythicPlusSeasonRuns?: MythicPlusRun[];
   /** Raider.IO's count of every key they've done this season. Null/absent when unknown. */
   mythicPlusSeasonKeys?: number | null;
+  /** This season's Raider.IO score per role and per spec, when known. */
+  roleScores?: Record<Role, number> | null;
+  specScores?: Array<{ spec: string; score: number }>;
   /** DPS: % of the guild's minimum DPS while alive. Healers/tanks: HPS/survivability percentile 0-100, pooled across the season so far (see warcraftlogs.cjs). */
   perf: number;
   /** Raw metric behind perf -- dps: raw damage/s from the same report perf uses; healer: season-average healing/s; tank: season-average damage taken/s (lower is better -- less damage taken is more survivable). Null when unavailable (sample mode falls back to a synthesized value; a real fetch can still be null for a brand-new raider with too little logged history). */

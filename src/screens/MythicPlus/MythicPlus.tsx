@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Icon } from '../../design-system/Icon';
 import { RefreshButton } from '../shared/RefreshButton';
-import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { specIcon } from '../../scoring/specIcons';
 import type { MythicPlusRun } from '../../scoring/types';
+import { PageIntro } from '../../shared/PageIntro';
+import { rowButton } from '../../design-system/rowButton';
+import { SampleDataNotice } from '../../shared/SampleDataNotice';
+import { Notice } from '../../design-system/Notice';
+import { FilterField } from '../../shared/FilterField';
 import { useMythicPlus, type MythicPlusRow } from './useMythicPlus';
 
 const GRID_TEMPLATE = '1fr 110px 1fr 24px';
@@ -47,7 +49,7 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
   return (
     <div>
       <div
-        onClick={onToggle}
+        {...rowButton(onToggle)}
         className="raider-row"
         style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
       >
@@ -68,7 +70,7 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
             }}
           />
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', fontWeight: 600, color: 'var(--text-strong)' }}>
               {raider.name}
             </div>
             <div style={{ marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
@@ -102,46 +104,20 @@ export function MythicPlus() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                M+ Keys
-                <HelpTooltip text="Raider.IO score and recent Mythic+ runs, per raider." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
-        <p style={{ margin: '0 0 20px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 640 }}>
-          Raider.IO score and recent Mythic+ activity, per raider — click a row for their last 10 runs.
-        </p>
-
-        <div style={{ marginBottom: 16 }}>
-          <input
-            type="text"
-            placeholder="Filter by raider…"
-            value={mp.query}
-            onChange={(e) => mp.setQuery(e.target.value)}
-            style={{
-              padding: '8px 14px',
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 'var(--radius-sm)',
-              background: 'var(--surface-raised)',
-              color: 'var(--text-body)',
-              fontFamily: 'var(--font-ui)',
-              fontSize: 'var(--text-body-s)',
-              minWidth: 220,
-            }}
-          />
-        </div>
+      <div className="crd-page">
+        <PageIntro
+          title="M+ keys"
+          description="Raider.IO score and recent Mythic+ activity, per raider. Click a row for their last 10 runs."
+          actions={
+            <>
+              <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
+            </>
+          }
+        />
+        {mp.sample && <SampleDataNotice />}
+        {mp.error && <Notice kind="error" title="Couldn't load M+ keys.">{mp.error} Press refresh to try again.</Notice>}
+        <FilterField label="Filter by raider" value={mp.query} onChange={mp.setQuery} shown={mp.rows.length} total={mp.totalCount} />
 
         {mp.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>

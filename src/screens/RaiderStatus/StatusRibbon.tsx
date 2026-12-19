@@ -45,6 +45,7 @@ export function StatusRibbon({ avgLine, freshness, tiles, toggleBand, guildWell,
               alignItems: 'baseline',
               gap: 8,
               padding: '5px 12px',
+              minHeight: 44,
               border: `1px solid ${tile.edge}`,
               borderRadius: 'var(--radius-sm)',
               background: 'transparent',
@@ -54,18 +55,18 @@ export function StatusRibbon({ avgLine, freshness, tiles, toggleBand, guildWell,
           >
             <span style={{ width: 6, height: 6, borderRadius: 999, background: tile.color }} />
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: tile.countColor }}>{tile.count}</span>
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: '.09em', textTransform: 'uppercase', color: tile.labelColor }}>{tile.label}</span>
+            <span style={{ fontSize: 'var(--text-micro)', color: tile.labelColor }}>{tile.label}</span>
           </button>
         ))}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 7, maxWidth: 840, marginBottom: 34 }}>
         <p style={{ margin: 0, fontSize: 'var(--text-body-m)', lineHeight: 1.5, color: 'var(--text-body)' }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', letterSpacing: '.06em', color: 'var(--status-success)' }}>Going well. </span>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', color: 'var(--status-success)' }}>Going well. </span>
           {guildWell}
         </p>
         <p style={{ margin: 0, fontSize: 'var(--text-body-m)', lineHeight: 1.5, color: 'var(--text-body)' }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', letterSpacing: '.06em', color: 'var(--status-warning)' }}>Stopping us. </span>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--text-title-s)', color: 'var(--status-warning)' }}>Stopping us. </span>
           {guildStop}
         </p>
         <p style={{ margin: 0, fontSize: 'var(--text-body-s)', lineHeight: 1.5, color: 'var(--text-muted)' }}>{guildGate}</p>

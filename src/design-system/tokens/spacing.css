@@ -5,7 +5,8 @@
 
 --border-width-hair:1px;--border-width-thick:2px;
 
---control-h-sm:30px;--control-h-md:38px;--control-h-lg:46px;
+/* Every control is at least the 44px touch target; "sm" differs from "md" in padding and type size, not height. */
+--control-h-sm:44px;--control-h-md:44px;--control-h-lg:48px;
 --tap-min:44px;
 
 --container-narrow:720px;--container-page:1160px;--container-wide:1440px;

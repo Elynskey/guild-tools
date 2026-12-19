@@ -2,8 +2,8 @@ import type { Raider } from '../../src/scoring/types';
 import type { RawLootRecord, RawNeedLossRecord, RawTradeRecord } from '../../src/raid/lootLogic';
 
 /**
- * Everything the page reads goes through the server gateway at <base>api/, which is read-only and Tailscale-only and adds the
- * proxy key itself: nothing secret ever reaches this code.
+ * Everything the page reads goes through the server gateway at <base>api/, which is read-only, sits behind the officer sign-in
+ * (Tailscale on the VPS, Cloudflare Access on Cloudflare) and adds the proxy key itself: nothing secret ever reaches this code.
  */
 const API = `${import.meta.env.BASE_URL}api/`;
 
@@ -22,11 +22,11 @@ async function request<T>(route: string, method: 'GET' | 'POST' = 'GET'): Promis
 /** What went wrong, in words a phone user can act on. */
 export function describeError(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.status === 403 || err.status === 401) return 'The server refused this request. Is Tailscale connected on this phone?';
+    if (err.status === 403 || err.status === 401) return 'The server refused this request. Reload the page to sign in again.';
     if (err.status >= 500) return 'The Guild Tools server had a problem. Try again in a minute.';
     return `The server answered with an error (${err.status}).`;
   }
-  return 'Could not reach the server. Check that Tailscale is connected.';
+  return 'Could not reach the server. Check your connection, or reload the page to sign in again.';
 }
 
 export interface RosterPayload {

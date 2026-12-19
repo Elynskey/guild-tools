@@ -103,6 +103,7 @@ export function useProfessions() {
     progress,
     progressLabel,
     progressPercent: progress ? Math.round((progress.done / progress.total) * 100) : null,
+    sample: meta?.source === 'sample',
     refresh: () => loadLive(true),
     members: members ?? [],
     catalogue: catalogue ?? {},

@@ -1,5 +1,11 @@
 import { useUpdateCheck } from './useUpdateCheck';
 
+function testBuildLabel(builtAt: string | null | undefined) {
+  const date = builtAt ? new Date(builtAt) : null;
+  if (!date || Number.isNaN(date.getTime())) return 'ready to install';
+  return date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
 export function UpdateBanner() {
   const { updateInfo, dismiss, openReleasePage, installing, error, installUpdate } = useUpdateCheck();
   if (!updateInfo) return null;
@@ -27,7 +33,16 @@ export function UpdateBanner() {
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <span style={{ flex: 1 }}>
-          Update available — <strong style={{ color: 'var(--text-gold)' }}>v{updateInfo.version}</strong>
+          {updateInfo.isTestBuild ? (
+            // Test builds share the real version number, so name the build by when it was made
+            <>
+              New Test build — <strong style={{ color: 'var(--text-gold)' }}>{testBuildLabel(updateInfo.builtAt)}</strong>
+            </>
+          ) : (
+            <>
+              Update available — <strong style={{ color: 'var(--text-gold)' }}>v{updateInfo.version}</strong>
+            </>
+          )}
         </span>
         <button
           type="button"
@@ -72,10 +87,10 @@ export function UpdateBanner() {
             fontFamily: 'var(--font-ui)',
           }}
         >
-          View release
+          {updateInfo.isTestBuild ? 'Open Test page' : 'View release'}
         </button>
       </div>
-      {error && <span style={{ color: 'var(--status-danger)', fontSize: 'var(--text-micro)' }}>{error} — try "View release" instead.</span>}
+      {error && <span style={{ color: 'var(--status-danger)', fontSize: 'var(--text-micro)' }}>{error} — try "{updateInfo.isTestBuild ? 'Open Test page' : 'View release'}" instead.</span>}
     </div>
   );
 }

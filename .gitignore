@@ -12,3 +12,8 @@ electron/dataSources/proxyConfig.generated.cjs
 addon-test/
 
 web-dist/
+.wrangler/
+.cache/
+reports/gear-upgrades/season-dataset.json
+reports/gear-upgrades/refresh-status.json
+reports/gear-upgrades/refresh-history.json

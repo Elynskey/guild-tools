@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Crest } from '../../design-system/Crest';
 import { Select } from '../../design-system/Select';
 import { Input } from '../../design-system/Input';
 import { Button } from '../../design-system/Button';
@@ -9,6 +7,7 @@ import { Badge } from '../../design-system/Badge';
 import { Toast } from '../../design-system/Toast';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
 import { useGuildieOfTheMonth } from './useGuildieOfTheMonth';
+import { PageIntro } from '../../shared/PageIntro';
 import { useAuth } from '../../shared/useAuth';
 
 function formatMonth(month: string): string {
@@ -72,35 +71,28 @@ export function GuildieOfTheMonth() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Guildie of the Month
-                <HelpTooltip text="Open this month's vote, watch the tally live, and announce the winner to Discord." />
-              </div>
-            </div>
-          </Link>
-          <div style={{ flex: 1 }} />
-          {g.posts.length > 0 && (
-            <Select
-              label="Month"
-              value={g.selected?.id ?? ''}
-              onChange={(e) => g.setSelectedId(e.target.value)}
-              options={g.posts.map((p) => ({ value: p.id, label: formatMonth(p.month) }))}
-              style={{ minWidth: 200 }}
-            />
-          )}
-          <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
-            New
-          </Button>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
+      <div className="crd-page">
+        <PageIntro
+          title="Guildie of the month"
+          description="Open this month's vote, watch the tally live, and announce the winner to Discord."
+          actions={
+            <>
+              {g.posts.length > 0 && (
+                          <Select
+                            label="Month"
+                            value={g.selected?.id ?? ''}
+                            onChange={(e) => g.setSelectedId(e.target.value)}
+                            options={g.posts.map((p) => ({ value: p.id, label: formatMonth(p.month) }))}
+                            style={{ minWidth: 200 }}
+                          />
+                        )}
+                        <Button iconLeft="plus" onClick={() => setShowCreate(true)}>
+                          New
+                        </Button>
+            </>
+          }
+        />
         {!g.available ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             Guildie of the Month requires the desktop app.

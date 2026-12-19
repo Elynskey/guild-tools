@@ -51,7 +51,7 @@ export function OverallPerformanceDialog({ raider: r, onClose, rioGateText, ilvl
         {r.feedback.breakdown.map((item) => (
           <div key={item.dimension}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
-              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 700, fontSize: 'var(--text-label)', letterSpacing: '.09em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              <span style={{ fontFamily: 'var(--font-ui)', fontWeight: 700, fontSize: 'var(--text-label)', color: 'var(--text-muted)' }}>
                 {item.label}
               </span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>{item.value}</span>
