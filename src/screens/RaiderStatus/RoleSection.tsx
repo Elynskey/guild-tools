@@ -7,7 +7,7 @@ interface RoleSectionProps {
   children: ReactNode;
 }
 
-/** Role header (icon, label, count, rule) wrapping whatever table the caller passes -- reused for both the Roster and Performance sections, same role grouping either way. */
+/** Role header (icon, label, count, rule) wrapping that role's performance table and its collapsed gear table. */
 export function RoleSection({ group, children }: RoleSectionProps) {
   return (
     <section style={{ marginBottom: 40 }}>

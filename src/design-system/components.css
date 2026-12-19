@@ -136,6 +136,15 @@ button.crd-tag{appearance:none;margin:0;line-height:inherit;letter-spacing:inher
 /* Inset ring: rows sit flush inside overflow:hidden cards, which would clip an outer glow. */
 .crd-row-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus-ring)}
 
+/* ---------- Disclosure (button that shows/hides the section below it) ---------- */
+.crd-disclosure__bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crd-disclosure__toggle{appearance:none;display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px 6px 6px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font:inherit;font-family:var(--font-ui);font-size:var(--text-body-s);font-weight:var(--weight-medium);cursor:pointer;transition:var(--transition-control)}
+.crd-disclosure__toggle:hover{color:var(--text-strong);background:rgba(212,179,88,.07)}
+.crd-disclosure__toggle:focus-visible{outline:none;box-shadow:0 0 0 2px var(--focus-ring)}
+.crd-disclosure__chevron{transition:transform var(--dur-fast) var(--ease-standard)}
+.crd-disclosure__toggle[aria-expanded="true"] .crd-disclosure__chevron{transform:rotate(90deg)}
+.crd-disclosure__panel{margin-top:10px}
+
 /* ---------- Reduced motion ---------- */
 /* Every component transition and entrance reads its duration from these tokens, so zeroing
    them turns slides and fades into instant state changes. Colour feedback still happens. */

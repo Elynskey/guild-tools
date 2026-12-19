@@ -13,6 +13,7 @@ import { RealmMismatchBanner } from './RealmMismatchBanner';
 import { DpsCheckDialog } from './DpsCheckDialog';
 import { LoadError } from '../shared/LoadError';
 import { RefreshError } from '../shared/RefreshError';
+import { Disclosure } from '../../design-system/Disclosure';
 import { useRaiderStatus } from './useRaiderStatus';
 
 export function RaiderStatus() {
@@ -82,30 +83,31 @@ export function RaiderStatus() {
 
         {!rs.empty && (
           <>
-            <div style={{ marginBottom: 6 }} className="crd-eyebrow">
-              Roster
-            </div>
-            <p style={{ margin: '0 0 20px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 640 }}>
-              Who's raiding this tier — class, spec, and gear completion.
-            </p>
-            {rs.groups.map((group) => (
-              <RoleSection key={group.key} group={group}>
-                <RosterTable rows={group.rows} toggleGearRow={rs.toggleGearRow} />
-              </RoleSection>
-            ))}
-
+            {/* Answer first: each role opens on score, band and deaths. Gear completion is one
+                click down, under the same role, in the same order. */}
             <div style={{ marginBottom: 6 }} className="crd-eyebrow">
               Performance
             </div>
             <p style={{ margin: '0 0 16px', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)', maxWidth: 640 }}>
-              Same roster, same order — score, trend, and death rate, {rs.window === 'night' ? 'that raid night' : 'tier-to-date'}.
+              Score, trend, and death rate, {rs.window === 'night' ? 'that raid night' : 'tier-to-date'}. Gear completion for each role is under its table.
             </p>
             <ScoreKey />
-            {rs.groups.map((group) => (
-              <RoleSection key={group.key} group={group}>
-                <LedgerTable perfHeader={group.perfHeader} trendHeader={rs.trendHeader} rows={group.rows} toggleRow={rs.toggleRow} rioGateText={rs.rioGateText} ilvlGateText={rs.ilvlGateText} />
-              </RoleSection>
-            ))}
+            {rs.groups.map((group) => {
+              const lowGear = group.rows.filter((r) => r.gearCompletion < 80).length;
+              return (
+                <RoleSection key={group.key} group={group}>
+                  <LedgerTable perfHeader={group.perfHeader} trendHeader={rs.trendHeader} rows={group.rows} toggleRow={rs.toggleRow} rioGateText={rs.rioGateText} ilvlGateText={rs.ilvlGateText} />
+                  <div style={{ marginTop: 12 }}>
+                    <Disclosure
+                      label={`Gear (${group.rows.length})`}
+                      summary={lowGear > 0 && <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-warning)' }}>{lowGear} below 80% gear</span>}
+                    >
+                      <RosterTable rows={group.rows} toggleGearRow={rs.toggleGearRow} />
+                    </Disclosure>
+                  </div>
+                </RoleSection>
+              );
+            })}
           </>
         )}
 

@@ -8,6 +8,7 @@ import { Button } from '../../design-system/Button';
 import { Badge } from '../../design-system/Badge';
 import { Link } from 'react-router-dom';
 import { HelpTooltip } from '../../design-system/HelpTooltip';
+import { Disclosure } from '../../design-system/Disclosure';
 import { useLootHistory } from './useLootHistory';
 import { LoadError } from '../shared/LoadError';
 import { RefreshError } from '../shared/RefreshError';
@@ -272,11 +273,14 @@ function VerifyRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
   );
 }
 
-function LiveCaptureCard({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
+type CaptureTone = 'success' | 'warning' | 'neutral';
+
+/** This PC's live-capture state, shared by the card's full sentence and the one-line pill above the loot table. */
+function captureStatus(lh: ReturnType<typeof useLootHistory>): { tone: CaptureTone; label: string; text: string } {
   const chatLog = lh.chatTailStatus?.chatLog;
   const nameSet = !!lh.wowPath?.characterName;
 
-  let statusTone: 'success' | 'warning' | 'neutral' = 'neutral';
+  let statusTone: CaptureTone = 'neutral';
   let statusText = 'Checking…';
   let statusLabel: string | null = null;
   const state = chatLog ? (chatLog.state ?? (chatLog.active ? 'writing' : 'unknown')) : null;
@@ -305,6 +309,18 @@ function LiveCaptureCard({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
     }
   }
 
+  return {
+    tone: statusTone,
+    label: statusLabel ?? (statusTone === 'success' ? 'Live for this raid' : statusTone === 'warning' ? 'Needs attention' : 'Checking'),
+    text: statusText,
+  };
+}
+
+const CAPTURE_BADGE_TONE = { success: 'gold', warning: 'warning', neutral: 'neutral' } as const;
+
+function LiveCaptureCard({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
+  const { tone: statusTone, label: statusLabel, text: statusText } = captureStatus(lh);
+
   return (
     <div
       className="crd-card"
@@ -318,8 +334,8 @@ function LiveCaptureCard({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-        <Badge tone={statusTone === 'success' ? 'gold' : statusTone === 'warning' ? 'warning' : 'neutral'} dot>
-          {statusLabel ?? (statusTone === 'success' ? 'Live for this raid' : statusTone === 'warning' ? 'Needs attention' : 'Checking')}
+        <Badge tone={CAPTURE_BADGE_TONE[statusTone]} dot>
+          {statusLabel}
         </Badge>
         <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>{statusText}</span>
         {(lh.chatTailStatus?.capturedThisSession ?? 0) > 0 && (
@@ -331,6 +347,84 @@ function LiveCaptureCard({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
       <VerifyRow lh={lh} />
       <RaidCoverageRow heartbeats={lh.captureHeartbeats} />
       <CharacterRow lh={lh} />
+    </div>
+  );
+}
+
+/** What the addon's two slash commands do -- reference text, inside "Addon & capture". */
+function InGameCommands() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 6,
+        marginBottom: 16,
+        padding: '12px 16px',
+        border: '1px solid var(--border-hairline)',
+        borderRadius: 'var(--radius-sm)',
+        background: 'var(--surface-raised)',
+        fontSize: 'var(--text-body-s)',
+        color: 'var(--text-muted)',
+      }}
+    >
+      <div className="crd-eyebrow">In-game commands</div>
+      <div>
+        <code>/gtloot</code> -- opens a small window with buttons: stop or start logging for this run (old content, alts, off-progression), scan Loot History for wins the addon missed live, and restart chat logging if it reads OFF. It also shows whether logging and chat logging are on. A quiet chat log file is normal: WoW writes it only when you log out.
+      </div>
+      <div>
+        <code>/chatlog</code> -- turns on live updates to this app. Works right away (no logout), but it switches itself off every time you log out to the character screen, so the addon now turns it back on at login and when you press Start logging. The <code>/gtloot</code> window re-checks it each time you open it.
+      </div>
+    </div>
+  );
+}
+
+/** Re-copies the bundled addon; says whether the installed one is current. */
+function AddonReinstallRow({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
+      <Button variant="ghost" size="sm" onClick={lh.installAddon} disabled={lh.installing} iconLeft="download">
+        {lh.installing ? 'Updating…' : 'Update addon'}
+      </Button>
+      {lh.installMessage
+        ? lh.installMessage
+        : lh.addonVersion?.status === 'current'
+          ? `Addon v${lh.addonVersion.installed} is up to date with this version of Guild Tools.`
+          : 'Re-copies the addon bundled in this build of Guild Tools -- run this after updating the app to pick up addon fixes.'}
+    </div>
+  );
+}
+
+/**
+ * Everything about the addon and live capture, folded into one line so the night's loot comes
+ * first. The capture pill (and an out-of-date warning) stay visible while it's closed.
+ */
+function AddonAndCapture({ lh }: { lh: ReturnType<typeof useLootHistory> }) {
+  const capture = captureStatus(lh);
+  const outdated = lh.addonVersion?.status === 'outdated';
+  return (
+    <div style={{ marginBottom: 20 }}>
+      <Disclosure
+        label="Addon & capture"
+        summary={
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', minWidth: 0 }}>
+            <Badge tone={CAPTURE_BADGE_TONE[capture.tone]} dot>
+              {capture.label}
+            </Badge>
+            {outdated && (
+              <Badge tone="warning" dot>
+                Addon out of date
+              </Badge>
+            )}
+          </span>
+        }
+      >
+        <AddonUpdateBanner lh={lh} />
+        <LiveCaptureCard lh={lh} />
+        <AutoPostRow lh={lh} />
+        <InGameCommands />
+        <AddonReinstallRow lh={lh} />
+      </Disclosure>
     </div>
   );
 }
@@ -390,45 +484,7 @@ export function LootHistory() {
         ) : (
           <>
             {lh.loadError && <RefreshError message="Couldn't refresh the loot log." detail={lh.loadErrorDetail} onRetry={() => void lh.refresh()} retrying={lh.refreshing} />}
-            {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
-            {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
-            {lh.status === 'ok' && <AutoPostRow lh={lh} />}
-            {lh.status === 'ok' && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 6,
-                  marginBottom: 16,
-                  padding: '12px 16px',
-                  border: '1px solid var(--border-hairline)',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--surface-raised)',
-                  fontSize: 'var(--text-body-s)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                <div className="crd-eyebrow">In-game commands</div>
-                <div>
-                  <code>/gtloot</code> -- opens a small window with buttons: stop or start logging for this run (old content, alts, off-progression), scan Loot History for wins the addon missed live, and restart chat logging if it reads OFF. It also shows whether logging and chat logging are on. A quiet chat log file is normal: WoW writes it only when you log out.
-                </div>
-                <div>
-                  <code>/chatlog</code> -- turns on live updates to this app. Works right away (no logout), but it switches itself off every time you log out to the character screen, so the addon now turns it back on at login and when you press Start logging. The <code>/gtloot</code> window re-checks it each time you open it.
-                </div>
-              </div>
-            )}
-            {lh.status === 'ok' && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20, fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>
-                <Button variant="ghost" size="sm" onClick={lh.installAddon} disabled={lh.installing} iconLeft="download">
-                  {lh.installing ? 'Updating…' : 'Update addon'}
-                </Button>
-                {lh.installMessage
-                  ? lh.installMessage
-                  : lh.addonVersion?.status === 'current'
-                    ? `Addon v${lh.addonVersion.installed} is up to date with this version of Guild Tools.`
-                    : 'Re-copies the addon bundled in this build of Guild Tools -- run this after updating the app to pick up addon fixes.'}
-              </div>
-            )}
+            {lh.status === 'ok' && <AddonAndCapture lh={lh} />}
             {lh.status !== 'ok' ? (
               <SetupCard lh={lh} />
             ) : lh.empty ? (
