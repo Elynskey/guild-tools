@@ -49,7 +49,11 @@ export function usePullFeedback() {
         setPulls(result.result.pulls);
         if (result.sample) setSample(true);
       })
-      .catch(() => setError("Couldn't load this raid night."))
+      .catch(() => {
+        // Drop the last night's pulls, so a night that fails to load never shows them under its name.
+        setPulls(null);
+        setError("Couldn't load this raid night.");
+      })
       .finally(() => setLoadingPulls(false));
   }, [selectedCode]);
 

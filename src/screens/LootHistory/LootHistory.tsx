@@ -389,10 +389,19 @@ export function LootHistory() {
         onDeleteNight={lh.available && selectedNight ? () => setDeletingNightOpen(true) : undefined}
       />
         {lh.sample && <SampleDataNotice />}
-        {lh.loadError && (
-          <Notice kind="warn" title="Couldn't refresh the loot log.">
-            What's shown is the last list that loaded. It tries again every 30 seconds.
+        {lh.firstLoadFailed ? (
+          <Notice kind="error" title="Couldn't load the loot log.">
+            It tries again every 30 seconds.{' '}
+            <Button variant="ghost" size="sm" onClick={() => void lh.refresh()} disabled={lh.refreshing}>
+              Try again
+            </Button>
           </Notice>
+        ) : (
+          lh.loadError && (
+            <Notice kind="warn" title="Couldn't refresh the loot log.">
+              What's shown is the last list that loaded. It tries again every 30 seconds.
+            </Notice>
+          )
         )}
         {lh.status === 'ok' && <AddonUpdateBanner lh={lh} />}
         {lh.status === 'ok' && <LiveCaptureCard lh={lh} />}
@@ -433,7 +442,9 @@ export function LootHistory() {
                 : 'Re-copies the addon bundled in this build of Guild Tools -- run this after updating the app to pick up addon fixes.'}
           </div>
         )}
-        {lh.status !== 'ok' ? (
+        {lh.loading ? (
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
+        ) : lh.firstLoadFailed ? null : lh.status !== 'ok' ? (
           <SetupCard lh={lh} />
         ) : lh.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>

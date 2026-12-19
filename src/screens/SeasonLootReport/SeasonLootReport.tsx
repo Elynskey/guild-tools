@@ -77,7 +77,7 @@ export function SeasonLootReport() {
 
         {lr.loading ? (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-muted)' }}>Loading…</div>
-        ) : lr.empty ? (
+        ) : lr.error && lr.empty ? null : lr.empty ? (
           <div style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border-hairline)', borderRadius: 5, color: 'var(--text-muted)' }}>
             No loot logged yet this tier.
           </div>
