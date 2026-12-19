@@ -959,8 +959,10 @@ local function dropsProbe()
         enc.drops = #drops
         for j = 1, math.min(#drops, 3) do
           local sample = { drop = dropShape(drops[j]) }
-          if LH.GetSortedInfoForDrop and drops[j].lootListID then
-            local ok2, info = pcall(LH.GetSortedInfoForDrop, id, drops[j].lootListID)
+          -- lootListKey since game 12.1.7; lootListID before it.
+          local key = drops[j].lootListKey or drops[j].lootListID
+          if LH.GetSortedInfoForDrop and key then
+            local ok2, info = pcall(LH.GetSortedInfoForDrop, id, key)
             sample.infoOk = ok2
             if ok2 and type(info) == "table" then
               sample.info = dropShape(info)

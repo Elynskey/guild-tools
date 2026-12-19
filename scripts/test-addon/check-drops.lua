@@ -31,6 +31,7 @@ GetRealmName = function() return "Argent Dawn" end
 IsInRaid = function() return true end
 IsInGroup = function() return true end
 C_Timer = { After = function(_, fn) fn() end }
+GetBuildInfo = function() return "12.1.7", "71586", "Dec 1 2026", 120107 end
 C_ChatInfo = { IsLoggingChat = function() return true end }
 LoggingChat = noop
 SlashCmdList = {}
@@ -197,6 +198,39 @@ if diagFrame then
   diagFrame.scripts.OnEvent(diagFrame, "LOOT_HISTORY_UPDATE_DROP", 3480, 1)
   local last = GuildToolsLootTestDB.dropEvents.last
   check("...and keeps the shape of a roll for the last event", last.reason == "wouldRecord" and last.rollShapes[1] and last.rollShapes[1]:find("isWinner=true", 1, true) and last.winner:find("playerName=W", 1, true), tostring(last.rollShapes[1]))
+end
+
+-- the after-kill scan, with drops shaped the way game 12.1.7 (build 71138) gives them: the drop's ID is lootListKey, not
+-- lootListID. Reading the old name passed nil to GetSortedInfoForDrop and the scan died on its first drop (Kith'ix, 2026-12-18).
+do
+  local function rollsFor(winner) return { { playerName = winner, state = Enum.EncounterLootDropRollState.NeedMainSpec, isWinner = true } } end
+  drops["3513:7"] = { winner = { playerName = "Quelemental" }, itemHyperlink = link(250001, "Aberrant Commander's Gauntlets"), rollInfos = rollsFor("Quelemental") }
+  drops["3513:8"] = { winner = { playerName = "Arcticsnow" }, itemHyperlink = link(250002, "Sanctified Knight's Phoenixblade"), rollInfos = rollsFor("Arcticsnow") }
+  drops["3513:10"] = { winner = { playerName = "Seff" }, itemHyperlink = link(250004, "Sigil of the Impending Eclipse"), rollInfos = rollsFor("Seff") }
+  local savedInfo, savedDrops, savedAll = C_LootHistory.GetSortedInfoForDrop, C_LootHistory.GetSortedDropsForEncounter, C_LootHistory.GetAllEncounterInfos
+  C_LootHistory.GetAllEncounterInfos = function() return { { encounterID = 3513, encounterName = "Kith'ix" } } end
+  C_LootHistory.GetSortedDropsForEncounter = function(id)
+    if id ~= 3513 then return {} end
+    -- 12.1.7 shape, one drop the game errors on, one drop with no ID at all, and one still in the old shape
+    return { { lootListKey = 7 }, { lootListKey = 9 }, {}, { lootListKey = 8 }, { lootListID = 10 } }
+  end
+  C_LootHistory.GetSortedInfoForDrop = function(encounterID, key)
+    if key == nil then error("bad argument #2 to '?' (Usage: local info = C_LootHistory.GetSortedInfoForDrop(encounterID, lootListKey))") end
+    if key == 9 then error("the game could not answer for this drop") end
+    return drops[encounterID .. ":" .. key]
+  end
+  GuildToolsLootTestDB.lastScanError = nil
+  printed = {}
+  local okScan, errScan = pcall(frame.scripts.OnEvent, frame, "ENCOUNTER_END", 3513, "Kith'ix", 14, 20, 1)
+  local db2 = GuildToolsLootTestDB
+  local function won(name) return count(db2.records, function(r) return r.winner == name and r.encounterId == 3513 end) end
+  check("the after-kill scan reads 12.1.7's lootListKey and records the win", okScan and won("Quelemental") == 1, tostring(errScan))
+  check("...a drop the game errors on doesn't stop the drops after it", won("Arcticsnow") == 1)
+  check("...a drop in the old lootListID shape still records", won("Seff") == 1)
+  check("...each win keeps the drop's ID", count(db2.records, function(r) return r.winner == "Arcticsnow" and r.lootListId == 8 end) == 1)
+  check("...the skipped drop is still reported, so it isn't silent", db2.lastScanError and tostring(db2.lastScanError.text):find("could not answer", 1, true) ~= nil, db2.lastScanError and db2.lastScanError.text or "no lastScanError")
+  check("...and a drop with no ID is skipped, never passed to the game as nil", not tostring(db2.lastScanError and db2.lastScanError.text):find("bad argument", 1, true))
+  C_LootHistory.GetSortedInfoForDrop, C_LootHistory.GetSortedDropsForEncounter, C_LootHistory.GetAllEncounterInfos = savedInfo, savedDrops, savedAll
 end
 
 print(string.format("\n%d checks, %d failed", checks, failed))

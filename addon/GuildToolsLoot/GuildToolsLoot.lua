@@ -613,6 +613,7 @@ end
 local function scanLootHistory()
   if not C_LootHistory or not C_LootHistory.GetSortedDropsForEncounter then return 0 end
   local found = #GuildToolsLootDB.records
+  local firstDropError = nil
 
   -- Wrapped in pcall -- this has silently crashed partway through twice already
   -- (confirmed live 2026-08-28, two different root causes, both invisible since WoW
@@ -639,11 +640,20 @@ local function scanLootHistory()
     for encounterID, encounterName in pairs(toScan) do
       local drops = C_LootHistory.GetSortedDropsForEncounter(encounterID)
       for _, drop in ipairs(drops or {}) do
-        handleLootHistoryDrop(encounterID, drop.lootListID, encounterName)
+        -- Game 12.1.7 (build 71138) renamed the drop's ID field from lootListID to lootListKey; reading
+        -- only the old name passed nil to GetSortedInfoForDrop and every scan died on its first drop
+        -- ("bad argument #2", seen 2026-12-12 and 2026-12-18). Both names are read so either client works.
+        local lootListKey = drop.lootListKey or drop.lootListID
+        if lootListKey ~= nil then
+          -- One drop the game can't answer for is skipped, not allowed to end the scan for every drop after it.
+          local dropOk, dropErr = pcall(handleLootHistoryDrop, encounterID, lootListKey, encounterName)
+          if not dropOk and not firstDropError then firstDropError = dropErr end
+        end
       end
     end
   end)
 
+  if ok and firstDropError then ok, err = false, firstDropError end
   if not ok then
     -- Also kept in the saved variables so the text can be read from disk after logout, not only copied from chat.
     GuildToolsLootDB.lastScanError = { time = time(), build = select(2, GetBuildInfo()), text = tostring(err) }
