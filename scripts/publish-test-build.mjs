@@ -1,7 +1,7 @@
 // Publishes the latest Guild Tools TEST installer and the test addon to the Test downloads page:
 //   Cloudflare: <the guild-tools-web Worker>/test/, behind the officer sign-in (files in the R2 bucket guild-tools-test, see
 //               web/cloudflare). The Test app's update check reads it with a service token.
-//   VPS:        https://mct-vps.__TAILNET__.ts.net/guild/test/ (tailnet only), still published so Test builds from before the move
+//   VPS:        <the server's tailnet name>/guild/test/ (tailnet only), still published so Test builds from before the move
 //               find their next update there. Skip it with --no-vps once every Test app has updated past the move.
 // Build first (`npm run dist:win:test`), then run this. It stages a small site in a temp folder, uploads it to R2 (manifest.json last,
 // so it never names a file that isn't there yet), then copies it to the server and runs web/deploy/test-downloads.sh there (backup
@@ -157,4 +157,4 @@ execFileSync('ssh', [HOST, `rm -rf ${remote} && mkdir -p ${remote}`], { stdio: '
 execFileSync('scp', ['-r', site, path.join(stage, 'test-downloads.sh'), path.join(stage, 'guild-tools-test-downloads.conf'), `${HOST}:${remote}/`], { stdio: 'inherit' });
 execFileSync('ssh', [HOST, `bash ${remote}/test-downloads.sh && rm -rf ${remote}`], { stdio: 'inherit' });
 rmSync(stage, { recursive: true, force: true });
-console.log('\npublished: https://mct-vps.__TAILNET__.ts.net/guild/test/');
+console.log('\npublished: the VPS Test page, /guild/test/ on the server (tailnet only)');

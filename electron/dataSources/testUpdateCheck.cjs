@@ -8,13 +8,15 @@
 // both the app (proxyConfig.generated.cjs BUILD_ID) and the installer's entry in the manifest.
 const { getProxyConfig } = require('./proxyConfig.cjs');
 
-const LEGACY_TEST_PAGE_URL = 'https://mct-vps.__TAILNET__.ts.net/guild/test/';
-
-/** The Test page's address and the headers every request to it needs (the service token, when this build has one). */
+/**
+ * The Test page's address and the headers every request to it needs (the service token, when this build has one). The address only
+ * ever comes from the build's config (TEST_PAGE_URL in .env.proxy): with none, url is null and there is nothing to check. Test builds
+ * from before the Cloudflare move carry the old tailnet address in their own code; it is not kept here because this repo is public.
+ */
 function getTestPage(config = getProxyConfig()) {
-  const url = config.testPageUrl || LEGACY_TEST_PAGE_URL;
+  const url = config.testPageUrl || null;
   const headers = config.accessClientId && config.accessClientSecret ? { 'CF-Access-Client-Id': config.accessClientId, 'CF-Access-Client-Secret': config.accessClientSecret } : {};
-  return { url: url.endsWith('/') ? url : `${url}/`, headers };
+  return { url: url && (url.endsWith('/') ? url : `${url}/`), headers };
 }
 
 /**
@@ -24,7 +26,7 @@ function getTestPage(config = getProxyConfig()) {
  * @returns {Promise<{ version: string, releaseUrl: string, sha256: string, installerUrl: string, builtAt: string | null, isTestBuild: true } | null>}
  */
 async function checkForTestUpdate(currentBuildId, fetchImpl = fetch, page = getTestPage()) {
-  if (!currentBuildId) return null;
+  if (!currentBuildId || !page?.url) return null;
   try {
     const res = await fetchImpl(`${page.url}manifest.json`, { headers: { 'Cache-Control': 'no-cache', ...page.headers }, redirect: 'error', signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
@@ -49,4 +51,4 @@ async function checkForTestUpdate(currentBuildId, fetchImpl = fetch, page = getT
   }
 }
 
-module.exports = { checkForTestUpdate, getTestPage, LEGACY_TEST_PAGE_URL };
+module.exports = { checkForTestUpdate, getTestPage };

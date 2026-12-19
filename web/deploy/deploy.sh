@@ -53,7 +53,12 @@ unset KEY
 umask 022
 
 # --- the locations, and the one include line in the default site
-install -m 644 "$SRC/guild-tools-web.conf" "$SNIP/guild-tools-web.conf"
+# The repo (public) holds __TAILNET_HOST__ instead of this server's tailnet name; fill it in from the server itself.
+TAILNET_HOST=$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))')
+case "$TAILNET_HOST" in *.ts.net) ;; *) echo "could not read this server's tailnet name"; false ;; esac
+sed "s/__TAILNET_HOST__/$TAILNET_HOST/g" "$SRC/guild-tools-web.conf" > "$SNIP/guild-tools-web.conf"
+chmod 644 "$SNIP/guild-tools-web.conf"
+if grep -q "__TAILNET_HOST__" "$SNIP/guild-tools-web.conf"; then echo "placeholder left in guild-tools-web.conf"; false; fi
 if ! grep -q 'snippets/guild-tools-web.conf' "$SITE"; then
   python3 - "$SITE" <<'PY'
 import sys
