@@ -2,7 +2,7 @@ import { Tooltip } from '../../design-system/Tooltip';
 import type { DisplayRaider } from './useRaiderStatus';
 import { RaiderRow } from './RaiderRow';
 
-export const LEDGER_GRID_TEMPLATE = '3px minmax(140px,1fr) 122px 78px 58px 62px 104px';
+export const LEDGER_GRID_TEMPLATE = '3px minmax(140px,1fr) 122px 78px 58px 62px 116px';
 
 const PERF_HEADER_TIP: Record<string, string> = {
   'Survivability percentile': "How far this tank's damage-taken sits above or below the guild's other tanks' average across the whole season -- not judged on damage output at all.",
@@ -21,7 +21,9 @@ function HeaderTip({ label, tip }: { label: string; tip: string }) {
   // that sits right at the card's top edge. Below stays inside the card's bounds.
   return (
     <Tooltip label={tip} wrap placement="bottom">
-      <span style={{ cursor: 'help', borderBottom: '1px dotted currentColor' }}>{label}</span>
+      <button type="button" className="crd-tip-trigger" style={{ borderBottom: '1px dotted currentColor', borderRadius: 0 }}>
+        {label}
+      </button>
     </Tooltip>
   );
 }
@@ -35,11 +37,11 @@ interface LedgerTableProps {
   ilvlGateText: string;
 }
 
-// The grid's fixed columns (3 + 122 + 78 + 58 + 62 + 104), the Raider column's
+// The grid's fixed columns (3 + 122 + 78 + 58 + 62 + 116; Band is 116 so an "Ineligible" badge fits at the 13px minimum), the Raider column's
 // minmax floor (140), and the 6 inter-column gaps (12px each) -- the narrowest
 // this row can render before its columns start crushing into each other. Below
 // that, LEDGER_SCROLL_WRAPPER_STYLE below scrolls the row horizontally instead.
-export const LEDGER_MIN_WIDTH = 3 + 140 + 122 + 78 + 58 + 62 + 104 + 12 * 6 + 18;
+export const LEDGER_MIN_WIDTH = 3 + 140 + 122 + 78 + 58 + 62 + 116 + 12 * 6 + 18;
 
 export function LedgerTable({ perfHeader, trendHeader, rows, toggleRow, rioGateText, ilvlGateText }: LedgerTableProps) {
   return (

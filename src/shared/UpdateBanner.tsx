@@ -75,7 +75,7 @@ export function UpdateBanner() {
           View release
         </button>
       </div>
-      {error && <span style={{ color: 'var(--status-danger)', fontSize: 'var(--text-micro)' }}>{error} — try "View release" instead.</span>}
+      {error && <span style={{ color: 'var(--text-danger)', fontSize: 'var(--text-micro)' }}>{error} — try "View release" instead.</span>}
     </div>
   );
 }

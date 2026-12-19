@@ -13,7 +13,7 @@ export function PullFeedback() {
   const [tab, setTab] = useState<ViewTab>('night');
 
   if (pf.error) {
-    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--status-danger)' }}>{pf.error}</div>;
+    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--text-danger)' }}>{pf.error}</div>;
   }
 
   if (pf.loading) {

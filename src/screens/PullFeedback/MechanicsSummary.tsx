@@ -27,7 +27,7 @@ function MechanicDrilldown({ occurrences }: { occurrences: BossMechanics['mechan
                   gap: 3,
                   fontFamily: 'var(--font-mono)',
                   fontSize: 'var(--text-micro)',
-                  color: h.kind === 'death' ? 'var(--accent-crimson)' : 'var(--text-muted)',
+                  color: h.kind === 'death' ? 'var(--text-danger)' : 'var(--text-muted)',
                 }}
               >
                 <Icon name={h.kind === 'death' ? 'skull' : 'alert-triangle'} size={11} />
@@ -57,7 +57,7 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
         </div>
         <div style={{ display: 'flex', gap: 20, marginTop: 12 }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
-            <Icon name="skull" size={13} color="var(--accent-crimson)" />
+            <Icon name="skull" size={13} color="var(--text-danger)" />
             Died to it — ended the pull
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
@@ -100,7 +100,7 @@ export function MechanicsSummary({ groups }: MechanicsSummaryProps) {
                       {m.ability}
                     </span>
                     <div style={{ flex: 1 }} />
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: m.deathCount > 0 ? 'var(--accent-crimson)' : 'var(--accent-ember)' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: m.deathCount > 0 ? 'var(--text-danger)' : 'var(--accent-ember)' }}>
                       {m.deathCount > 0 && `${m.deathCount} death${m.deathCount === 1 ? '' : 's'}`}
                       {m.deathCount > 0 && m.missCount > 0 && ' · '}
                       {m.missCount > 0 && `${m.missCount} missed`}

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Icon } from '../../design-system/Icon';
 import { specIconFallback } from '../../scoring/specIcons';
 import type { DisplayRaider } from './useRaiderStatus';
@@ -17,15 +18,19 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
   // to match); falls back to the generic spec icon (square, matches its own glyph
   // style) when there's no portrait, same as sample-mode raiders always have.
   const avatarSrc = r.portraitUrl ?? r.icon;
+  const panelId = useId();
 
   return (
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
-      <div
+      <button
+        type="button"
         onClick={onToggleGear}
-        className="raider-row"
+        aria-expanded={r.gearExpanded}
+        aria-controls={r.gearExpanded ? panelId : undefined}
+        className="raider-row crd-row-btn"
         style={{ display: 'grid', gridTemplateColumns: ROSTER_GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', cursor: 'pointer' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
           <img
             src={avatarSrc}
             alt={`${r.spec} ${r.class}`}
@@ -44,31 +49,31 @@ export function RosterRow({ raider: r, onToggleGear }: RosterRowProps) {
               boxShadow: 'var(--shadow-1)',
             }}
           />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+          <span style={{ display: 'block', minWidth: 0 }}>
+            <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
               {r.name}
-            </div>
-            <div style={{ marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            </span>
+            <span style={{ display: 'block', marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {r.subline}
-            </div>
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', marginBottom: 4 }}>
+            </span>
+          </span>
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ display: 'block', flex: 1 }}>
+            <span style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', marginBottom: 4 }}>
               <span style={{ fontFamily: 'var(--font-ui)', color: 'var(--text-faint)' }}>Gear</span>
               <span>{gearValue}</span>
-            </div>
-            <div style={{ height: 4, background: 'var(--surface-sunken)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', background: gearColor, width: gearValue }} />
-            </div>
-          </div>
+            </span>
+            <span style={{ display: 'block', height: 4, background: 'var(--surface-sunken)', overflow: 'hidden' }}>
+              <span style={{ display: 'block', height: '100%', background: gearColor, width: gearValue }} />
+            </span>
+          </span>
           <Icon name={r.gearExpanded ? 'chevron-up' : 'chevron-down'} size={14} color="var(--text-faint)" />
-        </div>
-      </div>
+        </span>
+      </button>
 
       {r.gearExpanded && (
-        <div style={{ padding: '14px 18px 18px 54px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
+        <div id={panelId} style={{ padding: '14px 18px 18px 54px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
           {!detail ? (
             <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>No per-slot gear detail available.</div>
           ) : detail.missingEnchants.length === 0 && detail.emptySockets === 0 ? (

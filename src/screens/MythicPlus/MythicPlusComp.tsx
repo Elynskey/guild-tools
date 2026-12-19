@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Crest } from '../../design-system/Crest';
 import { RefreshButton } from '../shared/RefreshButton';
@@ -20,7 +20,7 @@ function rateColor(timed: number, runs: number): string {
   const rate = timed / runs;
   if (rate >= 0.75) return 'var(--status-success)';
   if (rate >= 0.5) return 'var(--status-warning)';
-  return 'var(--status-danger)';
+  return 'var(--text-danger)';
 }
 
 function Record({ timed, runs }: { timed: number; runs: number }) {
@@ -136,7 +136,7 @@ function RoleRiskPanel({ risk }: { risk: RoleRisk }) {
     findings.push({ tone: 'warning', text: `Can't do without: ${names(risk.critical)} -- if any one of them is out, you lose a group.` });
   }
 
-  const toneColor = { danger: 'var(--status-danger)', warning: 'var(--status-warning)', muted: 'var(--text-muted)' };
+  const toneColor = { danger: 'var(--text-danger)', warning: 'var(--status-warning)', muted: 'var(--text-muted)' };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
@@ -187,22 +187,26 @@ function RoleRiskPanel({ risk }: { risk: RoleRisk }) {
 
 function GroupRow({ g }: { g: GuildGroup }) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
   return (
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
-      <div
-        className="raider-row"
+      <button
+        type="button"
+        className="raider-row crd-row-btn"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
         style={{ display: 'grid', gridTemplateColumns: '1fr 100px 110px 90px', gap: 12, alignItems: 'center', padding: '9px 18px', cursor: 'pointer', fontSize: 'var(--text-body-s)' }}
       >
-        <div style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{g.members.join(', ')}</div>
-        <div style={{ textAlign: 'right' }}>
+        <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{g.members.join(', ')}</span>
+        <span style={{ textAlign: 'right' }}>
           <Record timed={g.timed} runs={g.runs.length} />
-        </div>
-        <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{g.bestTimed !== null ? `best +${g.bestTimed}` : 'none timed'}</div>
-        <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{g.lastRunAt.slice(0, 10)}</div>
-      </div>
+        </span>
+        <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{g.bestTimed !== null ? `best +${g.bestTimed}` : 'none timed'}</span>
+        <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{g.lastRunAt.slice(0, 10)}</span>
+      </button>
       {open && (
-        <div style={{ padding: '8px 18px 12px 36px', background: 'var(--surface-raised)', boxShadow: 'var(--inset-well)', display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--text-body-s)' }}>
+        <div id={panelId} style={{ padding: '8px 18px 12px 36px', background: 'var(--surface-raised)', boxShadow: 'var(--inset-well)', display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--text-body-s)' }}>
           {g.runs.map((r) => (
             <a key={r.id} href={r.url || undefined} target="_blank" rel="noreferrer" title={r.url ? 'Open on Raider.IO' : 'From the dungeon history on Raider.IO -- no run page for this key'} style={{ display: 'flex', gap: 10, borderBottom: 'none', textDecoration: 'none', cursor: r.url ? 'pointer' : 'default' }}>
               <span style={{ color: 'var(--text-strong)' }}>{r.dungeon}</span>
@@ -530,7 +534,7 @@ function UtilityRow({ utility }: { utility: Comp['utility'] }) {
               borderRadius: 'var(--radius-sm)',
               border: `1px solid ${have ? 'var(--border-hairline)' : key ? 'var(--status-danger)' : 'var(--border-hairline)'}`,
               fontSize: 'var(--text-micro)',
-              color: have ? 'var(--text-body)' : key ? 'var(--status-danger)' : 'var(--text-faint)',
+              color: have ? 'var(--text-body)' : key ? 'var(--text-danger)' : 'var(--text-faint)',
               textDecoration: have ? 'none' : 'line-through',
               fontWeight: key ? 600 : 400,
             }}
@@ -637,16 +641,21 @@ export function MythicPlusComp() {
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+            <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+              <Crest size={42} />
+            </Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                M+ Comp
+                <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                  M+ Comp
+                </Link>
                 <HelpTooltip text="Suggested Mythic+ groups built from Raider.IO score and how keys went when these raiders ran together." />
               </div>
             </div>
-          </Link>
+          </div>
           <div style={{ flex: 1 }} />
           <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
         </div>

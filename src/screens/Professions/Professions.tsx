@@ -5,6 +5,7 @@ import { DirectoryTab } from './directory/DirectoryTab';
 import { CoverageTab } from './coverage/CoverageTab';
 import { RequestsTab } from './requests/RequestsTab';
 import { useProfessions } from './useProfessions';
+import { LoadError } from '../shared/LoadError';
 import { computeExpansionOptions } from '../../professions/expansions';
 import type { CraftRequest } from '../../professions/types';
 
@@ -30,8 +31,29 @@ export function Professions() {
   const handleRequestsChange = useCallback((next: CraftRequest[]) => setRequests(next), []);
   const openRequestCount = requests.filter((r) => !r.fulfilled).length;
 
+  const header = (
+    <ProfessionsHeader
+      members={p.members}
+      freshness={p.freshness}
+      freshnessJustSynced={p.freshnessJustSynced}
+      refreshing={p.refreshing}
+      onRefresh={p.refresh}
+      tab={tab}
+      onTabChange={setTab}
+      openRequestCount={openRequestCount}
+    />
+  );
+  const shellStyle = { minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', paddingBottom: 80 } as const;
+
   if (p.loadError) {
-    return <div style={{ padding: 48, textAlign: 'center', color: 'var(--status-danger)' }}>{p.loadError}</div>;
+    return (
+      <div style={shellStyle}>
+        {header}
+        <LoadError message={p.loadError} detail={p.loadErrorDetail} onRetry={p.refresh} retrying={p.refreshing} />
+        {/* A live scan can take minutes, so show its progress while the retry runs. */}
+        {p.refreshing && <p style={{ margin: 0, textAlign: 'center', color: 'var(--text-muted)' }}>{p.progressLabel}</p>}
+      </div>
+    );
   }
 
   if (p.loading || expansion === null) {
@@ -48,17 +70,8 @@ export function Professions() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <ProfessionsHeader
-        members={p.members}
-        freshness={p.freshness}
-        freshnessJustSynced={p.freshnessJustSynced}
-        refreshing={p.refreshing}
-        onRefresh={p.refresh}
-        tab={tab}
-        onTabChange={setTab}
-        openRequestCount={openRequestCount}
-      />
+    <div style={shellStyle}>
+      {header}
 
       <div style={{ maxWidth: 1560, margin: '0 auto', padding: '24px 32px' }}>
         {tab === 'directory' && <DirectoryTab members={p.members} expansion={expansion} expansionOptions={expansionOptions} onExpansionChange={setExpansion} />}

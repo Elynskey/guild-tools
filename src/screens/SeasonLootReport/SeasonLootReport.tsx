@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../../design-system/Badge';
 import { Crest } from '../../design-system/Crest';
@@ -46,21 +46,27 @@ function SortHeader({ label, sortKey, active, dir, onClick, align }: { label: st
 export function SeasonLootReport() {
   const lr = useSeasonLootReport();
   const [expanded, setExpanded] = useState<string | null>(null);
+  const rowIdBase = useId();
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+            <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+              <Crest size={42} />
+            </Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Season Loot Report
+                <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                  Season Loot Report
+                </Link>
                 <HelpTooltip text="Every Need win this tier, per raider -- who's behind, who's kept what, and when they last won something." />
               </div>
             </div>
-          </Link>
+          </div>
           <div style={{ flex: 1 }} />
           <RefreshButton onRefresh={lr.refresh} refreshing={lr.refreshing} />
         </div>
@@ -113,45 +119,49 @@ export function SeasonLootReport() {
               <div />
             </div>
 
-            {lr.rows.map((r) => {
+            {lr.rows.map((r, i) => {
               const isOpen = expanded === r.name;
+              const panelId = `${rowIdBase}-${i}`;
               return (
                 <div key={r.name}>
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setExpanded(isOpen ? null : r.name)}
-                    className="raider-row"
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? panelId : undefined}
+                    className="raider-row crd-row-btn"
                     style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
                   >
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.03em', color: r.isGuest ? 'var(--text-muted)' : 'var(--text-strong)', display: 'flex', alignItems: 'center', gap: 8 }}>
                       {r.name}
                       {r.isGuest && <Badge tone="neutral">Guest</Badge>}
-                    </div>
-                    <div
+                    </span>
+                    <span
                       title={r.maxNeedWinsInNight > 2 ? `Broke the 2-win cap (counted per difficulty) on at least one raid night (${r.maxNeedWinsInNight} at one difficulty)` : undefined}
                       style={{
                         textAlign: 'right',
                         fontFamily: 'var(--font-mono)',
-                        color: r.maxNeedWinsInNight > 2 ? 'var(--status-danger)' : r.needWinCount === 0 ? 'var(--text-faint)' : 'var(--text-body)',
+                        color: r.maxNeedWinsInNight > 2 ? 'var(--text-danger)' : r.needWinCount === 0 ? 'var(--text-faint)' : 'var(--text-body)',
                         fontWeight: r.maxNeedWinsInNight > 2 ? 700 : 400,
                       }}
                     >
                       {r.needWinCount}
-                    </div>
-                    <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{r.totalWon}</div>
-                    <div
+                    </span>
+                    <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{r.totalWon}</span>
+                    <span
                       title={r.lossCount > 0 ? `Rolled Need and didn't win ${r.lossCount} time${r.lossCount === 1 ? '' : 's'} this tier -- could be bad luck, could mean they've outgrown these drops` : "Hasn't lost a Need roll this tier"}
                       style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: r.lossCount > 0 ? 'var(--text-gold)' : 'var(--text-faint)' }}
                     >
                       {r.lossCount}
-                    </div>
-                    <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: r.lastWonAt ? 'var(--text-muted)' : 'var(--text-faint)' }}>
+                    </span>
+                    <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: r.lastWonAt ? 'var(--text-muted)' : 'var(--text-faint)' }}>
                       {r.lastWonAt ? formatDate(r.lastWonAt) : 'never'}
-                    </div>
+                    </span>
                     <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={14} color="var(--text-faint)" />
-                  </div>
+                  </button>
 
                   {isOpen && (
-                    <div style={{ padding: '10px 18px 16px 18px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
+                    <div id={panelId} style={{ padding: '10px 18px 16px 18px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
                       {r.items.length === 0 ? (
                         <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>No wins logged yet this tier.</div>
                       ) : (

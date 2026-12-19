@@ -98,7 +98,7 @@ export function DeathMechanicsReport({ entries }: DeathMechanicsReportProps) {
                     })}
                   </div>
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-s)', color: 'var(--status-danger)', textAlign: 'right' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-s)', color: 'var(--text-danger)', textAlign: 'right' }}>
                   {e.totalDeaths} death{e.totalDeaths === 1 ? '' : 's'}
                 </div>
               </div>

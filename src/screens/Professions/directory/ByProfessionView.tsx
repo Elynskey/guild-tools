@@ -75,7 +75,7 @@ export function ByProfessionView({ groups, expandedProfessions, onShowAll, onOpe
             )}
 
             {g.members.length === 0 && (
-              <div style={{ padding: '22px 16px', textAlign: 'center', color: 'var(--status-danger)', fontSize: 'var(--text-body-s)', letterSpacing: '.03em' }}>Nobody in the guild covers this.</div>
+              <div style={{ padding: '22px 16px', textAlign: 'center', color: 'var(--text-danger)', fontSize: 'var(--text-body-s)', letterSpacing: '.03em' }}>Nobody in the guild covers this.</div>
             )}
           </div>
         );

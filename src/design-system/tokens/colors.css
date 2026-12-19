@@ -27,7 +27,8 @@
 --text-body:#cfc9bb;
 --text-strong:var(--parchment-100);
 --text-muted:#948d7d;
---text-faint:#6a6459;
+--text-faint:#8d877b;   /* >=4.5:1 on page, card and card-hover surfaces */
+--text-danger:#d67373;  /* text-safe crimson: errors, Red scores, over-cap counts. Keep --accent-crimson for fills and borders */
 --text-gold:var(--gold-300);
 --text-on-gold:#1a1409;
 --text-on-parchment:#2c2418;
@@ -39,7 +40,8 @@
 --border-soft:rgba(212,179,88,.28);
 --border-strong:rgba(212,179,88,.5);
 --border-gold:var(--gold-400);
---border-iron:#3a362e;
+--border-iron:#3a362e;    /* decorative frames (tags, badges, icon frames) */
+--border-control:#6e695e; /* form control edges: >=3:1 against card and sunken surfaces */
 
 /* --- Interactive --- */
 --action-primary:var(--gold-400);
@@ -65,6 +67,8 @@
 --text-body:#3a3024;
 --text-strong:#221b12;
 --text-muted:#6f6250;
+--text-faint:#6a6459;
+--text-danger:var(--accent-crimson);
 --text-gold:var(--gold-700);
 --border-hairline:rgba(93,62,26,.18);
 --border-soft:rgba(93,62,26,.32);

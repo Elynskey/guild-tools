@@ -33,6 +33,7 @@ export function useProfessions() {
   const [members, setMembers] = useState<MemberProfessions[] | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [progress, setProgress] = useState<ProfessionsProgress | null>(null);
   const [catalogue, setCatalogue] = useState<RecipeCatalogue | null>(null);
@@ -42,6 +43,7 @@ export function useProfessions() {
     setMembers(result.members);
     setMeta({ fetchedAt: result.fetchedAt, source: result.source });
     setLoadError(null);
+    setLoadErrorDetail(null);
   }, []);
 
   const loadLive = useCallback(
@@ -50,7 +52,10 @@ export function useProfessions() {
       setProgress(null);
       return getProfessions()
         .then(applyResult)
-        .catch(() => setLoadError('Could not load professions.'))
+        .catch((err: unknown) => {
+          setLoadError("Couldn't load professions.");
+          setLoadErrorDetail(err instanceof Error ? err.message : String(err));
+        })
         .finally(() => {
           setRefreshing(false);
           setProgress(null);
@@ -99,6 +104,7 @@ export function useProfessions() {
   return {
     loading: members === null && !loadError,
     loadError,
+    loadErrorDetail,
     refreshing,
     progress,
     progressLabel,

@@ -455,7 +455,7 @@ export function LootHistory() {
                     }}
                   >
                     <span style={{ color: 'var(--text-body)' }}>{name}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: over ? 'var(--status-danger)' : 'var(--text-gold)' }}>{tally.total}</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', color: over ? 'var(--text-danger)' : 'var(--text-gold)' }}>{tally.total}</span>
                     {split && <span style={{ fontSize: 'var(--text-micro)', color: 'var(--text-faint)' }}>{parts.join(' · ')}</span>}
                   </span>
                 );

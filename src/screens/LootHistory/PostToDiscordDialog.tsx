@@ -78,7 +78,7 @@ export function PostToDiscordDialog({ messages, onClose, onConfirm, posting, err
             </pre>
           ))}
         </div>
-        {error && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{error}</p>}
+        {error && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>{error}</p>}
       </div>
     </Dialog>
   );

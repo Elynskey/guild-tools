@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Icon } from '../../design-system/Icon';
 import { Badge } from '../../design-system/Badge';
 import { ordinal, DEATH_RATE_RED_SIGMA, DEATH_RATE_YELLOW_SIGMA } from '../../scoring/scoring';
@@ -34,7 +35,7 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
         : `${r.parseTrend}`;
   const trendColor = (dps ? (night ? r.nightParse >= 100 : r.parseTrend >= 0) : night ? r.nightParse >= 50 : r.parseTrend >= 0) ? 'var(--status-success)' : 'var(--status-warning)';
   const deathColor =
-    r.deathRateZ > DEATH_RATE_RED_SIGMA ? 'var(--status-danger)' : r.deathRateZ > DEATH_RATE_YELLOW_SIGMA ? 'var(--status-warning)' : 'var(--text-faint)';
+    r.deathRateZ > DEATH_RATE_RED_SIGMA ? 'var(--text-danger)' : r.deathRateZ > DEATH_RATE_YELLOW_SIGMA ? 'var(--status-warning)' : 'var(--text-faint)';
   const deathPct = Math.round(r.deathRate * 100);
   const deathAvgPct = Math.round(r.deathRateAvg * 100);
   const capTitle = r.deathCapped
@@ -44,12 +45,18 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
       : '';
   const scoreText = r.scored ? `${r.score}` : '—';
   const dim = r.band === 'ineligible' ? 0.72 : 1;
+  // Score number is text: Red uses the text-safe crimson, the spine and bar keep the fill colour.
+  const scoreColor = r.band === 'red' ? 'var(--text-danger)' : color;
+  const panelId = useId();
 
   return (
     <div style={{ borderTop: '1px solid var(--border-hairline)' }}>
-      <div
+      <button
+        type="button"
         onClick={onToggle}
-        className="raider-row"
+        aria-expanded={r.expanded}
+        aria-controls={r.expanded ? panelId : undefined}
+        className="raider-row crd-row-btn"
         style={{
           display: 'grid',
           gridTemplateColumns: LEDGER_GRID_TEMPLATE,
@@ -62,30 +69,34 @@ export function RaiderRow({ raider: r, onToggle, rioGateText, ilvlGateText }: Ra
           transition: 'background-color var(--dur-fast) var(--ease-standard)',
         }}
       >
-        <div style={{ alignSelf: 'stretch', background: color }} />
-        <div style={{ padding: '9px 0', minWidth: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+        <span style={{ alignSelf: 'stretch', background: color }} />
+        <span style={{ padding: '9px 0', minWidth: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
           {r.name}
-        </div>
-        <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>{perfValue}</div>
-          <div style={{ marginTop: 4, height: 3, background: 'var(--surface-sunken)', overflow: 'hidden' }}>
-            <div style={{ height: '100%', background: color, width: perfW }} />
-          </div>
-        </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: trendColor }}>{trendValue}</div>
-        <div title={capTitle} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: deathColor }}>
+        </span>
+        <span>
+          <span style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>{perfValue}</span>
+          <span style={{ display: 'block', marginTop: 4, height: 3, background: 'var(--surface-sunken)', overflow: 'hidden' }}>
+            <span style={{ display: 'block', height: '100%', background: color, width: perfW }} />
+          </span>
+        </span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: trendColor }}>{trendValue}</span>
+        <span title={capTitle} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: deathColor }}>
           {r.deathsInWindow > 0 && <Icon name="skull" size={14} />}
           <span>{r.deathsInWindow}</span>
-        </div>
-        <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-l)', color }}>{scoreText}</div>
-        <div>
+        </span>
+        <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-title-l)', color: scoreColor }}>{scoreText}</span>
+        <span>
           <Badge tone={BADGE_TONE[r.band]} dot>
             {r.bandLabel}
           </Badge>
-        </div>
-      </div>
+        </span>
+      </button>
 
-      {r.expanded && <RaiderDetailPanel raider={r} rioGateText={rioGateText} ilvlGateText={ilvlGateText} />}
+      {r.expanded && (
+        <div id={panelId}>
+          <RaiderDetailPanel raider={r} rioGateText={rioGateText} ilvlGateText={ilvlGateText} />
+        </div>
+      )}
     </div>
   );
 }

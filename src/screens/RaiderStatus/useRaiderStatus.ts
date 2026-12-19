@@ -74,6 +74,7 @@ export function useRaiderStatus() {
   const [roster, setRoster] = useState<Raider[] | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadErrorDetail, setLoadErrorDetail] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [, forceTick] = useState(0);
   const [state, setState] = useState<State>({ window: null, role: 'all', band: 'all', query: '', sortWorst: true, open: null, openGear: null });
@@ -127,8 +128,12 @@ export function useRaiderStatus() {
         setRoster(result.raiders);
         setMeta({ fetchedAt: result.fetchedAt, heroicBossesKilled: result.heroicBossesKilled, source: result.source, realmMismatches: result.realmMismatches });
         setLoadError(null);
+        setLoadErrorDetail(null);
       })
-      .catch(() => setLoadError('Could not load the roster.'))
+      .catch((err: unknown) => {
+        setLoadError("Couldn't load the roster.");
+        setLoadErrorDetail(err instanceof Error ? err.message : String(err));
+      })
       .finally(() => {
         setRefreshing(false);
         isFetchingRef.current = false;
@@ -191,7 +196,7 @@ export function useRaiderStatus() {
         pct: `${all.length ? (summary.counts[t.key] / all.length) * 100 : 0}%`,
         edge: state.band === t.key ? 'var(--border-strong)' : 'var(--border-hairline)',
         labelColor: state.band === t.key ? 'var(--text-strong)' : 'var(--text-muted)',
-        countColor: state.band === t.key ? TILE_COLOR[t.key] : 'var(--text-body)',
+        countColor: state.band === t.key ? (t.key === 'red' ? 'var(--text-danger)' : TILE_COLOR[t.key]) : 'var(--text-body)',
         title: state.band === t.key ? `${t.label}: filtering — click to clear` : `${t.label}: ${t.note}`,
       })),
     [summary.counts, all.length, state.band],
@@ -247,6 +252,7 @@ export function useRaiderStatus() {
   return {
     loading: roster === null && !loadError,
     loadError,
+    loadErrorDetail,
     refreshing,
     refresh: () => load(true),
     window: win,

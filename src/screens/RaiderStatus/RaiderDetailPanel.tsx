@@ -122,10 +122,10 @@ export function RaiderDetailPanel({ raider: r, rioGateText, ilvlGateText }: Raid
         )}
         {r.band === 'ineligible' && (
           <div style={{ display: 'flex', gap: 24, marginTop: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)' }}>
-            <span style={{ color: r.rioFail ? 'var(--status-danger)' : 'var(--text-body)' }}>
+            <span style={{ color: r.rioFail ? 'var(--text-danger)' : 'var(--text-body)' }}>
               Raider.IO {r.rioBest} <span style={{ color: 'var(--text-faint)' }}>/ gate {rioGateText}</span>
             </span>
-            <span style={{ color: r.ilvlFail ? 'var(--status-danger)' : 'var(--text-body)' }}>
+            <span style={{ color: r.ilvlFail ? 'var(--text-danger)' : 'var(--text-body)' }}>
               Item level {r.ilvlBest} <span style={{ color: 'var(--text-faint)' }}>/ gate {ilvlGateText}</span>
             </span>
           </div>

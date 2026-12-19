@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Crest } from '../../design-system/Crest';
 import { Icon } from '../../design-system/Icon';
@@ -29,13 +29,13 @@ function upgradeColor(upgrades: number): string {
 
 function RunRow({ run }: { run: MythicPlusRun }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--text-body-s)' }}>
+    <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--text-body-s)' }}>
       <span style={{ color: 'var(--text-strong)', fontWeight: 600 }}>{run.dungeon}</span>
       <span style={{ fontFamily: 'var(--font-mono)', color: upgradeColor(run.upgrades) }}>+{run.level}</span>
       <span style={{ color: 'var(--text-faint)' }}>{run.upgrades > 0 ? `${run.upgrades} chest${run.upgrades === 1 ? '' : 's'}` : 'depleted'}</span>
       <span style={{ color: 'var(--text-faint)', marginLeft: 'auto', fontFamily: 'var(--font-mono)' }}>{run.score.toFixed(0)}</span>
       <span style={{ color: 'var(--text-faint)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-micro)', minWidth: 60, textAlign: 'right' }}>{ageLabel(run.completedAt)}</span>
-    </div>
+    </span>
   );
 }
 
@@ -43,48 +43,67 @@ function Row({ raider, isOpen, onToggle }: { raider: MythicPlusRow; isOpen: bool
   const [broken, setBroken] = useState(false);
   const avatarSrc = !broken && raider.portraitUrl ? raider.portraitUrl : specIcon(raider.spec, raider.class);
   const mostRecent = raider.runs[0] ?? null;
+  const expandable = raider.runs.length > 1;
+  const panelId = useId();
+
+  const cells = (
+    <>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+        <img
+          src={avatarSrc}
+          alt={`${raider.spec} ${raider.class}`}
+          title={`${raider.spec} ${raider.class}`}
+          onError={() => setBroken(true)}
+          style={{
+            flex: 'none',
+            width: 26,
+            height: 26,
+            border: '1px solid var(--border-hairline)',
+            borderRadius: raider.portraitUrl && !broken ? '50%' : 2,
+            objectFit: 'cover',
+            boxShadow: 'var(--shadow-1)',
+          }}
+        />
+        <span style={{ display: 'block', minWidth: 0 }}>
+          <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
+            {raider.name}
+          </span>
+          <span style={{ display: 'block', marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
+            {raider.spec} {raider.class}
+          </span>
+        </span>
+      </span>
+      <span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--text-gold)' }}>{raider.rioCurrent}</span>
+      <span style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
+        {mostRecent ? <RunRow run={mostRecent} /> : <span style={{ color: 'var(--text-faint)' }}>No recent runs</span>}
+      </span>
+      {expandable ? <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={14} color="var(--text-faint)" /> : <span />}
+    </>
+  );
+  const rowStyle = { display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', borderTop: '1px solid var(--border-hairline)' } as const;
 
   return (
     <div>
-      <div
-        onClick={onToggle}
-        className="raider-row"
-        style={{ display: 'grid', gridTemplateColumns: GRID_TEMPLATE, gap: 12, alignItems: 'center', padding: '9px 18px', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-          <img
-            src={avatarSrc}
-            alt={`${raider.spec} ${raider.class}`}
-            title={`${raider.spec} ${raider.class}`}
-            onError={() => setBroken(true)}
-            style={{
-              flex: 'none',
-              width: 26,
-              height: 26,
-              border: '1px solid var(--border-hairline)',
-              borderRadius: raider.portraitUrl && !broken ? '50%' : 2,
-              objectFit: 'cover',
-              boxShadow: 'var(--shadow-1)',
-            }}
-          />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-s)', fontWeight: 600, letterSpacing: '.04em', color: 'var(--text-strong)' }}>
-              {raider.name}
-            </div>
-            <div style={{ marginTop: 1, fontSize: 'var(--text-micro)', color: 'var(--text-muted)' }}>
-              {raider.spec} {raider.class}
-            </div>
-          </div>
+      {/* Only raiders with older runs to show get a disclosure button; the rest are plain rows. */}
+      {expandable ? (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? panelId : undefined}
+          className="raider-row crd-row-btn"
+          style={{ ...rowStyle, cursor: 'pointer' }}
+        >
+          {cells}
+        </button>
+      ) : (
+        <div style={rowStyle}>
+          {cells}
         </div>
-        <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--text-gold)' }}>{raider.rioCurrent}</div>
-        <div style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>
-          {mostRecent ? <RunRow run={mostRecent} /> : <span style={{ color: 'var(--text-faint)' }}>No recent runs</span>}
-        </div>
-        {raider.runs.length > 1 ? <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={14} color="var(--text-faint)" /> : <div />}
-      </div>
+      )}
 
-      {isOpen && raider.runs.length > 1 && (
-        <div style={{ padding: '10px 18px 16px 54px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
+      {isOpen && expandable && (
+        <div id={panelId} style={{ padding: '10px 18px 16px 54px', background: 'var(--surface-raised)', borderTop: '1px solid var(--border-hairline)', boxShadow: 'var(--inset-well)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {raider.runs.slice(1).map((run, i) => (
               <RunRow key={i} run={run} />
@@ -104,16 +123,21 @@ export function MythicPlus() {
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+            <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+              <Crest size={42} />
+            </Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                M+ Keys
+                <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                  M+ Keys
+                </Link>
                 <HelpTooltip text="Raider.IO score and recent Mythic+ runs, per raider." />
               </div>
             </div>
-          </Link>
+          </div>
           <div style={{ flex: 1 }} />
           <RefreshButton onRefresh={mp.refresh} refreshing={mp.refreshing} />
         </div>

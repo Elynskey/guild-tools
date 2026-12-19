@@ -11,15 +11,32 @@ import { EmptyState } from './EmptyState';
 import { KillsStrip } from './KillsStrip';
 import { RealmMismatchBanner } from './RealmMismatchBanner';
 import { DpsCheckDialog } from './DpsCheckDialog';
+import { LoadError } from '../shared/LoadError';
 import { useRaiderStatus } from './useRaiderStatus';
 
 export function RaiderStatus() {
   const rs = useRaiderStatus();
   const [showDpsCheckSettings, setShowDpsCheckSettings] = useState(false);
 
+  const header = (
+    <SiteHeader
+      windowTabs={rs.windowTabs}
+      windowValue={rs.window}
+      setWindow={rs.setWindow}
+      progressionFraction={rs.progressionFraction}
+      nights={rs.nights}
+      selectedNightCode={rs.selectedNightCode}
+      setSelectedNightCode={rs.setSelectedNightCode}
+    />
+  );
+  const shellStyle = { minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 } as const;
+
   if (rs.loadError) {
     return (
-      <div style={{ padding: 48, textAlign: 'center', color: 'var(--status-danger)' }}>{rs.loadError}</div>
+      <div style={shellStyle}>
+        {header}
+        <LoadError message={rs.loadError} detail={rs.loadErrorDetail} onRetry={rs.refresh} retrying={rs.refreshing} />
+      </div>
     );
   }
 
@@ -30,16 +47,8 @@ export function RaiderStatus() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
-      <SiteHeader
-        windowTabs={rs.windowTabs}
-        windowValue={rs.window}
-        setWindow={rs.setWindow}
-        progressionFraction={rs.progressionFraction}
-        nights={rs.nights}
-        selectedNightCode={rs.selectedNightCode}
-        setSelectedNightCode={rs.setSelectedNightCode}
-      />
+    <div style={shellStyle}>
+      {header}
 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: 32 }}>
         <RealmMismatchBanner mismatches={rs.realmMismatches} />

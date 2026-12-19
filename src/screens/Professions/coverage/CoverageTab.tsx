@@ -103,7 +103,7 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
                 fontWeight: 600,
                 letterSpacing: '.03em',
                 fontSize: 'var(--text-title-s)',
-                color: row.maxed ? 'var(--text-strong)' : 'var(--status-danger)',
+                color: row.maxed ? 'var(--text-strong)' : 'var(--text-danger)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 9,
@@ -113,7 +113,7 @@ export function CoverageTab({ members, catalogue, expansion, expansionOptions, o
               {row.profession}
             </span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-body)', textAlign: 'right' }}>{row.holders}</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: row.maxed ? 'var(--text-gold)' : 'var(--status-danger)', textAlign: 'right' }}>{row.maxed}</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: row.maxed ? 'var(--text-gold)' : 'var(--text-danger)', textAlign: 'right' }}>{row.maxed}</span>
             <span style={{ height: 6, borderRadius: 99, background: 'var(--stone-950)', boxShadow: 'var(--inset-well)', overflow: 'hidden', display: 'block' }}>
               <span style={{ display: 'block', height: '100%', width: `${row.maxedSharePercent}%`, background: barColor(row.maxed) }} />
             </span>

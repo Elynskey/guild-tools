@@ -36,8 +36,11 @@ export function SiteHeader({ windowTabs, windowValue, setWindow, progressionFrac
       }}
     >
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-          <Crest size={42} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+          <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+            <Crest size={42} />
+          </Link>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div className="crd-eyebrow">Casual Raid Days · The Scryers · est. 2010</div>
             <div
@@ -53,11 +56,13 @@ export function SiteHeader({ windowTabs, windowValue, setWindow, progressionFrac
                 lineHeight: 1.1,
               }}
             >
-              Raider Status
+              <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                Raider Status
+              </Link>
               <HelpTooltip text="Per-raider performance banded Green/Yellow/Red/Ineligible for officer triage -- gear/RIO gates, then a performance percentile within role and spec, with a death cap that can drop a band regardless of performance." />
             </div>
           </div>
-        </Link>
+        </div>
         <div style={{ flex: 1 }} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <img

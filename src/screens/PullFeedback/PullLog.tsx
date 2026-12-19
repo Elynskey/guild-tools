@@ -61,8 +61,8 @@ function PullDetail({ pull }: { pull: Pull }) {
       {pull.deaths.length > 0 && (
         <div style={{ marginBottom: pull.mechanicMisses.length ? 8 : 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-            <Icon name="skull" size={12} color="var(--accent-crimson)" />
-            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--accent-crimson)' }}>Deaths</span>
+            <Icon name="skull" size={12} color="var(--text-danger)" />
+            <span style={{ fontSize: 'var(--text-micro)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--text-danger)' }}>Deaths</span>
           </div>
           {pull.deaths.map((d, i) => (
             <div key={i} style={{ fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
@@ -177,7 +177,7 @@ export function PullLog({ groups }: PullLogProps) {
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-muted)' }}>{formatPullDuration(pull.durationMs)}</span>
                       <div style={{ flex: 1 }} />
                       {pull.deaths.length > 0 && (
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--accent-crimson)' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>
                           <Icon name="skull" size={12} />
                           {pull.deaths.length}
                         </span>

@@ -23,3 +23,12 @@
     transform: rotate(360deg);
   }
 }
+
+/* No spinning for reduced motion: the button stays disabled (dimmed) while it refreshes. */
+@media (prefers-reduced-motion: reduce) {
+  .refresh-spinning .crd-icon,
+  .refresh-spinning svg,
+  .refresh-spinning img {
+    animation: none;
+  }
+}

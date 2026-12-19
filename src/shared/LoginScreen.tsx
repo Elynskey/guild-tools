@@ -40,7 +40,7 @@ export function LoginScreen({ signIn, signingIn, error }: LoginScreenProps) {
         <Button onClick={signIn} disabled={signingIn} iconLeft="log-in">
           {signingIn ? 'Waiting for browser…' : 'Sign in with Battle.net'}
         </Button>
-        {error && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{error}</p>}
+        {error && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>{error}</p>}
       </div>
     </div>
   );

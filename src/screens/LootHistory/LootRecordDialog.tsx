@@ -266,7 +266,7 @@ export function LootRecordDialog({ entry, onClose, onSave, onDelete, saving, bos
             hint="Set this once when logging a past night -- it stays put for every item you add below, so they all land in the same night."
           />
         )}
-        {saveError && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{saveError}</p>}
+        {saveError && <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>{saveError}</p>}
         {justAdded && !saveError && (
           <p style={{ margin: 0, fontSize: 'var(--text-body-s)', color: 'var(--status-success)' }}>{justAdded} Add the next item, or Save &amp; close when done.</p>
         )}

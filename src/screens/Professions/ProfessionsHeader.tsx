@@ -44,16 +44,21 @@ export function ProfessionsHeader({ members, freshness, freshnessJustSynced, ref
       }}
     >
       <div style={{ maxWidth: 1560, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none', marginRight: 'auto' }} title="Back to Guild Tools">
-          <Crest size={42} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginRight: 'auto' }}>
+          {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+          <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+            <Crest size={42} />
+          </Link>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div className="crd-eyebrow">Casual Raid Days · The Scryers · Officer Tools</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '.06em', fontSize: 26, color: 'var(--text-gold)', lineHeight: 1.1 }}>
-              Professions
+              <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                Professions
+              </Link>
               <HelpTooltip text="Who can craft what, skill and recipe knowledge across the guild, and open crafting requests." />
             </div>
           </div>
-        </Link>
+        </div>
 
         <div style={{ display: 'flex', border: '1px solid var(--border-hairline)', borderRadius: 5, background: 'var(--surface-card)', boxShadow: 'var(--inset-bevel)' }}>
           <StatCell value={members.length} label="Active members" />

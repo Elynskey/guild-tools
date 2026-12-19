@@ -42,7 +42,7 @@ const LINE_KIND: Record<string, { label: string; tone: 'success' | 'warning' | '
 
 function ActionResult({ state }: { state: ActionState }) {
   if (!state.lines.length) return null;
-  const colour = state.tone === 'success' ? 'var(--status-success)' : state.tone === 'danger' ? 'var(--status-danger)' : 'var(--text-muted)';
+  const colour = state.tone === 'success' ? 'var(--status-success)' : state.tone === 'danger' ? 'var(--text-danger)' : 'var(--text-muted)';
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 'var(--text-body-s)', color: colour }}>
       {state.lines.map((l, i) => (
@@ -93,16 +93,21 @@ export function LootMonitor() {
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)', fontFamily: 'var(--font-ui)', color: 'var(--text-body)', paddingBottom: 80 }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 6, backgroundColor: 'rgba(18,16,12,.92)', backdropFilter: 'var(--blur-panel)', borderBottom: '1px solid var(--border-soft)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '14px 32px', display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', borderBottom: 'none' }} title="Back to Guild Tools">
-            <Crest size={42} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            {/* Crest repeats the title link for pointer users; hidden from keyboard and screen readers so the help button isn't nested in a link. */}
+            <Link to="/" tabIndex={-1} aria-hidden="true" style={{ display: 'flex', borderBottom: 'none' }}>
+              <Crest size={42} />
+            </Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div className="crd-eyebrow">Guild Tools (Test) · test-only tool</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontSize: 'var(--text-title-l)', fontWeight: 600, letterSpacing: '.06em', color: 'var(--text-strong)', lineHeight: 1.1 }}>
-                Loot Logger Monitor
+                <Link to="/" title="Back to Guild Tools" style={{ color: 'inherit', borderBottom: 'none' }}>
+                  Loot Logger Monitor
+                </Link>
                 <HelpTooltip text="Watches every hand-off in the loot pipeline on this PC while you play: the boss kill in the combat log, Need wins in the chat log, the test addon's saved data, the shared test store, the test Discord channel. It only reads; it never changes anything (except that reading the store also offers your addon's wins to the TEST store)." />
               </div>
             </div>
-          </Link>
+          </div>
           <div style={{ flex: 1 }} />
           <Tabs
             aria-label="Which pipeline to watch"

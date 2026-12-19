@@ -33,7 +33,7 @@ export function DeleteNightDialog({ entryCount, nightLabel, onClose, onConfirm, 
         below, plus any background Need-loss data from the same window. This can't be undone from the app, and it's tombstoned server-side so a later
         sync won't bring it back.
       </p>
-      {error && <p style={{ margin: '12px 0 0', fontSize: 'var(--text-body-s)', color: 'var(--status-danger)' }}>{error}</p>}
+      {error && <p style={{ margin: '12px 0 0', fontSize: 'var(--text-body-s)', color: 'var(--text-danger)' }}>{error}</p>}
     </Dialog>
   );
 }

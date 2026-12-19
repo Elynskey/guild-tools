@@ -60,7 +60,7 @@ export function OverallPerformanceDialog({ raider: r, onClose, rioGateText, ilvl
               <div style={{ height: '100%', background: VERDICT_COLOR[item.verdict], width: `${item.score}%` }} />
             </div>
             <div style={{ marginTop: 4, fontSize: 'var(--text-body-s)', color: 'var(--text-body)' }}>
-              <span style={{ color: VERDICT_COLOR[item.verdict] }}>{VERDICT_LABEL[item.verdict]}. </span>
+              <span style={{ color: item.verdict === 'weak' ? 'var(--text-danger)' : VERDICT_COLOR[item.verdict] }}>{VERDICT_LABEL[item.verdict]}. </span>
               {item.text}
             </div>
           </div>
@@ -91,10 +91,10 @@ export function OverallPerformanceDialog({ raider: r, onClose, rioGateText, ilvl
 
       {r.band === 'ineligible' && (
         <div style={{ display: 'flex', gap: 24, marginTop: 'var(--space-4)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-body-s)' }}>
-          <span style={{ color: r.rioFail ? 'var(--status-danger)' : 'var(--text-body)' }}>
+          <span style={{ color: r.rioFail ? 'var(--text-danger)' : 'var(--text-body)' }}>
             Raider.IO {r.rioBest} <span style={{ color: 'var(--text-faint)' }}>/ gate {rioGateText}</span>
           </span>
-          <span style={{ color: r.ilvlFail ? 'var(--status-danger)' : 'var(--text-body)' }}>
+          <span style={{ color: r.ilvlFail ? 'var(--text-danger)' : 'var(--text-body)' }}>
             Item level {r.ilvlBest} <span style={{ color: 'var(--text-faint)' }}>/ gate {ilvlGateText}</span>
           </span>
         </div>
